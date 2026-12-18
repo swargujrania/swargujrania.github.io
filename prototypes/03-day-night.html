@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 03 · Day / Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--fg:#1d1b19;--mute:#8a857d;--acc:#fe4252}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 1.08rem/1.6 'DM Sans',system-ui,sans-serif}
+#sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+nav{position:fixed;background:var(--bg);top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:1.2rem 5vw;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+nav a{color:inherit;text-decoration:none;margin-left:1.5rem}
+nav .name{font:1.25rem 'DM Serif Display',serif;letter-spacing:0;text-transform:none;margin:0}
+section{position:relative;z-index:1;min-height:100vh;padding:18vh 6vw 8vh;max-width:1150px;margin:0 auto}
+.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+h1{font:400 clamp(3rem,8.5vw,7rem)/.95 'DM Serif Display',serif;margin:.25em 0;max-width:7.5em}
+h2{font:400 clamp(2.2rem,5vw,4rem)/1 'DM Serif Display',serif;margin:.2em 0 .7em}
+em{font-style:italic;color:var(--acc)}
+.lede{max-width:27rem;font-size:1.15rem}
+/* Day: a strict grid of square tiles. */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--fg);border:2px solid var(--fg);max-width:780px}
+.tile{background:var(--bg);aspect-ratio:1;padding:1.1rem;display:flex;flex-direction:column;justify-content:flex-end}
+.tile b{font:400 1.45rem/1.05 'DM Serif Display',serif}
+.tile span{font-size:.8rem;color:var(--mute)}
+.dusk{min-height:130vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.dusk h2{font-size:clamp(2.6rem,7vw,6rem);font-style:italic}
+/* Night: loose, drifting, rotated cards. */
+.arts{display:flex;flex-wrap:wrap;gap:3rem 4rem;margin-top:3rem}
+.art{max-width:16rem}
+.art:nth-child(1){transform:rotate(-3deg)}.art:nth-child(2){transform:rotate(2deg) translateY(3rem)}.art:nth-child(3){transform:rotate(-1.5deg) translateY(-1rem)}
+.art h3{font:italic 400 2.2rem 'DM Serif Display',serif;margin:0;color:var(--acc)}
+.art p{margin:.3em 0 0;opacity:.8}
+.contact{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.contact a{color:inherit}
+.note{position:fixed;bottom:1rem;left:1rem;z-index:4;font-size:.72rem;color:var(--mute);padding:.3rem .6rem;border:1px solid currentColor}
+.note a{color:inherit}
+@media (max-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}nav span{display:none}}
+</style>
+</head>
+<body>
+<svg id="sky" aria-hidden="true">
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ff8a6a"/><stop offset=".7" stop-color="#fe4252"/><stop offset="1" stop-color="#b8166b"/></radialGradient>
+  </defs>
+  <path id="shape"/>
+</svg>
+
+<nav><a class="name" href="#day">Swar Gujrania</a><span><a href="#day">Day</a><a href="#work">Work</a><a href="#night">Night</a><a href="#hello">Contact</a></span></nav>
+
+<section id="day">
+  <span class="eyebrow">By day · Product Designer &amp; Researcher at Microsoft</span>
+  <h1>Structure by <em>day</em>, shape by night.</h1>
+  <p class="lede">During the day I bring order to complex, many-stakeholder systems. After dark, I dance, sketch and write.</p>
+</section>
+
+<section id="work">
+  <span class="eyebrow">Day work</span>
+  <h2>Designed to a grid.</h2>
+  <div class="tiles">
+    <div class="tile"><b>Database Hub</b><span>Microsoft Fabric</span></div>
+    <div class="tile"><b>Hierarchical Alarms</b><span>Honeywell</span></div>
+    <div class="tile"><b>PARQR</b><span>Georgia Tech</span></div>
+    <div class="tile"><b>Audience's voice</b><span>Atlanta Symphony</span></div>
+    <div class="tile"><b>Research Repository</b><span>Focus Brands</span></div>
+    <div class="tile"><b>Emoi</b><span>Affective computing</span></div>
+  </div>
+</section>
+
+<section class="dusk" id="dusk"><h2>When the sun goes down…</h2></section>
+
+<section id="night">
+  <span class="eyebrow">By night</span>
+  <h2>Art, amorphously.</h2>
+  <div class="arts">
+    <div class="art"><h3>Dance</h3><p>Years of Bharatanatyam, and of Abhinaya: storytelling that starts with empathy.</p></div>
+    <div class="art"><h3>Sketch</h3><p>The intricacies of human emotions and ideas, drawn out.</p></div>
+    <div class="art"><h3>Ink</h3><p>Prose and poetry, written for me, though people say it helps them too.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="hello">
+  <span class="eyebrow">Day or night</span>
+  <h2>Say hello.</h2>
+  <p><a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
+</section>
+
+<div class="note">Prototype 03 · Day / Night · <a href="index.html">all prototypes</a></div>
+
+<script>
+(function(){
+  var shape=document.getElementById('shape'),dusk=document.getElementById('dusk'),root=document.documentElement.style;
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,N=140;
+  function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t);});}
+  function rgb(c){return 'rgb('+c.join(',')+')';}
+  var DAY={bg:[246,243,236],fg:[29,27,25],mute:[138,133,125]},NIGHT={bg:[20,17,30],fg:[240,234,226],mute:[150,140,160]};
+  function night(){ // 0 by day, 1 at night: ramps while the dusk section crosses the viewport.
+    var r=dusk.getBoundingClientRect(),t=(innerHeight-r.top)/(r.height+innerHeight*.2);
+    t=Math.min(1,Math.max(0,t));return t*t*(3-2*t);}
+  // Radius of a square (in polar form) at angle a, so the day shape is crisp.
+  function square(a){var c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a));return 1/Math.max(c,s);}
+  function blob(a,ts){return 1+.13*Math.sin(3*a+ts/1300)+.08*Math.sin(5*a-ts/900)+.05*Math.sin(7*a+ts/700);}
+  function draw(ts){
+    var n=night(),w=innerWidth,h=innerHeight,mobile=w<720;
+    // Day: a square to the right that turns slowly. Night: it sinks, grows and melts.
+    var cx=w*(mobile?.7:.74),cy=h*(.42+.2*n),R=Math.min(w,h)*(mobile?.18:.2)*(1+.35*n);
+    var rot=(reduced?0:ts/14000)*(1-n)+Math.PI/12,d='';
+    for(var i=0;i<N;i++){var a=i/N*Math.PI*2,r=(1-n)*square(a-rot)*.82+n*blob(a,reduced?0:ts);
+      d+=(i?'L':'M')+(cx+Math.cos(a)*R*r).toFixed(1)+' '+(cy+Math.sin(a)*R*r).toFixed(1);}
+    shape.setAttribute('d',d+'Z');
+    shape.setAttribute('fill',n<.5?'#1d1b19':'url(#glow)');
+    shape.setAttribute('fill-opacity',n<.5?.9-.9*n*2:(n-.5)*2*.6);
+    var bg=mix(DAY.bg,NIGHT.bg,n),fg=mix(DAY.fg,NIGHT.fg,n);
+    root.setProperty('--bg',rgb(bg));root.setProperty('--fg',rgb(fg));root.setProperty('--mute',rgb(mix(DAY.mute,NIGHT.mute,n)));
+    document.body.style.background=rgb(bg);document.body.style.color=rgb(fg);
+    requestAnimationFrame(draw);}
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 11 · Contour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Serif:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2efe8;--fg:#1d2124;--mute:#7f8487;--rule:#dcd8cf;--acc:#fe4252}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 1.04rem/1.65 'IBM Plex Sans',system-ui,sans-serif}
+#map{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5vw;background:var(--bg);font-size:.78rem;letter-spacing:.08em}
+nav a{color:var(--fg);text-decoration:none;margin-left:1.5rem}
+nav .name{font-weight:500;letter-spacing:.02em;margin:0}
+/* Depth gauge on the right edge. */
+#gauge{position:fixed;right:2.2vw;top:22vh;bottom:22vh;z-index:4;width:7rem;font:400 10.5px 'IBM Plex Mono',monospace;color:var(--mute)}
+#gauge .rail{position:absolute;right:0;top:0;bottom:0;width:1px;background:var(--fg);opacity:.35}
+#gauge .tick{position:absolute;right:0;width:8px;height:1px;background:var(--fg);opacity:.5}
+#gauge .stop{position:absolute;right:14px;transform:translateY(-50%);white-space:nowrap;text-align:right}
+#gauge .mark{position:absolute;right:-5px;width:11px;height:11px;border-radius:50%;background:var(--acc);transform:translateY(-50%);box-shadow:0 0 0 4px rgba(254,66,82,.15)}
+section{position:relative;z-index:1;min-height:100vh;padding:20vh 12vw 10vh 6vw;max-width:1250px;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
+.copy{max-width:31rem;background:color-mix(in srgb,var(--bg) 78%,transparent);padding:1.2rem 1.4rem 1.4rem;margin-left:-1.4rem;border-radius:4px;backdrop-filter:blur(2px)}
+.eyebrow{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+h1{font-weight:400;font-size:clamp(2.8rem,6.4vw,5.6rem);line-height:1;letter-spacing:-.03em;margin:.3em 0}
+h2{font-weight:400;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.05;letter-spacing:-.025em;margin:.3em 0 .6em}
+h1 em,h2 em{font:italic 300 1em 'IBM Plex Serif',serif;color:var(--acc)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:3.2rem 1fr;gap:.6rem;padding:.75rem 0;border-top:1px solid var(--rule)}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.list code{font:400 11px 'IBM Plex Mono',monospace;color:var(--acc);padding-top:.3rem}
+.list b{font-weight:500;display:block}
+.list span{color:var(--mute);font-size:.9rem}
+.contact{align-items:center;text-align:center}
+.contact .copy{margin-left:0}
+.contact a{color:var(--fg)}
+.note-tag{position:fixed;bottom:1rem;left:1rem;z-index:6;font-size:.72rem;color:var(--mute);background:var(--bg);padding:.3rem .6rem;border:1px solid var(--rule)}
+@media (max-width:860px){#gauge{display:none}section{padding-right:6vw}nav span{display:none}}
+</style>
+</head>
+<body>
+<canvas id="map" aria-hidden="true"></canvas>
+<div id="gauge" aria-hidden="true"><div class="rail"></div><div class="mark" id="mark"></div></div>
+
+<nav><a class="name" href="#surface">Swar Gujrania</a><span><a href="#field">Research</a><a href="#patterns">Insight</a><a href="#work">Work</a><a href="#core">Arts</a><a href="#resurface">Contact</a></span></nav>
+
+<section id="surface" data-k="surface" data-label="Surface">
+  <div class="copy">
+    <span class="eyebrow">Product Designer &amp; Researcher · Microsoft</span>
+    <h1>I map the <em>terrain</em> before I build on it.</h1>
+    <p>Complex products have a landscape under them: people, systems, incentives. Scroll down to go deeper.</p>
+  </div>
+</section>
+
+<section id="field" data-k="field" data-label="Field research">
+  <div class="copy">
+    <span class="eyebrow">Depth 01 · Discover</span>
+    <h2>Walk the <em>ground</em>.</h2>
+    <p>Interviews, surveys, contextual inquiry, eye tracking. The terrain is rough at first, and every method adds another contour.</p>
+  </div>
+</section>
+
+<section id="patterns" data-k="patterns" data-label="Patterns">
+  <div class="copy">
+    <span class="eyebrow">Depth 02 · Define</span>
+    <h2>Find the <em>ridgelines</em>.</h2>
+    <p>Affinity maps and journeys show where the landscape really rises and falls, and where the one path worth building on runs.</p>
+  </div>
+</section>
+
+<section id="work" data-k="work" data-label="Work">
+  <div class="copy">
+    <span class="eyebrow">Depth 03 · Selected work</span>
+    <h2>Places I've <em>surveyed</em></h2>
+    <ul class="list">
+      <li><code>03.1</code><div><b>Database Hub</b><span>Database operations in Microsoft Fabric</span></div></li>
+      <li><code>03.2</code><div><b>Hierarchical Alarms</b><span>Managing alarms for large enterprises</span></div></li>
+      <li><code>03.3</code><div><b>PARQR</b><span>Related-question recommender for Piazza</span></div></li>
+      <li><code>03.4</code><div><b>Audience's voice</b><span>Feedback gathering for the Atlanta Symphony</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="core" data-k="core" data-label="Core">
+  <div class="copy">
+    <span class="eyebrow">Depth 04 · Dance · Art · Poetry</span>
+    <h2>At the centre, it gets <em>personal</em>.</h2>
+    <p>Underneath everything: years of Bharatanatyam, ink sketches, prose and poetry. The empathy in my design work starts here.</p>
+  </div>
+</section>
+
+<section id="resurface" class="contact" data-k="resurface" data-label="Resurface">
+  <div class="copy">
+    <span class="eyebrow">Contact</span>
+    <h2>Got uncharted <em>ground</em>?</h2>
+    <p><a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
+  </div>
+</section>
+
+<div class="note-tag">Prototype 11 · Contour · <a href="index.html">all prototypes</a></div>
+
+<script>
+/* Perlin noise, seeded. */
+var Noise=(function(){var p=new Uint8Array(512),s=11;for(var i=0;i<256;i++)p[i]=i;
+  for(i=255;i>0;i--){s=(s*16807)%2147483647;var j=s%(i+1),t=p[i];p[i]=p[j];p[j]=t;}for(i=0;i<256;i++)p[i+256]=p[i];
+  function f(t){return t*t*t*(t*(t*6-15)+10);}function g(h,x,y){switch(h&3){case 0:return x+y;case 1:return -x+y;case 2:return x-y;default:return -x-y;}}
+  return function(x,y){var X=Math.floor(x)&255,Y=Math.floor(y)&255;x-=Math.floor(x);y-=Math.floor(y);var u=f(x),v=f(y),a=p[X]+Y,b=p[X+1]+Y;
+    return (1-v)*((1-u)*g(p[a],x,y)+u*g(p[b],x-1,y))+v*((1-u)*g(p[a+1],x,y-1)+u*g(p[b+1],x-1,y-1));};})();
+
+/* States: fq = noise frequency (denser terrain deeper down); pk = 0..1 blend towards concentric rings around one centre;
+   n = number of contour levels; hl = which level is drawn in coral; px, py = the rings' centre as viewport fractions; ink = line strength. */
+var K={
+  surface:{fq:1.1,pk:0,n:9,hl:5,px:.7,py:.5,ink:.22},
+  field:{fq:1.8,pk:0,n:13,hl:7,px:.7,py:.5,ink:.26},
+  patterns:{fq:1.5,pk:.25,n:12,hl:6,px:.72,py:.5,ink:.28},
+  work:{fq:2.2,pk:.1,n:14,hl:8,px:.75,py:.5,ink:.2},
+  core:{fq:1.4,pk:.88,n:16,hl:10,px:.7,py:.5,ink:.32},
+  resurface:{fq:.8,pk:0,n:6,hl:3,px:.5,py:.5,ink:.18}};
+(function(){
+  var cv=document.getElementById('map'),ctx=cv.getContext('2d'),secs=[].slice.call(document.querySelectorAll('[data-k]'));
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,dpr=Math.min(2,devicePixelRatio||1),ptr=null,pt={x:0,y:0,on:0};
+  function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;}size();addEventListener('resize',function(){size();gauge();});
+  addEventListener('pointermove',function(e){ptr={x:e.clientX,y:e.clientY};});
+  document.addEventListener('pointerleave',function(){ptr=null;});
+  var lerp=function(a,b,t){return a+(b-a)*t;},ease=function(t){return t<.5?2*t*t:-1+(4-2*t)*t;};
+  function mid(s){var r=s.getBoundingClientRect();return r.top+scrollY+Math.min(r.height,innerHeight)/2;}
+  function state(){var c=scrollY+innerHeight/2,i=0;while(i<secs.length-1&&c>=mid(secs[i+1]))i++;
+    var a=mid(secs[i]),b=i<secs.length-1?mid(secs[i+1]):a+1,span=Math.max(1,Math.min(b-a,innerHeight));
+    var t=ease(Math.min(1,Math.max(0,(c-(b-span))/span))),P=K[secs[i].dataset.k],Q=K[secs[Math.min(i+1,secs.length-1)].dataset.k],o={};
+    for(var k in P)o[k]=lerp(P[k],Q[k],t);o.pos=i+t;return o;}
+  // Depth gauge: one stop per section, and a marker that slides with the scroll.
+  var G=document.getElementById('gauge'),mark=document.getElementById('mark');
+  function gauge(){[].forEach.call(G.querySelectorAll('.tick,.stop'),function(e){e.remove();});
+    secs.forEach(function(s,i){var y=i/(secs.length-1)*100;
+      var t=document.createElement('div');t.className='tick';t.style.top=y+'%';G.appendChild(t);
+      var l=document.createElement('div');l.className='stop';l.style.top=y+'%';l.textContent=String(i).padStart(2,'0')+'  '+s.dataset.label;G.appendChild(l);});}
+  gauge();
+  function draw(ts){
+    var s=state(),w=innerWidth,h=innerHeight,cell=w<860?12:9,cols=Math.ceil(w/cell)+1,rows=Math.ceil(h/cell)+1;
+    mark.style.top=(s.pos/(secs.length-1)*100)+'%';
+    // Scrolling flies over the terrain; time adds a very slow drift.
+    var drift=reduced?0:ts/60000,oy=scrollY/h*.9,fq=s.fq/320,cx=s.px*w,cy=s.py*h,ringR=Math.min(w,h)*.5;
+    if(ptr){pt.x+=(ptr.x-pt.x)*.15;pt.y+=(ptr.y-pt.y)*.15;pt.on+=(1-pt.on)*.08;}else pt.on*=.92;
+    var F=new Float32Array(cols*rows);
+    for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){var x=i*cell,y=j*cell;
+      var n=Noise(x*fq+drift,y*fq+oy)+.5*Noise(x*fq*2.1+3.7,y*fq*2.1+oy*2.1-drift);
+      var d=Math.hypot(x-cx,y-cy)/ringR,ring=.9-1.6*d+.12*Noise(x*fq*3,y*fq*3);
+      var v=lerp(n,ring,s.pk);
+      // The pointer raises a soft hill under itself.
+      if(pt.on>.01){var dx=(x-pt.x)/140,dy=(y-pt.y)/140;v+=.45*pt.on*Math.exp(-(dx*dx+dy*dy));}
+      F[j*cols+i]=v;}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.lineJoin='round';
+    var N=Math.round(s.n),hl=Math.round(s.hl);
+    for(var L=0;L<N;L++){var iso=-.75+1.5*(L+.5)/N;ctx.beginPath();
+      for(j=0;j<rows-1;j++)for(i=0;i<cols-1;i++){
+        var a=F[j*cols+i],b=F[j*cols+i+1],c=F[(j+1)*cols+i+1],e=F[(j+1)*cols+i];
+        var k=(a>iso?8:0)|(b>iso?4:0)|(c>iso?2:0)|(e>iso?1:0);if(k===0||k===15)continue;
+        var x0=i*cell,y0=j*cell,
+          T=[x0+cell*(iso-a)/(b-a),y0],Rr=[x0+cell,y0+cell*(iso-b)/(c-b)],B=[x0+cell*(iso-e)/(c-e),y0+cell],Lf=[x0,y0+cell*(iso-a)/(e-a)];
+        var segs={1:[Lf,B],2:[B,Rr],3:[Lf,Rr],4:[T,Rr],5:[Lf,T,B,Rr],6:[T,B],7:[Lf,T],8:[Lf,T],9:[T,B],10:[T,Rr,Lf,B],11:[T,Rr],12:[Lf,Rr],13:[B,Rr],14:[Lf,B]}[k];
+        for(var q=0;q<segs.length;q+=2){ctx.moveTo(segs[q][0],segs[q][1]);ctx.lineTo(segs[q+1][0],segs[q+1][1]);}}
+      var isHl=L===hl;ctx.strokeStyle=isHl?'rgba(254,66,82,.95)':'rgba(29,33,36,'+(s.ink*(L%4===0?1.6:1))+')';
+      ctx.lineWidth=isHl?1.8:(L%4===0?1.1:.7);ctx.stroke();}
+    requestAnimationFrame(draw);}
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

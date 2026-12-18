@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 07 · Movement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eee6;--fg:#1b1714;--mute:#8f8579;--rule:#e2d9cc;--acc:#fe4252}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 1.05rem/1.65 Manrope,system-ui,sans-serif}
+#trace{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5vw;background:var(--bg);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+nav a{color:var(--fg);text-decoration:none;margin-left:1.5rem}
+nav .name{font:italic 400 1.4rem 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;margin:0}
+section{position:relative;z-index:1;min-height:100vh;padding:20vh 6vw 10vh;max-width:1250px;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
+.copy{max-width:30rem}
+.eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.term{font:italic 300 1.15rem 'Cormorant Garamond',serif;color:var(--mute);margin-top:1.6rem}
+.term b{font-weight:400;color:var(--acc)}
+h1{font:300 clamp(3.2rem,8vw,7rem)/.92 'Cormorant Garamond',serif;margin:.25em 0;letter-spacing:-.01em}
+h2{font:300 clamp(2.4rem,5vw,4.2rem)/1 'Cormorant Garamond',serif;margin:.25em 0 .6em}
+h1 i,h2 i{color:var(--acc)}
+.list{list-style:none;padding:0;margin:0;max-width:34rem}
+.list li{display:flex;justify-content:space-between;gap:2rem;padding:.9rem 0;border-top:1px solid var(--rule)}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.list li b{font:400 1.45rem/1.2 'Cormorant Garamond',serif}
+.list li span{color:var(--mute);font-size:.9rem;text-align:right}
+.contact{align-items:center;text-align:center}
+.contact .copy{max-width:none}
+.contact a{color:var(--fg)}
+.note-tag{position:fixed;bottom:1rem;left:1rem;z-index:6;font-size:.72rem;color:var(--mute);background:var(--bg);padding:.3rem .6rem;border:1px solid var(--rule)}
+@media (max-width:860px){section{justify-content:flex-start;padding-top:14vh}nav span{display:none}.copy{background:color-mix(in srgb,var(--bg) 82%,transparent)}}
+</style>
+</head>
+<body>
+<canvas id="trace" aria-hidden="true"></canvas>
+
+<nav><a class="name" href="#samam">Swar Gujrania</a><span><a href="#abhinaya">Approach</a><a href="#work">Work</a><a href="#nritta">Dance</a><a href="#hello">Contact</a></span></nav>
+
+<section id="samam" data-k="samam">
+  <div class="copy">
+    <span class="eyebrow">Product Designer &amp; Researcher · Microsoft</span>
+    <h1>Design is <i>choreography</i>.</h1>
+    <p>An interface is a sequence of movements through time. Years of Bharatanatyam taught me to compose them with balance and intent.</p>
+    <p class="term"><b>Samam</b>: balance, the line every movement returns to.</p>
+  </div>
+</section>
+
+<section id="abhinaya" data-k="abhinaya">
+  <div class="copy">
+    <span class="eyebrow">Approach</span>
+    <h2>Read the room, then <i>move</i>.</h2>
+    <p>In dance, Abhinaya is storytelling through expression. It depends on reading people closely. In design that reading is research: interviews, contextual inquiry and empathy mapping, before a single screen is drawn.</p>
+    <p class="term"><b>Abhinaya</b>: the art of expression.</p>
+  </div>
+</section>
+
+<section id="work" data-k="work">
+  <div class="copy">
+    <span class="eyebrow">Selected work</span>
+    <h2>Complex systems, <i>composed</i>.</h2>
+    <ul class="list">
+      <li><b>Database Hub</b><span>Microsoft Fabric</span></li>
+      <li><b>Hierarchical Alarms</b><span>Honeywell</span></li>
+      <li><b>PARQR</b><span>Georgia Tech</span></li>
+      <li><b>Audience's voice</b><span>Atlanta Symphony</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="nritta" data-k="nritta">
+  <div class="copy">
+    <span class="eyebrow">Dance · Art · Poetry</span>
+    <h2>After hours, the line <i>loosens</i>.</h2>
+    <p>Bharatanatyam, sketches in ink, prose and poetry: work made for its own sake, without a brief.</p>
+    <p class="term"><b>Nritta</b>: pure movement, made for its own sake.</p>
+  </div>
+</section>
+
+<section id="hello" class="contact" data-k="hello">
+  <div class="copy">
+    <span class="eyebrow">Contact</span>
+    <h2>Let's make something that <i>moves</i>.</h2>
+    <p><a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
+  </div>
+</section>
+
+<div class="note-tag">Prototype 07 · Movement · <a href="index.html">all prototypes</a></div>
+
+<script>
+/* One point (a dancer's hand) traces x = sin(a·t + p) + w·sin(c·t), y = sin(b·t) + w·cos(c·t), mirrored left to right.
+   Each section has its own rhythm; parameters blend while scrolling between sections.
+   cx, cy: centre as viewport fractions; s: size as a fraction of min(vw, vh); o: opacity of the whole drawing. */
+var K={
+  samam:{a:3,b:1,c:5,p:0,w:.15,cx:.7,cy:.52,s:.34,o:1},
+  abhinaya:{a:3,b:2,c:7,p:.785,w:.14,cx:.72,cy:.52,s:.32,o:1},
+  work:{a:1,b:1,c:4,p:1.2,w:.3,cx:.8,cy:.5,s:.2,o:.7},
+  nritta:{a:5,b:4,c:9,p:.4,w:.12,cx:.7,cy:.5,s:.38,o:1},
+  hello:{a:2,b:3,c:1,p:0,w:.2,cx:.5,cy:.5,s:.42,o:.35}};
+(function(){
+  var cv=document.getElementById('trace'),ctx=cv.getContext('2d'),secs=[].slice.call(document.querySelectorAll('[data-k]'));
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,dpr=Math.min(2,devicePixelRatio||1);
+  function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;}
+  size();addEventListener('resize',size);
+  var lerp=function(a,b,t){return a+(b-a)*t;},ease=function(t){return t<.5?2*t*t:-1+(4-2*t)*t;};
+  function mid(s){var r=s.getBoundingClientRect();return r.top+scrollY+Math.min(r.height,innerHeight)/2;}
+  function params(){var c=scrollY+innerHeight/2,i=0;while(i<secs.length-1&&c>=mid(secs[i+1]))i++;
+    var a=mid(secs[i]),b=i<secs.length-1?mid(secs[i+1]):a+1,span=Math.max(1,Math.min(b-a,innerHeight));
+    var t=ease(Math.min(1,Math.max(0,(c-(b-span))/span))),P=K[secs[i].dataset.k],Q=K[secs[Math.min(i+1,secs.length-1)].dataset.k],o={};
+    for(var k in P)o[k]=lerp(P[k],Q[k],t);return o;}
+  function pt(q,t){return [Math.sin(q.a*t+q.p)+q.w*Math.sin(q.c*t),Math.sin(q.b*t)+q.w*Math.cos(q.c*t)];}
+  function draw(ts){
+    var q=params(),w=innerWidth,h=innerHeight,mobile=w<860;
+    var cx=(mobile?.5:q.cx)*w,cy=(mobile?.72:q.cy)*h,S=Math.min(w,h)*q.s*(mobile?.7:1)/(1+q.w);
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.globalAlpha=q.o;ctx.lineCap='round';
+    var T=Math.PI*2,N=900,tip=reduced?T*.7:(ts/4200+scrollY/900)%T;
+    [1,-1].forEach(function(m){
+      // The whole path, faint: the memory of the movement.
+      ctx.beginPath();for(var i=0;i<=N;i++){var p=pt(q,i/N*T);ctx[i?'lineTo':'moveTo'](cx+m*p[0]*S,cy+p[1]*S);}
+      ctx.strokeStyle='rgba(27,23,20,.13)';ctx.lineWidth=1;ctx.stroke();
+      // The recent stretch behind the hand, brightening towards it.
+      var L=T*.42,steps=90;
+      for(var j=0;j<steps;j++){var t0=tip-L+L*j/steps,t1=tip-L+L*(j+1)/steps,p0=pt(q,t0),p1=pt(q,t1),k=j/steps;
+        ctx.beginPath();ctx.moveTo(cx+m*p0[0]*S,cy+p0[1]*S);ctx.lineTo(cx+m*p1[0]*S,cy+p1[1]*S);
+        ctx.strokeStyle=m>0?'rgba(254,66,82,'+(k*k*.95)+')':'rgba(27,23,20,'+(k*k*.8)+')';ctx.lineWidth=.6+k*2.2;ctx.stroke();}
+      var e=pt(q,tip);ctx.beginPath();ctx.arc(cx+m*e[0]*S,cy+e[1]*S,3.2,0,T);ctx.fillStyle=m>0?'#fe4252':'#1b1714';ctx.fill();
+    });
+    // The still centre the movement balances around.
+    ctx.beginPath();ctx.arc(cx,cy,2,0,T);ctx.fillStyle='rgba(27,23,20,.5)';ctx.fill();
+    requestAnimationFrame(draw);}
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

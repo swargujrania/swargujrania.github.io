@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 08 · Thread</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1ea;--fg:#221d1a;--mute:#8e857b;--rule:#e4dccf;--acc:#fe4252}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:300 1.05rem/1.65 'Work Sans',system-ui,sans-serif;position:relative;overflow-x:hidden}
+#thread{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+#ghost{fill:none;stroke:var(--fg);stroke-opacity:.16;stroke-width:1;stroke-dasharray:1 7;stroke-linecap:round}
+#line{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#needle{fill:var(--acc)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5vw;background:var(--bg);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
+nav a{color:var(--fg);text-decoration:none;margin-left:1.5rem}
+nav .name{font:italic 400 1.3rem 'Bodoni Moda',serif;letter-spacing:0;text-transform:none;margin:0}
+section{position:relative;z-index:1;min-height:100vh;padding:22vh 6vw 12vh;max-width:1250px;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
+.copy{max-width:31rem}
+.right .copy{margin-left:auto}
+.eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+h1{font:400 clamp(3rem,7.5vw,6.6rem)/.98 'Bodoni Moda',serif;margin:.3em 0 .5em;letter-spacing:-.02em;display:inline-block}
+h2{font:400 clamp(2.2rem,4.6vw,3.8rem)/1.02 'Bodoni Moda',serif;margin:.25em 0 .6em;letter-spacing:-.01em}
+h1 i,h2 i{color:var(--acc)}
+.rows{list-style:none;margin:2rem 0 0;padding:0 0 0 4.5rem;max-width:56rem}
+.rows li{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:baseline;padding:1.3rem 0;border-bottom:1px solid var(--rule)}
+.rows h3{font:400 clamp(1.6rem,3vw,2.3rem)/1.1 'Bodoni Moda',serif;margin:0;display:inline-block}
+.rows p{margin:.2rem 0 0;color:var(--mute);font-size:.92rem}
+.rows span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.contact{align-items:center;text-align:center}
+.contact .email{font:italic 400 clamp(1.6rem,3.4vw,2.6rem) 'Bodoni Moda',serif;color:var(--fg);text-decoration:none;display:inline-block;margin-top:.6rem}
+.note-tag{position:fixed;bottom:1rem;left:1rem;z-index:6;font-size:.72rem;color:var(--mute);background:var(--bg);padding:.3rem .6rem;border:1px solid var(--rule)}
+@media (max-width:760px){.rows{padding-left:2.6rem}.rows li{grid-template-columns:1fr}nav span{display:none}.right .copy{margin-left:0}}
+</style>
+</head>
+<body>
+<svg id="thread" aria-hidden="true"><path id="ghost"/><path id="line"/><circle id="needle" r="3.5"/></svg>
+
+<nav><a class="name" href="#hero">Swar Gujrania</a><span><a href="#approach">Approach</a><a href="#work">Work</a><a href="#arts">Arts</a><a href="#hello">Contact</a></span></nav>
+
+<section id="hero">
+  <div>
+    <span class="eyebrow">Product Designer &amp; Researcher · Microsoft</span><br>
+    <h1 id="a-hero">Swar Gujrania</h1>
+    <p class="copy">I connect people, evidence and business goals into one coherent product. Follow the thread.</p>
+  </div>
+</section>
+
+<section id="approach" class="right">
+  <div class="copy" id="a-approach">
+    <span class="eyebrow">Approach</span>
+    <h2>Many stakeholders, <i>one</i> thread.</h2>
+    <p>The problems I like best sit inside an ecosystem of users, operators, engineers and the business, each pulling a different way. Research finds the thread that runs through all of them; design pulls it taut.</p>
+  </div>
+</section>
+
+<section id="work">
+  <div>
+    <span class="eyebrow">Selected work</span>
+    <h2>Stitched together</h2>
+    <ul class="rows">
+      <li><div><h3 data-stitch>Database Hub</h3><p>Database operations in Microsoft Fabric</p></div><span>Microsoft</span></li>
+      <li><div><h3 data-stitch>Hierarchical Alarms</h3><p>Managing alarms for large enterprises</p></div><span>Honeywell</span></li>
+      <li><div><h3 data-stitch>PARQR</h3><p>Related-question recommender for Piazza</p></div><span>Georgia Tech</span></li>
+      <li><div><h3 data-stitch>Audience's voice</h3><p>Feedback gathering for the Atlanta Symphony</p></div><span>ASO</span></li>
+      <li><div><h3 data-stitch>Research Repository</h3><p>Focus Brands' knowledge management</p></div><span>Focus Brands</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="arts">
+  <div class="copy" id="a-arts">
+    <span class="eyebrow">Dance · Art · Poetry</span>
+    <h2>Where the thread runs <i>loose</i>.</h2>
+    <p>After hours the same line turns into Bharatanatyam, ink sketches and poetry: no brief, no stakeholders, only the pleasure of the line itself.</p>
+  </div>
+</section>
+
+<section id="hello" class="contact">
+  <span class="eyebrow">Contact</span>
+  <h2>Pick up the thread.</h2>
+  <a class="email" id="a-email" href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a>
+</section>
+
+<div class="note-tag">Prototype 08 · Thread · <a href="index.html">all prototypes</a></div>
+
+<script>
+(function(){
+  var svg=document.getElementById('thread'),line=document.getElementById('line'),ghost=document.getElementById('ghost'),needle=document.getElementById('needle');
+  var LUT=[],total=0,shown=0;
+  function R(el){var r=el.getBoundingClientRect();return {l:r.left+scrollX,t:r.top+scrollY,r:r.right+scrollX,b:r.bottom+scrollY,w:r.width,h:r.height,cy:r.top+scrollY+r.height/2};}
+  // Points around a circle: a loop in the thread.
+  function loop(P,cx,cy,rad,a0,turns,dir,n){n=n||Math.max(10,Math.round(rad*turns/3));for(var k=1;k<=n;k++){var a=a0+dir*k/n*Math.PI*2*turns;P.push([cx+rad*Math.cos(a),cy+rad*Math.sin(a)]);}}
+  // Smooth curve through the points. Tangents follow the neighbours but are scaled to each segment's length, so short loop segments never overshoot.
+  function spline(P){var T=P.map(function(p,i){var a=P[i-1]||p,b=P[i+1]||p,dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy)||1;return [dx/m,dy/m];});
+    var d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
+    for(var i=0;i<P.length-1;i++){var p1=P[i],p2=P[i+1],L=Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/3;
+      d+=' C'+(p1[0]+T[i][0]*L).toFixed(1)+' '+(p1[1]+T[i][1]*L).toFixed(1)+' '+(p2[0]-T[i+1][0]*L).toFixed(1)+' '+(p2[1]-T[i+1][1]*L).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);}
+    return d;}
+  /* Cursive loops that leave in the same direction they arrive.
+     down(x,y,r,side): travelling down, loop out to one side (side -1 left, 1 right) and continue down.
+     right(x,y,r): travelling right, loop up and over, and continue right. */
+  function down(P,x,y,r,side){P.push([x,y]);if(side<0)loop(P,x-r,y,r,0,1,1);else loop(P,x+r,y,r,Math.PI,1,-1);}
+  // Right-going loops are drawn taller and slanted, like a handwritten l; the start point and tangent stay put.
+  function right(P,x,y,r){P.push([x,y]);var Q=[];loop(Q,x,y-r,r,Math.PI/2,1,-1);
+    Q.forEach(function(q){var dy=q[1]-y;P.push([q[0]-.32*dy,y+dy*1.35]);});}
+  function build(){
+    var W=document.documentElement.clientWidth,H=document.documentElement.scrollHeight,vh=innerHeight,mob=W<760,P=[];
+    svg.setAttribute('width',W);svg.setAttribute('height',H);
+    // Hero: drop in from the top, swash under the name, then one wide loop in the open space.
+    var h=R(document.getElementById('a-hero'));
+    P.push([W*.06,-10],[W*.05,h.t-40],[h.l-24,h.b+6],[h.l+h.w*.3,h.b+16],[h.l+h.w*.65,h.b+6]);
+    var lr=mob?W*.1:Math.min(W,vh)*.1,lx=mob?W*.7:Math.min(W*.78,h.r+W*.12);
+    right(P,lx,h.b+18,lr);P.push([lx+lr*1.2,h.b+30]);
+    // Approach (text on the right): sweep back across to the left half and curl once.
+    var a=R(document.getElementById('a-approach')),ax=mob?W*.1:W*.2;
+    P.push([W*.4,a.t-vh*.02],[ax+30,a.cy-70]);down(P,ax,a.cy,40,1);P.push([ax-14,a.b+vh*.12]);
+    // Work: a small stitch beside each project title.
+    [].forEach.call(document.querySelectorAll('[data-stitch]'),function(el,i){var t=R(el),x=t.l-(mob?22:34);
+      P.push([x,t.cy-34]);down(P,x,t.cy-6,11,i%2?1:-1);P.push([x,t.cy+30]);});
+    // Arts (text on the left): the thread runs loose in a row of loops on the right.
+    var r=R(document.getElementById('a-arts')),fx=mob?W*.35:W*.58,fy=r.cy+40,gap=mob?W*.15:W*.08;
+    P.push([fx-gap,r.t-vh*.02],[fx-gap*.6,fy-10]);
+    for(var k=0;k<4;k++)right(P,fx+k*gap,fy+k*4,(mob?34:62)-k*9);
+    P.push([fx+4*gap,fy+30]);
+    // Contact: underline the email address and finish with a small knot.
+    var e=R(document.getElementById('a-email'));
+    P.push([e.r+40,e.t-vh*.25],[e.l-20,e.b+4],[e.l+e.w*.5,e.b+12]);right(P,e.r+4,e.b+8,8);P.push([e.r+34,e.b+10]);
+    var d=spline(P);line.setAttribute('d',d);ghost.setAttribute('d',d);
+    total=line.getTotalLength();line.style.strokeDasharray=total+' '+total;
+    LUT=[];for(var L=0;L<=total;L+=6){LUT.push([L,line.getPointAtLength(L).y]);}
+    frame(true);
+  }
+  // Drawn length: everything up to the first point below the reading line (62% down the screen).
+  function target(){var y=scrollY+innerHeight*.62;if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)return total;
+    for(var i=0;i<LUT.length;i++)if(LUT[i][1]>y)return LUT[i][0];return total;}
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(snap){var t=target();shown=snap||reduced?t:shown+(t-shown)*.12;
+    line.style.strokeDashoffset=total-shown;var p=line.getPointAtLength(Math.max(0,shown));needle.setAttribute('cx',p.x);needle.setAttribute('cy',p.y);}
+  function loopRAF(){frame(false);requestAnimationFrame(loopRAF);}
+  addEventListener('resize',build);
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){build();requestAnimationFrame(loopRAF);});
+})();
+</script>
+</body>
+</html>

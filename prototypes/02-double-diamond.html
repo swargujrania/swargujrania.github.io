@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 02 · Double Diamond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f2ee;--fg:#141414;--mute:#87827a;--acc:#fe4252;--rule:#dcd7cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 1.05rem/1.55 'Space Grotesk',system-ui,sans-serif}
+nav{position:fixed;background:var(--bg);top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5vw;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+nav b{font-weight:600;letter-spacing:.02em;text-transform:none;font-size:1rem}
+nav svg{width:26px;height:14px;vertical-align:-2px;margin-right:.5em}
+nav a{color:var(--fg);text-decoration:none;margin-left:1.4rem}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 5vw}
+.hero h1{font-weight:500;font-size:clamp(3rem,10vw,8.5rem);line-height:.9;letter-spacing:-.04em;margin:0}
+.hero h1 span{display:inline-block}
+.hero p{max-width:30rem;font-size:1.15rem;margin:2rem 0 0}
+.hero .breath{width:min(340px,60vw);margin-top:3rem}
+.hero .breath path{fill:none;stroke:var(--fg);stroke-width:1.2}
+.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+/* The process: a tall scroll track with a sticky stage that draws the diamond. */
+#process{height:520vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 5vw}
+.stage svg{width:100%;height:auto;overflow:visible}
+#fill{fill:var(--acc);opacity:.9}
+.ghost{fill:none;stroke:var(--rule);stroke-width:1.5}
+#dot{fill:var(--fg)}
+.ph text{font:500 13px 'Space Grotesk';letter-spacing:.16em;text-transform:uppercase;fill:var(--mute);text-anchor:middle;transition:fill .3s}
+.ph.on text{fill:var(--fg)}
+.ph line{stroke:var(--rule)}
+.ph.on line{stroke:var(--fg)}
+.detail{display:grid;grid-template-columns:1fr 2fr;gap:3vw;margin-top:2.5rem;min-height:7rem}
+.detail h3{font-weight:500;font-size:clamp(1.8rem,4vw,3rem);margin:0;letter-spacing:-.02em}
+.detail .num{color:var(--acc)}
+.detail ul{list-style:none;padding:0;margin:.4rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.detail li{border:1px solid var(--rule);border-radius:999px;padding:.25em .8em;font-size:.88rem}
+.gutter{position:absolute;left:5vw;bottom:6vh;font-size:.8rem;color:var(--mute)}
+.work{padding:16vh 5vw;max-width:1200px;margin:0 auto}
+.work h2{font-weight:500;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.03em;margin:.2em 0 1em}
+.row{display:grid;grid-template-columns:120px 1fr auto;gap:2rem;align-items:center;padding:1.4rem 0;border-top:1px solid var(--rule)}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row h4{margin:0;font-weight:500;font-size:1.4rem}
+.row p{margin:0;color:var(--mute);font-size:.95rem}
+.row .ph-name{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.mini{width:120px;height:40px}
+.mini .o{fill:none;stroke:var(--rule);stroke-width:1.5}
+.mini .w{fill:var(--acc)}
+footer{padding:20vh 5vw;text-align:center}
+footer h2{font-weight:500;font-size:clamp(2.4rem,8vw,6rem);letter-spacing:-.04em;margin:0}
+footer a{color:var(--fg)}
+.note{position:fixed;bottom:1rem;right:1rem;z-index:6;font-size:.72rem;color:var(--mute);background:var(--bg);padding:.3rem .6rem;border:1px solid var(--rule)}
+@media (max-width:720px){.detail{grid-template-columns:1fr}.row{grid-template-columns:80px 1fr}.row .ph-name{display:none}.mini{width:80px}nav span{display:none}.ph text{font-size:22px}}
+</style>
+</head>
+<body>
+<nav><b><svg viewBox="0 0 26 14"><path d="M0 7 L6.5 0 L13 7 L19.5 0 L26 7 L19.5 14 L13 7 L6.5 14Z" fill="#fe4252"/></svg>Swar Gujrania</b><span><a href="#process">Process</a><a href="#work">Work</a><a href="#hello">Contact</a></span></nav>
+
+<section class="hero">
+  <span class="eyebrow">Product Designer &amp; Researcher</span>
+  <h1><span>Open up.</span><br><span>Narrow down.</span><br><span>Repeat.</span></h1>
+  <p>I open problems wide to understand people and the business, then narrow them to a decision that can ship. Twice.</p>
+  <svg class="breath" viewBox="0 0 340 80"><path id="breath"/></svg>
+</section>
+
+<section id="process">
+  <div class="stage">
+    <span class="eyebrow">How I work · scroll to draw</span>
+    <svg viewBox="0 0 1000 320" id="dd">
+      <defs><clipPath id="clip"><rect id="cliprect" x="0" y="0" width="0" height="320"/></clipPath></defs>
+      <path class="ghost" d="M0 160 L250 20 L500 160 L750 20 L1000 160 L750 300 L500 160 L250 300Z"/>
+      <path id="fill" clip-path="url(#clip)" d="M0 160 L250 20 L500 160 L750 20 L1000 160 L750 300 L500 160 L250 300Z"/>
+      <g id="phases"></g>
+      <circle id="dot" r="7" cx="0" cy="160"/>
+    </svg>
+    <div class="detail"><h3 id="dt"></h3><div><p id="dd-desc" style="margin:0"></p><ul id="dl"></ul></div></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <span class="eyebrow">Selected work · where on the diamond each project lived</span>
+  <h2>Projects</h2>
+  <div id="rows"></div>
+</section>
+
+<footer id="hello"><span class="eyebrow">Contact</span><h2>Start a diamond with me.</h2><p><a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p></footer>
+
+<div class="note">Prototype 02 · Double Diamond · <a href="index.html">all prototypes</a></div>
+
+<script>
+// Phase methods come from the current site's process diagram.
+var PH=[
+  {n:'Discover',x:.1,d:'Opening the problem up and listening first.',m:['User research','Interviews','Surveys','Contextual inquiry','Card sorting','Eye tracking']},
+  {n:'Deliberate',x:.32,d:'Making sense of what I heard.',m:['Affinity mapping','Empathy mapping','Personas','Ecosystem mapping','Product pressures']},
+  {n:'Define',x:.5,d:'Narrowing down to a problem and the value of solving it.',m:['Problem & value definition','Goals & metrics','User journeys','Interaction model']},
+  {n:'Design',x:.68,d:'Opening up again, this time on solutions.',m:['Information architecture','Sketching','Wireframes','Visual design','Handoff']},
+  {n:'Test',x:.9,d:'Narrowing down to what works.',m:['Value testing','Usability testing','Heuristic evaluation','Usage data']}];
+var ph=document.getElementById('phases');
+ph.innerHTML=PH.map(function(p,i){var x=p.x*1000;return '<g class="ph" data-i="'+i+'"><line x1="'+x+'" x2="'+x+'" y1="300" y2="318"/><text x="'+x+'" y="345">'+p.n+'</text></g>';}).join('');
+
+// Upper edge of the diamonds at x (0..1000), used for the travelling dot.
+function edgeY(x){var u=(x%500)/250;return u<=1?160-140*u:20+140*(u-1);}
+
+var track=document.getElementById('process'),rect=document.getElementById('cliprect'),dot=document.getElementById('dot');
+var dt=document.getElementById('dt'),dd=document.getElementById('dd-desc'),dl=document.getElementById('dl'),last=-1;
+function frame(){
+  var r=track.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  var x=t*1000;rect.setAttribute('width',x);dot.setAttribute('cx',x);dot.setAttribute('cy',edgeY(Math.min(x,999.9)));
+  // The current phase is the one whose centre is nearest.
+  var i=0;PH.forEach(function(p,j){if(Math.abs(p.x-t)<Math.abs(PH[i].x-t))i=j;});
+  [].forEach.call(ph.children,function(g,j){g.classList.toggle('on',j<=i);});
+  if(i!==last){last=i;var p=PH[i];dt.innerHTML='<span class="num">0'+(i+1)+'</span> '+p.n;dd.textContent=p.d;dl.innerHTML=p.m.map(function(s){return '<li>'+s+'</li>';}).join('');}
+}
+addEventListener('scroll',function(){requestAnimationFrame(frame);},{passive:true});addEventListener('resize',frame);frame();
+
+// The small diamond in the hero opens out and narrows down on a slow loop.
+(function(){var b=document.getElementById('breath'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function draw(ts){var k=reduced?1:.55+.45*Math.sin(ts/900);var h=36*k;
+    b.setAttribute('d','M0 40 L85 '+(40-h)+' L170 40 L255 '+(40-h)+' L340 40 L255 '+(40+h)+' L170 40 L85 '+(40+h)+'Z');
+    if(!reduced)requestAnimationFrame(draw);}
+  requestAnimationFrame(draw);})();
+
+// Projects: [name, blurb, from, to] where from/to are the stretch of the diamond (0..1) the project spent most time in. Placeholder guesses.
+var W=[['Database Hub','Database operations in Microsoft Fabric',.4,1],['Hierarchical Alarms','Managing alarms for large enterprises',0,.7],
+  ['PARQR','Related-question recommender for Piazza',.3,1],["Audience's voice",'Feedback gathering for the ASO',0,.5],
+  ['Medline Wheelchair','Anthropometry and design recommendations',0,.4],['Hyperloop','Visual exploration of the Hyperloop',.6,.85]];
+var D='M0 20 L30 2 L60 20 L90 2 L120 20 L90 38 L60 20 L30 38Z';
+document.getElementById('rows').innerHTML=W.map(function(w,i){
+  var names=PH.filter(function(p){return p.x>=w[2]&&p.x<=w[3];}).map(function(p){return p.n;}).join(' → ');
+  return '<div class="row"><svg class="mini" viewBox="0 0 120 40"><defs><clipPath id="m'+i+'"><rect x="'+w[2]*120+'" width="'+(w[3]-w[2])*120+'" height="40"/></clipPath></defs><path class="o" d="'+D+'"/><path class="w" d="'+D+'" clip-path="url(#m'+i+')"/></svg><div><h4>'+w[0]+'</h4><p>'+w[1]+'</p></div><span class="ph-name">'+names+'</span></div>';}).join('');
+</script>
+</body>
+</html>

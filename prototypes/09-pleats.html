@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 09 · Pleats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f3ec;--fg:#241c19;--mute:#8f8479;--rule:#e6dccf;--acc:#fe4252;--gold:#d9a03a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 1.06rem/1.65 Jost,system-ui,sans-serif}
+#fan{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5vw;background:var(--bg);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase}
+nav a{color:var(--fg);text-decoration:none;margin-left:1.5rem}
+nav .name{font:1.3rem Marcellus,serif;letter-spacing:.04em;text-transform:none;margin:0}
+section{position:relative;z-index:1;min-height:100vh;padding:20vh 6vw 10vh;max-width:1250px;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
+.copy{max-width:30rem}
+.eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+h1{font:400 clamp(3rem,7vw,6.2rem)/1 Marcellus,serif;margin:.3em 0}
+h2{font:400 clamp(2.2rem,4.4vw,3.6rem)/1.05 Marcellus,serif;margin:.25em 0 .6em}
+h1 em,h2 em{font-style:normal;color:var(--acc)}
+.fold-word{display:inline-block;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;border-top:1px solid var(--fg);padding-top:.5rem;margin-top:1.4rem}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:1rem 0;border-top:1px solid var(--rule);cursor:default;transition:padding .25s}
+.list li:last-child{border-bottom:1px solid var(--rule)}
+.list li b{font:400 1.5rem/1.2 Marcellus,serif;display:block}
+.list li span{color:var(--mute);font-size:.9rem}
+.list li:hover,.list li.on{padding-left:.8rem}
+.list li:hover b,.list li.on b{color:var(--acc)}
+.contact{align-items:center;text-align:center}
+.contact .copy{max-width:none}
+.contact a{color:var(--fg)}
+.note-tag{position:fixed;bottom:1rem;left:1rem;z-index:6;font-size:.72rem;color:var(--mute);background:var(--bg);padding:.3rem .6rem;border:1px solid var(--rule)}
+@media (max-width:860px){section{justify-content:flex-start;padding-top:14vh}nav span{display:none}.copy{background:color-mix(in srgb,var(--bg) 85%,transparent)}}
+</style>
+</head>
+<body>
+<svg id="fan" aria-hidden="true"><g id="pleats"></g><circle id="stud" r="5" fill="#241c19"/></svg>
+
+<nav><a class="name" href="#fold">Swar Gujrania</a><span><a href="#unfold">Approach</a><a href="#open">Work</a><a href="#twirl">Dance</a><a href="#close">Contact</a></span></nav>
+
+<section id="fold" data-k="fold">
+  <div class="copy">
+    <span class="eyebrow">Product Designer &amp; Researcher · Microsoft</span>
+    <h1>Every idea starts <em>folded</em>.</h1>
+    <p>A Bharatanatyam costume keeps its fan of pleats folded until the dancer moves. Design works the same way: a lot of thinking packed into one small, tight form, waiting to open.</p>
+    <span class="fold-word">Closed</span>
+  </div>
+</section>
+
+<section id="unfold" data-k="unfold">
+  <div class="copy">
+    <span class="eyebrow">Approach</span>
+    <h2>Research <em>unfolds</em> it.</h2>
+    <p>Interviews, contextual inquiry, usage data. Each method opens another pleat and shows another side of the problem: users, operators and the business.</p>
+    <span class="fold-word">Opening</span>
+  </div>
+</section>
+
+<section id="open" data-k="open">
+  <div class="copy">
+    <span class="eyebrow">Selected work</span>
+    <h2>Fully <em>open</em></h2>
+    <ul class="list" id="list">
+      <li data-i="0"><b>Database Hub</b><span>Database operations in Microsoft Fabric</span></li>
+      <li data-i="1"><b>Hierarchical Alarms</b><span>Managing alarms for large enterprises</span></li>
+      <li data-i="2"><b>PARQR</b><span>Related-question recommender for Piazza</span></li>
+      <li data-i="3"><b>Audience's voice</b><span>Feedback gathering for the Atlanta Symphony</span></li>
+      <li data-i="4"><b>Research Repository</b><span>Focus Brands' knowledge management</span></li>
+      <li data-i="5"><b>Emoi</b><span>Visualising users' emotions in real time</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="twirl" data-k="twirl">
+  <div class="copy">
+    <span class="eyebrow">Dance · Art · Poetry</span>
+    <h2>And then it <em>turns</em>.</h2>
+    <p>Years of Bharatanatyam, sketches in ink, prose and poetry. The same pleats, but moving for joy rather than for a brief.</p>
+    <span class="fold-word">Turning</span>
+  </div>
+</section>
+
+<section id="close" class="contact" data-k="close">
+  <div class="copy">
+    <span class="eyebrow">Contact</span>
+    <h2>Fold a new idea with me.</h2>
+    <p><a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
+  </div>
+</section>
+
+<div class="note-tag">Prototype 09 · Pleats · <a href="index.html">all prototypes</a></div>
+
+<script>
+/* One fan of N pleats. Each pleat has two faces (light and shaded), like folded paper, with a thin gold border at the rim.
+   State: x, y = pivot as viewport fractions; R = radius as a fraction of min(vw, vh); S = how far open (radians);
+   d = direction the fan points (radians, -π/2 is up); sway = how much it rocks on its own (0..1); u = shift left by half the radius (to centre a closed, horizontal fan). */
+var N=12;
+var K={
+  fold:{x:.68,y:.82,R:.6,S:.22,d:-1.15,sway:0,u:0},
+  unfold:{x:.72,y:.78,R:.56,S:1.7,d:-1.25,sway:0,u:0},
+  open:{x:.73,y:.72,R:.5,S:3.1416,d:-1.5708,sway:0,u:0},
+  twirl:{x:.7,y:.74,R:.44,S:2.6,d:-1.5708,sway:1,u:0},
+  close:{x:.5,y:.665,R:.3,S:.05,d:0,sway:0,u:1}};
+(function(){
+  var g=document.getElementById('pleats'),stud=document.getElementById('stud'),secs=[].slice.call(document.querySelectorAll('[data-k]'));
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,faces=[],rims=[],hot=-1;
+  for(var i=0;i<N;i++){[0,1].forEach(function(f){var p=document.createElementNS('http://www.w3.org/2000/svg','path');g.appendChild(p);faces.push(p);});
+    var r=document.createElementNS('http://www.w3.org/2000/svg','path');r.setAttribute('fill','#d9a03a');g.appendChild(r);rims.push(r);}
+  // Two adjacent pleats per project; hovering a project lights its pleats.
+  [].forEach.call(document.querySelectorAll('#list li'),function(li){
+    li.addEventListener('pointerenter',function(){hot=+li.dataset.i;});li.addEventListener('pointerleave',function(){hot=-1;});});
+  var lerp=function(a,b,t){return a+(b-a)*t;},ease=function(t){return t<.5?2*t*t:-1+(4-2*t)*t;};
+  function mid(s){var r=s.getBoundingClientRect();return r.top+scrollY+Math.min(r.height,innerHeight)/2;}
+  function state(){var c=scrollY+innerHeight/2,i=0;while(i<secs.length-1&&c>=mid(secs[i+1]))i++;
+    var a=mid(secs[i]),b=i<secs.length-1?mid(secs[i+1]):a+1,span=Math.max(1,Math.min(b-a,innerHeight));
+    var t=ease(Math.min(1,Math.max(0,(c-(b-span))/span))),P=K[secs[i].dataset.k],Q=K[secs[Math.min(i+1,secs.length-1)].dataset.k],o={};
+    for(var k in P)o[k]=lerp(P[k],Q[k],t);return o;}
+  function pt(cx,cy,r,a){return (cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1);}
+  function draw(ts){
+    var s=state(),w=innerWidth,h=innerHeight,mob=w<860,base=Math.min(w,h);
+    var cx=(mob?.62:s.x)*w-s.u*s.R*base*(mob?.8:1)/2,cy=(mob?Math.max(.62,s.y):s.y)*h,R=s.R*base*(mob?.8:1),r0=R*.015;
+    // A closed fan breathes a little, so it reads as something about to open.
+    var S=s.S+(reduced?0:.05*(1-Math.min(1,s.S))*Math.sin(ts/700));
+    // In the dance section the open fan rocks from side to side, and opens and closes a little with it.
+    var sw=reduced?0:s.sway*Math.sin(ts/1100);S*=1-.12*Math.abs(sw);
+    var start=s.d+.32*sw-S/2,step=S/N;
+    // Faces look strongly shaded when the fan is closed, and nearly flat when fully open.
+    var depth=1-Math.min(1,S/Math.PI)*.55;
+    for(var i=0;i<N;i++){var a0=start+i*step,am=a0+step/2,a1=a0+step,on=hot>=0&&Math.floor(i/2)===hot;
+      var light=on?'#ff6b78':'#fe4252',dark=on?'#e5485a':'rgb('+Math.round(254-90*depth)+','+Math.round(66-30*depth)+','+Math.round(82-25*depth)+')';
+      faces[2*i].setAttribute('d','M'+pt(cx,cy,r0,a0)+' L'+pt(cx,cy,R,a0)+' L'+pt(cx,cy,R*1.015,am)+' L'+pt(cx,cy,r0,am)+'Z');
+      faces[2*i+1].setAttribute('d','M'+pt(cx,cy,r0,am)+' L'+pt(cx,cy,R*1.015,am)+' L'+pt(cx,cy,R,a1)+' L'+pt(cx,cy,r0,a1)+'Z');
+      faces[2*i].setAttribute('fill',i%2?dark:light);faces[2*i+1].setAttribute('fill',i%2?light:dark);
+      // Gold border along the rim of each pleat.
+      rims[i].setAttribute('d','M'+pt(cx,cy,R,a0)+' L'+pt(cx,cy,R*1.015,am)+' L'+pt(cx,cy,R,a1)+' L'+pt(cx,cy,R*.97,a1)+' L'+pt(cx,cy,R*.985,am)+' L'+pt(cx,cy,R*.97,a0)+'Z');
+      rims[i].setAttribute('fill',on?'#e0a845':'#b9862c');}
+    stud.setAttribute('cx',cx);stud.setAttribute('cy',cy);stud.setAttribute("r",4);
+    requestAnimationFrame(draw);}
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

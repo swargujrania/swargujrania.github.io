@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 12 · Circles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ef;--fg:#211e1c;--mute:#8a837b;--rule:#e5dfd6;--res:#fe4252;--des:#7b6cd9;--art:#e9a53a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.04rem/1.6 'Schibsted Grotesk',system-ui,sans-serif}
+#orbs{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+#orbs circle{mix-blend-mode:multiply}
+#tags{position:fixed;inset:0;z-index:2;pointer-events:none}
+#tags .tag{position:absolute;transform:translate(-50%,-50%);font-size:.8rem;white-space:nowrap;background:color-mix(in srgb,var(--bg) 70%,transparent);padding:.05em .45em;border-radius:3px}
+#tags .area{position:absolute;transform:translate(-50%,-50%);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 5vw;background:var(--bg);font-size:.8rem}
+nav a{color:var(--fg);text-decoration:none;margin-left:1.5rem}
+nav .name{font-weight:600;margin:0}
+section{position:relative;z-index:1;min-height:100vh;padding:20vh 6vw 10vh;max-width:1250px;margin:0 auto;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+h1{font-weight:500;font-size:clamp(2.8rem,6.6vw,6rem);line-height:.98;letter-spacing:-.04em;margin:.3em 0;max-width:10em}
+h2{font-weight:500;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.04;letter-spacing:-.03em;margin:.3em 0 .6em}
+em{font:italic 300 1.06em Newsreader,serif;letter-spacing:-.01em}
+.r{color:var(--res)}.d{color:var(--des)}.a{color:#c98418}
+.lede{max-width:28rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:30vh}
+.cols h3{font-weight:500;font-size:1.4rem;margin:0 0 .3em;letter-spacing:-.02em}
+.cols p{margin:0;color:#5a544e;font-size:.95rem}
+.map-note{margin-top:auto;color:var(--mute);font-size:.85rem;max-width:22rem}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:start}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;border-top:1px solid var(--rule);cursor:default;transition:padding .25s}
+.rows li:last-child{border-bottom:1px solid var(--rule)}
+.rows li:hover{padding-left:.6rem}
+.rows b{font-weight:500;font-size:1.15rem}
+.rows .g{display:flex;gap:3px}
+.rows .g i{width:9px;height:9px;border-radius:50%;opacity:.15}
+.rows .g i.on{opacity:.9}
+.hint{color:var(--mute);font-size:.88rem;margin:0 0 1rem}
+.contact{align-items:center;text-align:center}
+.contact a{color:var(--fg)}
+.note-tag{position:fixed;bottom:1rem;left:1rem;z-index:6;font-size:.72rem;color:var(--mute);background:var(--bg);padding:.3rem .6rem;border:1px solid var(--rule)}
+@media (max-width:860px){.cols{grid-template-columns:1fr;margin-top:22vh}.work-grid{grid-template-columns:1fr}nav span{display:none}#tags .tag{font-size:.68rem}}
+</style>
+</head>
+<body>
+<svg id="orbs" aria-hidden="true"><circle style="fill:var(--res)"/><circle style="fill:var(--des)"/><circle style="fill:var(--art)"/></svg>
+<div id="tags" aria-hidden="true"></div>
+
+<nav><a class="name" href="#hero">Swar Gujrania</a><span><a href="#approach">Approach</a><a href="#map">Map</a><a href="#work">Work</a><a href="#arts">Arts</a><a href="#hello">Contact</a></span></nav>
+
+<section id="hero" data-k="hero">
+  <span class="eyebrow">Product Designer &amp; Researcher · Microsoft</span>
+  <h1>I <em class="r">research</em>, <em class="d">design</em> and make <em class="a">art</em>, mostly at the same time.</h1>
+  <p class="lede">Three practices that keep overlapping. The interesting work happens where they do.</p>
+</section>
+
+<section id="approach" data-k="approach">
+  <span class="eyebrow">Approach</span>
+  <h2>Three practices, one way of seeing</h2>
+  <div class="cols">
+    <div><h3 class="r">Research</h3><p>Interviews, contextual inquiry, usage analytics and eye tracking: evidence before opinions.</p></div>
+    <div><h3 class="d">Design</h3><p>Information architecture, interaction models and visual design for many-stakeholder systems.</p></div>
+    <div><h3 class="a">Art</h3><p>Bharatanatyam, sketching, ink and poetry. Abhinaya taught me empathy before UX did.</p></div>
+  </div>
+</section>
+
+<section id="map" data-k="map">
+  <span class="eyebrow">Work map · 13 projects · placeholder placement</span>
+  <p class="map-note">Each project sits where its practices overlap. The map shows the mix; the list below goes into detail.</p>
+</section>
+
+<section id="work" data-k="work">
+  <span class="eyebrow">Selected work</span>
+  <div class="work-grid">
+    <div>
+      <h2>Hover a project to see its <em>mix</em>.</h2>
+      <p class="hint">The circles on the right re-form around whichever practices the project used.</p>
+      <ul class="rows" id="rows"></ul>
+    </div>
+    <div></div>
+  </div>
+</section>
+
+<section id="arts" data-k="arts">
+  <div style="max-width:30rem">
+    <span class="eyebrow">Dance · Art · Poetry</span>
+    <h2>After hours, one circle <em class="a">takes over</em>.</h2>
+    <p>Years of Bharatanatyam, sketches that dry into ink, prose and poetry. The other two practices are still there, just quieter.</p>
+  </div>
+</section>
+
+<section id="hello" class="contact" data-k="hello">
+  <span class="eyebrow">Contact</span>
+  <h2>Three circles, <em>one person</em>.</h2>
+  <p><a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
+</section>
+
+<div class="note-tag">Prototype 12 · Circles · <a href="index.html">all prototypes</a></div>
+
+<script>
+var COL=['#fe4252','#7b6cd9','#e9a53a'],AREAS=['Research','Design','Art'];
+// Placeholder placement: which practices each project leans on (0 research, 1 design, 2 art).
+var P=[['Database Hub',[1]],['Hierarchical Alarms',[0,1]],['PARQR',[0,1]],["Audience's voice",[0,1]],['Research Repository',[0,1]],
+  ['Emoi',[0,1,2]],['LuminAI',[0,2]],['Abled_D',[1,2]],['Hashtag Guru',[1]],['Hyperloop',[2]],['Poison',[2]],['Medline Wheelchair',[0]],['Are you in Flow?',[0]]];
+var hov=null;
+
+/* Venn geometry: centres around a middle point; research top left, design top right, art below. */
+function venn(cx,cy,r){var d=r*.62;return [[cx-d*.87,cy-d*.5],[cx+d*.87,cy-d*.5],[cx,cy+d]];}
+/* A state is three circles {x, y, r in px, o opacity, sw outline width (0 = filled)}. */
+var K={
+  hero:function(m){var r=Math.min(m.vw*.16,m.vh*.29),y=m.mob?m.vh*.86:m.vh*.8,x0=m.mob?m.vw*.25:m.vw*.62;
+    return [0,1,2].map(function(i){return {x:x0+i*r*1.15,y:y-(i===1?r*.18:0),r:r,o:.75,sw:0};});},
+  // Each circle sits just above its column heading (measured live, so it follows the layout).
+  approach:function(m){var r=Math.min(m.vw*.07,m.vh*.11),H=document.querySelectorAll('.cols h3');
+    return [0,1,2].map(function(i){var h=H[i].getBoundingClientRect();return {x:h.left+r,y:h.top-r-24,r:r,o:.9,sw:0};});},
+  map:function(m){var r=Math.min(m.vw*.2,m.vh*.25),c=venn(m.vw*(m.mob?.5:.58),m.vh*.56,r);
+    return c.map(function(p){return {x:p[0],y:p[1],r:r,o:.55,sw:0};});},
+  work:function(m){var r=Math.min(m.vw*.12,m.vh*.2),cx=m.mob?m.vw*.5:m.vw*.74,cy=m.vh*.55,c=venn(cx,cy,r);
+    var on=hov!==null?P[hov][1]:[0,1,2];
+    // Practices the project used pull together and grow; the rest drift out and shrink.
+    var mid=[0,0];on.forEach(function(i){mid[0]+=c[i][0]/on.length;mid[1]+=c[i][1]/on.length;});
+    return c.map(function(p,i){var used=on.indexOf(i)>=0,k=used?(on.length===1?0:.55):1.9;
+      return {x:mid[0]+(p[0]-mid[0])*k,y:mid[1]+(p[1]-mid[1])*k,r:used?r*(on.length===1?1.25:1.05):r*.22,o:used?.8:.35,sw:0};});},
+  arts:function(m){var R=Math.min(m.vw*.26,m.vh*.4);return [{x:m.vw*.86,y:m.vh*.2,r:R*.12,o:.8,sw:0},{x:m.vw*.92,y:m.vh*.34,r:R*.08,o:.8,sw:0},{x:m.vw*(m.mob?.55:.7),y:m.vh*(m.mob?.72:.55),r:R,o:.85,sw:0}];},
+  // Contact: the three shrink into a small overlapping mark above the heading, like a signature.
+  hello:function(m){var h=document.querySelector('#hello h2').getBoundingClientRect(),r=Math.min(34,m.vw*.05),y=h.top-r-64;
+    return [-1,0,1].map(function(k){return {x:m.vw*.5+k*r*1.25,y:y,r:r,o:.85,sw:0};});}
+};
+(function(){
+  var C=[].slice.call(document.querySelectorAll('#orbs circle')),secs=[].slice.call(document.querySelectorAll('[data-k]'));
+  var tags=document.getElementById('tags'),TG=[],AR=[],reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=null;
+  P.forEach(function(p){var e=document.createElement('div');e.className='tag';e.textContent=p[0];tags.appendChild(e);TG.push(e);});
+  AREAS.forEach(function(a,i){var e=document.createElement('div');e.className='area';e.textContent=a;e.style.color=COL[i];tags.appendChild(e);AR.push(e);});
+  // Work list with a small three-dot glyph per row.
+  document.getElementById('rows').innerHTML=P.slice(0,9).map(function(p,i){return '<li data-i="'+i+'"><b>'+p[0]+'</b><span class="g">'+
+    [0,1,2].map(function(k){return '<i class="'+(p[1].indexOf(k)>=0?'on':'')+'" style="background:'+COL[k]+'"></i>';}).join('')+'</span></li>';}).join('');
+  [].forEach.call(document.querySelectorAll('#rows li'),function(li){li.addEventListener('pointerenter',function(){hov=+li.dataset.i;});li.addEventListener('pointerleave',function(){hov=null;});});
+  var lerp=function(a,b,t){return a+(b-a)*t;},ease=function(t){return t<.5?2*t*t:-1+(4-2*t)*t;};
+  function mid(s){var r=s.getBoundingClientRect();return r.top+scrollY+Math.min(r.height,innerHeight)/2;}
+  function frame(ts){
+    var m={vw:innerWidth,vh:innerHeight,mob:innerWidth<860},c=scrollY+m.vh/2,i=0;
+    while(i<secs.length-1&&c>=mid(secs[i+1]))i++;
+    var a=mid(secs[i]),b=i<secs.length-1?mid(secs[i+1]):a+1,span=Math.max(1,Math.min(b-a,m.vh));
+    var t=ease(Math.min(1,Math.max(0,(c-(b-span))/span))),ka=secs[i].dataset.k,kb=secs[Math.min(i+1,secs.length-1)].dataset.k;
+    var A=K[ka](m),B=K[kb](m),target=A.map(function(p,j){var q=B[j];return {x:lerp(p.x,q.x,t),y:lerp(p.y,q.y,t),r:lerp(p.r,q.r,t),o:lerp(p.o,q.o,t)};});
+    // Ease towards the target so hover changes in the work list glide rather than jump.
+    if(!cur||reduced)cur=target;else cur=cur.map(function(p,j){var q=target[j],k=.14;return {x:lerp(p.x,q.x,k),y:lerp(p.y,q.y,k),r:lerp(p.r,q.r,k),o:lerp(p.o,q.o,k)};});
+    // In the hero the circles breathe very slightly out of step with each other.
+    var hw=(ka==='hero'?1-t:0)*(reduced?0:1);
+    C.forEach(function(el,j){var p=cur[j],br=1+hw*.025*Math.sin(ts/1400+j*2.1);
+      el.setAttribute('cx',p.x);el.setAttribute('cy',p.y);el.setAttribute('r',Math.max(0,p.r*br));el.setAttribute('fill-opacity',p.o);});
+    // Map labels: projects in their regions, area names outside each circle.
+    var mw=(ka==='map'?1-t:0)+(kb==='map'?t:0);mw=Math.max(0,mw*1.6-.6);
+    var cx=(cur[0].x+cur[1].x+cur[2].x)/3,cy=(cur[0].y+cur[1].y+cur[2].y)/3,groups={};
+    P.forEach(function(p,j){var key=p[1].join('');(groups[key]=groups[key]||[]).push(j);});
+    Object.keys(groups).forEach(function(key){var ids=key.split('').map(Number),px=0,py=0;
+      ids.forEach(function(k){px+=cur[k].x/ids.length;py+=cur[k].y/ids.length;});
+      var push=ids.length===1?1.75:ids.length===2?1.55:0;px=cx+(px-cx)*push;py=cy+(py-cy)*push;
+      groups[key].forEach(function(j,n){var e=TG[j],off=(n-(groups[key].length-1)/2)*22;
+        e.style.left=px+'px';e.style.top=(py+off)+'px';e.style.opacity=mw;});});
+    AR.forEach(function(e,k){var dx=cur[k].x-cx,dy=cur[k].y-cy,L=Math.hypot(dx,dy)||1;
+      e.style.left=(cur[k].x+dx/L*cur[k].r*1.12)+'px';e.style.top=(cur[k].y+dy/L*cur[k].r*1.12)+'px';e.style.opacity=mw;});
+    requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
