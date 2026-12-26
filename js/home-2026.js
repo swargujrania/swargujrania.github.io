@@ -1,4 +1,4 @@
-/* Home page, 2026: the notepad and its page turns, the woven band, the work board and draggable notes. */
+/* Home page, 2026: the notepad and its page turns, the doodles, the work board and draggable notes. */
 (function () {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
@@ -10,96 +10,7 @@
   // The case-study pages still link to the old section names.
   const OLD = { projects: 'work', 'art-intro': 'about' };
 
-  /* ---------- woven band ---------- */
-  const band = $('.band'), svg = $('.band svg');
   const NS = 'http://www.w3.org/2000/svg';
-  const COLORS = ['#ffe8d2', '#ffafa3'];
-  let W = 0, H = 0, pull = 0, pullTo = 0, mx = 0, raf = 0;
-  let strands = [];
-
-  function buildBand() {
-    W = band.clientWidth; H = band.clientHeight;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    svg.textContent = '';
-    strands = [];
-    const add = (color, width) => {
-      const p = document.createElementNS(NS, 'path');
-      p.setAttribute('fill', 'none');
-      p.setAttribute('stroke', color);
-      p.setAttribute('stroke-width', width);
-      svg.append(p);
-      return p;
-    };
-    const t = H * 0.15;
-    $('.frame').style.setProperty('--step', H * 1.02 + 'px');
-    const warp = add('#372017', t);
-    const pairs = [];
-    const base = add('#bb3252', t * 1.55); // clears the bars behind both strands
-    // Each strand is drawn as an "under" half and an "over" half so the two braid.
-    for (const layer of ['under', 'over']) {
-      for (const s of [0, 1]) {
-        const gap = layer === 'over' ? add('#bb3252', t * 1.55) : null;
-        pairs.push({ s, layer, gap, line: add(COLORS[s], t) });
-      }
-    }
-    strands = { warp, base, pairs };
-    drawBand();
-  }
-
-  function drawBand() {
-    const step = H * 1.02, amp = H * 0.2, mid = H / 2;
-    const y = (x, s) => {
-      const near = Math.exp(-(((x - mx) / (H * 0.9)) ** 2));
-      return mid + (s ? -1 : 1) * (amp + pull * near * H * 0.16) * Math.sin((x / step) * Math.PI);
-    };
-    const first = -1, last = Math.ceil(W / step) + 1;
-    let warp = '';
-    for (let k = first; k <= last; k++) {
-      const x = (k + 0.5) * step;
-      warp += `M${x.toFixed(1)} ${-H * 0.1}V${H * 1.1}`;
-    }
-    strands.warp.setAttribute('d', warp);
-    let base = '';
-    for (const p of strands.pairs) {
-      let line = '', gap = '';
-      // One span runs from antinode to antinode, so the crossing sits in its middle.
-      for (let k = first; k <= last; k++) {
-        const over = (((k + p.s) % 2) + 2) % 2 === 0;
-        if (over !== (p.layer === 'over')) continue;
-        const x0 = (k - 0.5) * step;
-        for (let i = 0; i <= 14; i++) {
-          // Lines overlap by a pixel so spans join cleanly; the gap is only needed near the crossing.
-          const at = pad => {
-            const x = x0 - pad + (i / 14) * (step + 2 * pad);
-            return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y(x, p.s).toFixed(1)}`;
-          };
-          line += at(1);
-          gap += at(-step * 0.2);
-        }
-      }
-      base += line;
-      if (p.gap) p.gap.setAttribute('d', gap);
-      p.line.setAttribute('d', line);
-    }
-    strands.base.setAttribute('d', base);
-  }
-
-  function tick() {
-    pull += (pullTo - pull) * 0.12;
-    drawBand();
-    raf = Math.abs(pullTo - pull) > 0.01 ? requestAnimationFrame(tick) : 0;
-  }
-  const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
-
-  band.addEventListener('pointermove', e => {
-    if (still.matches) return;
-    mx = e.clientX - band.getBoundingClientRect().left;
-    pullTo = 1;
-    wake();
-  });
-  band.addEventListener('pointerleave', () => { pullTo = 0; wake(); });
-  const bandSize = new ResizeObserver(buildBand);
-  bandSize.observe(band);
 
   /* ---------- the notepad ----------
      Scroll position drives everything. Each page owns a stretch of scroll: first a
@@ -208,7 +119,7 @@
     // Where the corner is now. It swings in towards the middle on the way up, which
     // tilts the crease, and it can never be further from the bound edge than the paper allows.
     const cy = H - 2 * H * t;
-    let dx = Math.min(W * 0.2, H * 0.34) * Math.sin(Math.PI * t) ** 0.8;
+    let dx = Math.min(W * 0.13, H * 0.24) * Math.sin(Math.PI * t) ** 0.8;
     dx = Math.min(dx, Math.sqrt(Math.max(0, H * H - cy * cy)) * 0.6);
     const cx = W - dx;
     // crease: through the midpoint of the corner's two positions, square to the line between them
@@ -278,11 +189,6 @@
     }
     pages.forEach((p, n) => { p.el.inert = n !== k; });
     if (!first) doodle();
-    if (!first && !still.matches) {
-      // The weave gives a little tug as each sheet goes over.
-      mx = W * 0.5; pullTo = 1; wake();
-      setTimeout(() => { pullTo = 0; wake(); }, 220);
-    }
   }
 
   const stop = () => { cancelAnimationFrame(tween); tween = 0; };
@@ -500,7 +406,6 @@
   }
 
   try { history.scrollRestoration = 'manual'; } catch (e) { /* not allowed in some embeds */ }
-  buildBand();
   pick(cats.find(b => b.getAttribute('aria-selected') === 'true'));
   measure();
   glide(pages[toView(location.hash)].start, 0);
