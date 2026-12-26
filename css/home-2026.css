@@ -93,13 +93,20 @@ ul,ol{list-style:none}
 .p-about,.p-work,.p-contact{display:grid;grid-template-rows:minmax(100%,auto)}
 .view{position:relative;padding:max(7vh,62px) 5.6% max(4.6vh,46px)}
 .v-home{position:absolute;inset:0;padding:0 4% 3vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.tagline{margin-top:.6vh;color:var(--crimson);font-weight:400;font-size:clamp(15px,1.45vw,23px);letter-spacing:.34em;margin-right:-.34em}
-.now{margin-top:max(4.4vh,26px);font-weight:300;font-size:clamp(18px,1.75vw,28px);line-height:1.4}
-.past{margin-top:1.6vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;font-weight:300;font-size:clamp(15px,1.25vw,20px);color:var(--muted)}
-.past i{width:2px;height:1.5em;background:#b89a84;border-radius:1px}
-.logo{display:inline-block;width:auto;height:1.5em;vertical-align:-.36em;margin-left:.3em}
-.past .logo{height:clamp(22px,1.95vw,31px);margin:0;vertical-align:middle}
-.past .l-anrok{height:clamp(25px,2.2vw,35px)}
+.defs{position:absolute}
+.wax{filter:url(#wax);font-family:var(--hand)}
+.tagline{margin-top:.4vh;color:var(--crimson);font-weight:700;font-size:clamp(22px,2.3vw,38px);letter-spacing:.2em;margin-right:-.2em}
+.now{margin-top:max(3.6vh,22px);font-weight:600;font-size:clamp(24px,2.5vw,40px);line-height:1.25}
+.past{margin-top:1.4vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;font-weight:600;font-size:clamp(21px,2vw,32px);color:#4a372c}
+.past i{width:3px;height:1.1em;background:#8f6f5a;border-radius:2px;rotate:8deg}
+.past i:nth-of-type(2n){rotate:-6deg}
+/* company names, written out with a small crayon mark where the logo has one */
+.co{display:inline-flex;align-items:center;gap:.28em;font-weight:700;color:#2b2522;white-space:nowrap}
+.co svg{height:.82em;width:auto}
+.now .co{margin-left:.2em;font-size:1.12em}
+.hw{color:#d11142}
+.gt{color:#003057}
+.gt b{color:#a8935a;font-size:1.15em;letter-spacing:-.06em}
 
 /* sticky notes */
 /* A real one: stuck flat along the top by its glue strip, lifting at the bottom. */
@@ -197,7 +204,9 @@ ul,ol{list-style:none}
   .name{font-size:clamp(44px,14.5vw,92px)}
   .now{margin-top:20px}
   .past{margin-top:12px;gap:8px 12px}
-  .past span{flex-basis:100%}
+  .past>span:first-child{flex-basis:100%}
+  .now{font-size:23px}
+  .past{font-size:21px}
   .thread,.needle{display:none}
   .sticky{width:148px}
   .s1{left:calc(50% - 158px);top:auto;bottom:34px}
@@ -246,11 +255,11 @@ ul,ol{list-style:none}
   .tabs a{height:58px;padding-bottom:9px}
   .tabs a::before{clip-path:inset(0 0 calc(100% - 14px) 0)}
   .stage .corner{top:12px;left:auto;right:calc(var(--side) + 4px)}
-  .v-home{justify-content:center;padding:30px 170px 0}
-  .name{font-size:54px}
-  .now{margin-top:8px;font-size:16px}
+  .v-home{justify-content:center;padding:34px 170px 0}
+  .name{font-size:44px}
+  .now{margin-top:6px;font-size:21px}
   .past{margin-top:6px}
-  .past span{flex-basis:auto}
+  .past>span:first-child{flex-basis:auto}
   .doodles{display:none}
   .sticky{width:140px;font-size:19px}
   .s1{left:14px;top:50px;bottom:auto}
