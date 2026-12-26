@@ -23,8 +23,8 @@
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="preload" href="./fonts/home/nothing-you-could-do-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/home-2026.css?v=5">
+  <link rel="preload" href="./fonts/home/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/home-2026.css?v=6">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -38,22 +38,8 @@
     </svg>
     <svg class="needle" viewBox="0 0 24 110" aria-hidden="true"><path d="M12 2 C17 2 17 22 15 40 L12 108 L9 40 C7 22 7 2 12 2 Z M12 8 V22" /></svg>
 
-    <svg class="doodle bells" viewBox="0 0 120 170" aria-hidden="true">
-      <path d="M34 0 C36 30 30 52 34 74 M62 0 C60 40 66 76 62 108 M90 0 C92 22 86 36 90 50" />
-      <path d="M34 74 C20 76 16 90 18 100 C20 112 48 112 50 100 C52 88 46 75 34 74 Z M18 99 H50 M34 100 V109" />
-      <path d="M62 108 C46 110 42 126 44 137 C47 151 78 151 80 137 C82 124 76 109 62 108 Z M44 136 H80 M62 137 V147" />
-      <path d="M90 50 C78 52 74 64 76 73 C78 84 103 84 105 73 C106 63 101 51 90 50 Z M76 72 H105 M90 73 V81" />
-    </svg>
-    <svg class="doodle lotus" viewBox="0 0 160 120" aria-hidden="true">
-      <path d="M80 104 C56 80 58 40 80 10 C102 40 104 80 80 104 Z" />
-      <path d="M66 88 C44 78 36 48 42 26 C54 30 62 38 66 46 M94 88 C116 78 124 48 118 26 C106 30 98 38 94 46" />
-      <path d="M72 100 C42 102 18 82 10 54 C22 50 34 53 41 58 M88 100 C118 102 142 82 150 54 C138 50 126 53 119 58" />
-      <path d="M80 40 V74 M30 114 C58 106 102 106 130 114" />
-    </svg>
-    <svg class="doodle pencil" viewBox="0 0 150 120" aria-hidden="true">
-      <path d="M12 78 L26 54 L132 -6 L146 18 L40 80 Z M26 54 C32 60 36 70 40 80 M12 78 L20 76 L16 70 M31 62 L138 2" />
-      <path d="M8 98 C22 88 26 108 40 98 C52 90 56 108 70 100" />
-    </svg>
+    <!-- doodles are drawn here by the script, in new places every time -->
+    <div class="doodles" aria-hidden="true"></div>
 
     <nav class="tabs" aria-label="Main">
       <a href="#about"><span>about</span></a>
@@ -65,7 +51,6 @@
 
     <main class="frame">
       <div class="band" aria-hidden="true"><svg></svg></div>
-      <div class="loops" aria-hidden="true"></div>
       <div class="pad">
         <div class="sheets" aria-hidden="true"><i></i><i></i><i></i></div>
 
@@ -100,134 +85,120 @@
           </div>
           <div class="board">
           <div class="group" role="tabpanel" id="grp-0" aria-labelledby="cat-0" hidden>
-            <a class="card" href="projects/honeywell.html" data-photo="img/home/work/honeywell.webp" data-tags="UX design, information architecture">
-              <img src="img/home/work/honeywell-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/honeywell.html">
+              <span class="shot"><img src="img/home/work/honeywell.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c1">UX design<br>information architecture</span>
               <strong>Hierarchical Alarms</strong>
               <span class="short">Managing alarms for large enterprises</span>
-              <span class="long">An alarm system for Honeywell&#x27;s Integrated Security Console, built on an information architecture that mirrors how sites are really run.</span>
-              <span class="go">Open case study</span>
             </a>
-            <a class="card" href="projects/parqr.html" data-photo="img/home/work/parqr.webp" data-tags="Human-AI interaction, user research">
-              <img src="img/home/work/parqr-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/parqr.html">
+              <span class="shot"><img src="img/home/work/parqr.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c2">Human-AI interaction<br>user research</span>
               <strong>PARQR</strong>
               <span class="short">Related questions for Piazza</span>
-              <span class="long">A recommender that cuts duplicate posts and surfaces what matters in classes of 200 to 300 students.</span>
-              <span class="go">Open case study</span>
             </a>
-            <a class="card" href="projects/aso.html" data-photo="img/home/work/aso.webp" data-tags="Service design, UX design">
-              <img src="img/home/work/aso-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/aso.html">
+              <span class="shot"><img src="img/home/work/aso.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c3">Service design<br>UX design</span>
               <strong>Audience&#x27;s Voice</strong>
               <span class="short">Feedback for the Atlanta Symphony</span>
-              <span class="long">An end-to-end service that gathers community feedback for the orchestra without getting in the way of the music.</span>
-              <span class="go">Open case study</span>
             </a>
             <a class="card slot" href="mailto:swar.gujrania@gmail.com">
-              <span>Looking for my latest projects? Email me.</span>
+              <span>Looking for my latest projects?<br>Email me.</span>
             </a>
           </div>
           <div class="group" role="tabpanel" id="grp-1" aria-labelledby="cat-1">
-            <a class="card" href="projects/researchRepo.html" data-photo="img/home/work/researchRepo.webp" data-tags="HCI, UX design">
-              <img src="img/home/work/researchRepo-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/researchRepo.html">
+              <span class="shot"><img src="img/home/work/researchRepo.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c4">HCI<br>UX design</span>
               <strong>Research Repository</strong>
               <span class="short">Knowledge management for Focus Brands</span>
-              <span class="long">One place to store, find and share research across the many food brands Focus Brands manages.</span>
-              <span class="go">Open case study</span>
             </a>
-            <a class="card" href="projects/hashtag.html" data-photo="img/home/work/hashtag.webp" data-tags="HCI, UX design">
-              <img src="img/home/work/hashtag-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/hashtag.html">
+              <span class="shot"><img src="img/home/work/hashtag.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c5">HCI<br>UX design</span>
               <strong>Hashtag Guru</strong>
               <span class="short">Content tagging for artisans</span>
-              <span class="long">Upload a photo of your work and get relevant hashtags, so a small art business can reach the right people.</span>
-              <span class="go">Open case study</span>
             </a>
-            <a class="card" href="projects/hyperloop.html" data-photo="img/home/work/hyperloop.webp" data-tags="Visual design">
-              <img src="img/home/work/hyperloop-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/hyperloop.html">
+              <span class="shot"><img src="img/home/work/hyperloop.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c0">Visual design</span>
               <strong>Hyperloop</strong>
               <span class="short">A visual identity for SpaceX&#x27;s Hyperloop</span>
-              <span class="long">A speculative identity and booking app for a future where the Hyperloop is just how people travel.</span>
-              <span class="go">Open case study</span>
             </a>
-            <a class="card" href="projects/poison.html" data-photo="img/home/work/poison.webp" data-tags="Visual design, brand development">
-              <img src="img/home/work/poison-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/poison.html">
+              <span class="shot"><img src="img/home/work/poison.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c1">Visual design<br>brand development</span>
               <strong>Poison</strong>
               <span class="short">Branding a luxury lingerie line</span>
-              <span class="long">A hypothetical brand that borrows its attitude from rare, high-priced liquor.</span>
-              <span class="go">Open case study</span>
             </a>
           </div>
           <div class="group" role="tabpanel" id="grp-2" aria-labelledby="cat-2" hidden>
-            <a class="card" href="projects/emoi.html" data-photo="img/home/work/emoi.webp" data-tags="UX research, affective computing">
-              <img src="img/home/work/emoi-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/emoi.html">
+              <span class="shot"><img src="img/home/work/emoi.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c2">UX research<br>affective computing</span>
               <strong>Emoi</strong>
               <span class="short">Users&#x27; emotions in real time</span>
-              <span class="long">Reads natural reactions during an experience and visualizes them, so researchers can learn without a survey.</span>
-              <span class="go">Open case study</span>
             </a>
-            <a class="card" href="projects/wheelchair.html" data-photo="img/home/work/wheelchair.webp" data-tags="UX research, anthropometry">
-              <img src="img/home/work/wheelchair-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/wheelchair.html">
+              <span class="shot"><img src="img/home/work/wheelchair.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c3">UX research<br>anthropometry</span>
               <strong>Medline Wheelchair</strong>
               <span class="short">Anthropometry and recommendations</span>
-              <span class="long">How well a transport wheelchair fits the person seated in it and the one pushing it, and what to change.</span>
-              <span class="go">Open case study</span>
             </a>
-            <a class="card" href="projects/flow.html" data-photo="img/home/work/flow.webp" data-tags="UX research, cognitive science">
-              <img src="img/home/work/flow-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/flow.html">
+              <span class="shot"><img src="img/home/work/flow.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c4">UX research<br>cognitive science</span>
               <strong>Are you in Flow?</strong>
               <span class="short">The physiology of happiness</span>
-              <span class="long">An experiment looking for physical signs of being completely absorbed in what you are doing.</span>
-              <span class="go">Open case study</span>
             </a>
             <a class="card slot" href="mailto:swar.gujrania@gmail.com">
-              <span>Looking for my latest projects? Email me.</span>
+              <span>Looking for my latest projects?<br>Email me.</span>
             </a>
           </div>
           <div class="group" role="tabpanel" id="grp-3" aria-labelledby="cat-3" hidden>
-            <a class="card" href="projects/luminai.html" data-photo="img/home/work/luminai.webp" data-tags="AI research, creative systems">
-              <img src="img/home/work/luminai-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/luminai.html">
+              <span class="shot"><img src="img/home/work/luminai.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c5">AI research<br>creative systems</span>
               <strong>LuminAI</strong>
               <span class="short">An AI agent that dances with you</span>
-              <span class="long">An interactive installation where you improvise movement with a virtual partner that watches and responds.</span>
-              <span class="go">Open case study</span>
             </a>
-            <a class="card" href="projects/drone.html" data-photo="img/home/work/drone.webp" data-tags="HCI, IoT, prototyping">
-              <img src="img/home/work/drone-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/drone.html">
+              <span class="shot"><img src="img/home/work/drone.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c0">HCI<br>IoT<br>prototyping</span>
               <strong>DIY drone kit</strong>
               <span class="short">Flying drones from a phone</span>
-              <span class="long">A quick kit that controls an AR Parrot 2.0 over cellular data, well beyond the range of its WiFi.</span>
-              <span class="go">Open case study</span>
             </a>
-            <a class="card" href="projects/infoviz.html" data-photo="img/home/work/infoviz.webp" data-tags="Information visualization">
-              <img src="img/home/work/infoviz-icon.webp" alt="" width="60" height="60">
+            <a class="card" href="projects/infoviz.html">
+              <span class="shot"><img src="img/home/work/infoviz.webp" alt="" width="360" height="360" loading="lazy"></span>
+              <span class="sticker c1">Information visualization</span>
               <strong>Abled_D</strong>
               <span class="short">Visualizing disability in US census data</span>
-              <span class="long">An interactive visualization where every hexagon stands for 50,000 people.</span>
-              <span class="go">Open case study</span>
             </a>
             <a class="card slot" href="mailto:swar.gujrania@gmail.com">
-              <span>Looking for my latest projects? Email me.</span>
+              <span>Looking for my latest projects?<br>Email me.</span>
             </a>
           </div>
-            <div class="note photo" aria-hidden="true"><img alt=""></div>
-            <div class="note tags" aria-hidden="true"><p></p></div>
           </div>
         </div><a class="peel" href="#contact" aria-label="Turn to contact"></a></section>
 
         <section class="page p-contact" id="page-contact" aria-label="Contact" tabindex="-1"><div class="view v-contact" id="view-contact">
           <h2>Say hello</h2>
-          <div class="ways">
-            <a href="mailto:swar.gujrania@gmail.com">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11 C18 10 32 10 43 11 C44 20 44 30 43 38 C30 39 17 39 5 38 C4 28 4 19 5 11 Z M5 12 L24 27 L43 12" /></svg>
-              <strong>Email</strong><span>swar.gujrania@gmail.com</span>
-            </a>
-            <a href="https://www.linkedin.com/in/swargujrania/">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 7 C18 6 31 6 42 7 C43 19 43 31 42 42 C30 43 18 43 6 42 C5 30 5 18 6 7 Z M15 21 V34 M15 14 V15 M23 34 V21 M23 26 C25 20 34 19 34 27 V34" /></svg>
-              <strong>LinkedIn</strong><span>in/swargujrania</span>
-            </a>
-            <a href="https://x.com/thevoidview">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 8 L34 41 H40 L15 8 Z M39 8 L27 21 M21 28 L9 41" /></svg>
-              <strong>X</strong><span>@thevoidview</span>
-            </a>
-          </div>
+          <p class="hint">pick whichever you like, I read them all</p>
+          <ul class="ways">
+            <li><a href="mailto:swar.gujrania@gmail.com">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11 C18 10 32 10 43 11 C44 20 44 30 43 38 C30 39 17 39 5 38 C4 28 4 19 5 11 Z M5 12 L24 27 L43 12" /></svg>
+              <span class="what">email</span><span class="where">swar.gujrania@gmail.com<svg class="line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C40 3 72 12 112 7 S190 3 232 8 S282 10 297 5" /></svg></span>
+            </a></li>
+            <li><a href="https://www.linkedin.com/in/swargujrania/">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 7 C18 6 31 6 42 7 C43 19 43 31 42 42 C30 43 18 43 6 42 C5 30 5 18 6 7 Z M15 21 V34 M15 14 V15 M23 34 V21 M23 26 C25 20 34 19 34 27 V34" /></svg>
+              <span class="what">linkedin</span><span class="where">in/swargujrania<svg class="line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C40 3 72 12 112 7 S190 3 232 8 S282 10 297 5" /></svg></span>
+            </a></li>
+            <li><a href="https://x.com/thevoidview">
+              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 8 L34 41 H40 L15 8 Z M39 8 L27 21 M21 28 L9 41" /></svg>
+              <span class="what">x</span><span class="where">@thevoidview<svg class="line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C40 3 72 12 112 7 S190 3 232 8 S282 10 297 5" /></svg></span>
+            </a></li>
+          </ul>
         </div></section>
 
       </div>
@@ -235,7 +206,7 @@
 
   </div>
   </div>
-  <script src="./js/home-2026.js?v=5"></script>
+  <script src="./js/home-2026.js?v=6"></script>
 </body>
 
 </html>

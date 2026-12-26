@@ -31,7 +31,6 @@
       return p;
     };
     const t = H * 0.15;
-    // The loops and the punched holes line up with the bars of the weave.
     $('.frame').style.setProperty('--step', H * 1.02 + 'px');
     const warp = add('#372017', t);
     const pairs = [];
@@ -278,12 +277,12 @@
       else a.removeAttribute('aria-current');
     }
     pages.forEach((p, n) => { p.el.inert = n !== k; });
+    if (!first) doodle();
     if (!first && !still.matches) {
       // The weave gives a little tug as each sheet goes over.
       mx = W * 0.5; pullTo = 1; wake();
       setTimeout(() => { pullTo = 0; wake(); }, 220);
     }
-    if (v === 'work') placeNotes();
   }
 
   const stop = () => { cancelAnimationFrame(tween); tween = 0; };
@@ -388,41 +387,7 @@
   });
 
   /* ---------- work board ---------- */
-  const board = $('.board'), photo = $('.photo'), tags = $('.tags');
   const cats = $$('.cats button');
-  let card = null;
-
-  function placeNotes() {
-    if (card && phone.matches) {
-      board.style.setProperty('--note-y', card.offsetTop + card.offsetHeight - 78 + 'px');
-    }
-  }
-  function open(c) {
-    if (c === card) return;
-    if (card) card.classList.remove('on');
-    card = c;
-    c.classList.add('on');
-    board.dataset.at = $$('.card', c.parentNode).indexOf(c);
-    $('img', photo).src = c.dataset.photo;
-    $('p', tags).innerText = c.dataset.tags.split(', ').join('\n');
-    for (const n of [photo, tags]) {
-      n.classList.remove('pop');
-      void n.offsetWidth;
-      n.classList.add('pop');
-    }
-    placeNotes();
-  }
-  let touch = false;
-  for (const c of $$('.card:not(.slot)')) {
-    c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(c); });
-    c.addEventListener('focus', () => { if (!touch) open(c); });
-    c.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; });
-    // On touch the first tap opens the card and the second follows the link.
-    c.addEventListener('click', e => {
-      if (touch && c !== card) { e.preventDefault(); open(c); }
-      touch = false;
-    });
-  }
   function pick(b) {
     for (const x of cats) {
       const on = x === b;
@@ -430,7 +395,7 @@
       x.tabIndex = on ? 0 : -1;
       $('#' + x.getAttribute('aria-controls')).hidden = !on;
     }
-    open($('.card', $('#' + b.getAttribute('aria-controls'))));
+    measure();
   }
   cats.forEach((b, i) => {
     b.addEventListener('click', () => pick(b));
@@ -442,7 +407,72 @@
       pick(n);
     });
   });
-  addEventListener('resize', placeNotes);
+
+  /* ---------- doodles ----------
+     A handful are picked at random and put in the margins around the pad, in new
+     places on every visit and after every page turn. Each one draws itself. */
+  const DOODLES = [
+    ['0 0 120 170', 'M34 0 C36 30 30 52 34 74 M62 0 C60 40 66 76 62 108 M90 0 C92 22 86 36 90 50', 'M34 74 C20 76 16 90 18 100 C20 112 48 112 50 100 C52 88 46 75 34 74 Z M18 99 H50 M34 100 V109', 'M62 108 C46 110 42 126 44 137 C47 151 78 151 80 137 C82 124 76 109 62 108 Z M44 136 H80 M62 137 V147', 'M90 50 C78 52 74 64 76 73 C78 84 103 84 105 73 C106 63 101 51 90 50 Z M76 72 H105 M90 73 V81'],
+    ['0 0 160 120', 'M80 104 C56 80 58 40 80 10 C102 40 104 80 80 104 Z', 'M66 88 C44 78 36 48 42 26 C54 30 62 38 66 46 M94 88 C116 78 124 48 118 26 C106 30 98 38 94 46', 'M72 100 C42 102 18 82 10 54 C22 50 34 53 41 58 M88 100 C118 102 142 82 150 54 C138 50 126 53 119 58', 'M80 40 V74 M30 114 C58 106 102 106 130 114'],
+    ['0 -10 150 130', 'M12 78 L26 54 L132 -6 L146 18 L40 80 Z M26 54 C32 60 36 70 40 80 M12 78 L20 76 L16 70 M31 62 L138 2', 'M8 98 C22 88 26 108 40 98 C52 90 56 108 70 100'],
+    ['0 0 100 100', 'M50 8 L61 38 L93 39 L67 58 L77 90 L50 71 L23 90 L33 58 L7 39 L39 38 Z'],
+    ['0 0 100 100', 'M50 50 C50 44 58 44 58 51 C58 60 44 62 42 50 C40 36 60 30 68 46 C76 64 54 78 38 68 C20 56 26 26 52 22 C76 20 90 44 84 66'],
+    ['0 0 100 100', 'M50 84 C20 62 8 44 16 28 C24 14 44 16 50 34 C56 16 76 14 84 28 C92 44 80 62 50 84 Z'],
+    ['0 0 100 100', 'M50 32 C62 32 68 42 68 50 C68 60 60 68 50 68 C40 68 32 60 32 50 C32 40 40 32 50 32 Z', 'M50 8 V20 M50 80 V92 M8 50 H20 M80 50 H92 M21 21 L29 29 M71 71 L79 79 M79 21 L71 29 M21 79 L29 71'],
+    ['0 0 100 100', 'M10 70 C30 20 60 90 62 50 C63 30 44 34 50 52 C56 70 78 60 90 30', 'M74 28 L90 30 L86 46'],
+    ['0 0 100 100', 'M6 50 C16 20 26 80 36 50 S56 20 66 50 S86 80 94 50'],
+    ['0 0 100 100', 'M26 70 C10 70 8 50 24 48 C22 30 46 24 52 40 C62 28 82 36 78 52 C94 52 94 70 78 70 Z'],
+    ['0 0 100 100', 'M8 52 L92 12 L62 88 L48 60 Z M48 60 L92 12', 'M30 74 C24 82 18 84 8 88'],
+    ['0 0 100 100', 'M36 58 C22 44 28 16 50 16 C72 16 78 44 64 58 C62 62 62 66 62 70 H38 C38 66 38 62 36 58 Z', 'M40 78 H60 M44 86 H56', 'M50 4 V8 M16 22 L20 25 M84 22 L80 25'],
+    ['0 0 100 100', 'M50 46 C38 24 62 24 50 46 C72 34 72 58 50 46 C62 68 38 68 50 46 C28 58 28 34 50 46 Z', 'M50 60 C52 74 48 86 50 96 M50 80 C58 74 64 76 66 82'],
+    ['0 0 100 100', 'M50 10 C52 36 64 48 90 50 C64 52 52 64 50 90 C48 64 36 52 10 50 C36 48 48 36 50 10 Z', 'M82 12 V24 M76 18 H88'],
+    ['0 0 100 100', 'M50 10 C74 10 90 28 90 50 C90 74 72 90 50 90 C26 90 10 72 10 50 C10 28 26 10 50 10 Z', 'M36 40 V46 M64 40 V46 M32 60 C40 72 60 72 68 60'],
+  ];
+  const INKS = ['#fff', '#fff', '#fff', '#ffe066', '#ff9fb2', '#a8dcf5', '#bfe8a6', '#ffc38a', '#f4502f'];
+  const doodles = $('.doodles');
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+  function scatter() {
+    // spots in the margins: [left, top, height], as css lengths
+    const up = () => `calc(var(--top)*${rnd(0.06, 0.2).toFixed(2)})`;
+    const side = () => `calc(var(--side)*${rnd(0.14, 0.4).toFixed(2)})`;
+    const spots = phone.matches
+      ? [[`calc(100vw - var(--side) - ${rnd(78, 96).toFixed(0)}px)`, `calc(var(--top) - ${rnd(72, 80).toFixed(0)}px)`, '68px']]
+      : [
+        [`${rnd(21, 29).toFixed(1)}vw`, up(), 'calc(var(--top)*.7)'],
+        [`${rnd(41, 51).toFixed(1)}vw`, up(), 'calc(var(--top)*.7)'],
+        [`${rnd(62, 72).toFixed(1)}vw`, up(), 'calc(var(--top)*.7)'],
+        [side(), `${rnd(17, 26).toFixed(1)}vh`, '10vh'],
+        [side(), `${rnd(40, 50).toFixed(1)}vh`, '10vh'],
+      ];
+    const kinds = shuffle(DOODLES);
+    // the old ones are rubbed out first
+    const old = [...doodles.children];
+    for (const o of old) {
+      o.style.setProperty('--d', '.3s');
+      o.classList.remove('drawn');
+    }
+    setTimeout(() => { for (const o of old) doodles.removeChild(o); }, 320);
+    shuffle(spots).slice(0, phone.matches ? 1 : 4).forEach(([left, top, height], n) => {
+      const [box, ...paths] = kinds[n];
+      const el = document.createElementNS(NS, 'svg');
+      el.setAttribute('viewBox', box);
+      el.style.cssText = `left:${left};top:${top};height:${height};--r:${rnd(-14, 14).toFixed(0)}deg;--t:${rnd(4, 8).toFixed(1)}s;--c:${INKS[Math.floor(Math.random() * INKS.length)]}`;
+      for (const d of paths) {
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('pathLength', 1);
+        el.append(p);
+      }
+      doodles.append(el);
+      if (still.matches) el.classList.add('drawn');
+      else setTimeout(() => el.classList.add('drawn'), 340 + n * 160);
+    });
+  }
+  let redraw = 0;
+  const doodle = () => { clearTimeout(redraw); redraw = setTimeout(scatter, 260); };
+  phone.addEventListener('change', doodle);
+  scatter();
 
   /* ---------- draggable notes ---------- */
   for (const s of $$('.sticky')) {
@@ -478,5 +508,5 @@
   const sizes = new ResizeObserver(measure);
   sizes.observe(stage);
   for (const p of pages) sizes.observe(p.inner);
-  document.fonts.ready.then(() => { placeNotes(); measure(); });
+  document.fonts.ready.then(measure);
 })();
