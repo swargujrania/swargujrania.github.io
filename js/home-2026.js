@@ -344,13 +344,14 @@
     const pool = DOODLES.filter(d => SHOWING.includes(d.name));
     const art = pool[Math.floor(Math.random() * pool.length)];
     // the old one is rubbed out first
-    const old = [...doodles.children];
+    const old = [...doodles.children].flatMap(o => o.paper ? [o, o.paper] : [o]);
     for (const o of old) o.classList.remove('drawn');
-    setTimeout(() => { for (const o of old) if (o.parentNode === doodles) doodles.removeChild(o); }, 420);
+    setTimeout(() => { for (const o of old) if (o.parentNode) o.parentNode.removeChild(o); }, 420);
     const el = art.who ? troupe(art) : sketch(art);
     doodles.append(el);
-    if (still.matches) el.classList.add('drawn', 'calm');
-    else setTimeout(() => el.classList.add('drawn'), 440);
+    const both = el.paper ? [el, el.paper] : [el];
+    if (still.matches) for (const o of both) o.classList.add('drawn', 'calm');
+    else setTimeout(() => { for (const o of both) o.classList.add('drawn'); }, 440);
   }
   // A line drawing: one picture whose strokes draw themselves.
   function sketch(art) {
@@ -388,6 +389,7 @@
   // scribbled in with a crayon, it rests for a while, is rubbed out, and is drawn again.
   // Every character keeps its own time, so they are all at different stages at once.
   let scribbles = 0;
+  const PALE = '#fbe5cf';                    // cream lines, which get a pencil colour on the paper
   function sketchOne(svg, g, parts, [bx, by, bw, bh]) {
     const T = rnd(14, 20) * 1000, wait = 440 + rnd(0, 1800);
     const run = (el, frames) => still.matches || !el.animate ? 0
@@ -425,7 +427,8 @@
       line.setAttribute('d', shape);
       line.setAttribute('pathLength', 1);
       line.style.stroke = color;
-      line.setAttribute('class', 'line');
+      line.setAttribute('class', color === PALE ? 'line pale' : 'line');
+      if (color === PALE) fill.setAttribute('class', 'pale');
       g.append(line);
       const from = i * share, to = from + share * 1.6;
       run(line, [{ strokeDashoffset: 1, offset: 0 }, { strokeDashoffset: 1, offset: from, easing: 'ease-in-out' },
@@ -442,66 +445,76 @@
     const cast = art.who.map(w => ({ box: w.box, parts: w.parts })).sort(() => Math.random() - 0.5).slice(0, 6);
     const moves = art.moves || MOVES, slow = art.slow || 1;
     const small = phone.matches;
-    el.className = (small ? 'troupe row' : 'troupe') + (art.draw ? ' sketching' : '');
-    // desktop: rows of two down the margin, tall ones together; phone: three in a line
-    const rows = [];
-    let W = 0, H = 0;
-    if (!small) {
-      cast.sort((p, q) => q.box[3] - p.box[3]);
-      for (let i = 0; i < cast.length; i += 2) rows.push(Math.random() < 0.5 ? [cast[i], cast[i + 1]] : [cast[i + 1], cast[i]]);
-      rows.sort(() => Math.random() - 0.5);
-      for (const row of rows) {
-        row.w = row[0].box[2] + row[1].box[2] + 36;
-        row.h = Math.max(row[0].box[3], row[1].box[3]);
-        row.y = H;
-        W = Math.max(W, row.w);
-        H += row.h + 70;
-      }
-      H -= 70;
-      el.style.cssText = `left:calc(var(--side)*.07);top:${rnd(12.5, 14.5).toFixed(1)}vh;--ar:${(W / H).toFixed(3)}`;
-    } else {
-      rows.push(cast.slice(0, 3));
+    const kind = art.draw ? ' sketching' : '';
+    el.className = (small ? 'troupe row' : 'troupe') + kind;
+    // Desktop: every character gets an area of its own. Four are around the pad (two in the
+    // left margin, one above the binding, one top right) and two are on the home sheet itself
+    // (its top left corner, and under the last line of writing), so those turn with the page.
+    const spots = [];
+    let paper = null;
+    if (small) {
       el.style.cssText = `right:calc(var(--side) + ${rnd(0, 8).toFixed(0)}px);top:calc(var(--top) - 96px);height:88px`;
+      cast.length = 3;
+    } else {
+      const m = 'calc(var(--side)*.1)', w = 'calc(var(--side)*.8)';
+      spots.push([el, `left:${m};width:${w};top:${rnd(12.5, 14).toFixed(1)}vh;height:24vh`],
+        [el, `left:${m};width:${w};top:${rnd(40, 42).toFixed(1)}vh;height:23vh`],
+        [el, `left:calc(var(--side) + ${rnd(6, 48).toFixed(0)}vw);width:14vw;top:1.2vh;height:calc(var(--top) - 3vh)`],
+        [el, `right:${m};width:${w};top:${rnd(1.5, 3).toFixed(1)}vh;height:15vh`]);
+      const home = $('#page-home'), last = $('.past', home);
+      if (home && last) {
+        paper = document.createElement('div');
+        paper.className = 'troupe paper' + kind;
+        const box = home.getBoundingClientRect();
+        const under = last.getBoundingClientRect().bottom - box.top + 18, room = box.height - under - 30;
+        spots.push([paper, `left:${rnd(2.5, 5).toFixed(1)}%;width:17%;top:7%;height:25%`]);
+        if (room > 80) spots.push([paper, `left:${rnd(3, 9).toFixed(1)}%;width:20%;top:${under.toFixed(0)}px;height:${room.toFixed(0)}px`]);
+        home.prepend(paper);
+      }
+      spots.sort(() => Math.random() - 0.5);
     }
     let n = 0;
-    for (const row of rows) {
-      let x = small ? 0 : rnd(0, W - row.w);
-      for (const { box: [bx, by, bw, bh], parts } of row) {
-        const one = document.createElement('span');
-        one.className = 'who';
+    for (const { box: [bx, by, bw, bh], parts } of cast) {
+      const one = document.createElement('span');
+      one.className = 'who';
+      let into = el;
+      if (small) {
         const tall = Math.sqrt(bh / art.h);                      // on a phone small ones are not shrunk as much
-        one.style.cssText = (small
-          ? `height:${(78 * tall).toFixed(0)}px;aspect-ratio:${bw}/${bh};`
-          : `left:${(x / W * 100).toFixed(1)}%;top:${((row.y + row.h - bh) / H * 100).toFixed(1)}%;width:${(bw / W * 100).toFixed(1)}%;`)
-          + `--r:${rnd(-5, 5).toFixed(0)}deg;--at:${(n++ * 0.14).toFixed(2)}s`;
-        x += bw + 36;
-        const svg = document.createElementNS(NS, 'svg');
-        svg.setAttribute('viewBox', `${bx} ${by} ${bw} ${bh}`);
-        // each dancer gets a move, a tempo and a starting point in the beat of their own
-        svg.style.cssText = `--move:${moves[Math.floor(Math.random() * moves.length)]};--t:${(rnd(1.1, 2.6) * slow).toFixed(2)}s;`
-          + `--d:-${rnd(0, 3).toFixed(2)}s;--a:${rnd(3, 7).toFixed(1)}deg`;
-        const g = document.createElementNS(NS, 'g');
-        if (Math.random() < 0.5) g.setAttribute('transform', `translate(${2 * bx + bw} 0) scale(-1 1)`);
-        if (art.draw) sketchOne(svg, g, parts, [bx, by, bw, bh]);
-        else {
-          const body = parts.reduce((big, p) => p[1].length > big[1].length ? p : big);
-          for (const part of parts) {
-            const [color, d, , , head] = part;
-            const p = document.createElementNS(NS, 'path');
-            p.setAttribute('d', d);
-            p.setAttribute('fill', color);
-            p.setAttribute('fill-rule', 'evenodd');
-            if (head === 1 && art.nod) { p.setAttribute('class', 'nod'); p.style.cssText = `--lt:${rnd(1.4, 2.6).toFixed(2)}s;--w:${rnd(1.5, 3.5).toFixed(1)}deg;--ld:-${rnd(0, 2).toFixed(2)}s`; }
-            else if (head === 1) { p.setAttribute('class', 'head'); p.style.cssText = `--ht:${rnd(0.5, 1.1).toFixed(2)}s;--up:${rnd(10, 26).toFixed(0)}px;--ld:-${rnd(0, 2).toFixed(2)}s`; }
-            else if (part !== body && head !== 2) { p.setAttribute('class', 'limb'); p.style.cssText = `--lt:${(rnd(0.7, 1.6) * slow).toFixed(2)}s;--w:${rnd(3, 7).toFixed(1)}deg;--ld:-${rnd(0, 2).toFixed(2)}s`; }
-            g.append(p);
-          }
-        }
-        svg.append(g);
-        one.append(svg);
-        el.append(one);
+        one.style.cssText = `height:${(78 * tall).toFixed(0)}px;aspect-ratio:${bw}/${bh};`;
+      } else {
+        const spot = spots.pop();
+        if (!spot) break;
+        into = spot[0];
+        one.style.cssText = spot[1] + ';';
       }
+      one.style.cssText += `--r:${rnd(-5, 5).toFixed(0)}deg;--at:${(n++ * 0.14).toFixed(2)}s`;
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', `${bx} ${by} ${bw} ${bh}`);
+      // each dancer gets a move, a tempo and a starting point in the beat of their own
+      svg.style.cssText = `--move:${moves[Math.floor(Math.random() * moves.length)]};--t:${(rnd(1.1, 2.6) * slow).toFixed(2)}s;`
+        + `--d:-${rnd(0, 3).toFixed(2)}s;--a:${rnd(3, 7).toFixed(1)}deg`;
+      const g = document.createElementNS(NS, 'g');
+      if (Math.random() < 0.5) g.setAttribute('transform', `translate(${2 * bx + bw} 0) scale(-1 1)`);
+      if (art.draw) sketchOne(svg, g, parts, [bx, by, bw, bh]);
+      else {
+        const body = parts.reduce((big, p) => p[1].length > big[1].length ? p : big);
+        for (const part of parts) {
+          const [color, d, , , head] = part;
+          const p = document.createElementNS(NS, 'path');
+          p.setAttribute('d', d);
+          p.setAttribute('fill', color);
+          p.setAttribute('fill-rule', 'evenodd');
+          if (head === 1 && art.nod) { p.setAttribute('class', 'nod'); p.style.cssText = `--lt:${rnd(1.4, 2.6).toFixed(2)}s;--w:${rnd(1.5, 3.5).toFixed(1)}deg;--ld:-${rnd(0, 2).toFixed(2)}s`; }
+          else if (head === 1) { p.setAttribute('class', 'head'); p.style.cssText = `--ht:${rnd(0.5, 1.1).toFixed(2)}s;--up:${rnd(10, 26).toFixed(0)}px;--ld:-${rnd(0, 2).toFixed(2)}s`; }
+          else if (part !== body && head !== 2) { p.setAttribute('class', 'limb'); p.style.cssText = `--lt:${(rnd(0.7, 1.6) * slow).toFixed(2)}s;--w:${rnd(3, 7).toFixed(1)}deg;--ld:-${rnd(0, 2).toFixed(2)}s`; }
+          g.append(p);
+        }
+      }
+      svg.append(g);
+      one.append(svg);
+      into.append(one);
     }
+    el.paper = paper;
     return el;
   }
   // Hand-drawn lines "boil": the wobble is redrawn a few times a second.
@@ -515,6 +528,13 @@
   let redraw = 0;
   const doodle = () => { clearTimeout(redraw); redraw = setTimeout(scatter, 260); };
   phone.addEventListener('change', doodle);
+  // the spots on the sheet are measured, so everything is placed again when the window changes
+  let wide = innerWidth, high = innerHeight;
+  addEventListener('resize', () => {
+    if (phone.matches || (Math.abs(innerWidth - wide) < 40 && Math.abs(innerHeight - high) < 40)) return;
+    wide = innerWidth; high = innerHeight;
+    doodle();
+  });
   scatter();
 
   /* ---------- draggable notes ---------- */

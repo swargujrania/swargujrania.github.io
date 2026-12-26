@@ -88,12 +88,13 @@ ul,ol{list-style:none}
 .doodles .drawn circle{scale:1;transition:scale .4s var(--ease) var(--at,0s);animation:hop var(--t,2s) ease-in-out calc(var(--at,0s) + .6s) infinite alternate}
 @keyframes hop{to{translate:0 calc(var(--up,8px)*-1)}}
 /* a troupe: cut-out characters, each dancing on its own and all at the same time */
-.troupe{position:absolute;pointer-events:none;aspect-ratio:var(--ar);width:min(calc(var(--side)*.82),calc(52vh*var(--ar)))}
+.troupe{position:absolute;inset:0;pointer-events:none}
+.troupe.row{inset:auto}
 .troupe.row{display:flex;align-items:flex-end;gap:5px;aspect-ratio:auto;width:auto}
 .troupe .who{position:absolute;rotate:var(--r,0deg);scale:0;transform-origin:50% 100%;transition:scale .3s ease-in}
 .troupe.row .who{position:static;flex:none}
 .troupe.drawn .who{scale:1;transition:scale .6s var(--ease) var(--at,0s)}
-.troupe svg{position:static;display:block;width:100%;height:100%;stroke:none;rotate:0deg;transform-origin:50% 100%}
+.troupe svg{position:static;display:block;overflow:visible;pointer-events:none;filter:url(#boil);width:100%;height:100%;stroke:none;rotate:0deg;transform-origin:50% 100%}
 .troupe path{transform-box:fill-box;transform-origin:50% 50%;transition:none}
 .troupe.drawn svg{animation:var(--move,sway) var(--t,2s) ease-in-out var(--d,0s) infinite alternate}
 .troupe.drawn .head{animation:hop var(--ht,.8s) ease-in-out var(--ld,0s) infinite alternate}
@@ -107,6 +108,10 @@ ul,ol{list-style:none}
 .troupe.sketching.drawn svg{animation:none}
 .troupe .line{fill:none;stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
 .troupe .crayon{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+/* cream would vanish on the sheet, so there it becomes pencil */
+.troupe.paper .pale{fill:#a47c5d}
+.troupe.paper .line.pale{fill:none;stroke:#a47c5d!important}
+.troupe.paper svg{filter:none}
 .troupe.calm svg,.troupe.calm path{animation:none}
 @keyframes sway{from{rotate:calc(var(--a,5deg)*-1)}to{rotate:var(--a,5deg)}}
 @keyframes bounce{from{translate:0 0;scale:1 1}to{translate:0 -6%;scale:.97 1.05}}
