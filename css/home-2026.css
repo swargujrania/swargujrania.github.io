@@ -86,7 +86,6 @@ ul,ol{list-style:none}
 .doodles .drawn path{stroke-dashoffset:0;transition-duration:.55s;transition-timing-function:ease-in-out}
 .doodles circle{fill:#fbe5cf;transform-box:fill-box;transform-origin:50% 50%;scale:0;transition:scale .25s}
 .doodles .drawn circle{scale:1;transition:scale .4s var(--ease) var(--at,0s);animation:hop var(--t,2s) ease-in-out calc(var(--at,0s) + .6s) infinite alternate}
-.doodles .drawn circle.rides{animation:none}
 @keyframes hop{to{translate:0 calc(var(--up,8px)*-1)}}
 /* a troupe: cut-out characters, each dancing on its own and all at the same time */
 .troupe{position:absolute;inset:0;pointer-events:none}
@@ -109,6 +108,11 @@ ul,ol{list-style:none}
 .troupe.sketching.drawn svg{animation:none}
 .troupe .line{fill:none;stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
 .troupe .crayon{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+/* stick figures: lines that draw themselves, and a dot for a head */
+.troupe .ink{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s ease-in}
+.troupe.drawn .ink{stroke-dashoffset:0;transition:stroke-dashoffset .7s ease-in-out var(--at,0s)}
+.troupe .dot{fill:#fbe5cf;transform-box:fill-box;transform-origin:50% 50%;scale:0;transition:scale .25s}
+.troupe.drawn .dot{scale:1;transition:scale .4s var(--ease) var(--at,0s)}
 /* cream would vanish on the sheet, so there it becomes pencil */
 .troupe.paper .pale{fill:#a47c5d}
 .troupe.paper .line.pale{fill:none;stroke:#a47c5d!important}
