@@ -342,7 +342,7 @@
     // the old one is rubbed out first
     const old = [...doodles.children];
     for (const o of old) o.classList.remove('drawn');
-    setTimeout(() => { for (const o of old) doodles.removeChild(o); }, 420);
+    setTimeout(() => { for (const o of old) if (o.parentNode === doodles) doodles.removeChild(o); }, 420);
     const el = art.who ? troupe(art) : sketch(art);
     doodles.append(el);
     if (still.matches) el.classList.add('drawn', 'calm');
