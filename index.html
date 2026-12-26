@@ -24,11 +24,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="preload" href="./fonts/home/nothing-you-could-do-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/home-2026.css?v=2">
+  <link rel="stylesheet" href="./css/home-2026.css?v=3">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
 <body data-view="home">
+  <div class="track">
   <div class="stage">
 
     <!-- Things tucked behind the frame -->
@@ -60,17 +61,23 @@
       <a href="#contact"><span>contact</span></a>
     </nav>
 
-    <h1 class="name"><a href="#home">Swar Gujrania</a></h1>
+    <a class="corner" href="#home">Swar Gujrania</a>
 
     <main class="frame">
       <div class="band" aria-hidden="true"><svg></svg></div>
-      <div class="paper">
+      <div class="loops" aria-hidden="true"></div>
+      <div class="pad">
+        <div class="sheets" aria-hidden="true"><i></i><i></i><i></i></div>
 
-        <section class="view" id="view-home" aria-label="Home" tabindex="-1">
+        <section class="page" id="page-home" aria-label="Home" tabindex="-1"><div class="view" id="view-home">
+          <h1 class="name">Swar Gujrania</h1>
           <p class="intro">Product designer and researcher,<br> currently at Microsoft</p>
-        </section>
+          <!-- These can be dragged around -->
+          <div class="sticky s1"><p>Before this:<br>Anrok, Mastercard, Honeywell, Georgia Tech</p></div>
+          <div class="sticky s2"><p>After hours:<br>dance, sketches, prose and poetry</p></div>
+        </div><a class="peel" href="#about" aria-label="Turn to about"></a></section>
 
-        <section class="view" id="view-about" aria-label="About" tabindex="-1">
+        <section class="page" id="page-about" aria-label="About" tabindex="-1"><div class="view" id="view-about">
           <div class="bio">
             <p>I'm a product designer and researcher with a three-pronged approach to UX: user centered, evidence based, and driving value for the organization. I enjoy complex problems that sit in multi-stakeholder ecosystems and need a careful balance between everyone's needs.</p>
             <p>Years of practicing Bharatanatyam, an Indian classical dance form, taught me the importance of Abhinaya, the act of storytelling. It takes an acute understanding of people, and that empathy carries into my design process.</p>
@@ -82,9 +89,9 @@
           <li tabindex="0"><h3>Design</h3><ul><li>Information architecture</li><li>Sketching</li><li>Mockups, wireframes</li><li>Visual design</li><li>Design handoff</li></ul></li>
           <li tabindex="0"><h3>Test</h3><ul><li>Value testing</li><li>Usability testing</li><li>Heuristic evaluation</li><li>Usage data analysis</li></ul></li>
           </ol>
-        </section>
+        </div><a class="peel" href="#work" aria-label="Turn to work"></a></section>
 
-        <section class="view" id="view-work" aria-label="Work" tabindex="-1">
+        <section class="page" id="page-work" aria-label="Work" tabindex="-1"><div class="view" id="view-work">
           <div class="cats" role="tablist" aria-label="Type of work">
           <button role="tab" id="cat-0" aria-controls="grp-0" aria-selected="false" tabindex="-1">UX strategy</button>
           <button role="tab" id="cat-1" aria-controls="grp-1" aria-selected="true">Product design</button>
@@ -203,9 +210,9 @@
             <div class="note photo" aria-hidden="true"><img alt=""></div>
             <div class="note tags" aria-hidden="true"><p></p></div>
           </div>
-        </section>
+        </div><a class="peel" href="#contact" aria-label="Turn to contact"></a></section>
 
-        <section class="view" id="view-contact" aria-label="Contact" tabindex="-1">
+        <section class="page" id="page-contact" aria-label="Contact" tabindex="-1"><div class="view" id="view-contact">
           <h2>Say hello</h2>
           <div class="ways">
             <a href="mailto:swar.gujrania@gmail.com">
@@ -221,17 +228,14 @@
               <strong>X</strong><span>@thevoidview</span>
             </a>
           </div>
-        </section>
+        </div></section>
 
       </div>
     </main>
 
-    <!-- Sticky notes on the home view; they can be dragged around -->
-    <div class="sticky s1"><p>Before this:<br>Anrok, Mastercard, Honeywell, Georgia Tech</p></div>
-    <div class="sticky s2"><p>After hours:<br>dance, sketches, prose and poetry</p></div>
-
   </div>
-  <script src="./js/home-2026.js?v=2"></script>
+  </div>
+  <script src="./js/home-2026.js?v=3"></script>
 </body>
 
 </html>

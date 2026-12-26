@@ -1,4 +1,4 @@
-/* Home page, 2026: view switching, the woven band, the work board and draggable notes. */
+/* Home page, 2026: the notepad and its page turns, the woven band, the work board and draggable notes. */
 (function () {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
@@ -14,7 +14,7 @@
   const band = $('.band'), svg = $('.band svg');
   const NS = 'http://www.w3.org/2000/svg';
   const COLORS = ['#ffe8d2', '#ffafa3'];
-  let W = 0, H = 0, shift = 0, target = 0, pull = 0, pullTo = 0, mx = 0, raf = 0;
+  let W = 0, H = 0, pull = 0, pullTo = 0, mx = 0, raf = 0;
   let strands = [];
 
   function buildBand() {
@@ -31,6 +31,8 @@
       return p;
     };
     const t = H * 0.15;
+    // The loops and the punched holes line up with the bars of the weave.
+    $('.frame').style.setProperty('--step', H * 1.02 + 'px');
     const warp = add('#372017', t);
     const pairs = [];
     const base = add('#bb3252', t * 1.55); // clears the bars behind both strands
@@ -49,12 +51,12 @@
     const step = H * 1.02, amp = H * 0.2, mid = H / 2;
     const y = (x, s) => {
       const near = Math.exp(-(((x - mx) / (H * 0.9)) ** 2));
-      return mid + (s ? -1 : 1) * (amp + pull * near * H * 0.16) * Math.sin(((x + shift) / step) * Math.PI);
+      return mid + (s ? -1 : 1) * (amp + pull * near * H * 0.16) * Math.sin((x / step) * Math.PI);
     };
-    const first = Math.floor(shift / step) - 1, last = Math.ceil((W + shift) / step) + 1;
+    const first = -1, last = Math.ceil(W / step) + 1;
     let warp = '';
     for (let k = first; k <= last; k++) {
-      const x = (k + 0.5) * step - shift;
+      const x = (k + 0.5) * step;
       warp += `M${x.toFixed(1)} ${-H * 0.1}V${H * 1.1}`;
     }
     strands.warp.setAttribute('d', warp);
@@ -65,7 +67,7 @@
       for (let k = first; k <= last; k++) {
         const over = (((k + p.s) % 2) + 2) % 2 === 0;
         if (over !== (p.layer === 'over')) continue;
-        const x0 = (k - 0.5) * step - shift;
+        const x0 = (k - 0.5) * step;
         for (let i = 0; i <= 14; i++) {
           // Lines overlap by a pixel so spans join cleanly; the gap is only needed near the crossing.
           const at = pad => {
@@ -84,11 +86,9 @@
   }
 
   function tick() {
-    shift += (target - shift) * 0.09;
     pull += (pullTo - pull) * 0.12;
     drawBand();
-    const busy = Math.abs(target - shift) > 0.3 || Math.abs(pullTo - pull) > 0.01;
-    raf = busy ? requestAnimationFrame(tick) : 0;
+    raf = Math.abs(pullTo - pull) > 0.01 ? requestAnimationFrame(tick) : 0;
   }
   const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
@@ -102,11 +102,91 @@
   const bandSize = new ResizeObserver(buildBand);
   bandSize.observe(band);
 
-  /* ---------- views ---------- */
-  function show(move) {
-    let v = location.hash.slice(1);
+  /* ---------- the notepad ----------
+     Scroll position drives everything. Each page owns a stretch of scroll: first a
+     "read" part, if its content is taller than the sheet, then a "turn" part that
+     swings it up over the binding and round the back. */
+  const track = $('.track'), stage = $('.stage'), pad = $('.pad');
+  const pages = VIEWS.map(v => {
+    const el = $('#page-' + v);
+    return { v, el, inner: $('.view', el), start: 0, read: 0 };
+  });
+  const LAST = pages.length - 1;
+  const EDGE = 85;   // degrees at which a sheet is seen edge-on
+  let turn = 1, now = -1, tween = 0, dir = 1, lastY = scrollY, touching = false, idle = 0, began = scrollY;
+
+  const toView = hash => {
+    let v = hash.slice(1);
     v = OLD[v] || v;
-    if (!VIEWS.includes(v)) v = 'home';
+    return Math.max(0, VIEWS.indexOf(v));
+  };
+
+  function measure() {
+    const at = place();
+    const room = pad.clientHeight;
+    turn = stage.clientHeight * 0.85;
+    let y = 0;
+    for (const p of pages) {
+      p.start = y;
+      p.read = p.v === 'home' ? 0 : Math.max(0, p.inner.scrollHeight - room);
+      y += p.read + turn;
+    }
+    y -= turn;
+    // Mobile browsers grow the window when their toolbar hides, so leave room for that.
+    const spare = phone.matches ? 120 : 0;
+    track.style.height = Math.ceil(y + stage.clientHeight + spare) + 'px';
+    if (now >= 0 && !tween && !touching && at.f === 0) {
+      const y2 = Math.round(pages[at.i].start + Math.min(at.r, pages[at.i].read));
+      if (Math.abs(y2 - scrollY) > 1) scrollTo({ top: y2, behavior: 'instant' });
+    }
+    paint();
+  }
+
+  // Which page we are on, how far it has been read, and how far it has turned.
+  function place() {
+    const y = Math.max(0, scrollY);
+    let i = LAST;
+    while (i > 0 && y < pages[i].start - 0.5) i--;
+    const r = y - pages[i].start;
+    const f = i === LAST ? 0 : Math.min(1, Math.max(0, (r - pages[i].read) / turn));
+    return { i, r, f };
+  }
+
+  function paint() {
+    const { i, r, f } = place();
+    const flat = still.matches;
+    pages.forEach((p, k) => {
+      const c = p.el.classList;
+      const top = k === i, next = k === i + 1 && f > 0;
+      const gone = top && flat && f > 0.5;
+      c.toggle('near', (top && !gone) || next);
+      c.toggle('turning', top && f > 0 && !flat);
+      c.toggle('under', next && !flat);
+      c.toggle('more', p.read > 0 && (next || (top && r < p.read - 24)));
+      p.el.style.zIndex = 10 - k;
+      p.inner.style.transform = p.read ? `translateY(${-Math.min(p.read, top ? Math.max(0, r) : k < i ? p.read : 0)}px)` : '';
+      if (top && f > 0 && !flat) {
+        // Up to the edge-on point the sheet lifts towards you; after it, it goes round the back.
+        const a = f < 0.62 ? (f / 0.62) ** 1.15 * EDGE : EDGE + ((f - 0.62) / 0.38) * 200;
+        const sway = Math.sin(Math.min(1, f / 0.62) * Math.PI);
+        p.el.style.transform = `rotateX(${a}deg) skewX(${sway * 2.2}deg)`;
+        p.el.style.setProperty('--lift', Math.min(1, f * 1.8));
+        c.toggle('back', a > EDGE);
+      } else {
+        p.el.style.transform = '';
+        p.el.style.setProperty('--lift', 0);
+        c.remove('back');
+      }
+      if (next) p.el.style.setProperty('--open', Math.min(1, f / 0.62));
+    });
+    const seen = f > 0.45 ? i + 1 : i;
+    if (seen !== now) turned(seen);
+  }
+
+  function turned(k) {
+    const first = now < 0;
+    now = k;
+    const v = VIEWS[k];
     body.dataset.view = v;
     document.title = v === 'home' ? 'Swar Gujrania' : `${v[0].toUpperCase()}${v.slice(1)} | Swar Gujrania`;
     $('meta[name=theme-color]').content = v === 'home' ? '#372017' : '#1e1e1e';
@@ -114,19 +194,111 @@
       if (a.hash === '#' + v) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    target = VIEWS.indexOf(v) * H * 1.6;
-    if (still.matches || !move) { shift = target; drawBand(); } else wake();
-    if (move) {
-      scrollTo(0, 0);
-      $('#view-' + v).focus({ preventScroll: true });
+    pages.forEach((p, n) => { p.el.inert = n !== k; });
+    if (!first && !still.matches) {
+      // The weave gives a little tug as each sheet goes over.
+      mx = W * 0.5; pullTo = 1; wake();
+      setTimeout(() => { pullTo = 0; wake(); }, 220);
     }
     if (v === 'work') placeNotes();
   }
-  addEventListener('hashchange', () => show(true));
 
-  // On phones the tabs turn into a slim bar once the header has scrolled away.
-  const onScroll = () => body.classList.toggle('scrolled', phone.matches && scrollY > 90);
-  addEventListener('scroll', onScroll, { passive: true });
+  const stop = () => { cancelAnimationFrame(tween); tween = 0; };
+  function glide(to, ms, done) {
+    stop();
+    to = Math.round(to);
+    const from = scrollY, t0 = performance.now();
+    if (still.matches || !ms || Math.abs(to - from) < 2) {
+      scrollTo({ top: to, behavior: 'instant' });
+      paint();
+      if (done) done();
+      return;
+    }
+    const step = t => {
+      const p = Math.min(1, Math.max(0, (t - t0) / ms));
+      const e = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+      scrollTo({ top: from + (to - from) * e, behavior: 'instant' });
+      if (p < 1) tween = requestAnimationFrame(step);
+      else { tween = 0; if (done) done(); }
+    };
+    tween = requestAnimationFrame(step);
+  }
+
+  // Never leave a sheet standing in the air: finish the turn, or let it fall back.
+  function settle() {
+    if (tween || touching) return;
+    const { i, f } = place();
+    if (f > 0 && f < 1) {
+      const p = pages[i];
+      // A swipe that started partway down a long page stops at its end first.
+      const reading = dir > 0 && f < 0.6 && began >= p.start - 1 && began < p.start + p.read - 24;
+      const on = !reading && (dir > 0 ? f > 0.1 : f > 0.9);
+      glide(on ? pages[i + 1].start : p.start + p.read, 260 + 620 * (on ? 1 - f : f), remember);
+    } else remember();
+  }
+  function remember() {
+    const hash = now ? '#' + VIEWS[now] : '';
+    if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname + location.search);
+  }
+  function go(k, focus) {
+    const n = Math.abs(k - place().i);
+    if (n || place().f) history.pushState(null, '', k ? '#' + VIEWS[k] : location.pathname + location.search);
+    glide(pages[k].start, 850 + 380 * Math.max(0, n - 1), () => {
+      if (focus) pages[k].el.focus({ preventScroll: true });
+    });
+  }
+
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (y !== lastY) dir = y > lastY ? 1 : -1;
+    lastY = y;
+    paint();
+    clearTimeout(idle);
+    idle = setTimeout(settle, 130);
+  }, { passive: true });
+  let lastWheel = 0;
+  addEventListener('wheel', e => {
+    if (e.timeStamp - lastWheel > 200) began = scrollY;
+    lastWheel = e.timeStamp;
+    stop();
+  }, { passive: true });
+  addEventListener('touchstart', () => { touching = true; began = scrollY; stop(); }, { passive: true });
+  for (const t of ['touchend', 'touchcancel']) {
+    addEventListener(t, e => {
+      touching = e.touches.length > 0;
+      clearTimeout(idle);
+      idle = setTimeout(settle, 130);
+    }, { passive: true });
+  }
+  // Arrow and page keys turn a whole sheet when there is nothing left to read on it.
+  addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest('[role=tab]') && e.key.startsWith('Arrow')) return;
+    if (e.key === ' ' && e.target.closest('a,button')) return;
+    const fwd = ['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
+    const back = ['ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+    if (!fwd && !back) return;
+    if (tween) { e.preventDefault(); return; }
+    const { i, r } = place();
+    if (fwd && i < LAST && r >= pages[i].read - 1) { e.preventDefault(); go(i + 1); }
+    else if (back && i > 0 && r <= 1) { e.preventDefault(); glide(pages[i - 1].start + pages[i - 1].read, 850); }
+  });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    go(toView(a.hash), true);
+  });
+  addEventListener('popstate', () => glide(pages[toView(location.hash)].start, 850));
+  // Keyboard focus can land on something further down a long page: bring it into view.
+  document.addEventListener('focusin', e => {
+    const p = pages[now];
+    if (!p || !p.read || tween || !p.inner.contains(e.target) || !e.target.matches(':focus-visible')) return;
+    const y = e.target.getBoundingClientRect(), box = pad.getBoundingClientRect();
+    if (y.top >= box.top + 30 && y.bottom <= box.bottom) return;
+    const at = y.top - p.inner.getBoundingClientRect().top - box.height / 3;
+    glide(p.start + Math.min(p.read, Math.max(0, at)), 300);
+  });
 
   /* ---------- work board ---------- */
   const board = $('.board'), photo = $('.photo'), tags = $('.tags');
@@ -188,21 +360,36 @@
   /* ---------- draggable notes ---------- */
   for (const s of $$('.sticky')) {
     let x = 0, y = 0, from = null;
+    const put = () => {
+      s.style.setProperty('--x', x + 'px');
+      s.style.setProperty('--y', y + 'px');
+    };
     s.addEventListener('pointerdown', e => {
-      from = [e.clientX - x, e.clientY - y];
+      from = [e.clientX, e.clientY, x, y];
       s.setPointerCapture(e.pointerId);
     });
     s.addEventListener('pointermove', e => {
       if (!from) return;
-      x = e.clientX - from[0]; y = e.clientY - from[1];
-      s.style.setProperty('--x', x + 'px');
-      s.style.setProperty('--y', y + 'px');
+      x = from[2] + e.clientX - from[0];
+      y = from[3] + e.clientY - from[1];
+      put();
     });
-    for (const t of ['pointerup', 'pointercancel']) s.addEventListener(t, () => { from = null; });
+    s.addEventListener('pointerup', () => { from = null; });
+    // The browser took the gesture over as a scroll, so the note goes back where it was.
+    s.addEventListener('pointercancel', () => {
+      if (from) { [, , x, y] = from; put(); }
+      from = null;
+    });
   }
 
+  history.scrollRestoration = 'manual';
   buildBand();
   pick(cats.find(b => b.getAttribute('aria-selected') === 'true'));
-  show(false);
-  document.fonts.ready.then(placeNotes);
+  measure();
+  glide(pages[toView(location.hash)].start, 0);
+  paint();
+  const sizes = new ResizeObserver(measure);
+  sizes.observe(stage);
+  for (const p of pages) sizes.observe(p.inner);
+  document.fonts.ready.then(() => { placeNotes(); measure(); });
 })();
