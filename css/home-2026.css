@@ -86,6 +86,7 @@ ul,ol{list-style:none}
 .doodles .drawn path{stroke-dashoffset:0;transition-duration:.55s;transition-timing-function:ease-in-out}
 .doodles circle{fill:#fbe5cf;transform-box:fill-box;transform-origin:50% 50%;scale:0;transition:scale .25s}
 .doodles .drawn circle{scale:1;transition:scale .4s var(--ease) var(--at,0s);animation:hop var(--t,2s) ease-in-out calc(var(--at,0s) + .6s) infinite alternate}
+.doodles .drawn circle.rides{animation:none}
 @keyframes hop{to{translate:0 calc(var(--up,8px)*-1)}}
 /* a troupe: cut-out characters, each dancing on its own and all at the same time */
 .troupe{position:absolute;inset:0;pointer-events:none}
