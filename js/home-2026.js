@@ -353,7 +353,12 @@
   // every page turn. Adding ?doodle=sticks (or dancers, blooms) to the address picks one to look at.
   const pool = DOODLES.filter(d => SHOWING.includes(d.name));
   const asked = new URLSearchParams(location.search).get('doodle');
-  const ART = pool.find(d => d.name === asked) || pool[Math.floor(Math.random() * pool.length)];
+  // never the same artwork twice in a row: the last one shown is remembered and left out
+  let last = '';
+  try { last = localStorage.getItem('doodle') || ''; } catch (e) { /* the preview has no storage */ }
+  const fresh = pool.filter(d => d.name !== last);
+  const ART = pool.find(d => d.name === asked) || (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))];
+  try { localStorage.setItem('doodle', ART.name); } catch (e) { /* as above */ }
   function scatter() {
     const art = ART;
     // the old one is rubbed out first
