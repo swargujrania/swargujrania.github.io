@@ -33,16 +33,23 @@ ul,ol{list-style:none}
 .pad{position:relative;z-index:1;flex:1;perspective:240vh;perspective-origin:50% calc(50vh - var(--top) - var(--band))}
 .page{position:absolute;inset:0;background:var(--paper);border-radius:0 0 10px 10px;transform-origin:50% 0;overflow:hidden;overflow:clip;visibility:hidden;backface-visibility:visible}
 .page.near{visibility:visible}
-.page.turning{will-change:transform}
-#page-home{background:var(--paper-home);overflow:visible}
+.page.near.lifted{visibility:hidden}
+.p-home{background:var(--paper-home);overflow:visible}
 /* punched holes */
 .page::before{content:"";position:absolute;z-index:3;left:0;right:0;top:0;height:30px;pointer-events:none;background:radial-gradient(ellipse calc(var(--band)*.115) 10px at 50% 13px,#2a1712 94%,#0000) 0 0/var(--step) 100%}
-/* light and shade while a sheet is moving; --lift goes 0 to 1 */
-.page::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;background:linear-gradient(#0000 0,#5a2c1455 34%,#fff5 62%,#5a2c1433);opacity:var(--lift,0)}
-.page.under::after{background:#3a1a0c;opacity:calc(.34*(1 - var(--open,0)))}
-/* the blank back of a sheet that has passed over the top */
-.page.back::after{background:linear-gradient(#e9c7a4,#f7dabb 70%);opacity:1;z-index:6}
-.page.back .sticky{visibility:hidden}
+/* the sheet below: in shadow under the lifted one, darkest just under its free edge */
+.page.under::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:var(--dim,0);background:linear-gradient(#2a1208b0 0,#2a120866 calc(var(--edge,0px) - 40px),#2a120838 var(--edge,0px),#2a120800 calc(var(--edge,0px) + 110px))}
+
+/* A turning sheet is rebuilt from strips, each hinged to the one above, so the paper
+   can bend. Every strip shows its slice of a copy of the page, and has a blank back. */
+.leaf{position:absolute;inset:0;z-index:30;pointer-events:none;transform-style:preserve-3d}
+.strip{position:absolute;left:0;right:0;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
+.face,.rear{position:absolute;inset:0 0 -1px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face{clip-path:inset(0 -45vw)}
+.face .page{bottom:auto}
+.rear{background:#f3d6b6;transform:rotateX(180deg)}
+.strip:last-child>.rear,.strip:last-child>.face .page{border-radius:0 0 10px 10px}
+.shade{position:absolute;inset:0}
 .sheets i{position:absolute;inset:0;border-radius:0 0 10px 10px;background:#f3cfab;box-shadow:0 10px 26px #0005}
 .sheets i:nth-child(1){transform:translateY(12px);background:#d9b08a}
 .sheets i:nth-child(2){transform:translateY(8px);background:#e8c29c;box-shadow:none}
@@ -89,9 +96,9 @@ ul,ol{list-style:none}
 
 /* ---------- views ---------- */
 /* a grid, so each view fills its sheet and can still grow past it */
-#page-about,#page-work,#page-contact{display:grid;grid-template-rows:minmax(100%,auto)}
+.p-about,.p-work,.p-contact{display:grid;grid-template-rows:minmax(100%,auto)}
 .view{position:relative;padding:max(4.8vh,38px) 5.6% max(4.6vh,46px)}
-#view-home{position:absolute;inset:0;padding:0}
+.v-home{position:absolute;inset:0;padding:0}
 .intro{position:absolute;left:0;right:0;top:calc(50vh - var(--top) - var(--band) + max(4.2vw,46px));text-align:center;font-size:clamp(18px,1.5vw,24px);line-height:1.4}
 
 /* sticky notes */
@@ -102,7 +109,7 @@ ul,ol{list-style:none}
 .s2{left:86%;top:59%;rotate:-4deg;background:#ffc3b0}
 
 /* about */
-#view-about{display:flex;flex-direction:column;gap:4vh}
+.v-about{display:flex;flex-direction:column;gap:4vh}
 .bio{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.4vw,52px);font-size:clamp(15px,1.12vw,18px)}
 .steps{flex:1 0 auto;display:flex;border-radius:6px;overflow:hidden;color:#fff}
 .steps>li{flex:1;padding:18px 16px;transition:flex-grow .5s var(--ease);background:var(--crimson)}
@@ -116,7 +123,7 @@ ul,ol{list-style:none}
 .steps ul{font-size:14.5px;line-height:1.35;display:grid;gap:7px}
 
 /* work */
-#view-work{display:flex;flex-direction:column;padding-top:max(3vh,30px)}
+.v-work{display:flex;flex-direction:column;padding-top:max(3vh,30px)}
 .cats{flex:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 1%}
 .cats button{appearance:none;border:0;background:none;padding:10px 6px;font:17px/1.2 var(--hand);-webkit-text-stroke:.3px currentColor;color:var(--muted);cursor:pointer;white-space:nowrap;transition:font-size .3s var(--ease),color .3s}
 .cats button:hover{color:var(--ink)}
@@ -161,8 +168,8 @@ ul,ol{list-style:none}
 .board[data-at="3"] .tags{right:27.5%;bottom:48.5%;rotate:-5deg}
 
 /* contact */
-#view-contact{display:flex;flex-direction:column;justify-content:center;gap:4vh;padding-bottom:9vh}
-#view-contact h2{text-align:center;font:400 clamp(30px,2.8vw,44px)/1.2 var(--hand);-webkit-text-stroke:.6px currentColor}
+.v-contact{display:flex;flex-direction:column;justify-content:center;gap:4vh;padding-bottom:9vh}
+.v-contact h2{text-align:center;font:400 clamp(30px,2.8vw,44px)/1.2 var(--hand);-webkit-text-stroke:.6px currentColor}
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3.4vw,56px)}
 .ways a{min-height:clamp(170px,25vh,230px);padding:18px;border-radius:6px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;transition:background-color .3s,color .3s,rotate .4s var(--ease),translate .4s var(--ease)}
 .ways svg{width:46px;fill:none;stroke:var(--crimson);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
@@ -195,13 +202,13 @@ ul,ol{list-style:none}
   .s1{left:calc(50% - 158px);top:236px}
   .s2{left:calc(50% + 6px);top:276px}
   .bio{grid-template-columns:1fr;gap:14px;font-size:16px}
-  #view-about{gap:26px}
+  .v-about{gap:26px}
   .steps{flex:none;flex-direction:column}
   .steps ul{display:block}
   .steps ul li{display:inline}
   .steps ul li:not(:last-child)::after{content:", "}
   .steps h3{margin-bottom:4px}
-  #view-work{padding-top:28px}
+  .v-work{padding-top:28px}
   .cats{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:0}
   .cats button{min-height:46px;font-size:19px;text-align:left;padding:8px 2px}
   .cats [aria-selected=true]{font-size:21px}
@@ -215,7 +222,7 @@ ul,ol{list-style:none}
   .tags{font-size:16.5px;padding:14px 12px}
   .board .photo{left:auto!important;right:14px!important;top:var(--note-y)!important;bottom:auto!important;rotate:4deg!important}
   .board .tags{left:auto!important;right:134px!important;top:calc(var(--note-y) + 14px)!important;bottom:auto!important;rotate:-5deg!important}
-  #view-contact{justify-content:flex-start;gap:20px;padding-top:36px}
+  .v-contact{justify-content:flex-start;gap:20px;padding-top:36px}
   .ways{grid-template-columns:1fr;gap:12px}
   /* contact rows: icon beside the text, so all three fit on one screen */
   .ways a{min-height:88px;padding:14px 20px;display:grid;grid-template-columns:44px 1fr;column-gap:18px;row-gap:0;text-align:left;align-content:center}
@@ -296,7 +303,7 @@ ul,ol{list-style:none}
 html:not(.js) .stage{position:relative;height:auto;overflow:visible}
 html:not(.js) .frame{position:relative;inset:auto;margin:var(--top) var(--side) 0}
 html:not(.js) .page{position:relative;visibility:visible;overflow:visible;margin-bottom:24px}
-html:not(.js) #page-home{min-height:70vh}
+html:not(.js) .p-home{min-height:70vh}
 html:not(.js) :is(.group,.group[hidden]){position:static;display:grid;gap:12px;margin-bottom:12px}
 html:not(.js) .card{position:static;width:auto}
 html:not(.js) :is(.note,.cats,.peel,.sheets,.loops,.page::before){display:none}

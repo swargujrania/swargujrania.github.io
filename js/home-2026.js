@@ -112,7 +112,6 @@
     return { v, el, inner: $('.view', el), start: 0, read: 0 };
   });
   const LAST = pages.length - 1;
-  const EDGE = 85;   // degrees at which a sheet is seen edge-on
   let turn = 1, now = -1, tween = 0, dir = 1, lastY = scrollY, touching = false, idle = 0, began = scrollY;
 
   const toView = hash => {
@@ -152,33 +151,105 @@
     return { i, r, f };
   }
 
+  /* The turning sheet. base is the angle at the binding and curl is how much further
+     round the free edge has got: the bottom lifts first and the rest follows. */
+  let leaf = null;
+  function settleLeaf() {
+    if (!leaf) return;
+    pad.removeChild(leaf.el);
+    leaf.page.el.classList.remove('lifted');
+    leaf = null;
+  }
+  function lift(p) {
+    settleLeaf();
+    const n = phone.matches ? 12 : 20;
+    const H = p.el.offsetHeight, h = H / n;
+    const copy = p.el.cloneNode(true);
+    copy.className = `page near p-${p.v}${p.el.classList.contains('more') ? ' more' : ''}`;
+    copy.removeAttribute('style');
+    copy.style.height = H + 'px';
+    for (const e of [copy, ...$$('[id],[aria-controls],[aria-labelledby],[tabindex]', copy)]) {
+      for (const at of ['id', 'aria-controls', 'aria-labelledby', 'tabindex', 'aria-label']) e.removeAttribute(at);
+    }
+    for (const e of $$('.pop', copy)) e.classList.remove('pop');
+    const el = document.createElement('div');
+    el.className = 'leaf';
+    el.setAttribute('aria-hidden', 'true');
+    el.inert = true;
+    const strips = [];
+    let into = el;
+    const div = (cls, ...kids) => {
+      const d = document.createElement('div');
+      d.className = cls;
+      d.append(...kids);
+      return d;
+    };
+    for (let k = 0; k < n; k++) {
+      const slice = k ? copy.cloneNode(true) : copy;
+      slice.style.top = -k * h + 'px';
+      const shade = div('shade'), rear = div('shade');
+      const s = div('strip', div('face', slice, shade), div('rear', rear));
+      s.style.height = h + 'px';
+      s.style.top = (k ? h : 0) + 'px';
+      into.append(s);
+      into = s;
+      strips.push({ s, shade, rear });
+    }
+    pad.append(el);
+    p.el.classList.add('lifted');
+    leaf = { el, page: p, strips, h };
+  }
+  function bend(f) {
+    const { strips, h } = leaf, n = strips.length;
+    const base = 268 * (0.35 * f + 0.65 * f * f);
+    const curl = 82 * Math.sin(Math.PI * Math.min(1, f * 1.25)) ** 0.9 * (1 - 0.35 * f);
+    // Light comes from above and in front: paper darkens as it tips up, the curve
+    // catches a highlight where it faces the light, and the back is in shade.
+    const tone = (a) => {
+      const rad = (a * Math.PI) / 180;
+      return a < 90
+        ? [0.3 * Math.sin(rad) ** 2, 0.2 * Math.max(0, Math.sin(rad * 2)) ** 3 * (curl / 82)]
+        : [0.1 + 0.3 * (1 - Math.abs(Math.cos(rad))), 0];
+    };
+    const wash = (rgb, from, to) => `linear-gradient(rgba(${rgb},${from.toFixed(3)}),rgba(${rgb},${to.toFixed(3)}))`;
+    let before = 0, y = 0, was = tone(base);
+    strips.forEach((t, k) => {
+      const a = base + curl * ((k + 0.5) / n) ** 1.5;
+      t.s.style.transform = `rotateX(${(a - before).toFixed(2)}deg)`;
+      const is = tone(base + curl * ((k + 1) / n) ** 1.5);
+      const paint = wash('255,255,255', was[1], is[1]) + ',' + wash('46,20,9', was[0], is[0]);
+      t.shade.style.background = a < 90 ? paint : 'none';
+      // the back is drawn upside down, so its wash runs the other way
+      t.rear.style.background = a < 90 ? 'none' : wash('46,20,9', is[0], was[0]);
+      y += h * Math.cos((a * Math.PI) / 180);
+      before = a;
+      was = is;
+    });
+    return Math.max(0, y);
+  }
+
   function paint() {
     const { i, r, f } = place();
     const flat = still.matches;
+    const turning = f > 0 && !flat;
+    if (!turning || (leaf && leaf.page !== pages[i])) settleLeaf();
     pages.forEach((p, k) => {
       const c = p.el.classList;
       const top = k === i, next = k === i + 1 && f > 0;
       const gone = top && flat && f > 0.5;
       c.toggle('near', (top && !gone) || next);
-      c.toggle('turning', top && f > 0 && !flat);
       c.toggle('under', next && !flat);
       c.toggle('more', p.read > 0 && (next || (top && r < p.read - 24)));
       p.el.style.zIndex = 10 - k;
       p.inner.style.transform = p.read ? `translateY(${-Math.min(p.read, top ? Math.max(0, r) : k < i ? p.read : 0)}px)` : '';
-      if (top && f > 0 && !flat) {
-        // Up to the edge-on point the sheet lifts towards you; after it, it goes round the back.
-        const a = f < 0.62 ? (f / 0.62) ** 1.15 * EDGE : EDGE + ((f - 0.62) / 0.38) * 200;
-        const sway = Math.sin(Math.min(1, f / 0.62) * Math.PI);
-        p.el.style.transform = `rotateX(${a}deg) skewX(${sway * 2.2}deg)`;
-        p.el.style.setProperty('--lift', Math.min(1, f * 1.8));
-        c.toggle('back', a > EDGE);
-      } else {
-        p.el.style.transform = '';
-        p.el.style.setProperty('--lift', 0);
-        c.remove('back');
-      }
-      if (next) p.el.style.setProperty('--open', Math.min(1, f / 0.62));
     });
+    if (turning) {
+      if (!leaf) lift(pages[i]);
+      const edge = bend(f);
+      const under = pages[i + 1].el.style;
+      under.setProperty('--edge', edge.toFixed(0) + 'px');
+      under.setProperty('--dim', Math.min(1, 1.25 - f * 1.1).toFixed(3));
+    }
     const seen = f > 0.45 ? i + 1 : i;
     if (seen !== now) turned(seen);
   }
@@ -236,14 +307,18 @@
       glide(on ? pages[i + 1].start : p.start + p.read, 260 + 620 * (on ? 1 - f : f), remember);
     } else remember();
   }
+  // Some embedded previews do not allow the address to change; the page works without it.
+  function mark(how, hash) {
+    try { history[how](null, '', hash || location.pathname + location.search); } catch (e) { /* stays as it is */ }
+  }
   function remember() {
     const hash = now ? '#' + VIEWS[now] : '';
-    if (location.hash !== hash) history.replaceState(null, '', hash || location.pathname + location.search);
+    if (location.hash !== hash) mark('replaceState', hash);
   }
   function go(k, focus) {
     const n = Math.abs(k - place().i);
-    if (n || place().f) history.pushState(null, '', k ? '#' + VIEWS[k] : location.pathname + location.search);
-    glide(pages[k].start, 850 + 380 * Math.max(0, n - 1), () => {
+    if (n || place().f) mark('pushState', k ? '#' + VIEWS[k] : '');
+    glide(pages[k].start, 1050 + 420 * Math.max(0, n - 1), () => {
       if (focus) pages[k].el.focus({ preventScroll: true });
     });
   }
@@ -281,7 +356,7 @@
     if (tween) { e.preventDefault(); return; }
     const { i, r } = place();
     if (fwd && i < LAST && r >= pages[i].read - 1) { e.preventDefault(); go(i + 1); }
-    else if (back && i > 0 && r <= 1) { e.preventDefault(); glide(pages[i - 1].start + pages[i - 1].read, 850); }
+    else if (back && i > 0 && r <= 1) { e.preventDefault(); glide(pages[i - 1].start + pages[i - 1].read, 1050); }
   });
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
@@ -289,7 +364,7 @@
     e.preventDefault();
     go(toView(a.hash), true);
   });
-  addEventListener('popstate', () => glide(pages[toView(location.hash)].start, 850));
+  addEventListener('popstate', () => glide(pages[toView(location.hash)].start, 1050));
   // Keyboard focus can land on something further down a long page: bring it into view.
   document.addEventListener('focusin', e => {
     const p = pages[now];
@@ -382,7 +457,7 @@
     });
   }
 
-  history.scrollRestoration = 'manual';
+  try { history.scrollRestoration = 'manual'; } catch (e) { /* not allowed in some embeds */ }
   buildBand();
   pick(cats.find(b => b.getAttribute('aria-selected') === 'true'));
   measure();
