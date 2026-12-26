@@ -337,15 +337,12 @@
         ['#c8401e', ["M134 52L153 70L171 82L176 108L173 120","M420 82L420 96L422 104","M150 83L150 88L167 116L172 120","M433 98L446 115L446 122L435 144L430 149","M412 107L391 125","M203 148L198 147L180 132L173 121","M391 126L400 140L414 152","M660 166L658 184L670 201","M209 188L204 184L194 166","M215 177L210 188","M574 181L544 190L527 212","M584 186L491 286L449 335L392 410L338 472L301 472L294 468","M592 194L594 214L582 227","M703 258L703 223L690 198L682 196","M662 496L682 196","M703 204L722 226L723 256","M114 260L92 274","M92 275L102 287L98 303","M110 298L118 300","M108 308L116 304L118 301","M114 328L125 334L126 364","M55 329L80 346L86 352L84 413L84 524L81 540","M758 478L782 516L814 526L818 526","M515 508L512 490L522 478","M763 510L751 537","M62 564L66 563L94 542L100 516","M774 524L766 542L770 569L767 578L738 606L680 674L584 786L582 792","M62 564L66 580L71 584","M402 574L374 608","M393 574L383 576L368 580L368 603","M70 585L60 612","M72 585L88 592L96 616L100 618L154 619L209 616L309 616L356 618L366 620","M391 606L396 596","M413 640L410 609L408 607L392 608L391 606","M299 794L282 780L255 779L252 776L250 758","M300 782L330 783L343 810L342 816","M496 1078L494 1076L492 993L487 889L480 837L486 822L486 810L468 786","M596 816L586 804L582 794","M466 808L467 800","M466 824L468 811L466 808","M466 808L462 810L454 826L427 826L423 828","M613 860L606 854L602 844L610 816","M492 832L516 853","M343 837L338 972L337 1076","M614 860L620 858L642 864L653 890","M614 861L646 904","M64 934L60 950L71 954L76 952L77 948L67 926","M76 966L66 984L64 990L71 1024","M78 966L82 966L80 991L93 1010","M92 971L171 1028","M201 999L188 1026L188 1030L204 1047L220 1054L251 1077"]],
       ],
       heads: [[420.1,125.8,11.1],[664.6,127.4,13.0],[221.9,161.1,12.5],[598.1,172.1,14.2],[120.5,269.7,11.2],[255.2,424.0,12.0],[542.2,449.6,12.1],[743.9,467.8,13.3],[59.8,538.2,10.7],[419.9,558.9,13.5],[453.3,781.2,11.6],[617.1,791.7,15.2],[314.1,810.4,10.6],[52.9,914.9,12.4],[179.7,953.2,11.6]],
-      // Who is who, read off the drawing by hand: a head, the strokes of that figure, and the
-      // track it slides down (none: that one jumps). Strokes are numbered in the order above;
-      // [n, a, b] is only the part of stroke n from its corner a to its corner b, where the
-      // tracing ran a limb and a track together. Figures 5, 6 and 12 are left out: their bodies
-      // are drawn in one line with the tracks around them and cannot be lifted off cleanly.
-      riders: [[0, [0, 1, 28, 30, 31, 33], null], [1, [3, 34, 40, 42], 41], [2, [27, 29, 32, 35, 36], [2, 1, 8]],
-        [3, [37, 39], [38, 0, 4]], [4, [43, 44, 45, 46, 47], [7, 0, 6]], [7, [49, 51, [53, 0, 3]], [53, 3, 6]],
-        [8, [52, 54, 57], [12, 1, 8]], [9, [55, 56, 59, 60], 15], [10, [65, 66, 67, 69, [63, 4, 7]], [63, 0, 4]],
-        [11, [64, 68, 71, 72, 18], 11], [13, [73, 74, 75, 24], 20], [14, [23, 25, 26, 77], null]] },
+      // The long lines of the drawing that make good slides, and the two figures that jump.
+      // Strokes are numbered in the order above; [n, a, b] is only the part of stroke n from its
+      // corner a to its corner b. The figures on the slides are redrawn (see POSES): in the
+      // drawing their limbs run into the lines around them and cannot be lifted off whole.
+      slides: [41, [2, 1, 8], [38, 0, 4], [7, 3, 6], [53, 3, 6], [12, 1, 8], 15, 20, 16, [63, 0, 4], 14],
+      jumpers: [[0, [0, 1, 28, 30, 31, 33]], [14, [23, 25, 26, 77]]] },
   ];
   const doodles = $('.doodles');
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -365,7 +362,7 @@
     const old = [...doodles.children].flatMap(o => o.paper ? [o, o.paper] : [o]);
     for (const o of old) o.classList.remove('drawn');
     setTimeout(() => { for (const o of old) if (o.parentNode) o.parentNode.removeChild(o); }, 420);
-    const el = art.who || art.riders ? troupe(art) : sketch(art);
+    const el = art.who || art.slides ? troupe(art) : sketch(art);
     doodles.append(el);
     const both = el.paper ? [el, el.paper] : [el];
     if (still.matches) for (const o of both) o.classList.add('drawn', 'calm');
@@ -401,37 +398,73 @@
     return el;
   }
   // A stick figure and its track, as one character. The track is drawn first, then the figure
-  // at the top of it, who slides down, fades at the bottom, and is back at the top for another
-  // go. A figure with no track jumps instead. Every one keeps its own time.
+  // at the top of it, who slides down leaning with the slope, fades at the bottom, and is back at
+  // the top for another go. Every one keeps its own time.
+  // The sliders are drawn here, in the manner of the drawing: a dot for a head and a few bent
+  // strokes. Each is given where it touches the track (0,0), with the way down to the right.
+  const POSES = [
+    // sitting, arms in the air
+    { head: [-13, -76], lines: [[[0, -5], [-10, -52]], [[0, -5], [34, -15], [58, -4]], [[0, -5], [30, -7], [56, 3]],
+      [[-9, -46], [14, -68], [20, -92]], [[-9, -46], [-34, -60], [-46, -84]]] },
+    // head first
+    { head: [66, -22], lines: [[[0, -8], [44, -15]], [[40, -14], [72, -3], [94, -8]], [[40, -14], [58, -44], [82, -50]],
+      [[0, -8], [-34, -15], [-58, -32]], [[0, -8], [-36, -6], [-62, -11]]] },
+    // standing, like a surfer
+    { head: [6, -116], lines: [[[0, -48], [4, -92]], [[-16, -2], [-13, -27], [0, -48]], [[18, -2], [19, -27], [0, -48]],
+      [[3, -84], [-28, -78], [-50, -93]], [[3, -84], [34, -80], [56, -66]]] },
+    // lying back, feet first
+    { head: [-66, -18], lines: [[[0, -7], [-44, -11]], [[0, -7], [30, -24], [54, -8]], [[0, -7], [34, -9], [60, -4]],
+      [[-40, -11], [-52, -38], [-72, -36]], [[-40, -11], [-18, -30], [-2, -44]]] },
+  ];
+  // down a pole: holding on with both hands, legs wrapped round
+  const POLE = { head: [-27, 0], lines: [[[-22, 26], [-20, 74]], [[-22, 28], [-12, 8], [0, 0]], [[-22, 30], [-8, 30], [0, 18]],
+    [[-20, 74], [3, 84], [-6, 114]], [[-20, 74], [-31, 100], [-13, 124]]] };
   function riders(art) {
     const strokes = art.lines.flatMap(([color, ds]) => ds.map(d => [color, d.slice(1).split('L').map(p => p.split(' ').map(Number))]));
     const piece = p => typeof p === 'number' ? strokes[p] : [strokes[p[0]][0], strokes[p[0]][1].slice(p[1], p[2] + 1)];
-    return art.riders.map(([h, mine, rail]) => {
-      const head = art.heads[h], body = mine.map(piece), r = head[2] * 1.5 + 6;
-      let track = null, way = null, from = [0, 0], to = [0, -44];
-      if (rail !== null) {
-        track = piece(rail);
-        // the way down starts at the higher end; the figure holds on at the point nearest its head
-        way = track[1][0][1] <= track[1][track[1].length - 1][1] ? track[1] : [...track[1]].reverse();
-        let hold = way[0], best = Infinity;
-        for (let i = 1; i < way.length; i++) {
-          const [ax, ay] = way[i - 1], [bx, by] = way[i], dx = bx - ax, dy = by - ay;
-          const t = Math.max(0, Math.min(1, ((head[0] - ax) * dx + (head[1] - ay) * dy) / (dx * dx + dy * dy || 1)));
-          const p = [ax + t * dx, ay + t * dy], far = Math.hypot(p[0] - head[0], p[1] - head[1]);
-          if (far < best) { best = far; hold = p; }
-        }
-        way = way.map(([x, y]) => [x - hold[0], y - hold[1]]);     // where the figure is carried to
-        from = way[0]; to = way[way.length - 1];
-      }
-      // room for the track and for the figure at both ends of its trip
-      const shape = [...body.flatMap(s => s[1]), [head[0] - r, head[1] - r], [head[0] + r, head[1] + r]];
-      const all = [...(track ? track[1] : []), ...shape.flatMap(([x, y]) => [[x + from[0], y + from[1]], [x + to[0], y + to[1]]])];
+    const boxOf = all => {
       const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
-      const x = Math.min(...xs) - 8, y = Math.min(...ys) - 8;
-      return { box: [x, y, Math.max(...xs) + 8 - x, Math.max(...ys) + 8 - y].map(Math.round), rider: { head, body, track, way } };
+      const x = Math.min(...xs) - 10, y = Math.min(...ys) - 10;
+      return [x, y, Math.max(...xs) + 10 - x, Math.max(...ys) + 10 - y].map(Math.round);
+    };
+    const sliders = art.slides.map(s => {
+      const track = [...piece(s)];
+      let n = track[1].length - 1;
+      // the way down starts at the higher end
+      const whole = track[1][0][1] <= track[1][n][1] ? track[1] : [...track[1]].reverse();
+      // only the first stretch of a long line is used, so the figure is not lost on it
+      const way = [whole[0]];
+      for (let i = 1, left = 290; i < whole.length && left > 0; i++) {
+        const [ax, ay] = whole[i - 1], [bx, by] = whole[i], len = Math.hypot(bx - ax, by - ay), t = Math.min(1, left / len);
+        way.push([ax + (bx - ax) * t, ay + (by - ay) * t]);
+        left -= len;
+      }
+      n = way.length - 1;
+      track[1] = way;
+      const dx = way[n][0] - way[0][0], dy = way[n][1] - way[0][1];
+      const steep = Math.abs(dx) < Math.abs(dy) * 0.35;
+      const pose = steep ? POLE : POSES[Math.floor(Math.random() * POSES.length)];
+      const flip = steep || dx > 0 ? 1 : -1;                     // keeps the figure on the upper side of the line
+      const stops = way.map((p, i) => {
+        const [qx, qy] = way[Math.min(i + 1, n)], [px, py] = way[Math.min(i + 1, n) - 1];
+        return { p, turn: steep ? 0 : Math.atan2(qy - py, qx - px) };
+      });
+      // room for the track and for the figure at every corner of its trip
+      const shape = [...pose.lines.flat(), [pose.head[0] - 24, pose.head[1] - 24], [pose.head[0] + 24, pose.head[1] + 24]];
+      const all = [...way, ...stops.flatMap(({ p, turn }) => shape.map(([x, y]) =>
+        [p[0] + x * Math.cos(turn) - flip * y * Math.sin(turn), p[1] + x * Math.sin(turn) + flip * y * Math.cos(turn)]))];
+      // the figure takes the other colour, so it stands out from its track
+      const color = track[0] === art.lines[0][0] ? art.lines[1][0] : art.lines[0][0];
+      return { box: boxOf(all), rider: { track, stops, flip, color, head: [...pose.head, 17], body: pose.lines.map(l => [color, l]) } };
     });
+    const jumpers = art.jumpers.map(([h, mine]) => {
+      const head = art.heads[h], body = mine.map(piece), r = head[2] * 1.5 + 6;
+      return { box: boxOf([...body.flatMap(s => s[1]), [head[0] - r, head[1] - r - 44], [head[0] + r, head[1] + r]]),
+        rider: { head: [head[0], head[1], head[2] * 1.5], body } };
+    });
+    return [...sliders, ...jumpers];
   }
-  function slideOne(g, { head: [hx, hy, hr], body, track, way }) {
+  function slideOne(g, { head: [hx, hy, hr], body, track, stops, flip }) {
     const ink = ([color, pts], at) => {
       const p = document.createElementNS(NS, 'path');
       p.setAttribute('d', 'M' + pts.map(q => q.join(' ')).join('L'));
@@ -445,26 +478,26 @@
     const start = track ? 0.8 : 0;
     body.forEach((s, i) => who.append(ink(s, start + i * 0.1)));
     const dot = document.createElementNS(NS, 'circle');
-    dot.setAttribute('cx', hx); dot.setAttribute('cy', hy); dot.setAttribute('r', hr * 1.5);
+    dot.setAttribute('cx', hx); dot.setAttribute('cy', hy); dot.setAttribute('r', hr);
     dot.setAttribute('class', 'dot pale');
     dot.style.cssText = `--at:${(start + 0.1 + body.length * 0.1).toFixed(2)}s`;
     who.append(dot);
     g.append(who);
+    const put = ({ p, turn }) => `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) rotate(${(turn * 180 / Math.PI).toFixed(1)}deg) scale(1,${flip})`;
+    if (track) who.style.transform = put(stops[0]);              // drawn at the top of the track
     if (still.matches || !who.animate) return;
     const wait = 440 + (start + body.length * 0.1 + 1.2) * 1000 + rnd(0, 1500);
-    if (!way) {
+    if (!track) {
       who.animate([{ transform: 'translate(0,0)' }, { transform: `translate(0,${-rnd(26, 44).toFixed(0)}px)` }],
         { duration: rnd(420, 620), delay: wait, iterations: Infinity, direction: 'alternate', easing: 'cubic-bezier(.3,0,.4,1)' });
       return;
     }
-    const put = ([x, y]) => `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-    const top = put(way[0]), foot = put(way[way.length - 1]);
-    who.style.transform = top;                                   // drawn at the top of the track
+    const top = put(stops[0]), foot = put(stops[stops.length - 1]);
     let far = 0;
-    const at = way.map(([x, y], i) => far += i ? Math.hypot(x - way[i - 1][0], y - way[i - 1][1]) : 0);
+    const at = stops.map(({ p }, i) => far += i ? Math.hypot(p[0] - stops[i - 1].p[0], p[1] - stops[i - 1].p[1]) : 0);
     // one go: wait at the top, slide (gathering speed), rest at the bottom, fade, and back to the top
     const frames = [{ transform: top, opacity: 1, offset: 0 },
-      ...way.map((p, i) => ({ transform: put(p), opacity: 1, offset: 0.14 + 0.5 * Math.sqrt(at[i] / far) })),
+      ...stops.map((s, i) => ({ transform: put(s), opacity: 1, offset: 0.14 + 0.5 * Math.sqrt(at[i] / far) })),
       { transform: foot, opacity: 1, offset: 0.76 }, { transform: foot, opacity: 0, offset: 0.84 },
       { transform: top, opacity: 0, offset: 0.85 }, { transform: top, opacity: 0, offset: 0.93 }, { transform: top, opacity: 1, offset: 1 }];
     who.animate(frames, { duration: (1300 + far * rnd(4, 6)) / 0.5, delay: wait, iterations: Infinity });
@@ -529,10 +562,10 @@
   function troupe(art) {
     const el = document.createElement('div');
     // six at a time: a big drawing shows a different handful after every page turn
-    const cast = (art.riders ? riders(art) : art.who.map(w => ({ box: w.box, parts: w.parts }))).sort(() => Math.random() - 0.5).slice(0, 6);
+    const cast = (art.slides ? riders(art) : art.who.map(w => ({ box: w.box, parts: w.parts }))).sort(() => Math.random() - 0.5).slice(0, 6);
     const moves = art.moves || MOVES, slow = art.slow || 1;
     const small = phone.matches;
-    const kind = art.draw || art.riders ? ' sketching' : '';
+    const kind = art.draw || art.slides ? ' sketching' : '';
     el.className = (small ? 'troupe row' : 'troupe') + kind;
     // Desktop: every character gets an area of its own. Four are around the pad (two in the
     // left margin, one above the binding, one top right) and two are on the home sheet itself
