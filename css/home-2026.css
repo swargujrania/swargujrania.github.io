@@ -98,6 +98,8 @@ ul,ol{list-style:none}
 .troupe.drawn svg{animation:var(--move,sway) var(--t,2s) ease-in-out var(--d,0s) infinite alternate}
 .troupe.drawn .head{animation:hop var(--ht,.8s) ease-in-out var(--ld,0s) infinite alternate}
 .troupe.drawn .limb{animation:wave var(--lt,1.2s) ease-in-out var(--ld,0s) infinite alternate}
+.troupe .nod{transform-origin:50% 100%}
+.troupe.drawn .nod{animation:wave var(--lt,2s) ease-in-out var(--ld,0s) infinite alternate}
 .troupe.calm svg,.troupe.calm path{animation:none}
 @keyframes sway{from{rotate:calc(var(--a,5deg)*-1)}to{rotate:var(--a,5deg)}}
 @keyframes bounce{from{translate:0 0;scale:1 1}to{translate:0 -6%;scale:.97 1.05}}
