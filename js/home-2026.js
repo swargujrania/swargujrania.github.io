@@ -188,6 +188,7 @@
       else a.removeAttribute('aria-current');
     }
     pages.forEach((p, n) => { p.el.inert = n !== k; });
+    if (!first) doodle();
   }
 
   const stop = () => { cancelAnimationFrame(tween); tween = 0; };
@@ -329,19 +330,24 @@
   ];
   const doodles = $('.doodles');
   const rnd = (a, b) => a + Math.random() * (b - a);
-  // The drawing fills the whole background. Each stroke slowly draws itself, rests, is
-  // rubbed out and drawn again, all at different times, while the picture drifts.
   function scatter() {
     const art = DOODLES[Math.floor(Math.random() * DOODLES.length)];
-    doodles.textContent = '';
+    // the old one is rubbed out first
+    const old = [...doodles.children];
+    for (const o of old) o.classList.remove('drawn');
+    setTimeout(() => { for (const o of old) doodles.removeChild(o); }, 420);
     const el = document.createElementNS(NS, 'svg');
     el.setAttribute('viewBox', `0 0 ${art.w} ${art.h}`);
-    el.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-    if (Math.random() < 0.5) el.classList.add('flip');
+    el.style.cssText = phone.matches
+      ? `right:calc(var(--side) + ${rnd(0, 8).toFixed(0)}px);top:calc(var(--top) - 96px);height:88px;--r:${rnd(-5, 5).toFixed(0)}deg`
+      : `left:calc(var(--side)*${rnd(0.02, 0.05).toFixed(2)});top:${rnd(12.5, 17).toFixed(1)}vh;width:calc(var(--side)*.92);--r:${rnd(-4, 4).toFixed(0)}deg`;
+    if (Math.random() < 0.5) el.style.scale = '-1 1';
+    let n = 0;
+    const count = art.lines.reduce((sum, l) => sum + l[1].length, 0);
     for (const [x, y, r] of art.heads) {
       const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
-      c.style.cssText = `--d:${(y / art.h * 7 + 1).toFixed(1)}s;--t:${rnd(4, 8).toFixed(1)}s;--up:${rnd(8, 22).toFixed(0)}px`;
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r * 1.5);
+      c.style.cssText = `--at:${(y / art.h * 1.5).toFixed(2)}s;--t:${rnd(1.6, 3).toFixed(1)}s;--up:${rnd(5, 12).toFixed(0)}px`;
       el.append(c);
     }
     for (const [color, ds] of art.lines) {
@@ -350,14 +356,26 @@
         p.setAttribute('d', d);
         p.setAttribute('pathLength', 1);
         p.setAttribute('stroke', color);
-        // strokes start from the top of the picture and work down
-        const top = +d.slice(1).split(/[ L]/)[1] / art.h;
-        p.style.cssText = `--d:${(top * 7 + rnd(0, 1.5)).toFixed(1)}s;--t:${rnd(38, 70).toFixed(0)}s`;
+        // strokes are stored top to bottom, so the drawing grows downwards
+        p.style.transitionDelay = (n++ / count * 1.5).toFixed(2) + 's';
         el.append(p);
       }
     }
     doodles.append(el);
+    if (still.matches) el.classList.add('drawn', 'calm');
+    else setTimeout(() => el.classList.add('drawn'), 440);
   }
+  // Hand-drawn lines "boil": the wobble is redrawn a few times a second.
+  const noise = $('#boil feTurbulence');
+  let seed = 0;
+  setInterval(() => {
+    if (still.matches || document.hidden || !doodles.firstChild) return;
+    seed = (seed + 1) % 4;
+    noise.setAttribute('seed', seed + 1);
+  }, 170);
+  let redraw = 0;
+  const doodle = () => { clearTimeout(redraw); redraw = setTimeout(scatter, 260); };
+  phone.addEventListener('change', doodle);
   scatter();
 
   /* ---------- draggable notes ---------- */

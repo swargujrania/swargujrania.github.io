@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="preload" href="./fonts/home/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/home-2026.css?v=12">
+  <link rel="stylesheet" href="./css/home-2026.css?v=11">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
@@ -38,11 +38,22 @@
       <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="gaps"/>
       <feComposite in="shaky" in2="gaps" operator="in"/>
     </filter>
+    <!-- a slow wobble for the doodles; the script changes its seed to make the lines "boil" -->
+    <filter id="boil" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="1" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
   </svg>
   <div class="track">
   <div class="stage">
 
-    <!-- the backdrop drawing is built here by the script -->
+    <!-- Things tucked behind the frame -->
+    <svg class="thread" viewBox="0 0 1488 880" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M1240 186 C1330 170 1400 190 1412 250 C1424 312 1352 330 1346 284 C1340 236 1440 250 1446 340 C1452 440 1392 500 1412 610 C1424 680 1450 700 1436 778" />
+    </svg>
+    <svg class="needle" viewBox="0 0 24 110" aria-hidden="true"><path d="M12 2 C17 2 17 22 15 40 L12 108 L9 40 C7 22 7 2 12 2 Z M12 8 V22" /></svg>
+
+    <!-- doodles are drawn here by the script, in new places every time -->
     <div class="doodles" aria-hidden="true"></div>
 
     <nav class="tabs" aria-label="Main">
@@ -217,7 +228,7 @@
 
   </div>
   </div>
-  <script src="./js/home-2026.js?v=12"></script>
+  <script src="./js/home-2026.js?v=11"></script>
 </body>
 
 </html>
