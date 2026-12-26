@@ -124,6 +124,10 @@
   }
   addEventListener('hashchange', () => show(true));
 
+  // On phones the tabs turn into a slim bar once the header has scrolled away.
+  const onScroll = () => body.classList.toggle('scrolled', phone.matches && scrollY > 90);
+  addEventListener('scroll', onScroll, { passive: true });
+
   /* ---------- work board ---------- */
   const board = $('.board'), photo = $('.photo'), tags = $('.tags');
   const cats = $$('.cats button');
@@ -167,7 +171,6 @@
       x.tabIndex = on ? 0 : -1;
       $('#' + x.getAttribute('aria-controls')).hidden = !on;
     }
-    if (phone.matches) b.parentNode.scrollTo({ left: b.offsetLeft - 60, behavior: still.matches ? 'auto' : 'smooth' });
     open($('.card', $('#' + b.getAttribute('aria-controls'))));
   }
   cats.forEach((b, i) => {
