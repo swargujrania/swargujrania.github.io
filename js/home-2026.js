@@ -151,104 +151,116 @@
     return { i, r, f };
   }
 
-  /* The turning sheet. base is the angle at the binding and curl is how much further
-     round the free edge has got: the bottom lifts first and the rest follows. */
-  let leaf = null;
-  function settleLeaf() {
-    if (!leaf) return;
-    pad.removeChild(leaf.el);
-    leaf.page.el.classList.remove('lifted');
-    leaf = null;
+  /* The turning sheet folds over like paper. Its bottom right corner is carried up and
+     over the top edge; the crease is the line halfway between where that corner was
+     and where it is now. Below the crease the next page shows, and the folded part
+     lies on top of the sheet with its blank back facing up. Once the whole sheet has
+     gone over the binding it drops away behind the pad. */
+  const FOLD = 0.86;   // share of a turn spent folding; the rest is the drop behind
+  const frame = $('.frame');
+  let fold = null;
+  function unfold() {
+    if (!fold) return;
+    fold.curl.remove();
+    fold.cast.remove();
+    fold.page.el.style.clipPath = '';
+    fold.page.el.classList.remove('lifted');
+    fold = null;
   }
-  function lift(p) {
-    settleLeaf();
-    const n = phone.matches ? 12 : 20;
-    const H = p.el.offsetHeight, h = H / n;
-    const copy = p.el.cloneNode(true);
-    copy.className = `page near p-${p.v}${p.el.classList.contains('more') ? ' more' : ''}`;
-    copy.removeAttribute('style');
-    copy.style.height = H + 'px';
-    for (const e of [copy, ...$$('[id],[aria-controls],[aria-labelledby],[tabindex]', copy)]) {
-      for (const at of ['id', 'aria-controls', 'aria-labelledby', 'tabindex', 'aria-label']) e.removeAttribute(at);
-    }
-    for (const e of $$('.pop', copy)) e.classList.remove('pop');
-    const el = document.createElement('div');
-    el.className = 'leaf';
-    el.setAttribute('aria-hidden', 'true');
-    el.inert = true;
-    const strips = [];
-    let into = el;
+  function crease(p) {
+    unfold();
     const div = (cls, ...kids) => {
       const d = document.createElement('div');
       d.className = cls;
       d.append(...kids);
       return d;
     };
-    for (let k = 0; k < n; k++) {
-      const slice = k ? copy.cloneNode(true) : copy;
-      slice.style.top = -k * h + 'px';
-      const shade = div('shade'), rear = div('shade');
-      const s = div('strip', div('face', slice, shade), div('rear', rear));
-      s.style.height = h + 'px';
-      s.style.top = (k ? h : 0) + 'px';
-      into.append(s);
-      into = s;
-      strips.push({ s, shade, rear });
-    }
-    pad.append(el);
-    p.el.classList.add('lifted');
-    leaf = { el, page: p, strips, h };
+    const roll = div('roll', div('')), shadow = div('roll', div(''));
+    const flap = div('flap', roll);
+    // shadows thrown by the folded part's two loose edges, drawn as strips beside them
+    const lips = [div('lip', div('')), div('lip', div(''))];
+    lips[0].firstChild.style.width = pad.offsetWidth + 'px';
+    lips[1].firstChild.style.cssText = `width:${pad.offsetHeight}px;left:${-pad.offsetHeight}px`;
+    const curl = div('curl', ...lips, flap), cast = div('cast', shadow);
+    curl.setAttribute('aria-hidden', 'true');
+    cast.setAttribute('aria-hidden', 'true');
+    curl.style.top = pad.offsetTop + 'px';
+    curl.style.height = pad.offsetHeight + 'px';
+    frame.append(curl);
+    pad.append(cast);
+    fold = { page: p, curl, cast, flap, roll, shadow, lips, W: pad.offsetWidth, H: pad.offsetHeight };
   }
   function bend(f) {
-    const { strips, h } = leaf, n = strips.length;
-    const base = 268 * (0.35 * f + 0.65 * f * f);
-    const curl = 82 * Math.sin(Math.PI * Math.min(1, f * 1.25)) ** 0.9 * (1 - 0.35 * f);
-    // Light comes from above and in front: paper darkens as it tips up, the curve
-    // catches a highlight where it faces the light, and the back is in shade.
-    const tone = (a) => {
-      const rad = (a * Math.PI) / 180;
-      return a < 90
-        ? [0.3 * Math.sin(rad) ** 2, 0.2 * Math.max(0, Math.sin(rad * 2)) ** 3 * (curl / 82)]
-        : [0.1 + 0.3 * (1 - Math.abs(Math.cos(rad))), 0];
+    const { page, flap, roll, shadow, lips, W, H } = fold;
+    const t = Math.min(1, f / FOLD);
+    if (t >= 1) {
+      // Fully over: the sheet stands above the binding, back towards you, and tips away.
+      const a = ((f - FOLD) / (1 - FOLD)) * (Math.PI / 2);
+      page.el.classList.add('lifted');
+      flap.style.transformOrigin = '50% 0';
+      flap.style.transform = `perspective(${(H * 2.4).toFixed(0)}px) rotateX(${a.toFixed(4)}rad) scaleY(-1)`;
+      flap.style.clipPath = 'none';
+      flap.style.setProperty('--dark', (0.45 * Math.sin(a)).toFixed(3));
+      roll.style.opacity = shadow.style.opacity = lips[0].style.opacity = lips[1].style.opacity = 0;
+      return;
+    }
+    page.el.classList.remove('lifted');
+    flap.style.transformOrigin = '0 0';
+    // Where the corner is now. It swings in towards the middle on the way up, which
+    // tilts the crease, and it can never be further from the bound edge than the paper allows.
+    const cy = H - 2 * H * t;
+    let dx = Math.min(W * 0.2, H * 0.34) * Math.sin(Math.PI * t) ** 0.8;
+    dx = Math.min(dx, Math.sqrt(Math.max(0, H * H - cy * cy)) * 0.6);
+    const cx = W - dx;
+    // crease: through the midpoint of the corner's two positions, square to the line between them
+    const mx = (W + cx) / 2, my = (H + cy) / 2;
+    const len = Math.hypot(W - cx, H - cy) || 1;
+    const nx = (W - cx) / len, ny = (H - cy) / len;     // points to the side that has been lifted
+    const k = mx * nx + my * ny;
+    const far = 4 * Math.max(W, H);
+    const px = (v) => v.toFixed(1) + 'px';
+    const half = (side) => {
+      const a = [mx - ny * far, my + nx * far], b = [mx + ny * far, my - nx * far];
+      const c = [b[0] + side * nx * far, b[1] + side * ny * far], d = [a[0] + side * nx * far, a[1] + side * ny * far];
+      return `polygon(${[a, b, c, d].map((q) => px(q[0]) + ' ' + px(q[1])).join(',')})`;
     };
-    const wash = (rgb, from, to) => `linear-gradient(rgba(${rgb},${from.toFixed(3)}),rgba(${rgb},${to.toFixed(3)}))`;
-    let before = 0, y = 0, was = tone(base);
-    strips.forEach((t, k) => {
-      const a = base + curl * ((k + 0.5) / n) ** 1.5;
-      t.s.style.transform = `rotateX(${(a - before).toFixed(2)}deg)`;
-      const is = tone(base + curl * ((k + 1) / n) ** 1.5);
-      const paint = wash('255,255,255', was[1], is[1]) + ',' + wash('46,20,9', was[0], is[0]);
-      t.shade.style.background = a < 90 ? paint : 'none';
-      // the back is drawn upside down, so its wash runs the other way
-      t.rear.style.background = a < 90 ? 'none' : wash('46,20,9', is[0], was[0]);
-      y += h * Math.cos((a * Math.PI) / 180);
-      before = a;
-      was = is;
+    page.el.style.clipPath = half(-1);
+    flap.style.clipPath = half(1);
+    flap.style.transform = `matrix(${1 - 2 * nx * nx},${-2 * nx * ny},${-2 * nx * ny},${1 - 2 * ny * ny},${2 * k * nx},${2 * k * ny})`;
+    flap.style.setProperty('--dark', 0);
+    // the rounded part of the fold, and the shadow it throws on the page below
+    const turn = `translate(${px(mx)},${px(my)}) rotate(${Math.atan2(-nx, ny).toFixed(4)}rad)`;
+    const size = Math.min(1, t / 0.12) * Math.min(1, (1 - t) / 0.1 + 0.35);
+    roll.style.transform = shadow.style.transform = turn;
+    roll.style.opacity = 1;
+    roll.style.setProperty('--r', px(26 + 64 * size * Math.sin(Math.PI * t)));
+    shadow.style.opacity = size;
+    // the sheet's bottom edge now runs from the moved corner along this direction
+    const edge = Math.atan2(2 * nx * ny, 2 * nx * nx - 1);
+    lips.forEach((lip, q) => {
+      lip.style.transform = `translate(${px(cx)},${px(cy)}) rotate(${(edge + (q * Math.PI) / 2).toFixed(4)}rad)`;
+      lip.style.opacity = size;
     });
-    return Math.max(0, y);
+    shadow.style.setProperty('--r', px(40 + 90 * Math.sin(Math.PI * t)));
   }
 
   function paint() {
     const { i, r, f } = place();
     const flat = still.matches;
     const turning = f > 0 && !flat;
-    if (!turning || (leaf && leaf.page !== pages[i])) settleLeaf();
+    if (!turning || (fold && fold.page !== pages[i])) unfold();
     pages.forEach((p, k) => {
       const c = p.el.classList;
       const top = k === i, next = k === i + 1 && f > 0;
       const gone = top && flat && f > 0.5;
       c.toggle('near', (top && !gone) || next);
-      c.toggle('under', next && !flat);
       c.toggle('more', p.read > 0 && (next || (top && r < p.read - 24)));
       p.el.style.zIndex = 10 - k;
       p.inner.style.transform = p.read ? `translateY(${-Math.min(p.read, top ? Math.max(0, r) : k < i ? p.read : 0)}px)` : '';
     });
     if (turning) {
-      if (!leaf) lift(pages[i]);
-      const edge = bend(f);
-      const under = pages[i + 1].el.style;
-      under.setProperty('--edge', edge.toFixed(0) + 'px');
-      under.setProperty('--dim', Math.min(1, 1.25 - f * 1.1).toFixed(3));
+      if (!fold) crease(pages[i]);
+      bend(f);
     }
     const seen = f > 0.45 ? i + 1 : i;
     if (seen !== now) turned(seen);
