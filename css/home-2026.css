@@ -87,6 +87,22 @@ ul,ol{list-style:none}
 .doodles circle{fill:#fbe5cf;transform-box:fill-box;transform-origin:50% 50%;scale:0;transition:scale .25s}
 .doodles .drawn circle{scale:1;transition:scale .4s var(--ease) var(--at,0s);animation:hop var(--t,2s) ease-in-out calc(var(--at,0s) + .6s) infinite alternate}
 @keyframes hop{to{translate:0 calc(var(--up,8px)*-1)}}
+/* a troupe: cut-out characters, each dancing on its own and all at the same time */
+.troupe{position:absolute;pointer-events:none;aspect-ratio:var(--ar);width:min(calc(var(--side)*.82),calc(52vh*var(--ar)))}
+.troupe.row{display:flex;align-items:flex-end;gap:5px;aspect-ratio:auto;width:auto}
+.troupe .who{position:absolute;rotate:var(--r,0deg);scale:0;transform-origin:50% 100%;transition:scale .3s ease-in}
+.troupe.row .who{position:static;flex:none}
+.troupe.drawn .who{scale:1;transition:scale .6s var(--ease) var(--at,0s)}
+.troupe svg{position:static;display:block;width:100%;height:100%;stroke:none;rotate:0deg;transform-origin:50% 100%}
+.troupe path{transform-box:fill-box;transform-origin:50% 50%;transition:none}
+.troupe.drawn svg{animation:var(--move,sway) var(--t,2s) ease-in-out var(--d,0s) infinite alternate}
+.troupe.drawn .head{animation:hop var(--ht,.8s) ease-in-out var(--ld,0s) infinite alternate}
+.troupe.drawn .limb{animation:wave var(--lt,1.2s) ease-in-out var(--ld,0s) infinite alternate}
+.troupe.calm svg,.troupe.calm path{animation:none}
+@keyframes sway{from{rotate:calc(var(--a,5deg)*-1)}to{rotate:var(--a,5deg)}}
+@keyframes bounce{from{translate:0 0;scale:1 1}to{translate:0 -6%;scale:.97 1.05}}
+@keyframes lean{from{rotate:calc(var(--a,5deg)*-.4);translate:-5% 0}to{rotate:var(--a,5deg);translate:5% -3%}}
+@keyframes wave{from{rotate:calc(var(--w,4deg)*-1)}to{rotate:var(--w,4deg)}}
 .thread{inset:0;width:100%;height:100%;stroke:var(--note);stroke-width:4}
 .thread path{vector-effect:non-scaling-stroke}
 .needle{left:96.5%;top:88.2%;height:11vh;translate:-50% 0;rotate:6deg;stroke-width:2.4}
