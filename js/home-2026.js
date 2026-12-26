@@ -315,66 +315,64 @@
   });
 
   /* ---------- doodles ----------
-     A handful are picked at random and put in the margins around the pad, in new
-     places on every visit and after every page turn. Each one draws itself. */
+     Swar's own drawings, traced so that every stroke can draw itself. One is picked at
+     random and put in the margin beside the pad, at a new angle after every page turn.
+     To add a drawing, add an entry here: its size, its strokes by colour, and its heads
+     (centre x, centre y, radius). */
   const DOODLES = [
-    ['0 0 120 170', 'M34 0 C36 30 30 52 34 74 M62 0 C60 40 66 76 62 108 M90 0 C92 22 86 36 90 50', 'M34 74 C20 76 16 90 18 100 C20 112 48 112 50 100 C52 88 46 75 34 74 Z M18 99 H50 M34 100 V109', 'M62 108 C46 110 42 126 44 137 C47 151 78 151 80 137 C82 124 76 109 62 108 Z M44 136 H80 M62 137 V147', 'M90 50 C78 52 74 64 76 73 C78 84 103 84 105 73 C106 63 101 51 90 50 Z M76 72 H105 M90 73 V81'],
-    ['0 0 160 120', 'M80 104 C56 80 58 40 80 10 C102 40 104 80 80 104 Z', 'M66 88 C44 78 36 48 42 26 C54 30 62 38 66 46 M94 88 C116 78 124 48 118 26 C106 30 98 38 94 46', 'M72 100 C42 102 18 82 10 54 C22 50 34 53 41 58 M88 100 C118 102 142 82 150 54 C138 50 126 53 119 58', 'M80 40 V74 M30 114 C58 106 102 106 130 114'],
-    ['0 -10 150 130', 'M12 78 L26 54 L132 -6 L146 18 L40 80 Z M26 54 C32 60 36 70 40 80 M12 78 L20 76 L16 70 M31 62 L138 2', 'M8 98 C22 88 26 108 40 98 C52 90 56 108 70 100'],
-    ['0 0 100 100', 'M50 8 L61 38 L93 39 L67 58 L77 90 L50 71 L23 90 L33 58 L7 39 L39 38 Z'],
-    ['0 0 100 100', 'M50 50 C50 44 58 44 58 51 C58 60 44 62 42 50 C40 36 60 30 68 46 C76 64 54 78 38 68 C20 56 26 26 52 22 C76 20 90 44 84 66'],
-    ['0 0 100 100', 'M50 84 C20 62 8 44 16 28 C24 14 44 16 50 34 C56 16 76 14 84 28 C92 44 80 62 50 84 Z'],
-    ['0 0 100 100', 'M50 32 C62 32 68 42 68 50 C68 60 60 68 50 68 C40 68 32 60 32 50 C32 40 40 32 50 32 Z', 'M50 8 V20 M50 80 V92 M8 50 H20 M80 50 H92 M21 21 L29 29 M71 71 L79 79 M79 21 L71 29 M21 79 L29 71'],
-    ['0 0 100 100', 'M10 70 C30 20 60 90 62 50 C63 30 44 34 50 52 C56 70 78 60 90 30', 'M74 28 L90 30 L86 46'],
-    ['0 0 100 100', 'M6 50 C16 20 26 80 36 50 S56 20 66 50 S86 80 94 50'],
-    ['0 0 100 100', 'M26 70 C10 70 8 50 24 48 C22 30 46 24 52 40 C62 28 82 36 78 52 C94 52 94 70 78 70 Z'],
-    ['0 0 100 100', 'M8 52 L92 12 L62 88 L48 60 Z M48 60 L92 12', 'M30 74 C24 82 18 84 8 88'],
-    ['0 0 100 100', 'M36 58 C22 44 28 16 50 16 C72 16 78 44 64 58 C62 62 62 66 62 70 H38 C38 66 38 62 36 58 Z', 'M40 78 H60 M44 86 H56', 'M50 4 V8 M16 22 L20 25 M84 22 L80 25'],
-    ['0 0 100 100', 'M50 46 C38 24 62 24 50 46 C72 34 72 58 50 46 C62 68 38 68 50 46 C28 58 28 34 50 46 Z', 'M50 60 C52 74 48 86 50 96 M50 80 C58 74 64 76 66 82'],
-    ['0 0 100 100', 'M50 10 C52 36 64 48 90 50 C64 52 52 64 50 90 C48 64 36 52 10 50 C36 48 48 36 50 10 Z', 'M82 12 V24 M76 18 H88'],
-    ['0 0 100 100', 'M50 10 C74 10 90 28 90 50 C90 74 72 90 50 90 C26 90 10 72 10 50 C10 28 26 10 50 10 Z', 'M36 40 V46 M64 40 V46 M32 60 C40 72 60 72 68 60'],
+    // stick figures sliding, moving, jumping
+    { w: 891, h: 1120,
+      lines: [
+        ['#f9a033', ["M412 68L390 44L390 38L394 36","M425 65L446 39L452 36","M282 439L298 398L267 334L226 258L198 199L154 122L131 74L120 58L114 39","M664 150L678 184","M568 260L573 258L627 208L646 194","M567 260L566 224L564 221","M758 504L748 514L740 520L653 510L626 510L597 484L593 484L563 510L552 510L546 507L521 452L521 445L525 417L536 279L537 274L554 258","M96 308L92 310L93 315L108 334L104 369L107 373L242 464L250 464L278 457","M278 456L276 450L270 444","M506 506L402 498L301 494L279 457","M253 482L252 584L253 602","M650 692L658 521","M274 745L236 744L232 738L194 711L120 664L78 634L54 620L52 617L52 615","M377 618L393 619","M399 623L402 645L406 790L406 836L410 908L409 1076","M765 1078L760 1074L726 1027L648 932L587 848L558 812L458 681L420 624","M266 732L288 710L362 624","M252 729L255 661L254 634","M652 724L648 804L626 826","M274 745L281 768","M98 928L100 923L148 870L207 801L242 756","M394 828L320 832L296 832L292 830L290 824L285 798","M496 822L544 820L552 818","M179 918L186 922L206 937L205 969","M97 928L79 922","M147 945L157 970L184 980","M192 972L218 999L245 1016L258 1022L264 1020L272 1016"]],
+        ['#c8401e', ["M134 52L153 70L171 82L176 108L173 120","M420 82L420 96L422 104","M150 83L150 88L167 116L172 120","M433 98L446 115L446 122L435 144L430 149","M412 107L391 125","M203 148L198 147L180 132L173 121","M391 126L400 140L414 152","M660 166L658 184L670 201","M209 188L204 184L194 166","M215 177L210 188","M574 181L544 190L527 212","M584 186L491 286L449 335L392 410L338 472L301 472L294 468","M592 194L594 214L582 227","M703 258L703 223L690 198L682 196","M662 496L682 196","M703 204L722 226L723 256","M114 260L92 274","M92 275L102 287L98 303","M110 298L118 300","M108 308L116 304L118 301","M114 328L125 334L126 364","M55 329L80 346L86 352L84 413L84 524L81 540","M758 478L782 516L814 526L818 526","M515 508L512 490L522 478","M763 510L751 537","M62 564L66 563L94 542L100 516","M774 524L766 542L770 569L767 578L738 606L680 674L584 786L582 792","M62 564L66 580L71 584","M402 574L374 608","M393 574L383 576L368 580L368 603","M70 585L60 612","M72 585L88 592L96 616L100 618L154 619L209 616L309 616L356 618L366 620","M391 606L396 596","M413 640L410 609L408 607L392 608L391 606","M299 794L282 780L255 779L252 776L250 758","M300 782L330 783L343 810L342 816","M496 1078L494 1076L492 993L487 889L480 837L486 822L486 810L468 786","M596 816L586 804L582 794","M466 808L467 800","M466 824L468 811L466 808","M466 808L462 810L454 826L427 826L423 828","M613 860L606 854L602 844L610 816","M492 832L516 853","M343 837L338 972L337 1076","M614 860L620 858L642 864L653 890","M614 861L646 904","M64 934L60 950L71 954L76 952L77 948L67 926","M76 966L66 984L64 990L71 1024","M78 966L82 966L80 991L93 1010","M92 971L171 1028","M201 999L188 1026L188 1030L204 1047L220 1054L251 1077"]],
+      ],
+      heads: [[420.1,125.8,11.1],[664.6,127.4,13.0],[221.9,161.1,12.5],[598.1,172.1,14.2],[120.5,269.7,11.2],[255.2,424.0,12.0],[542.2,449.6,12.1],[743.9,467.8,13.3],[59.8,538.2,10.7],[419.9,558.9,13.5],[453.3,781.2,11.6],[617.1,791.7,15.2],[314.1,810.4,10.6],[52.9,914.9,12.4],[179.7,953.2,11.6]] },
   ];
-  const INKS = ['#fff', '#fff', '#fff', '#ffe066', '#ff9fb2', '#a8dcf5', '#bfe8a6', '#ffc38a', '#f4502f'];
   const doodles = $('.doodles');
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const shuffle = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
   function scatter() {
-    // spots in the margins: [left, top, height], as css lengths
-    const up = () => `calc(var(--top)*${rnd(0.06, 0.2).toFixed(2)})`;
-    const side = () => `calc(var(--side)*${rnd(0.14, 0.4).toFixed(2)})`;
-    const spots = phone.matches
-      ? [[`calc(100vw - var(--side) - ${rnd(78, 96).toFixed(0)}px)`, `calc(var(--top) - ${rnd(72, 80).toFixed(0)}px)`, '68px']]
-      : [
-        [`${rnd(21, 29).toFixed(1)}vw`, up(), 'calc(var(--top)*.7)'],
-        [`${rnd(41, 51).toFixed(1)}vw`, up(), 'calc(var(--top)*.7)'],
-        [`${rnd(62, 72).toFixed(1)}vw`, up(), 'calc(var(--top)*.7)'],
-        [side(), `${rnd(17, 26).toFixed(1)}vh`, '10vh'],
-        [side(), `${rnd(40, 50).toFixed(1)}vh`, '10vh'],
-      ];
-    const kinds = shuffle(DOODLES);
-    // the old ones are rubbed out first
+    const art = DOODLES[Math.floor(Math.random() * DOODLES.length)];
+    // the old one is rubbed out first
     const old = [...doodles.children];
-    for (const o of old) {
-      o.style.setProperty('--d', '.3s');
-      o.classList.remove('drawn');
+    for (const o of old) o.classList.remove('drawn');
+    setTimeout(() => { for (const o of old) doodles.removeChild(o); }, 420);
+    const el = document.createElementNS(NS, 'svg');
+    el.setAttribute('viewBox', `0 0 ${art.w} ${art.h}`);
+    el.style.cssText = phone.matches
+      ? `right:calc(var(--side) + ${rnd(0, 8).toFixed(0)}px);top:calc(var(--top) - 96px);height:88px;--r:${rnd(-5, 5).toFixed(0)}deg`
+      : `left:calc(var(--side)*${rnd(0.02, 0.05).toFixed(2)});top:${rnd(12.5, 17).toFixed(1)}vh;width:calc(var(--side)*.92);--r:${rnd(-4, 4).toFixed(0)}deg`;
+    if (Math.random() < 0.5) el.style.scale = '-1 1';
+    let n = 0;
+    const count = art.lines.reduce((sum, l) => sum + l[1].length, 0);
+    for (const [x, y, r] of art.heads) {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r * 1.5);
+      c.style.cssText = `--at:${(y / art.h * 1.5).toFixed(2)}s;--t:${rnd(1.6, 3).toFixed(1)}s;--up:${rnd(5, 12).toFixed(0)}px`;
+      el.append(c);
     }
-    setTimeout(() => { for (const o of old) doodles.removeChild(o); }, 320);
-    shuffle(spots).slice(0, phone.matches ? 1 : 4).forEach(([left, top, height], n) => {
-      const [box, ...paths] = kinds[n];
-      const el = document.createElementNS(NS, 'svg');
-      el.setAttribute('viewBox', box);
-      el.style.cssText = `left:${left};top:${top};height:${height};--r:${rnd(-14, 14).toFixed(0)}deg;--t:${rnd(4, 8).toFixed(1)}s;--c:${INKS[Math.floor(Math.random() * INKS.length)]}`;
-      for (const d of paths) {
+    for (const [color, ds] of art.lines) {
+      for (const d of ds) {
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', d);
         p.setAttribute('pathLength', 1);
+        p.setAttribute('stroke', color);
+        // strokes are stored top to bottom, so the drawing grows downwards
+        p.style.transitionDelay = (n++ / count * 1.5).toFixed(2) + 's';
         el.append(p);
       }
-      doodles.append(el);
-      if (still.matches) el.classList.add('drawn');
-      else setTimeout(() => el.classList.add('drawn'), 340 + n * 160);
-    });
+    }
+    doodles.append(el);
+    if (still.matches) el.classList.add('drawn', 'calm');
+    else setTimeout(() => el.classList.add('drawn'), 440);
   }
+  // Hand-drawn lines "boil": the wobble is redrawn a few times a second.
+  const noise = $('#boil feTurbulence');
+  let seed = 0;
+  setInterval(() => {
+    if (still.matches || document.hidden || !doodles.firstChild) return;
+    seed = (seed + 1) % 4;
+    noise.setAttribute('seed', seed + 1);
+  }, 170);
   let redraw = 0;
   const doodle = () => { clearTimeout(redraw); redraw = setTimeout(scatter, 260); };
   phone.addEventListener('change', doodle);
