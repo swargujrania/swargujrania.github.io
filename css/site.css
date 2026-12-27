@@ -264,6 +264,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .sockets{fill:#352d27;stroke:#5d4e41;stroke-width:1.2}
 .credit{position:absolute;inset:auto 0 1.1rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.1rem .7rem;color:#b9a893;font-size:.85rem;line-height:1.5}
 .credit svg{width:1.15em;height:1.15em;vertical-align:-.2em}
+.credit .heart{margin-left:.15em;fill:var(--coral)}
 .credit i{font-style:normal;color:#6a5a4b}
 @media(max-width:480px){.credit{flex-direction:column;align-items:center}.credit i{display:none}}
 .dash{stroke-dasharray:7 5}
