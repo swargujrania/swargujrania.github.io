@@ -105,6 +105,7 @@
         ...turn(tumble(w, RED, CREAM), 0.12 * sin(t * 1.7), 1230, 690).map(s => shift([s], dx, dy)[0])], 0, 952);
     },
     stroller,
+    peeper,
     sitter,
 
     /* the papers on the about page, in the units of their own drawings */
@@ -343,6 +344,16 @@
     }
     el.style.translate = `${((x - 190) * k).toFixed(1)}px ${((y + 20) * k).toFixed(1)}px`;
     return me.map(l => [WHITE, ...l.slice(1)]);
+  }
+
+  // Behind the title of the about page: looks round the last letter, comes out a little, waves, and goes back.
+  function peeper(t) {
+    const s = still.matches ? 3.5 : t % 8, out = 0.42 * span(s, 0.6, 1) + 0.58 * span(s, 1.7, 2.1) - span(s, 6.2, 6.6), wave = span(s, 2.1, 2.5) - span(s, 5.6, 5.9);
+    const x = -112 * (1 - out), w = 15 * sin(t * 9) * wave, n = 3 * sin(t * 2.2), hand = [mix(74, 112, wave) + w, mix(150, 44, wave)];
+    const at = list => list.map(p => add(p, x, 0));
+    return [[RED, 10, at([[-6, 152], [24, 182], [18, 212], [36, 213]])], [RED, 10, at([[30 + n, 92], [14, 122], [-6, 152]])],
+      [RED, 10, [...at([[29 + n, 100]]), [22 + x * 0.4, 128], [3 - 14 * (1 - min(1, out * 3)), 116]]], [RED, 10, at([[30 + n, 100], [mix(56, 78, wave), mix(126, 98, wave)], hand])],
+      [RED, 9, 48 + n * 1.6 + x, 60, 22]];
   }
 
   // Runs the length of the rule and back.
