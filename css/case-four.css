@@ -38,7 +38,7 @@
 .framed{position:relative;margin:1.6rem 0 0}
 .framed>a,.framed>.held{position:relative;display:block;width:fit-content;max-width:100%;margin-inline:auto;border-radius:.5rem;box-shadow:0 0 0 1.5px #5b4e43,0 .8rem 1.8rem #0007;overflow:hidden;transition:box-shadow .25s,translate .35s var(--ease)}
 .framed>a:hover{box-shadow:0 0 0 2px var(--gold),0 .8rem 1.8rem #0007}
-.framed img{width:auto;max-width:100%;height:auto}.framed.full img{width:100%}
+.framed img{max-width:100%;height:auto}.framed.full>a,.framed.full img{width:100%}
 .beside .framed{margin-top:0}
 .framed figcaption,.papers figcaption{margin-top:.8rem;color:var(--soft);font-size:1rem;line-height:1.45;text-align:center}
 /* pictures with a black ground let the page through */
