@@ -1,369 +1,187 @@
 <!doctype html>
-<!--
-Website By Miradontsoa / MiVFX
-http://twitter.com/miradontsoa
-http://miradontsoa.com
--->
-
-<html class="no-js" lang="en">
+<html lang="en" prefix="og: http://ogp.me/ns#">
 
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <title>Database Hub in Fabric | Swar Gujrania</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Database Hub in Fabric brings a fragmented database estate into one intelligent operational experience in Microsoft Fabric. A 0→1 design project led by Swar Gujrania.">
+  <meta name="theme-color" content="#1b1a17">
 
-  <!-- Page Title Here -->
-  <title>Swar Gujrania's story</title>
-
-  <!-- Meta -->
-  <!-- Page Description Here -->
-  <meta name="description" content="Story of my works, art and passion">
-
-  <!-- Disable screen scaling-->
-  <meta name="viewport"
-    content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1, user-scalable=0">
-
-  <!-- Twitter Meta -->
   <meta name="twitter:site" content="@thevoidview">
   <meta name="twitter:creator" content="@thevoidview">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Swar Gujrania">
-  <meta name="twitter:description" content="Swar Gujrania's Portfolio">
+  <meta name="twitter:title" content="Database Hub in Fabric | Swar Gujrania">
+  <meta name="twitter:description" content="One intelligent operational experience for databases in Microsoft Fabric">
+  <meta name="twitter:image" content="https://swargujrania.com/img/title3-2.png">
+  <meta property="og:url" content="https://swargujrania.com/projects/dbhub.html">
+  <meta property="og:title" content="Database Hub in Fabric | Swar Gujrania">
+  <meta property="og:description" content="One intelligent operational experience for databases in Microsoft Fabric">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://swargujrania.com/img/title3-2.png">
 
-  <!--TODO: CHANGE-->
-  <!-- Facebook Meta -->
-  <meta property="og:url" content="swargujrania.com">
-  <meta property="og:title" content="Swar Gujrania">
-  <meta property="og:description" content="Swar Gujrania's Portfolio">
-  <meta property="og:type" content="website">
-  <meta property="og:image:type" content="image/jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-
-  <!-- Place favicon.ico and apple-touch-icon(s) in the root directory -->
-  <!-- Web fonts and Web Icons -->
-  <link rel="stylesheet" href="../fonts/opensans/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/bebas/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/ionicons.min.css">
-  <link rel="stylesheet" href="../fonts/font-awesome.min.css">
-
-  <!-- Vendor CSS style -->
-  <link rel="stylesheet" href="../css/pageloader.css">
-
-  <!-- Uncomment below to load individualy vendor CSS -->
-  <link rel="stylesheet" href="../css/bootstrap.min.css">
-  <link rel="stylesheet" href="../js/vendor/swiper.min.css">
-  <link rel="stylesheet" href="../js/vendor/jquery.fullpage.min.css">
-  <link rel="stylesheet" href="../js/vegas/vegas.min.css">
-
-  <!-- Main CSS files -->
-  <link rel="stylesheet" href="../css/main.css">
-
-  <!-- add alt layout here -->
-  <link rel="stylesheet" href="../css/style-default.css">
-  <link rel="stylesheet" href="../css/case-study.css?v=25">
-  <link rel="stylesheet" href="../css/m/dbhub.css?v=1">
-
-  <script src="../js/vendor/modernizr-2.7.1.min.js"></script>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/site.css?v=66">
+  <link rel="stylesheet" href="../css/project.css?v=9">
 </head>
 
-<body id="menu" class="body-item">
+<body data-at="project">
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <!-- gives drawn lines the dry, broken edge of chalk -->
+    <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" result="d"/>
+      <feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.75" result="g"/>
+      <feComposite in="d" in2="g" operator="in"/>
+    </filter>
+  </defs></svg>
+  <a class="skip" href="#summary">Skip to the project</a>
 
-
-  <!-- Page Loader : just comment these lines to remove it -->
-  <div class="page-loader" id="page-loader">
-    <div>
-      <div class="icon ion-spin"></div>
-      <p>loading</p>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="../index.html#home">Swar Gujrania
+        <svg class="doodle star" viewBox="0 0 60 60" aria-hidden="true"><path class="ink c-tan" stroke-width="2.6" d="M14 54L31 5L43 52L4 23L56 21L13 55"/></svg></a>
+      <nav class="tabs" aria-label="Main">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#work" aria-current="true">Works<svg class="fig sit" data-fig="sitter" viewBox="-110 -180 220 245" aria-hidden="true"></svg></a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <svg class="fig rope" data-fig="climber" viewBox="1130 90 80 200" aria-hidden="true"></svg>
+      </nav>
     </div>
-  </div>
-
-  <!-- BEGIN OF site header Menu -->
-  <header class="page-header navbar page-header-alpha scrolled-white menu-right topmenu-right">
-
-    <!-- Begin of menu icon toggler -->
-    <button class="navbar-toggler site-menu-icon" id="navMenuIcon">
-      <!-- Available class : menu-icon-dot / menu-icon-thick /menu-icon-random -->
-      <span class="menu-icon menu-icon-random">
-        <span class="bars">
-          <span class="bar1"></span>
-          <span class="bar2"></span>
-          <span class="bar3"></span>
-        </span>
-      </span>
-    </button>
-    <!-- End of menu icon toggler -->
-
-    <!-- Begin of logo/brand -->
-    <a class="navbar-brand" href="../index.html#projects">
-      <span class="logo">
-        <img class="light-logo" style="height: 20px;" src="../img/back.png" alt="Back">
-      </span>
-      <span class="text">
-        <span class="line">Back</span>
-
-      </span>
-    </a>
-    <!-- End of logo/brand -->
-
-    <!-- begin of menu wrapper -->
-    <div class="all-menu-wrapper" id="navbarMenu">
-      <!-- Begin of top menu -->
-      <nav class="navbar-topmenu">
-        <!-- Begin of CTA Actions, & Icons menu -->
-
-        <!-- End of CTA & Icons menu -->
-      </nav>
-      <!-- End of top menu -->
-
-      <!-- Begin of hamburger mainmenu menu -->
-      <nav class="navbar-mainmenu">
-
-
-        <ul class="navbar-nav mr-auto">
-          <li class="nav-item active">
-            <a class="nav-link" href="../index.html#home">Home
-              <span class="sr-only">(current)</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#projects">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#art-intro">Arts</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#contact">Contact</a>
-          </li>
-        </ul>
-      </nav>
-      <!-- End of hamburger mainmenu menu -->
-
-      <!-- Begin of sidebar nav menu params class: text-only / icon-only-->
-      <nav class="navbar-sidebar icon-only">
-        <ul class="navbar-nav" id="qmenu">
-          <li class="nav-item">
-            <a href="#summary">
-              <i class="icon ion-ios-information-outline"></i>
-              Summary
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#role">
-              <i class="icon ion-ios-information-outline"></i>
-              Role
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#problem">
-              <i class="icon ion-ios-information-outline"></i>
-              Customer Problem
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#highlights">
-              <i class="icon ion-ios-information-outline"></i>
-              Design Highlights
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <!-- End of sidebar nav menu -->
-    </div>
-    <!-- end of menu wrapper -->
-
   </header>
-  <!-- END OF site header Menu-->
 
-  <!-- BEGIN OF page main content -->
-  <main class="page-main page-fullpage main-anim" id="itempage">
-
-    <!-- Begin of list two side 1 section -->
-    <div class="section section-twoside fp-auto-height-responsive section-item" data-section="item-alpha">
-      <div class="section-cover-tier mask-black" style="background-image:url('../img/dbhub/db0.png')">
-        <div class="cover-content">
-          <div class="title-desc">
-            <h2 class="display-4 display-title">Database Hub</h2>
-            <p>One intelligent operational experience for databases in Microsoft Fabric</p>
-          </div>
-        </div>
-      </div>
-      <!-- Begin of section wrapper -->
-      <div class="section-wrapper largewidth" style="max-width:100%;">
-
-        <!-- begin of item -->
-        <div class="item row">
-          <!-- margi reservation -->
-          <div class="col-12 col-md-4">
-          </div>
-
-          <!-- begin of text content -->
-          <div class="col-12 col-md-8 center-vh">
-            <!-- content -->
-            <div class="section-content anim scrollable fullwidth">
-
-              <article class="article article-light">
-
-                <div class="article-content">
-                  <div class="wrapper partialwidth cs cs-dbh">
-
-                    <section class="dbh-summary">
-                      <div class="dbh-summary-text">
-                        <h3 class="dbh-h" id="summary">Summary</h3>
-                        <p><b>Database Hub in Fabric</b> brings a fragmented database estate into one intelligent operational experience in Microsoft Fabric, helping teams understand what matters, investigate across engines, and move toward action with agentic assistance.</p>
-                        <a class="dbh-announce" target="_blank" rel="noopener"
-                          href="https://techcommunity.microsoft.com/blog/azuresqlblog/database-hub-in-fabric-now-in-public-preview--turn-database-signals-into-guided-/4560846">
-                          <img src="../img/dbhub/announcement.svg" width="23" height="23" alt="">
-                          <span>Public preview launch announcement</span>
-                        </a>
-                      </div>
-                      <img class="dbh-venn" src="../img/dbhub/hub-venn.png" width="566" height="511"
-                        alt="Venn diagram of Observability, Manageability and Database agents overlapping around the Database Hub">
-                    </section>
-
-                    <section class="dbh-role">
-                      <h3 class="dbh-h" id="role">Role</h3>
-                      <p class="dbh-sub">Design leader in a player-coach model</p>
-                      <div class="dbh-hats">
-                        <div class="dbh-hat">
-                          <img src="../img/dbhub/player.svg" width="88" height="88" alt="">
-                          <ul>
-                            <li><b>Player</b></li>
-                            <li>Vision design, concepts</li>
-                            <li>Competitive research</li>
-                            <li>Experience strategy</li>
-                          </ul>
-                        </div>
-                        <div class="dbh-hat">
-                          <img src="../img/dbhub/coach.svg" width="88" height="88" alt="">
-                          <ul>
-                            <li><b>Coach</b></li>
-                            <li>Growing designers</li>
-                            <li>Design operations</li>
-                            <li>Executive buy-in</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </section>
-
-                    <section class="dbh-problem">
-                      <h3 class="dbh-h" id="problem">Customer problem</h3>
-                      <p>Enterprise software applications are powered by hundreds or thousands of databases across engines, surfaces and environments for efficient data storage behind the scene.</p>
-                      <figure class="dbh-flow">
-                        <ol class="dbh-steps dbh-steps-round">
-                          <li>Operational databases healthy</li>
-                          <li>Enterprise application uptime</li>
-                          <li>Business enabled and running</li>
-                          <li class="dbh-money">$$$</li>
-                        </ol>
-                        <figcaption>Enterprise customers need software applications to enable their business - both for their customers, and scalable internal operations</figcaption>
-                      </figure>
-                      <p>When a service is affected, or needs optimization, <b>understanding where to focus</b> often requires navigating <b>separate tools, correlating telemetry, and reconstructing context</b> before an investigation can even begin. Often, this is too late and the application downtime directly affects customer’s business.</p>
-                      <p><b>Opportunity: </b>Customers navigate this today through homegrown solutions that need deep expertise, internal development cost, ongoing training and investment for application uptime.</p>
-                    </section>
-
-                    <section class="dbh-highlights">
-                      <h3 class="dbh-h" id="highlights">Design highlights</h3>
-                      <p class="dbh-lead">Key challenge was to let users navigate the signal volume and estate complexity to take right actions, quickly</p>
-                      <figure class="dbh-flow dbh-flow-loop">
-                        <div class="dbh-loop-wrap">
-                          <ol class="dbh-steps dbh-steps-square">
-                            <li>What needs my attention?</li>
-                            <li>Why does it matter?</li>
-                            <li>What should I do next?</li>
-                            <li>Did it work?</li>
-                          </ol>
-                          <img class="dbh-loop" src="../img/dbhub/lifecycle-loop.svg" width="457" height="21" alt="">
-                        </div>
-                        <figcaption>Key questions that shape a user’s lifecycle</figcaption>
-                      </figure>
-                    </section>
-
-                    <section class="dbh-focus">
-                      <h4 class="dbh-focus-h">The experience focused on...</h4>
-                      <div class="dbh-cards">
-                        <div class="dbh-card">
-                          <b>Coherent cross-database mental models</b>
-                          <p>The designs built a shared interaction language across three database products to reduced users’ mental model switch.</p>
-                        </div>
-                        <div class="dbh-card dbh-card-center">
-                          <b class="dbh-bold">Human judgement leads AI agents</b>
-                          <p>Users leverage their organizational context to guide AI agents to prioritize signals, identify root cause, recommend fixes and act on them within guardrails.</p>
-                        </div>
-                        <div class="dbh-card">
-                          <b>High signal-to-noise ratio</b>
-                          <p>Users see and act on what they are responsible for. This enhances individual focus, while preserving visibility and access to mitigate enterprise security risk.</p>
-                        </div>
-                        <div class="dbh-card">
-                          <b>Act now, optimize later</b>
-                          <p>Not all signals are same - users need to differentiate between urgent actions and important long-term optimizations.</p>
-                        </div>
-                      </div>
-                    </section>
-
-                    <div class="dbh-banner"><p>To learn more, please reach out to swar.gujrania@gmail.com</p></div>
-
-                  </div>
-                </div>
-                <footer class="article-footer">
-                  <div class="article-details">
-
-                    <!-- Action button -->
-                    <div class="footer-right btns-action mt-4 ml-4 mr-4">
-                      <a class="btn btn-transp-arrow btn-outline btn-primary btn-round btn-faint" style="float:right"
-                        href="honeywell.html">
-                        <span class="icon arrow-right"></span>
-                        <span class="text">Next</span>
-                      </a>
-                    </div>
-
-                    <div class="footer-left btns-action mt-4 ml-4 mr-4">
-                      <a class="btn btn-transp-arrow btn-outline btn-primary btn-round icon-left btn-faint"
-                        style="float:left" href="infoviz.html">
-                        <span class="icon arrow-left"></span>
-                        <span class="text">Prev</span>
-                      </a>
-                    </div>
-                  </div>
-                </footer>
-              </article>
-            </div>
-          </div>
-          <!-- end of text content -->
-        </div>
-        <!-- end of item -->
-
-      </div>
-      <!-- End of section wrapper -->
+  <main class="case wrap">
+    <div class="side">
+      <a class="back" href="../index.html#work"><i aria-hidden="true">←</i> Back to Works</a>
+      <nav class="toc" aria-labelledby="toc-h">
+        <p id="toc-h">Contents</p>
+        <ol>
+            <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#role">02 / Role<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#problem">03 / Customer Problem<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#highlights">04 / Design Highlights<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+        </ol>
+      </nav>
+      <a class="up" href="#top">scroll <b>↑</b> for top,<br>you’ve reached the end</a>
     </div>
-    <!-- End of list two side 1 section -->
+
+    <article>
+      <h1>Database Hub in Fabric</h1>
+      <p class="sub">One intelligent operational experience for databases in Microsoft Fabric • 0→1 Design Lead</p>
+      <ul class="chips"><li>Design lead (player-coach)</li><li>Agentic workflows</li><li>Embedded intelligence</li><li>Microsoft</li></ul>
+
+      <section id="summary" class="part first" aria-labelledby="h1">
+        <div>
+          <h2 id="h1"><span>01 /</span> Summary</h2>
+          <p><b>Database Hub in Fabric</b> brings a fragmented database estate into one intelligent operational experience in Microsoft Fabric, helping teams understand what matters, investigate across engines, and move toward action with agentic assistance.</p>
+        </div>
+        <div class="venn live">
+          <svg viewBox="0 -4 566 520" role="img" aria-label="Observability, Manageability and Database agents overlap. Databases all around are connected to the Database Hub in the middle.">
+            <defs><linearGradient id="fa" x1="0" y1="0.1" x2="1" y2="0.3"><stop offset="0" stop-color="#d79af5"/><stop offset="0.45" stop-color="#7f62c4"/><stop offset="0.8" stop-color="#39479a"/><stop offset="1" stop-color="#123a7c"/></linearGradient><linearGradient id="fb" x1="0" y1="0.2" x2="1" y2="0.5"><stop offset="0" stop-color="#c9b0fb"/><stop offset="0.45" stop-color="#9a8cf0"/><stop offset="1" stop-color="#3c6be0"/></linearGradient><linearGradient id="fc" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#f0d2ff"/><stop offset="0.5" stop-color="#cbb2fb"/><stop offset="1" stop-color="#8f8bf0"/></linearGradient></defs>
+            <circle class="disc d-l" cx="183" cy="170" r="170" fill="#7fe0bf"/><circle class="disc d-r" cx="383" cy="170" r="170" fill="#7fb9e6"/><circle class="disc d-b" cx="277" cy="341" r="170" fill="#a67be0"/>
+            <path class="ink spokes" d="M250 205L177 133M281 192L282 92M312 205L384 133M325 236L424 236M312 267L384 339M281 280L282 384M250 267L177 339M237 236L137 236"/>
+            <g class="cans"><path class="ink" d="M151 105C151 100.5 169 100.5 169 105C169 109.5 151 109.5 151 105V127C151 131.5 169 131.5 169 127V105"/><path class="ink" d="M273 57C273 52.5 291 52.5 291 57C291 61.5 273 61.5 273 57V79C273 83.5 291 83.5 291 79V57"/><path class="ink" d="M392 105C392 100.5 410 100.5 410 105C410 109.5 392 109.5 392 105V127C392 131.5 410 131.5 410 127V105"/><path class="ink" d="M439 225C439 220.5 457 220.5 457 225C457 229.5 439 229.5 439 225V247C439 251.5 457 251.5 457 247V225"/><path class="ink" d="M392 345C392 340.5 410 340.5 410 345C410 349.5 392 349.5 392 345V367C392 371.5 410 371.5 410 367V345"/><path class="ink" d="M273 397C273 392.5 291 392.5 291 397C291 401.5 273 401.5 273 397V419C273 423.5 291 423.5 291 419V397"/><path class="ink" d="M151 345C151 340.5 169 340.5 169 345C169 349.5 151 349.5 151 345V367C151 371.5 169 371.5 169 367V345"/><path class="ink" d="M104 225C104 220.5 122 220.5 122 225C122 229.5 104 229.5 104 225V247C104 251.5 122 251.5 122 247V225"/></g>
+            <g transform="translate(242 197) scale(.125)">
+              <path fill="url(#fa)" d="M100 66H425C490 66 537 105 537 146C537 185 505 210 455 212L240 382H180C166 382 158 374 154 362L73 100C68 80 80 66 100 66Z"/>
+              <path fill="url(#fb)" d="M205 144H415C442 144 458 164 458 190V214L345 458H285C272 458 264 450 260 438L178 180C172 160 184 144 205 144Z"/>
+              <path fill="url(#fc)" d="M310 220H440C490 218 537 190 537 150V455C537 505 470 536 395 536C378 536 368 528 364 514L284 254C279 236 290 220 310 220Z"/></g>
+            <text x="138" y="76">Observability</text><text x="429" y="76">Manageability</text><text x="277" y="466">Database agents</text>
+          </svg>
+          <svg class="fig" data-fig="looker" viewBox="0 0 130 110" aria-hidden="true"></svg>
+        </div>
+        <figure class="clip live">
+          <div class="bar"><i></i><i></i><i></i><span>techcommunity.microsoft.com</span><a target="_blank" rel="noopener" href="https://techcommunity.microsoft.com/blog/azuresqlblog/database-hub-in-microsoft-fabric-is-generally-available-your-entire-database-est/4574212">Open in new tab <b aria-hidden="true">↗</b></a></div>
+          <div class="post">
+            <div>
+              <p class="from">Azure SQL Blog · Microsoft Community Hub · Nov 17, 2026</p>
+              <h3>Database Hub in Microsoft Fabric is generally available: your entire database estate in one place</h3>
+              <p>Database Hub has moved from preview to general availability. Teams can now see their Azure SQL, PostgreSQL, Cosmos DB and SQL Server databases together, find what needs attention, and decide what to do next.</p>
+              <a class="btn" target="_blank" rel="noopener" href="https://techcommunity.microsoft.com/blog/azuresqlblog/database-hub-in-microsoft-fabric-is-generally-available-your-entire-database-est/4574212">Read the announcement <i aria-hidden="true">→</i></a>
+            </div>
+            <svg class="fig" data-fig="herald" viewBox="6 -14 150 124" aria-hidden="true"></svg>
+          </div>
+        </figure>
+      </section>
+
+      <section id="role" class="part" aria-labelledby="h2">
+        <h2 id="h2"><span>02 /</span> Role: Design leader in a player-coach model</h2>
+        <div class="roles">
+          <div class="role live">
+            <div><h3>Player</h3><ul><li>Vision design, concepts</li><li>Competitive research</li><li>Experience strategy</li></ul></div>
+            <svg class="fig" data-fig="player" viewBox="6 0 124 110" aria-hidden="true"></svg>
+          </div>
+          <div class="role live">
+            <div><h3>Coach</h3><ul><li>Growing designers</li><li>Design operations</li><li>Executive buy-in</li></ul></div>
+            <svg class="fig" data-fig="coach" viewBox="4 -6 104 116" aria-hidden="true"></svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="problem" class="part" aria-labelledby="h3">
+        <h2 id="h3"><span>03 /</span> Customer Problem</h2>
+        <p>Enterprise software applications are powered by hundreds or thousands of databases across engines, surfaces and environments for efficient data storage behind the scene.</p>
+        <div class="hops">
+          <ol class="chain">
+            <li>Operational databases healthy</li>
+            <li><svg class="to" viewBox="0 0 60 32" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M2 19C16 9 34 8 52 17"/><path class="ink" stroke-width="2.6" d="M43 8L54 18L40 23"/></svg>Enterprise application uptime</li>
+            <li><svg class="to" viewBox="0 0 60 32" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M2 19C16 9 34 8 52 17"/><path class="ink" stroke-width="2.6" d="M43 8L54 18L40 23"/></svg>Business enabled and running</li>
+            <li class="money"><svg class="to" viewBox="0 0 60 32" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M2 19C16 9 34 8 52 17"/><path class="ink" stroke-width="2.6" d="M43 8L54 18L40 23"/></svg><span role="img" aria-label="Revenue">$$$</span></li>
+          </ol>
+          <svg class="fig hopper" data-fig="hopper" viewBox="0 0 10 10" aria-hidden="true"></svg>
+        </div>
+        <p class="aside">Enterprise customers need software applications to enable their business - both for their customers, and scalable internal operations</p>
+        <p>When a service is affected, or needs optimization, <b>understanding where to focus</b> often requires navigating <b>separate tools, correlating telemetry, and reconstructing context</b> before an investigation can even begin. Often, this is too late and the application downtime directly affects customer’s business.</p>
+        <p><b>Opportunity:</b> Customers navigate this today through homegrown solutions that need deep expertise, internal development cost, ongoing training and investment for application uptime.</p>
+      </section>
+
+      <section id="highlights" class="part" aria-labelledby="h4">
+        <h2 id="h4"><span>04 /</span> Design Highlights</h2>
+        <p>Key challenge was to let users navigate the signal volume and estate complexity to take right actions, quickly</p>
+        <div class="round">
+        <ol class="asks">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 10.2C16.600 14.200 13.800 16.600 10.200 16.400C6.400 16.400 3.800 13.600 4 10C4.200 6.200 6.800 3.800 10.400 4C14 4 16.400 6.600 16.300 10.400M14.800 14.800L20.600 20.600"/></svg><span>What needs my attention?</span></li>
+          <li><svg class="to" viewBox="0 0 38 32" aria-hidden="true"><path class="ink" stroke-width="2.4" d="M2 16.500C12 15 24 17 34 16M25 8L35 16L25 24"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.600 13.600C6.800 13.600 5 11.800 5 9.200C5 6.600 7 4.800 9.500 4.800C12 4.800 14 6.600 14 9.200C14 11.800 12.200 13.500 9.600 13.600ZM3.600 21C4 17.200 6.200 15.600 9.600 15.600C13 15.600 15 17.200 15.600 21M16.800 5.200C17 3.200 21 3 21 5.600C21 7.400 18.800 7.400 18.800 9.400M18.800 12V12.200"/></svg><span>Why does it matter?</span></li>
+          <li><svg class="to" viewBox="0 0 38 32" aria-hidden="true"><path class="ink" stroke-width="2.4" d="M2 16.500C12 15 24 17 34 16M25 8L35 16L25 24"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4.600M4 6.200L16.600 5.600L20.600 8.800L16.800 12.200L4 12.400M2.400 21H7"/></svg><span>What should I do next?</span></li>
+          <li><svg class="to" viewBox="0 0 38 32" aria-hidden="true"><path class="ink" stroke-width="2.4" d="M2 16.500C12 15 24 17 34 16M25 8L35 16L25 24"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11V18.400C20 19.800 19.600 20 18.400 20H5.600C4.400 20 4 19.600 4 18.400V5.600C4 4.400 4.400 4 5.600 4H15M8 11.200L12 15.400L21 4.600"/></svg><span>Did it work?</span></li>
+        </ol>
+        <svg class="loop" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M100 2C99.800 14 100.200 26 99.900 37C70 38.500 30 36 .1 37.500C-.1 26 .2 14 0 3"/></svg><svg class="tip" viewBox="0 0 24 16" aria-hidden="true"><path class="ink" d="M3 13L12 3L21 14"/></svg>
+        </div>
+        <p class="aside">Key questions that shape a user’s lifecycle</p>
+
+        <h3 class="next" id="focus">The experience focused on...</h3>
+        <div class="aims">
+          <div class="aim live"><h4>Coherent <span>cross-database</span> mental models</h4>
+            <p>The designs built a shared interaction language across three database products to reduce users’ mental model switch.</p>
+            <svg class="fig" data-fig="sharers" viewBox="0 -38 260 148" aria-hidden="true"></svg></div>
+          <div class="aim live"><h4>Human judgement leads AI agents</h4>
+            <p>Users leverage their organizational context to guide AI agents to prioritize signals, identify root cause, recommend fixes and act on them within guardrails.</p>
+            <svg class="fig" data-fig="guide" viewBox="14 -38 170 148" aria-hidden="true"></svg></div>
+          <div class="aim live"><h4>High signal-to-noise ratio</h4>
+            <p>Users see and act on what they are responsible for. This enhances individual focus, while preserving visibility and access to mitigate enterprise security risk.</p>
+            <svg class="fig" data-fig="sieve" viewBox="14 -38 136 148" aria-hidden="true"></svg></div>
+          <div class="aim live"><h4>Act now, optimize later</h4>
+            <p>Not all signals are same - users need to differentiate between urgent actions and important long-term optimizations.</p>
+            <svg class="fig" data-fig="chaser" viewBox="-190 -330 460 350" aria-hidden="true"></svg></div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <p>To learn more, please reach out to <a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
+        <svg class="doodle" viewBox="0 0 66 48" aria-hidden="true"><path class="ink c-cream" stroke-width="2.4" d="M4 14L46 11L49 41L6 44ZM4 14.500L27 30L46 11.500M6 43.500L21 26.500M49 40.500L33 25.500"/><path class="ink c-gold" stroke-width="2.200" d="M52 9L56 2M56 13L63 8M57 18L64 19"/></svg>
+      </footer>
+      <nav class="turn" aria-label="More projects">
+        <a href="infoviz.html"><i aria-hidden="true">←</i><span><small>Prev</small>Abled_D</span></a>
+        <a href="honeywell.html"><span><small>Next</small>Hierarchical Alarms</span><i aria-hidden="true">→</i></a>
+      </nav>
+    </article>
   </main>
-  <!-- END OF page main content -->
 
-
-
-
-  <!-- scripts -->
-  <!-- All Javascript plugins goes here -->
-  <script src="../js/vendor/jquery-1.12.4.min.js"></script>
-
-  <!-- All vendor scripts -->
-  <script src="../js/vendor/scrolloverflow.min.js"></script>
-  <script src="../js/vendor/all.js"></script>
-  <script src="../js/particlejs/particles.min.js"></script>
-
-  <!-- Countdown script -->
-  <script src="../js/jquery.downCount.js"></script>
-
-  <!-- Form script -->
-  <script src="../js/form_script.js"></script>
-
-  <!-- Javascript main files -->
-  <script src="../js/main.js"></script>
-  <script src="../js/case-study.js?v=26"></script>
-
-
+  <script src="../js/figures.js?v=1"></script>
+  <script src="../js/project.js?v=9"></script>
 </body>
 
 </html>
