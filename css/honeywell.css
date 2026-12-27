@@ -5,6 +5,9 @@
 .sub-part p{margin-top:.95rem;font-size:1.14rem;line-height:1.62;color:var(--paper);text-wrap:pretty}
 .sub-part b,.part b{font-weight:650;color:var(--cream)}
 .part .fig{display:block}
+/* the picture on the cover of the first version */
+.cover{float:right;width:15.5rem;height:auto;margin:.3rem 1.5rem 0 2rem}
+.case .chips{clear:left}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:2.4rem 3.2rem;align-items:center}
 .split>:last-child{width:100%}
 .split:has(.map){align-items:start}.split .map{margin-top:-2.6rem}
@@ -93,6 +96,7 @@
 .o1{left:14%;top:28%}.o2{left:86%;top:28%}.o3{left:21%;top:69%}.o4{left:50%;top:71%}.o5{left:79%;top:69%}
 
 /* ---------- prototypes ---------- */
+.case .proto .bar a span{flex:none;display:inline;margin:0;padding:0;background:none}
 .proto{margin-top:1.4rem}
 .proto iframe{display:block;width:100%;aspect-ratio:1.82;border:0;background:#1b1a17}
 .proto.tall iframe{aspect-ratio:1.245;max-height:max(34rem,calc(var(--view) - 5rem))}
@@ -160,6 +164,7 @@ h2+.scenario{margin-top:1.8rem}
 .data{display:flex;flex-wrap:wrap;gap:.35rem;margin:0;padding:0;list-style:none}
 .data li,.server{padding:.14rem .5rem .18rem;border-radius:.35rem;background:#4a3820;color:#f6dcae;font-size:.94rem;line-height:1.35}
 .health li{background:#4b271d;color:#f7c9b4}
+.server .icon{width:1.1rem;height:1.1rem;margin-right:.35rem;vertical-align:-.2rem}
 .server{display:inline-block;margin-top:.5rem;background:none;border:1.5px dashed #a58a6d;color:var(--soft)}
 
 .papers{display:grid;grid-template-columns:repeat(6,1fr);gap:2.4rem 2rem;margin-top:2rem}
@@ -195,6 +200,8 @@ h2+.scenario{margin-top:1.8rem}
   .grid td:nth-child(n+3)::before{content:attr(data-label);display:block;margin-bottom:.3rem;color:var(--mute);font-size:.92rem}
 }
 @media(max-width:699px){
+  .cover{float:none;display:block;width:12rem;margin:1.8rem 0 0}.cover+h1{margin-top:1.4rem!important}
+  .case .proto .bar a span{display:none}
   .split{display:block}
   .split>:last-child{max-width:23rem;margin:2rem auto 2.2rem}
   .split>p+:last-child{margin-bottom:.4rem}
