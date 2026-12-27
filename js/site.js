@@ -158,7 +158,7 @@
       const flown = shift(turn(turn(paper, 0.09 * sin(t * 1.3 + 1), 575, 178), -2 * PI * loop, 575, 158), dx, dy);
       const trail = [[485, 226], [500, 225], [516, 216], [525, 207], [524, 196], [516, 194], [512, 201], [518, 208], [532, 208], [545, 202], [554 + dx * 0.7, 194 + dy]];
       return unless('contact', [[CREAM, 1.8, trail, true], ...flown,
-        ...shift([[RED, 2.2, 638, 209, 8.5], [RED, 2.8, [[636, 223], [635, 238], [637, 252]]], [RED, 2.8, [[633, 224], [619, 214 + arm * 0.3], [608, 197 + arm]]], [RED, 2.2, [[608, 197 + arm], [604, 198 + arm]]],
+        ...shift([[CREAM, 2.2, 638, 209, 8.5], [RED, 2.8, [[636, 223], [635, 238], [637, 252]]], [RED, 2.8, [[633, 224], [619, 214 + arm * 0.3], [608, 197 + arm]]], [RED, 2.2, [[608, 197 + arm], [604, 198 + arm]]],
           [RED, 2.8, [[638, 225], [651, 233 - k], [656, 251 - k * 2]]], [RED, 2.8, [[637, 252], [627, 270], [626 - k, 290], [618 - k, 290 + k * 0.4]]], [RED, 2.8, [[637, 252], [644, 269], [661, 274 + k], [660, 282 + k]]]], -hop * 0.3, -hop),
         [TAN, 1.4, [[604 + hop, 292], [640, 291], [674 - hop, 292]]], [TAN, 1.1, [[618 + hop, 295], [650, 294.5]]]], 5, 12);
     },
@@ -270,7 +270,7 @@
     const sit = span(s, WALK + 0.2, WALK + 1) - span(s, 12.4, 13.2), lie = span(s, WALK + 1.4, WALK + 2.2) - span(s, 11.5, 12.3);
     const p = gone * 30, breath = lie * sin(t * 2.2), nap = span(s, 7.4, 7.8) - span(s, 11.2, 11.5), W = 3.6;
     const foot = q => [13 * cos(q) * (1 - 0.4 * u), -7 * max(0, -sin(q)) * (1 - 0.5 * tired)];
-    const pose = (hip, neck, head, legs, arms) => [...arms.map(a => [RED, W, a]), [RED, W, [neck, hip]], ...legs.map(l => [RED, W, l]), [RED, W * 0.85, ...head, 9.5]];
+    const pose = (hip, neck, head, legs, arms) => [...arms.map(a => [RED, W, a]), [RED, W, [neck, hip]], ...legs.map(l => [RED, W, l]), [CREAM, W * 0.85, ...head, 9.5]];
     const hip = [0, -37 - abs(sin(p))], neck = [2 + 9 * tired, -66 + 5 * tired], hang = q => [neck, [neck[0] + 6 * sin(q) - 2, -50 + 4 * tired], [neck[0] + 12 * sin(q) * (1 - tired) + 5, -35 + 6 * tired]];
     const step = q => { const f = foot(q); return [hip, knee(hip, f, 20, 20, 1), f, add(f, 7, 0)]; };
     const walk = pose(hip, neck, [neck[0] + 3 + 5 * tired, neck[1] - 13 + 5 * tired], [step(p + PI), step(p)], [hang(p), hang(p + PI)]);
@@ -381,7 +381,7 @@
       return [RED, 10, at(hip, knee(hip, heel, long, long, 1), heel, toe)];
     };
     return unless('about', [leg(-1), leg(1), [RED, 10, at([75 + lean, 88], hip)], [RED, 10, at(sh, [48 + lean + 6 * sway, 124], [57 + lean * 0.4 + 16 * sway, 148])],
-      [RED, 10, at(sh, [mix(98, 120, wave) + lean - 6 * sway, mix(126, 98, wave)], [mix(110, 134, wave) + w - 12 * sway, mix(148, 44, wave)])], [RED, 9, 77 + lean * 1.4 + x, 62, 22]]);
+      [RED, 10, at(sh, [mix(98, 120, wave) + lean - 6 * sway, mix(126, 98, wave)], [mix(110, 134, wave) + w - 12 * sway, mix(148, 44, wave)])], [CREAM, 9, 77 + lean * 1.4 + x, 62, 22]]);
   }
 
   // Runs the length of the rule and back, and every second or two does one of these on the way, picked at random. A trick takes
