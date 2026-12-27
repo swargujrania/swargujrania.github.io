@@ -172,7 +172,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 
 /* ---------- about ---------- */
 .about{min-height:var(--view);display:flex;justify-content:space-between;align-items:center;padding-block:.9rem 1.2rem}
-.bio{width:43rem}
+.bio{width:42.2rem}
 .about h3{margin:0;font:1.3rem/1.2 var(--serif);letter-spacing:0}
 .creed{margin-top:.55rem;color:var(--gold);font-size:1.22rem;line-height:1.4}
 .story{margin-top:.8rem;font-size:1.05rem;line-height:1.48}
@@ -190,8 +190,8 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .rays{transform-box:fill-box;transform-origin:center}
 .deed:hover .rays{animation:twinkle 1.2s ease-in-out infinite}
 /* two sticky notes and two torn pages in a pile, as on the first page: what lies over a neighbour covers only its margin */
-.leaves{position:relative;flex:none;width:29.2rem;height:37.4rem}
-.leaf{position:absolute;width:15rem;height:14.4rem;padding:.75rem 1.3rem 0 1.2rem;color:#231a12;font-family:var(--hand);transition:translate .5s var(--ease),rotate .5s var(--ease),scale .5s var(--ease)}
+.leaves{position:relative;flex:none;width:31.2rem;height:38.2rem;margin-right:-1.4rem}
+.leaf{position:absolute;width:14.2rem;height:13.63rem;padding:.75rem 1.3rem 0 1.2rem;color:#231a12;font-family:var(--hand);transition:translate .5s var(--ease),rotate .5s var(--ease),scale .5s var(--ease)}
 .pad{background:url(../img/site/grain.png) 0 0/160px,linear-gradient(#00000012 0 23%,#0000 23.5%),linear-gradient(160deg,#ffffff1f,#0000 60%),var(--c);background-blend-mode:soft-light,normal,normal,normal;box-shadow:0 .1rem .2rem #0005,0 .8rem 1.1rem -.3rem #000b}
 .page{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .4rem .4rem #000a)}
 .leaf :is(h3,ul){position:relative}
@@ -199,10 +199,10 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .leaf ul{margin:.6rem 0 0;padding:0;list-style:none;font-size:1.28rem;font-weight:500;line-height:1.24rem}
 .leaf li{margin-top:.36rem;padding-left:.7rem;text-indent:-.7rem}
 .leaf .fig{position:absolute;height:3.9rem}
-.n1{--c:var(--red);left:0;top:5rem;rotate:-4deg}
-.n2{left:14.2rem;top:4rem;padding-left:2.2rem;padding-right:.8rem;rotate:3deg}
-.n3{left:.3rem;top:18.6rem;padding-left:1.8rem;padding-right:1.4rem;rotate:2.4deg}
-.n4{--c:var(--note);left:14.2rem;top:17.3rem;padding-right:.8rem;rotate:-3deg}
+.n1{--c:var(--red);left:.4rem;top:7.4rem;rotate:-7deg}
+.n2{left:13.4rem;top:3.4rem;padding-left:2.2rem;padding-right:.8rem;rotate:4.5deg}
+.n3{left:3.3rem;top:20.4rem;padding-left:1.8rem;padding-right:1.4rem;rotate:5deg}
+.n4{--c:var(--note);left:17rem;top:16.6rem;padding-right:.8rem;rotate:-5.5deg}
 .n1 .fig{left:1.4rem;bottom:calc(100% - .12rem)}
 .n2 .fig{right:4.8rem;bottom:calc(100% - .12rem)}
 .n3 .fig{left:4.4rem;top:calc(100% + .2rem)}
@@ -273,7 +273,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .linkedin .art{width:18.69rem}
   .acts{position:absolute;left:2.15rem;bottom:2.05rem}
   .sticky.place{z-index:3;left:48.1rem;top:9.5rem;width:11.1rem;height:10rem;padding-top:2.75rem;rotate:-5.5deg}
-  .sticky.reply{z-index:3;left:52.35rem;top:33.6rem;rotate:-1.2deg;padding-top:2.6rem}
+  .sticky.reply{z-index:3;left:14.6rem;top:33.6rem;rotate:-1.2deg;padding-top:2.6rem}
 }
 .place .pin{left:4.6em;top:-1.1em;width:2.1em}
 .place .spot{left:1.3em;bottom:.7em;width:1.5em}
@@ -337,9 +337,9 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .btn{height:2.75rem}
   .acts{flex-wrap:wrap}
   .contact .sticky{position:relative}
-  .sticky.place{order:1;justify-self:center;margin:-.4rem 0;rotate:-4deg}
-  .email{order:0}.linkedin{order:2}
-  .sticky.reply{order:3;justify-self:center;margin-bottom:2.5rem;rotate:2deg}
+  .sticky.place{order:2;z-index:1;justify-self:end;margin:-7.4rem .3rem -2.7rem 0;rotate:4deg}
+  .email{order:0}.linkedin{order:3;margin-bottom:3rem}
+  .sticky.reply{order:1;justify-self:start;margin:-3.1rem 0 0 .3rem;rotate:-2deg}
 }
 @media(max-width:1023px) and (min-width:700px){
   .shot{width:42%}
@@ -356,8 +356,8 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .past img{max-width:calc(25% - .8rem);object-fit:contain}
   .n-blue{display:none}
   .deeds{grid-template-columns:1fr}
-  .leaves{width:min(100%,21.8rem);height:60.6rem}
-  .n1{top:4rem}.n2{left:auto;right:0;top:17.1rem}.n3{left:0;top:30.2rem}.n4{left:auto;right:0;top:43rem}
+  .leaves{width:min(100%,21.8rem);height:58.6rem}
+  .n1{top:4rem}.n2{left:auto;right:0;top:16.4rem}.n3{left:.4rem;top:29.2rem}.n4{left:auto;right:.2rem;top:41.4rem}
   .n2 .fig{right:2.2rem}.n3 .fig{left:.6rem}
   .n-red{left:auto;right:-.4rem;top:-1rem;font-size:1.1rem;width:7rem}
   .n-gold{right:auto;left:-.4rem;top:7.4rem;font-size:1.1rem;width:7rem;min-height:5.4rem}
