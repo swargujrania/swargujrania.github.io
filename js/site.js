@@ -109,11 +109,7 @@
         ...turn(tumble(w, RED, CREAM), 0.12 * sin(t * 1.7), 1230, 690).map(s => shift([s], dx, dy)[0])], 0, 952);
     },
     stroller,
-    sitter(t) {
-      const a = 5 * sin(t * 2.6), b = 5 * sin(t * 2.6 + 2), n = sin(t * 1.1);
-      return [[CREAM, 3, 1378 + n, 40, 14], [CREAM, 3, [[1378, 55], [1370, 102]]], [CREAM, 3, [[1373, 57], [1359, 80], [1349, 106]]], [CREAM, 3, [[1382, 57], [1393, 82], [1402, 99]]],
-        [DARK, 3, [[1371, 103], [1392, 109], [1384 + a, 143], [1393 + a, 145]]], [DARK, 3, [[1384, 101], [1408, 108], [1403 + b, 137], [1411 + b, 139]]]];
-    },
+    sitter,
     pencil(t) {
       const a = 9 * sin(t * 2.2), b = 9 * sin(t * 2.2 + 2);
       return [[CREAM, 6, 178, 90, 30], [CREAM, 6, [[194, 120], [226, 172], [231, 218]]],
@@ -274,9 +270,9 @@
     return [[TAN, 2.6, [[14, 94], [170, 95.5], [340, 94], [506, 95.5]]], ...placed];
   }
 
-  /* Climbs the first tab when the page opens, and from then on stands on the lit one: when another is lit
-     it hops there, from tab to tab. */
-  const perch = { s: null, was: 0, at: 0, next: 0, hop: null, way: 1 };
+  /* Two of them sit on a row of tabs, on the lit one: when another is lit they get up and hop there, from
+     tab to tab, and sit down again. The one in the header first climbs up, when the page opens. */
+  const perch = { s: null, was: 0, at: 0, next: 0, hop: null, way: 1, sit: 0 }, seat = { was: 0, at: 0, next: 0, hop: null, way: 1, sit: 1 };
   const CLIMB = [                       // seconds; hip, neck, two hands, two feet, from the foot of the tab; "up" ones from its top edge
     [0, [-64, -116], [-34, -196], [2, -226], [10, -190], [-84, 0], [-40, 0]],
     [0.3, [-66, -138], [-48, -224], [4, 'up'], [16, 'up'], [-88, 0], [-46, 0]],
@@ -300,34 +296,53 @@
     const gone = [[0, -128], [0, -128]];
     return [arm(hands[0]), leg(feet[0]), [GOLD, 13, [neck, hip]], leg(feet[1]), arm(hands[1]), [GOLD, 10.4, ...head, 28], [GOLD, 0, gone], [GOLD, 0, gone], [GOLD, 0, gone]];
   }
+  const standing = t => {
+    const b = 2.5 * sin(t * 2.2), n = 7 * sin(t * 0.8);
+    return limbs([-4, -136 + b * 0.5], [4, -222 + b], [14 + n, -267 + b], [[-36, -132 + b], [44, -130 + b]], [[-30, 0], [18, 0]]);
+  };
+  // `spot` gives the middle of a tab's top edge; what comes back is where the figure is and its strokes.
+  function perched(p, t, dt, spot, goal, colour) {
+    if (still.matches) { p.at = goal; p.hop = null; p.sit = 1; }
+    else if (p.hop === null && p.at !== goal) { p.way = goal > p.at ? 1 : -1; p.next = p.at + p.way; p.hop = 0; }
+    else if (p.hop !== null && (p.hop += dt / 0.5) >= 1) { p.at = p.next; p.hop = null; }
+    p.sit = min(1, max(0, p.sit + (p.hop === null ? dt / 0.5 : -dt * 8)));
+    let [x, y] = spot(p.at), me = standing(t);
+    if (p.hop !== null) {
+      const q = p.hop, u = min(1, max(0, (q - 0.2) / 0.6)), air = sin(PI * u), low = q < 0.2 ? sin(q / 0.2 * PI / 2) : q > 0.8 ? cos((q - 0.8) / 0.2 * PI / 2) : 0;
+      const crouch = limbs([-24, -92], [16, -170], [36, -212], [[-40, -96], [-14, -84]], [[-30, 0], [18, 0]]);
+      const leap = limbs([-6, -128], [16, -210], [34, -252], [[-62, -200], [82, -216]], [[-62, -34], [48, -22]]);
+      const [x1, y1] = spot(p.next);
+      x = mix(x, x1, u); y = mix(y, y1, u) - (42 + abs(y1 - y) * 0.4) * air;
+      me = blend(blend(me, crouch, low), leap, air);
+    }
+    const a = 7 * sin(t * 2.6), b = 7 * sin(t * 2.6 + 2), n = 5 * sin(t * 0.9), k = ease(p.sit);
+    const sit = limbs([0, -8], [-4, -94], [4 + n, -140], [[-46, -6], [42, -12]], [[0, 0], [0, 0]]);
+    sit[1][2] = [[0, -8], [26, 3], [18 + a, 50], [36 + a, 54]]; sit[3][2] = [[4, -8], [52, 1], [48 + b, 46], [66 + b, 49]];
+    me = blend(me, sit, k).map((l, i) => [k > 0.5 && (i === 1 || i === 3) ? DARK : l[0] === GOLD ? colour : l[0], ...l.slice(1)]);   // the legs hang in front of the tab
+    if (p.way < 0) me = me.map(l => l.length === 5 ? [l[0], l[1], -l[2], l[3], l[4]] : [l[0], l[1], l[2].map(q => [-q[0], q[1]])]);
+    return [x, y, me];
+  }
+  function sitter(t, el) {
+    const k = el.clientWidth / 330, all = $$('.filters button'), dt = min(0.2, max(0, t - seat.was));
+    seat.was = t;
+    const [x, y, me] = perched(seat, t, dt, i => [(all[i].offsetLeft + all[i].offsetWidth * 0.45) / k, all[i].offsetTop / k], max(0, all.findIndex(b => b.getAttribute('aria-pressed') === 'true')), CREAM);
+    el.style.translate = `${((x - 190) * k).toFixed(1)}px ${((y - 270) * k).toFixed(1)}px`;
+    return me;
+  }
   function runner(t, el) {
     const k = el.clientWidth / 330, all = $$('.tabs a'), high = all[0].offsetHeight / k, wall = all[0].offsetLeft / k, UP = CLIMB[CLIMB.length - 1][0], WAIT = 0.5, WALK = 0.7;
-    // on a phone the name is above the tabs on the left, so it stands more to the right
-    const spot = i => (all[i].offsetLeft + all[i].offsetWidth * (innerWidth < 1024 ? 0.74 : 0.5)) / k, lit = max(0, all.findIndex(a => a.hasAttribute('aria-current')));
-    const dt = min(0.2, max(0, t - perch.was)), b = 2.5 * sin(t * 2.2), n = 7 * sin(t * 0.8);
-    const stand = limbs([-4, -136 + b * 0.5], [4, -222 + b], [14 + n, -267 + b], [[-36, -132 + b], [44, -130 + b]], [[-30, 0], [18, 0]]);
+    // on a phone the name is above the tabs on the left, so it keeps more to the right
+    const spot = i => [(all[i].offsetLeft + all[i].offsetWidth * (innerWidth < 1024 ? 0.74 : 0.5)) / k, -high], dt = min(0.2, max(0, t - perch.was));
     perch.was = t;
     perch.s = perch.s === null ? 0 : perch.s + dt;
     const s = perch.s - WAIT;
-    let x, y = -high, me = stand;
-    if (still.matches) x = spot(lit);
+    let x, y = -high, me;
+    if (still.matches || s >= UP + WALK) [x, y, me] = perched(perch, t, dt, spot, max(0, all.findIndex(a => a.hasAttribute('aria-current'))), GOLD);
     else if (s < UP) { x = wall; y = 0; me = haul(max(0, s), high); }
-    else if (s < UP + WALK) {
+    else {
       const q = s - UP;
-      x = mix(wall + 26, spot(0), q / WALK);
-      me = blend(blend(shift(haul(UP, high), -26, high), run(s, GOLD, GOLD, 13), span(q, 0, 0.2)), stand, span(q, WALK - 0.2, WALK));
-    } else {
-      if (perch.hop === null && perch.at !== lit) { perch.way = lit > perch.at ? 1 : -1; perch.next = perch.at + perch.way; perch.hop = 0; }
-      else if (perch.hop !== null && (perch.hop += dt / 0.48) >= 1) { perch.at = perch.next; perch.hop = null; }
-      x = spot(perch.at);
-      if (perch.hop !== null) {
-        const q = perch.hop, u = min(1, max(0, (q - 0.2) / 0.6)), air = sin(PI * u), low = q < 0.2 ? sin(q / 0.2 * PI / 2) : q > 0.8 ? cos((q - 0.8) / 0.2 * PI / 2) : 0;
-        const crouch = limbs([-24, -92], [16, -170], [36, -212], [[-40, -96], [-14, -84]], [[-30, 0], [18, 0]]);
-        const leap = limbs([-6, -128], [16, -210], [34, -252], [[-62, -200], [82, -216]], [[-62, -34], [48, -22]]);
-        x = mix(x, spot(perch.next), u); y -= 42 * air;
-        me = blend(blend(stand, crouch, low), leap, air);
-      }
-      if (perch.way < 0) me = me.map(l => l.length === 5 ? [l[0], l[1], -l[2], l[3], l[4]] : [l[0], l[1], l[2].map(p => [-p[0], p[1]])]);
+      x = mix(wall + 26, spot(0)[0], q / WALK);
+      me = blend(blend(shift(haul(UP, high), -26, high), run(s, GOLD, GOLD, 13), span(q, 0, 0.2)), standing(t), span(q, WALK - 0.2, WALK));
     }
     el.style.translate = `${((x - 190) * k).toFixed(1)}px ${((y + 20) * k).toFixed(1)}px`;
     return me;
@@ -482,13 +497,18 @@
 
   /* ---------- tabs ----------
      The tab of the section in view is lit. */
-  const tabs = $$('.tabs a'), sections = $$('main > section');
+  const tabs = $$('.tabs a'), sections = $$('main > section'), go = $('.scroll');
+  const redraw = fig => { if (still.matches) for (const c of cast) if (c.draw === fig) show(c, 0); };
   let current = null;
   function light(id) {
     const tab = tabs.find(a => a.hash === '#' + id) || tabs[0];
     for (const a of tabs) if (a === tab) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     document.body.dataset.at = id;
-    if (still.matches) for (const c of cast) if (c.draw === runner) show(c, 0);
+    const at = sections.findIndex(x => x.id === id), last = at === sections.length - 1;
+    go.hash = sections[last ? at - 1 : at + 1].id;
+    go.classList.toggle('up', last);
+    go.setAttribute('aria-label', last ? 'Scroll up' : 'Scroll down');
+    redraw(runner);
   }
   function look() {
     const line = innerHeight * 0.45;
@@ -500,6 +520,14 @@
   addEventListener('resize', look);
   look();
 
+  // In a section taller than the window it moves one screenful before it moves on.
+  go.addEventListener('click', e => {
+    const top = $('.top').offsetHeight, s = $('#' + current).getBoundingClientRect(), way = go.classList.contains('up') ? -1 : 1;
+    if (way > 0 ? s.bottom <= innerHeight + 80 : s.top >= top - 80) return;
+    e.preventDefault();
+    scrollBy({ top: way * (innerHeight - top) * 0.8 });
+  });
+
   // The case-study pages link to the section names of the old site.
   const old = { '#projects': '#work', '#art-intro': '#about', '#after-hours': '#about' }[location.hash];
   if (old) location.replace(old);
@@ -509,6 +537,7 @@
   for (const b of buttons) {
     b.addEventListener('click', () => {
       for (const x of buttons) x.setAttribute('aria-pressed', x === b);
+      redraw(sitter);
       const f = b.dataset.f;
       const swap = () => {
         for (const c of cards) c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f);
