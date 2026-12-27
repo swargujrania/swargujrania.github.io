@@ -497,7 +497,7 @@
 
   /* ---------- tabs ----------
      The tab of the section in view is lit. */
-  const tabs = $$('.tabs a'), sections = $$('main > section'), go = $('.scroll');
+  const tabs = $$('.tabs a'), sections = $$('main > section'), go = $('.scroll'), controls = $$('.filters button, .btn');
   const redraw = fig => { if (still.matches) for (const c of cast) if (c.draw === fig) show(c, 0); };
   let current = null;
   function light(id) {
@@ -515,6 +515,8 @@
     let s = sections.filter(x => x.getBoundingClientRect().top <= line).pop() || sections[0];
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) s = sections[sections.length - 1];
     if (s.id !== current) light(current = s.id);
+    const g = go.getBoundingClientRect();
+    go.classList.toggle('hush', controls.some(b => { const r = b.getBoundingClientRect(); return r.bottom > g.top && r.top < g.bottom && r.right > g.left && r.left < g.right; }));
   }
   addEventListener('scroll', look, { passive: true });
   addEventListener('resize', look);
