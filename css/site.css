@@ -321,7 +321,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .scroll{position:static;display:block;margin:2.5rem auto 0}
   .past{flex-wrap:wrap;gap:.9rem 1rem;margin-top:1.4rem}
   .past span{flex-basis:100%}
-  h2{font-size:clamp(3.6rem,17vw,6.25rem);white-space:nowrap}.stroller{width:clamp(6.6rem,37vw,22rem);margin-left:.4rem}.peeper{width:1.545em;height:1em;font-size:.94em}.sitter{width:3.3rem}
+  h2{font-size:clamp(3.6rem,17vw,6.25rem);white-space:nowrap}.stroller{width:min(100vw - 2*max(1.25rem,5vw) - 3.36em,37vw,22rem);margin-left:.1rem}.peeper{width:1.545em;height:1em;font-size:.94em}.sitter{width:3.3rem}
   .collage{margin:1.5rem auto 0;font-size:min(16px,(100vw - 1.5rem)/30)}
   .work{padding-block:3rem}
   .hint,.edge{display:none}
