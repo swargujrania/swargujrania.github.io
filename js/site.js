@@ -10,7 +10,7 @@
      Each one is a function of time that returns its strokes: [colour, width, points] for a line, with
      true after the points when it is a curve, and [colour, width, x, y, r] for a head. They are redrawn a dozen times a second with a slight
      tremble, like animation on paper, and only while they can be seen. */
-  const CREAM = '#e6cfa9', GOLD = '#ecb873', RED = '#cf5f41', TAN = '#c5a27b', DARK = '#26221d', CARD = '#fbf5e8', SKETCH = '#a08a74', WIRE = '#5d4e41';
+  const WHITE = '#f8eedc', CREAM = '#e6cfa9', GOLD = '#ecb873', RED = '#cf5f41', TAN = '#c5a27b', DARK = '#26221d', CARD = '#fbf5e8', SKETCH = '#a08a74', WIRE = '#5d4e41';
   const { sin, cos, PI, max, abs, min } = Math;
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = t => t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
@@ -270,8 +270,8 @@
     const b = 2.5 * sin(t * 2.2), n = 7 * sin(t * 0.8);
     return limbs([-4, -136 + b * 0.5], [4, -222 + b], [14 + n, -267 + b], [[-36, -132 + b], [44, -130 + b]], [[-30, 0], [18, 0]]);
   };
-  // `spot` gives the middle of a tab's top edge; what comes back is where the figure is and its strokes.
-  function perched(p, t, dt, spot, goal) {
+  // `spot` gives the middle of a tab's top edge; what comes back is where the figure is and its strokes. `high` is how far it jumps.
+  function perched(p, t, dt, spot, goal, high) {
     if (still.matches) { p.at = goal; p.hop = null; p.sit = 1; }
     else if (p.hop === null && p.at !== goal) { p.way = goal > p.at ? 1 : -1; p.next = p.at + p.way; p.hop = 0; }
     else if (p.hop !== null && (p.hop += dt / 0.5) >= 1) { p.at = p.next; p.hop = null; }
@@ -282,7 +282,7 @@
       const crouch = limbs([-24, -92], [16, -170], [36, -212], [[-40, -96], [-14, -84]], [[-30, 0], [18, 0]]);
       const leap = limbs([-6, -128], [16, -210], [34, -252], [[-62, -200], [82, -216]], [[-62, -34], [48, -22]]);
       const [x1, y1] = spot(p.next);
-      x = mix(x, x1, u); y = mix(y, y1, u) - (42 + abs(y1 - y) * 0.4) * air;
+      x = mix(x, x1, u); y = mix(y, y1, u) - (high + abs(y1 - y) * 0.4) * air;
       me = blend(blend(me, crouch, low), leap, air);
     }
     const a = 7 * sin(t * 2.6), b = 7 * sin(t * 2.6 + 2), n = 5 * sin(t * 0.9), k = ease(p.sit);
@@ -295,7 +295,7 @@
   function sitter(t, el) {
     const k = el.clientWidth / 330, all = $$('.filters button'), dt = min(0.2, max(0, t - seat.was));
     seat.was = t;
-    const [x, y, me] = perched(seat, t, dt, i => [(all[i].offsetLeft + all[i].offsetWidth * 0.5) / k, (all[i].offsetTop + all[i].offsetHeight * 0.07) / k], max(0, all.findIndex(b => b.getAttribute('aria-pressed') === 'true')));
+    const [x, y, me] = perched(seat, t, dt, i => [(all[i].offsetLeft + all[i].offsetWidth * 0.5) / k, (all[i].offsetTop + all[i].offsetHeight * 0.07) / k], max(0, all.findIndex(b => b.getAttribute('aria-pressed') === 'true')), 42);
     el.style.translate = `${((x - 190) * k).toFixed(1)}px ${((y - 270) * k).toFixed(1)}px`;
     return me;
   }
@@ -307,15 +307,15 @@
     perch.s = perch.s === null ? 0 : perch.s + dt;
     const s = perch.s - WAIT;
     let x, y = -high, me;
-    if (still.matches || s >= UP + WALK) [x, y, me] = perched(perch, t, dt, spot, max(0, all.findIndex(a => a.hasAttribute('aria-current'))));
+    if (still.matches || s >= UP + WALK) [x, y, me] = perched(perch, t, dt, spot, max(0, all.findIndex(a => a.hasAttribute('aria-current'))), 24);   // low, so the head stays in the window
     else if (s < UP) { x = wall; y = 0; me = haul(max(0, s), high); }
     else {
       const q = s - UP;
       x = mix(wall + 26, spot(0)[0], q / WALK);
-      me = blend(blend(shift(haul(UP, high), -26, high), run(s, GOLD, GOLD, 13), span(q, 0, 0.2)), standing(t), span(q, WALK - 0.2, WALK));
+      me = blend(blend(shift(haul(UP, high), -26, high), run(s, WHITE, WHITE, 13), span(q, 0, 0.2)), standing(t), span(q, WALK - 0.2, WALK));
     }
     el.style.translate = `${((x - 190) * k).toFixed(1)}px ${((y + 20) * k).toFixed(1)}px`;
-    return me;
+    return me.map(l => [WHITE, ...l.slice(1)]);
   }
 
   // Runs the length of the rule and back.
@@ -471,17 +471,13 @@
 
   /* ---------- tabs ----------
      The tab of the section in view is lit. */
-  const tabs = $$('.tabs a'), sections = $$('main > section'), go = $('.scroll'), controls = $$('.filters button, .btn');
+  const tabs = $$('.tabs a'), sections = $$('main > section');
   const redraw = fig => { if (still.matches) for (const c of cast) if (c.draw === fig) show(c, 0); };
   let current = null;
   function light(id) {
     const tab = tabs.find(a => a.hash === '#' + id) || tabs[0];
     for (const a of tabs) if (a === tab) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     document.body.dataset.at = id;
-    const at = sections.findIndex(x => x.id === id), last = at === sections.length - 1;
-    go.hash = sections[last ? at - 1 : at + 1].id;
-    go.classList.toggle('up', last);
-    go.setAttribute('aria-label', last ? 'Scroll up' : 'Scroll down');
     redraw(runner);
   }
   function look() {
@@ -489,20 +485,10 @@
     let s = sections.filter(x => x.getBoundingClientRect().top <= line).pop() || sections[0];
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) s = sections[sections.length - 1];
     if (s.id !== current) light(current = s.id);
-    const g = go.getBoundingClientRect();
-    go.classList.toggle('hush', controls.some(b => { const r = b.getBoundingClientRect(); return r.bottom > g.top && r.top < g.bottom && r.right > g.left && r.left < g.right; }));
   }
   addEventListener('scroll', look, { passive: true });
   addEventListener('resize', look);
   look();
-
-  // In a section taller than the window it moves one screenful before it moves on.
-  go.addEventListener('click', e => {
-    const top = $('.top').offsetHeight, s = $('#' + current).getBoundingClientRect(), way = go.classList.contains('up') ? -1 : 1;
-    if (way > 0 ? s.bottom <= innerHeight + 80 : s.top >= top - 80) return;
-    e.preventDefault();
-    scrollBy({ top: way * (innerHeight - top) * 0.8 });
-  });
 
   // The case-study pages link to the section names of the old site.
   const old = { '#projects': '#work', '#art-intro': '#about', '#after-hours': '#about' }[location.hash];
