@@ -132,11 +132,13 @@ h2{font:5.85rem/1 var(--serif);text-shadow:0 2px 14px #0006}
 .shelf{display:grid;grid-template-columns:9.6rem 1fr;gap:1.9rem;align-items:start;margin-top:2.3rem}
 /* the gap is the room of the one who sits there; it closes up in a very low window */
 .filters{position:sticky;z-index:6;top:calc(var(--head) + 2.6rem);display:flex;flex-direction:column;gap:clamp(.5rem,(100svh - 33rem)/4,2.75rem)}
-.filters::before{content:"";position:absolute;inset:0 auto 0 1.35rem;border-left:1.5px dashed #51483f}
-.filters button{position:relative;height:2.6rem;padding:0 1.08rem;border:0;border-radius:.45rem;color:var(--ink);font:400 1.06rem/1 var(--sans);white-space:nowrap;cursor:pointer;background:url(../img/site/grain.png) 0 0/160px,#efe2cd;background-blend-mode:soft-light;box-shadow:0 .2rem .5rem #0006;transition:background-color .25s,rotate .3s var(--ease),translate .3s var(--ease)}
-.filters button:hover{translate:0 -2px}
-.filters [aria-pressed=true]{height:3.1rem;margin:-.25rem 0;background-color:var(--gold);rotate:-1.6deg;border-radius:.25rem}
-.filters [aria-pressed=true]::after{content:"";position:absolute;left:16%;right:16%;bottom:.32rem;height:.5rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M2 6C30 2 70 1 98 3C70 4 40 7 26 11C45 8 60 8 74 10' fill='none' stroke='%23c9502f' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100%}
+.filters::before{content:"";position:absolute;inset:0 auto 0 0;border-left:1.5px dashed #51483f}
+.filters button{position:relative;height:2.6rem;padding:0 1.08rem;border:0;border-radius:.45rem;color:#d2ac7a;font:400 1.06rem/1 var(--sans);text-align:left;white-space:nowrap;cursor:pointer;background:none;transition:color .25s,rotate .3s var(--ease),translate .3s var(--ease)}
+.filters button:hover{color:var(--cream);translate:3px 0}
+/* only the pressed one is a piece of paper */
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{height:3.1rem;margin:-.25rem 0;color:var(--ink);background:url(../img/site/grain.png) 0 0/160px,var(--gold);background-blend-mode:soft-light;box-shadow:0 .2rem .5rem #0006;rotate:-1.6deg;translate:none;border-radius:.25rem}
+.filters span{position:relative}
+.filters [aria-pressed=true] span::after{content:"";position:absolute;inset:auto -.1rem -.55rem;height:.5rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M2 6C30 2 70 1 98 3C70 4 40 7 26 11C45 8 60 8 74 10' fill='none' stroke='%23c9502f' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100%}
 .clip{display:none;position:absolute;right:.6rem;top:-.75rem;width:.9rem;fill:none;stroke:#a9a39a;stroke-width:3.4;stroke-linecap:round}
 [aria-pressed=true] .clip{display:block}
 /* site.js puts it on the filter that is pressed */
@@ -299,7 +301,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .shelf{display:block;margin-top:0}
   .filters{position:relative;top:0;flex-flow:row wrap;justify-content:flex-start;gap:1.9rem .6rem;margin-top:2.6rem}
   .filters::before{display:none}
-  .filters button,.filters [aria-pressed=true]{height:2.75rem;margin:0}
+  .filters button,.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{height:2.75rem;margin:0}
   .cards{gap:2.6rem;margin-top:2.4rem}
 }
 @media(max-width:1023px){

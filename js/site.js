@@ -363,6 +363,7 @@
       lane.x += lane.dir * dt * 300 * k;
       if (lane.x > to && lane.dir > 0 || lane.x < from && lane.dir < 0) { lane.x = min(to, max(from, lane.x)); lane.dir = -lane.dir; lane.turning = 0.4; }
     }
+    lane.x = min(lane.x, to);
     el.style.translate = `${(lane.x - 190 * k).toFixed(1)}px`;
     el.style.scale = `${abs(lane.face) < 0.15 ? 0.15 : lane.face.toFixed(2)} 1`;
     return run(lane.f / 11, RED, CREAM, 13);
@@ -478,7 +479,10 @@
   const setStage = () => { measure(); for (const c of cast) show(c, c.gate ? c.gate.time : 2.1 + c.late); };
   setStage();
   document.fonts.ready.then(setStage);
-  addEventListener('resize', measure);
+  addEventListener('resize', () => {
+    measure();
+    for (const c of cast) if (c.draw === sprinter) show(c, performance.now() / 1000);   // out of view it would stay where the wider window had it
+  });
   const mail = $('.email');
   let last = 0;
   requestAnimationFrame(function tick(ms) {
