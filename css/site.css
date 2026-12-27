@@ -180,7 +180,6 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .about{min-height:var(--view);display:flex;justify-content:space-between;align-items:center;padding-block:.9rem 1.2rem}
 .bio{width:42.2rem}
 .about h3{margin:0;font:1.3rem/1.2 var(--serif);letter-spacing:0}
-.creed{margin-top:.55rem;color:var(--gold);font-size:1.22rem;line-height:1.4}
 .story{margin-top:.8rem;font-size:1.05rem;line-height:1.48}
 .deeds{display:grid;grid-template-columns:repeat(3,1fr);gap:3.2rem;margin-top:3.4rem}
 .deed{display:flex;flex-direction:column}
@@ -189,7 +188,9 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .scene{display:block;width:10.6rem;max-width:100%;margin-top:auto;padding-top:1.5rem;overflow:visible;filter:url(#chalk)}
 .scene .ink{stroke-width:11px}
 /* comes out from behind the last letter, which hides whatever is left of it */
-.peeper{width:8.5rem;height:5.5rem;margin-left:.1rem;vertical-align:-.35rem;overflow:hidden}
+/* the character comes out from behind the last letter, past the full stop */
+.stop{position:relative;z-index:1}
+.peeper{width:8.5rem;height:5.5rem;margin-left:calc(.1rem - .24em);vertical-align:-.35rem;overflow:hidden}
 /* pointed at, the arrows are drawn again and what is bright flickers */
 .flow{stroke-dasharray:1}
 .deed:hover .flow{animation:draw 1.1s ease-in-out}
@@ -221,7 +222,8 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 /* ---------- contact ---------- */
 /* the same 1em = 16 pixels of the key image; .stage is the image below the header */
 .contact{position:relative;overflow-y:clip;min-height:var(--view);display:flex;align-items:center}
-.hello{color:#e6cfa9;font:500 2.12rem/1.2 var(--hand)}
+.hello,.creed{color:#e6cfa9;font:500 2.12rem/1.2 var(--hand)}
+.creed{margin-top:.5rem;font-size:1.93rem;white-space:nowrap}   /* a touch smaller, to stay on one line */
 .way{position:relative;color:var(--ink);border-radius:.6rem;background:url(../img/site/grain.png) 0 0/160px,var(--card);background-blend-mode:soft-light;box-shadow:0 .4rem 1rem #0007;transition:rotate .45s var(--ease),box-shadow .45s}
 /* ruled like a drawing sheet: a double line, and marks along the edges */
 .way::before{content:"";position:absolute;inset:.62rem;border:1.5px solid #b79d83;outline:1px solid #b79d8355;outline-offset:-4px;pointer-events:none}
@@ -331,7 +333,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 @media(max-width:1023px){
   .about{display:block;padding-block:3rem}
   .bio{width:auto}
-  .creed{margin-top:.8rem}
+  .creed{margin-top:.6rem;font-size:1.7rem;white-space:normal}
   .deeds{gap:2.4rem 2.2rem;margin-top:2.2rem}
   .deed h3{font-size:1.5rem}
   .deed p{font-size:1rem;line-height:1.45}
