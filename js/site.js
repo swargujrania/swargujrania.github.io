@@ -79,6 +79,12 @@
     plugR: t => `translate(${pushR(t).toFixed(2)} 0)`,
   };
 
+  // There is one red character: he is on the line on the first screen or beside one of the titles, and jumps from one to the next as
+  // the page is scrolled (see the traveller, below). `host` is the section he is in, null while he is on his way.
+  let host = 'home';
+  const since = { work: 0, about: 0 };                           // when he got there
+  const unless = (id, strokes, from = 0, to = strokes.length) => host === id || still.matches ? strokes : strokes.map((l, i) => i < from || i >= to ? l : [l[0], 0, ...l.slice(2)]);
+
   const FIGS = {
     runner,
     sprinter,
@@ -151,10 +157,10 @@
       const paper = [[[608, 156], [544, 170], [561, 179], [608, 156]], [[561, 179], [562, 196], [571, 183], [608, 156]], [[571, 183], [584, 195], [608, 156]], [[562, 196], [573, 187]]].map(l => [CREAM, 2, l]);
       const flown = shift(turn(turn(paper, 0.09 * sin(t * 1.3 + 1), 575, 178), -2 * PI * loop, 575, 158), dx, dy);
       const trail = [[485, 226], [500, 225], [516, 216], [525, 207], [524, 196], [516, 194], [512, 201], [518, 208], [532, 208], [545, 202], [554 + dx * 0.7, 194 + dy]];
-      return [[CREAM, 1.8, trail, true], ...flown,
-        ...shift([[CREAM, 2.2, 638, 209, 8.5], [CREAM, 2.8, [[636, 223], [635, 238], [637, 252]]], [CREAM, 2.8, [[633, 224], [619, 214 + arm * 0.3], [608, 197 + arm]]], [CREAM, 2.2, [[608, 197 + arm], [604, 198 + arm]]],
-          [CREAM, 2.8, [[638, 225], [651, 233 - k], [656, 251 - k * 2]]], [CREAM, 2.8, [[637, 252], [627, 270], [626 - k, 290], [618 - k, 290 + k * 0.4]]], [CREAM, 2.8, [[637, 252], [644, 269], [661, 274 + k], [660, 282 + k]]]], -hop * 0.3, -hop),
-        [TAN, 1.4, [[604 + hop, 292], [640, 291], [674 - hop, 292]]], [TAN, 1.1, [[618 + hop, 295], [650, 294.5]]]];
+      return unless('contact', [[CREAM, 1.8, trail, true], ...flown,
+        ...shift([[RED, 2.2, 638, 209, 8.5], [RED, 2.8, [[636, 223], [635, 238], [637, 252]]], [RED, 2.8, [[633, 224], [619, 214 + arm * 0.3], [608, 197 + arm]]], [RED, 2.2, [[608, 197 + arm], [604, 198 + arm]]],
+          [RED, 2.8, [[638, 225], [651, 233 - k], [656, 251 - k * 2]]], [RED, 2.8, [[637, 252], [627, 270], [626 - k, 290], [618 - k, 290 + k * 0.4]]], [RED, 2.8, [[637, 252], [644, 269], [661, 274 + k], [660, 282 + k]]]], -hop * 0.3, -hop),
+        [TAN, 1.4, [[604 + hop, 292], [640, 291], [674 - hop, 292]]], [TAN, 1.1, [[618 + hop, 295], [650, 294.5]]]], 5, 12);
     },
     // up the rope that hangs from the Contact tab
     dangler(t) {
@@ -258,6 +264,7 @@
 
   // Strolls beside the heading, slower and slower, sits down, lies back and sleeps; then up again and back.
   function stroller(t) {
+    t = max(0, t - since.work);
     const WALK = 4.6, ROUND = 13.4, trip = Math.floor(t / ROUND), s = still.matches ? 9 : t % ROUND, way = trip % 2 && !still.matches ? -1 : 1;
     const u = min(1, s / WALK), gone = 1 - (1 - u) ** 1.7, x = way > 0 ? mix(56, 440, gone) : mix(440, 56, gone), tired = span(u, 0.35, 1);
     const sit = span(s, WALK + 0.2, WALK + 1) - span(s, 12.4, 13.2), lie = span(s, WALK + 1.4, WALK + 2.2) - span(s, 11.5, 12.3);
@@ -272,7 +279,7 @@
     const zs = [0, 1].map(i => { const q = (t * 0.45 + i * 0.5) % 1, r = 3 + 3.5 * q, a = -46 - 16 * q - 4 * i, b = -30 - 40 * q, w = 2.4 * nap * sin(PI * q); return [GOLD, w, [[a - r, b - r], [a + r, b - r], [a - r, b + r], [a + r, b + r]]]; });
     const me = [...blend(blend(walk, down, sit), flat, lie), ...zs];
     const placed = me.map((l, i) => l.length === 5 ? [l[0], l[1], x + way * l[2], 92 + l[3], l[4]] : [l[0], l[1], l[2].map(q => [x + (i > 5 ? q[0] + (way < 0 ? 92 : 0) : way * q[0]), 92 + q[1]])]);
-    return [[TAN, 2.6, [[14, 94], [170, 95.5], [340, 94], [506, 95.5]]], ...placed];
+    return unless('work', [[TAN, 2.6, [[14, 94], [170, 95.5], [340, 94], [506, 95.5]]], ...placed], 1);
   }
 
   /* Two of them sit on a row of tabs, on the lit one: when another is lit they get up and hop there, from
@@ -355,6 +362,7 @@
 
   // Behind the title of the about page: looks round the last letter, comes out a little, waves, and goes back.
   function peeper(t) {
+    t = max(0, t - since.about);
     // a look round the corner, a walk out to wave, and a moonwalk back behind the word
     const s = still.matches ? 5 : t % 12, peep = span(s, 0.6, 1), go = span(s, 1.8, 3.4), wave = span(s, 3.4, 3.7) - span(s, 6.6, 6.9);
     const gone = 320 * min(1, max(0, (s - 7.3) / 3.6)), moon = span(s, 6.9, 7.3), x = -150 + 88 * peep + 232 * go - gone;
@@ -372,8 +380,8 @@
       }
       return [RED, 10, at(hip, knee(hip, heel, long, long, 1), heel, toe)];
     };
-    return [leg(-1), leg(1), [RED, 10, at([75 + lean, 88], hip)], [RED, 10, at(sh, [48 + lean + 6 * sway, 124], [57 + lean * 0.4 + 16 * sway, 148])],
-      [RED, 10, at(sh, [mix(98, 120, wave) + lean - 6 * sway, mix(126, 98, wave)], [mix(110, 134, wave) + w - 12 * sway, mix(148, 44, wave)])], [RED, 9, 77 + lean * 1.4 + x, 62, 22]];
+    return unless('about', [leg(-1), leg(1), [RED, 10, at([75 + lean, 88], hip)], [RED, 10, at(sh, [48 + lean + 6 * sway, 124], [57 + lean * 0.4 + 16 * sway, 148])],
+      [RED, 10, at(sh, [mix(98, 120, wave) + lean - 6 * sway, mix(126, 98, wave)], [mix(110, 134, wave) + w - 12 * sway, mix(148, 44, wave)])], [RED, 9, 77 + lean * 1.4 + x, 62, 22]]);
   }
 
   // Runs the length of the rule and back, and every second or two does one of these on the way, picked at random. A trick takes
@@ -416,11 +424,11 @@
       return landed(turn(blend(STAR, straight, up), PI * (min(1, u / 0.27) + max(0, (u - 0.73) / 0.27)), 0, -24));
     } },
   ];
-  const lane = { x: null, dir: 1, face: 1, f: 1, turning: 0, was: 0, next: 1.2, trick: null, pick: null, s: 0 };
+  const lane = { x: null, dir: 1, face: 1, f: 1, turning: 0, was: 0, next: 1.2, trick: null, pick: null, s: 0, hold: false };
   const another = () => { const can = TRICKS.filter(c => c !== lane.pick); lane.pick = can[Math.floor(Math.random() * can.length)]; };   // never the same one twice in a row
   another();
   function sprinter(t, el) {
-    const wide = el.parentNode.clientWidth, k = el.clientWidth / 330, dt = min(0.2, max(0, t - lane.was)), from = 62 * k, to = wide - 86 * k;
+    const wide = el.parentNode.clientWidth, k = el.clientWidth / 330, dt = lane.hold ? 0 : min(0.2, max(0, t - lane.was)), from = 62 * k, to = wide - 86 * k;
     lane.was = t;
     if (lane.x === null || still.matches) lane.x = to - 40 * k;
     if (lane.turning > 0) {
@@ -446,9 +454,9 @@
     el.style.translate = `${(lane.x - 190 * k).toFixed(1)}px`;
     el.style.scale = `${abs(lane.face) < 0.15 ? 0.15 : lane.face.toFixed(2)} 1`;
     const running = run(lane.f / 11, RED, CREAM, 13);
-    if (!lane.trick) return running;
+    if (!lane.trick) return unless('home', running);
     const part = 0.2 / lane.trick.secs, on = span(lane.s, 0, part) - span(lane.s, 1 - part, 1);
-    return [...blend(running.slice(0, 6), lane.trick.draw(lane.s), on), ...running.slice(6).map(l => [l[0], l[1] * (1 - on), l[2]])];
+    return unless('home', [...blend(running.slice(0, 6), lane.trick.draw(lane.s), on), ...running.slice(6).map(l => [l[0], l[1] * (1 - on), l[2]])]);
   }
 
   // Drops in from above when the page opens and hops along the letters. From then on: peeks out from behind the name in two places, climbs up, hops along the letters and drops behind
@@ -553,6 +561,89 @@
     for (const e of es) cast.filter(c => (c.el.ownerSVGElement || c.el) === e.target).forEach(c => { c.seen = e.isIntersecting; });
   }, { rootMargin: '60px' });
   new Set(cast.map(c => c.el.ownerSVGElement || c.el)).forEach(el => watch.observe(el));
+  /* The traveller: when another section comes into view the red character crouches where he is, somersaults over to its title and
+     turns into the character there. A title that is not in view yet is waited for above the window. */
+  const HOUSES = {                                               // which strokes are the arm, leg, back, leg, arm and head; the ground; how tall he is; and where in its act he joins it
+    home: { fig: sprinter, order: [0, 1, 2, 3, 4, 5], ground: 0, tall: 270, box: [-190, 330] },
+    work: { fig: stroller, order: [1, 4, 3, 5, 2, 6], ground: 92, tall: 88, box: [0, 520], joins: 0 },
+    about: { fig: peeper, order: [3, 0, 2, 1, 4, 5], ground: 213, tall: 173, box: [0, 340], joins: 3.4 },
+    contact: { fig: FIGS.plane, order: [7, 10, 6, 11, 9, 5], ground: 290, tall: 90, box: [480, 200] },
+  };
+  for (const h of Object.values(HOUSES)) h.cast = cast.find(c => c.draw === h.fig);
+  const jumper = { el: document.createElementNS(NS, 'svg'), nodes: [], strokes: [], draw: () => jumper.strokes };
+  jumper.el.setAttribute('class', 'fig jumper');
+  jumper.el.setAttribute('viewBox', '-90 -130 180 180');
+  jumper.el.setAttribute('aria-hidden', 'true');
+  jumper.el.style.display = 'none';
+  document.body.append(jumper.el);
+  const JUMP = 1.25, OFF = 0.14, DOWN = 0.84;
+  let trip = null, bound = null;
+  const hue = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), k)).toString(16).padStart(2, '0')).join('');
+  const morph = (P, Q, k) => blend(P, Q, k).map((l, i) => l.length === 5 ? [hue(P[i][0], Q[i][0], k), ...l.slice(1, 4), mix(P[i][4], Q[i][4], k)] : [hue(P[i][0], Q[i][0], k), ...l.slice(1)]);
+  const sized = (list, k, way = 1, x = 0, y = 0) => list.map(l => l.length === 5 ? [l[0], l[1] * k, (l[2] - x) * k * way, (l[3] - y) * k, l[4] * k] : [l[0], l[1] * k, l[2].map(p => [(p[0] - x) * k * way, (p[1] - y) * k])]);
+  // him as a house draws him, in pixels from the point on the ground below his hips, and where that point is in the window
+  function guest(id, now) {
+    const h = HOUSES[id], was = host;
+    host = id;
+    const drawn = h.fig(now + h.cast.late, h.cast.el);
+    host = was;
+    const list = h.order.map(i => drawn[i]), r = h.cast.el.getBoundingClientRect(), k = h.cast.el.clientWidth / h.box[1], way = id === 'home' ? lane.face : 1;
+    list[2] = [list[2][0], list[2][1], [list[2][2][0], list[2][2][list[2][2].length - 1]]];
+    const hip = list[2][2][1][0], x = id === 'home' ? h.cast.el.parentNode.getBoundingClientRect().left + lane.x + hip * k * way : r.left + (hip - h.box[0]) * k;
+    const top = { home: -300, work: 0, about: 0, contact: 140 }[id];
+    return { list: sized(list, k, way, hip, h.ground), x, y: r.top + (h.ground - top) * k, k: h.tall / 270 * k, hidden: id === 'about' && x < r.left + 6 };
+  }
+  const inView = y => y > $('.top').offsetHeight + 85 && y < innerHeight - 8;
+  const away = -90;                                              // above the window, behind the header
+  const settle = id => { if (id in since) since[id] = performance.now() / 1000 + HOUSES[id].cast.late - HOUSES[id].joins; };
+  function travel(id) {
+    if (bound === null || still.matches) {                       // the page has just opened
+      host = bound = id;
+      lane.hold = !still.matches && id !== 'home';
+      settle(id);
+      return Object.values(HOUSES).forEach(h => show(h.cast, performance.now() / 1000 + h.cast.late));
+    }
+    bound = id;
+    const now = performance.now() / 1000;
+    if (host) {
+      const g = guest(host, now), left = HOUSES[host].cast;
+      trip = { q: g.hidden ? OFF : 0, x: g.x, y: g.y + scrollY, k: g.k, pose: g.list, thin: g.hidden, on: 0 };
+      if (host === 'home') Object.assign(lane, { trick: null, turning: 0, face: lane.dir, hold: true, next: 0.8 });
+      host = null;
+      show(left, now + left.late);
+    } else if (trip) trip = { q: OFF, x: jumper.x, y: jumper.y + scrollY, k: jumper.k, pose: jumper.strokes, on: 0 };   // changes his mind in the air
+    fly(0);
+  }
+  function fly(dt) {
+    if (still.matches) { host = bound; trip = null; lane.hold = !still.matches && host !== 'home'; jumper.el.style.display = 'none'; return; }
+    settle(bound);
+    const goal = guest(bound, performance.now() / 1000), seen = inView(goal.y);
+    if (!trip) {                                                 // waiting above the window
+      if (!seen) return;
+      trip = { q: OFF, x: goal.x - 50, y: away + scrollY, k: goal.k, pose: null, on: 0 };
+    }
+    trip.q += dt / JUMP;
+    trip.on += dt;
+    if (trip.q < OFF || trip.at === undefined) trip.at = min(innerHeight + 60, max(away, trip.y - scrollY));   // on the ground he moves with the page, in the air he does not
+    const { q } = trip, u = min(1, max(0, (q - OFF) / (DOWN - OFF))), y0 = trip.at, y1 = min(innerHeight + 130, max(away, goal.y)), roof = $('.top').offsetHeight + 75;
+    if (u === 1 && y1 !== goal.y) { trip = null; jumper.el.style.display = 'none'; return; }
+    if (q >= 1) {
+      host = bound; trip = null; lane.hold = !still.matches && host !== 'home';
+      jumper.el.style.display = 'none';
+      return show(HOUSES[host].cast, performance.now() / 1000 + HOUSES[host].cast.late);
+    }
+    const way = goal.x < trip.x ? -1 : 1, k = mix(trip.k, goal.k, u), high = y0 <= away ? 0 : min(46 + 0.15 * abs(y1 - y0), max(6, min(y0, y1) - roof));   // and stays below the header
+    const spin = shift(turn(TUCK, 2 * PI * min(1, max(0, (u - 0.12) / 0.74)), 0, 0), 0, -100);
+    let me = sized(blend(SQUAT, spin, span(u, 0.06, 0.26) - span(u, 0.76, 0.94)), k, way, -34 * (1 - span(u, 0.06, 0.26) + span(u, 0.76, 0.94)), 0);
+    if (trip.pose) me = morph(trip.pose, me, span(trip.on, 0, 0.17));
+    if (q > DOWN) me = morph(me, goal.list, span(q, DOWN + 0.02, 1));
+    if (trip.thin) me = me.map(l => [l[0], l[1] * span(u, 0, 0.15), ...l.slice(2)]);
+    Object.assign(jumper, { strokes: me, x: mix(trip.x, goal.x, u), y: mix(y0, y1, u) - high * 4 * u * (1 - u), k });
+    jumper.el.style.display = '';
+    jumper.el.style.translate = `${(jumper.x - 90).toFixed(1)}px ${(jumper.y - 130).toFixed(1)}px`;
+    show(jumper);
+  }
+
   const setStage = () => { measure(); for (const c of cast) show(c, c.gate ? c.gate.time : 2.1 + c.late); };
   setStage();
   document.fonts.ready.then(setStage);
@@ -561,9 +652,11 @@
     for (const c of cast) if (c.draw === sprinter) show(c, performance.now() / 1000);   // out of view it would stay where the wider window had it
   });
   const mail = $('.email');
-  let last = 0;
+  let last = 0, before = 0;
   requestAnimationFrame(function tick(ms) {
     requestAnimationFrame(tick);
+    if (!host) fly(min(100, ms - before) / 1000);                // at the full rate, since the page moves under him
+    before = ms;
     if (still.matches || ms - last < 80) return;
     const dt = min(200, ms - last) / 1000;
     last = ms;
@@ -591,7 +684,7 @@
     const line = innerHeight * 0.45;
     let s = sections.filter(x => x.getBoundingClientRect().top <= line).pop() || sections[0];
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) s = sections[sections.length - 1];
-    if (s.id !== current) light(current = s.id);
+    if (s.id !== current) { light(current = s.id); travel(s.id); }
   }
   addEventListener('scroll', look, { passive: true });
   addEventListener('resize', look);

@@ -72,6 +72,7 @@ h1{position:relative;font:6.44rem/1 var(--serif);letter-spacing:0;white-space:no
 .lead span{white-space:nowrap}
 .ms{display:inline-block;width:.86em;margin:0 .3em 0 .12em;vertical-align:-.06em}
 .rule{position:relative;height:1.5px;margin-top:4.9rem;background:#574c42}
+.jumper{position:fixed;z-index:9;left:0;top:0;width:180px;height:180px}
 .sprinter{position:absolute;left:0;bottom:-.12rem;width:4.7rem;transform-origin:57.6% 100%}
 .past{margin-top:2.1rem;display:flex;align-items:center;gap:1.05rem;font-size:1.03rem;color:var(--paper);white-space:nowrap}
 .past span{margin-right:.3rem}
