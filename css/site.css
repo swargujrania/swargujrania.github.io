@@ -144,9 +144,11 @@ h2{font:5.85rem/1 var(--serif);text-shadow:0 2px 14px #0006}
 .shot{flex:none;width:10.9rem;height:10.3rem;border-radius:.45rem;background:var(--mat);overflow:hidden}
 /* the project's picture, as a print laid on the mat */
 .shot{display:grid;place-items:center}
-.shot img{width:8.8rem;height:8.8rem;object-fit:cover;border:.3rem solid #fdfaf2;border-radius:.2rem;box-shadow:0 .2rem .55rem #3b2a1a77;rotate:-2deg;transition:rotate .45s var(--ease)}
-.card:nth-child(2n) .shot img{rotate:1.6deg}
-.card:is(:hover,:focus-within,.open) .shot img{rotate:0deg}
+.shot .print{background:#1f1c18;color:#efe0c6}
+.print text{font:600 31px var(--sans);fill:#fbf1de;text-anchor:middle}.print .mid{font-size:25px}
+.shot :is(img,.print){width:8.8rem;height:8.8rem;object-fit:cover;border:.3rem solid #fdfaf2;border-radius:.2rem;box-shadow:0 .2rem .55rem #3b2a1a77;rotate:-2deg;transition:rotate .45s var(--ease)}
+.card:nth-child(2n) .shot :is(img,.print){rotate:1.6deg}
+.card:is(:hover,:focus-within,.open) .shot :is(img,.print){rotate:0deg}
 .info{padding-top:.05rem}
 .meta{font-size:.86rem;line-height:1.4;letter-spacing:.045em;text-transform:uppercase;color:var(--brown)}
 h3{margin-top:.42rem;font:700 1.45rem/1.3 var(--sans);letter-spacing:-.015em}
@@ -372,7 +374,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .logo{margin-top:.75rem;font-size:1.2rem}.star{display:none}
   .card{display:block;padding:.85rem .85rem 1.2rem}
   .shot{width:auto;height:14rem}
-  .shot img{width:12.4rem;height:12.4rem}
+  .shot :is(img,.print){width:12.4rem;height:12.4rem}
   .info{padding:1rem .3rem 0}
   .past{gap:.9rem .95rem;font-size:.92rem}.past i{display:none}
   .past img{max-width:calc(25% - .8rem);object-fit:contain}
