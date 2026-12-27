@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="preload" href="./fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/site.css?v=27">
+  <link rel="stylesheet" href="./css/site.css?v=31">
 </head>
 
 <body data-at="home">
@@ -340,62 +340,95 @@
 
     <section id="about" class="about wrap" aria-labelledby="about-h">
       <div class="bio">
-        <h2 id="about-h">About<svg class="fig peeper" data-fig="peeper" viewBox="0 0 150 220" aria-hidden="true"></svg></h2>
+        <h2 id="about-h">About<svg class="fig peeper" data-fig="peeper" viewBox="0 0 190 220" aria-hidden="true"></svg></h2>
         <p class="creed">Leading with vision. Designing for complexity. Empowering teams.</p>
         <p class="story">I am a Product Design Lead &amp; Manager with 8+ years shaping enterprise software, AI-enabled products, and developer ecosystems from 0→1 to scale. Currently at Microsoft, I guide experience strategy for Azure Databases and Microsoft Fabric, leading distributed teams to transform deep technical ambiguity into human-centered products.</p>
         <div class="deeds">
           <div class="deed">
             <h3>0→1 &amp; AI Strategy</h3>
             <p>Translating complex systems into intuitive workflows. 25K+ MAU, 70% task efficiency gains across cloud databases, SaaS integrations, and AI agents.</p>
-            <!-- data becomes an idea -->
-            <svg class="scene" viewBox="40 44 580 290" aria-hidden="true">
-              <g class="ink c-cream"><ellipse cx="125" cy="158" rx="73" ry="26"/><path d="M52 158V292C52 326 198 326 198 292V158M52 205C60 236 190 236 198 205M52 250C60 282 190 282 198 250"/><path class="flow" pathLength="1" d="M232 221H396M362 198L400 221L364 246"/></g>
-              <g class="ink c-gold" transform="translate(-134 62)"><path d="M632 194C630 170 604 160 604 128C604 100 626 84 652 84C680 84 700 102 700 128C700 160 674 170 672 194ZM634 214H670M644 192V150M660 192V150"/><path class="rays" d="M652 44V64M590 66L606 82M714 68L700 82M566 128H586M718 126H738"/></g>
+            <!-- data, to an idea, to a plan on the wall -->
+            <svg class="scene" viewBox="40 30 1430 360" aria-hidden="true">
+              <g class="ink c-cream" stroke-width="7.5">
+                <ellipse cx="125" cy="158" rx="73" ry="26"/><path d="M52 158V292C52 326 198 326 198 292V158M52 205C60 236 190 236 198 205M52 250C60 282 190 282 198 250M164 200L180 196M164 246L180 242M164 292L180 288"/>
+                <ellipse cx="411" cy="78" rx="45" ry="14"/><path d="M366 78V156C366 176 456 176 456 156V78M366 104C372 122 450 122 456 104M366 132C372 150 450 150 456 132"/>
+                <ellipse cx="411" cy="287" rx="45" ry="14"/><path d="M366 287V358C366 378 456 378 456 358V287M494 342C506 330 520 306 524 310C520 330 522 342 530 338C540 330 548 318 552 324C552 340 570 334 614 336"/>
+                <path class="flow" pathLength="1" d="M226 202C296 200 262 128 340 124M320 108L342 124L324 142"/><path class="flow" pathLength="1" d="M222 221H552M520 200L555 221L522 243"/><path class="flow" pathLength="1" d="M228 250C292 254 262 318 342 324M324 306L344 324L320 338"/>
+                <path class="flow" pathLength="1" d="M742 226C790 268 860 268 928 246M896 232L932 246L906 276"/>
+                <path d="M900 92C898 60 916 44 942 44C968 44 980 60 980 80C980 104 958 110 958 144H938C936 108 956 100 956 82C956 72 950 66 940 66C928 66 924 76 922 92Z"/><circle cx="950" cy="170" r="12"/>
+                <circle cx="1055" cy="202" r="40"/><path d="M972 350C974 300 990 256 1040 252C1090 262 1150 262 1160 208L1136 204L1218 176L1182 232C1168 272 1130 292 1092 298L1086 380M998 376L1012 292C1000 310 984 336 980 354"/>
+                <path d="M1080 144V50L1455 48L1458 284L1398 342H1116M1398 342L1402 284L1458 284"/>
+                <path d="M1122 98H1194V144H1122ZM1130 140L1160 102M1156 140L1186 102M1204 250H1256V298H1204ZM1212 294L1246 254M1388 172C1372 144 1356 130 1356 112C1356 94 1370 82 1388 82C1406 82 1420 94 1420 112C1420 130 1404 144 1388 172Z"/><circle cx="1388" cy="112" r="12"/>
+                <path d="M1206 120H1228M1244 120H1262M1276 119H1316M1300 106L1320 118L1302 132M1280 272H1332M1332 262V282M1344 268C1352 276 1364 276 1380 266"/>
+                <path class="flow" pathLength="1" d="M1236 240C1236 206 1262 192 1370 192M1352 176L1374 192L1354 210"/>
+              </g>
+              <g class="ink c-gold bulb" stroke-width="7.5"><path d="M632 194C630 170 604 160 604 128C604 100 626 84 652 84C680 84 700 102 700 128C700 160 674 170 672 194ZM632 206H672M634 218H670M642 230Q652 238 662 230M644 192V150M660 192V150M644 150C630 146 632 130 640 134C646 138 644 146 644 150M660 150C674 146 672 130 664 134C658 138 660 146 660 150"/><path class="rays" d="M652 48V68M590 66L606 82M714 68L700 82M566 128H586M718 126H738M586 178L602 168M702 168L716 178"/></g>
             </svg>
           </div>
           <div class="deed">
             <h3>Design Leadership</h3>
             <p>Player-coach &amp; manager guiding 7+ designers at Microsoft. Building high-performing teams through distributed ownership, structured reviews, and cross-functional rhythm.</p>
-            <!-- a high five -->
-            <svg class="scene" viewBox="1016 36 440 320" aria-hidden="true">
-              <g class="ink c-cream"><circle cx="1112" cy="166" r="38"/><path d="M1030 340C1036 270 1060 222 1116 216C1180 206 1204 170 1212 126C1216 100 1236 104 1238 124C1232 180 1200 230 1158 252L1152 346"/>
-              <circle cx="1362" cy="168" r="38"/><path d="M1442 334C1436 270 1416 222 1368 216C1300 212 1260 170 1248 122C1244 106 1236 108 1236 124C1240 180 1270 226 1314 250L1324 346"/></g>
-              <path class="ink c-gold rays" d="M1233 44V80M1186 62L1208 88M1278 62L1256 88"/>
+            <!-- two at a whiteboard, three with something to celebrate -->
+            <svg class="scene" viewBox="45 35 1410 345" aria-hidden="true">
+              <g class="ink c-cream" stroke-width="7.5">
+                <circle cx="128" cy="178" r="38"/><path d="M88 336C44 320 48 250 96 232C150 218 176 236 206 256C236 256 244 214 268 206C270 226 236 278 212 290C196 290 182 282 168 274L174 366M94 366L98 268C78 290 80 310 90 322"/>
+                <path d="M214 232V98H526V250M212 298V326H530V304M224 312H530M416 296H464"/>
+                <path d="M252 138H298V180H252ZM260 176L290 142M348 138H394V182H348ZM356 178L386 142M374 206V244H414V210ZM290 240H340V278H290ZM298 274L330 244"/>
+                <path class="flow" pathLength="1" d="M300 160H346M350 186L332 218M272 200C290 188 306 190 308 212M416 212L456 168M446 150L470 172M470 148L450 176"/>
+                <circle cx="606" cy="176" r="36"/><path d="M570 366L568 274C552 286 540 296 526 290C506 276 470 250 460 234C474 226 484 236 490 244C520 270 550 236 590 222C650 214 680 280 674 310C666 330 640 336 616 332L612 320C650 312 640 280 620 268C600 260 580 276 574 300L606 360L654 346"/>
+                <circle cx="936" cy="170" r="38"/><path d="M876 340C862 290 870 226 930 218C990 214 1006 200 1018 176C1030 158 1050 168 1048 186C1040 220 1010 250 978 254L980 344M900 346L908 266C890 290 886 320 888 342"/>
+                <circle cx="1112" cy="166" r="38"/><path d="M1030 340C1036 270 1060 222 1116 216C1180 206 1204 170 1212 126C1216 100 1236 104 1238 124C1232 180 1200 230 1158 252L1152 346M1074 346L1082 266C1062 292 1054 320 1052 342"/>
+                <circle cx="1362" cy="168" r="38"/><path d="M1442 334C1436 270 1416 222 1368 216C1300 212 1260 170 1248 122C1244 106 1236 108 1236 124C1240 180 1270 226 1314 250L1324 346M1412 346L1392 266C1412 290 1420 320 1424 340"/>
+              </g>
+              <path class="ink c-gold rays" stroke-width="7.5" d="M1233 44V80M1186 62L1208 88M1278 62L1256 88"/>
             </svg>
           </div>
           <div class="deed">
             <h3>Evidence-Based Craft</h3>
             <p>A three-pronged approach: User Centered • Evidence Based • Business Driven. Grounding complex strategy in customer insights, metrics, and multi-stakeholder value.</p>
-            <!-- look, then measure -->
-            <svg class="scene" viewBox="45 45 815 290" aria-hidden="true">
-              <g class="ink c-gold"><circle cx="216" cy="152" r="86"/><path d="M250 100C274 124 278 158 262 186M154 214L72 300"/>
-              <path class="flow" pathLength="1" d="M346 190H486M452 167L490 190L454 214"/>
-              <path d="M548 66V304H846M590 302V226H640V302M676 302V170H726V302M762 302V120H812V302"/></g>
+            <!-- look, work it through, measure -->
+            <svg class="scene" viewBox="45 45 1435 290" aria-hidden="true">
+              <g class="ink c-gold" stroke-width="7.5">
+                <circle cx="216" cy="152" r="90"/><circle cx="216" cy="152" r="70"/><path d="M250 116C270 140 266 168 246 192M132 216L154 238M128 220L64 288C52 306 76 328 94 312L156 240"/>
+                <path class="flow" pathLength="1" d="M346 138C390 108 440 100 510 104M480 84L514 104L482 128"/>
+                <circle cx="586" cy="110" r="35"/><path d="M646 106H770M782 130L806 84L836 130Z"/><circle cx="722" cy="198" r="31"/><circle cx="848" cy="290" r="31"/>
+                <path class="flow" pathLength="1" d="M852 106C940 100 954 196 880 198H772M670 198H600C520 202 524 290 626 290M604 270L630 290L606 310M650 290H792M770 272L796 290L772 308"/>
+                <path class="flow" pathLength="1" d="M908 278C970 280 970 190 1094 184M1060 166L1098 184L1068 214"/>
+                <path d="M1148 304V60M1130 94L1148 60L1166 94M1148 304H1466M1444 290L1468 304L1446 320M1184 302V236H1222V302M1252 302V180H1292V302M1318 302V208H1358V302M1384 302V140H1424V302"/>
+                <path stroke-width="4" d="M1186 270L1220 244M1186 294L1220 268M1254 216L1290 188M1254 244L1290 216M1254 272L1290 244M1254 298L1290 272M1320 240L1356 214M1320 268L1356 240M1320 296L1356 268M1386 176L1422 148M1386 206L1422 178M1386 236L1422 208M1386 266L1422 238M1386 296L1422 268"/>
+                <circle cx="1200" cy="186" r="13"/><circle cx="1270" cy="120" r="14"/><circle cx="1332" cy="158" r="14"/>
+                <path class="flow" pathLength="1" d="M1210 176L1259 131M1283 128L1320 150M1343 148L1420 68M1390 70L1424 64L1416 102"/>
+              </g>
             </svg>
           </div>
         </div>
       </div>
-      <!-- skills, word for word from the resume; each note has someone standing on it -->
+      <!-- four skills on each, worded as in the resume: two sticky notes and two torn pages in a pile, each with someone at its edge -->
       <div class="leaves">
-        <div class="leaf n1">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><pattern id="squares" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0V40H0" fill="none" stroke="#d9ccb2" stroke-width="1.7"/></pattern></svg>
+        <div class="leaf n1 pad">
           <svg class="fig" data-fig="flagger" viewBox="8 0 104 110" aria-hidden="true"></svg>
           <h3>Product strategy</h3>
-          <ul><li>Value proposition, positioning</li><li>Hypothesis validation</li><li>Service design, Journey maps</li><li>Product roadmap, prioritization</li><li>Growth strategy, funnel</li><li>Ecosystem mapping</li><li>Experience strategy</li><li>Customer workshops</li><li>Behavioral analysis</li></ul>
+          <ul><li>Hypothesis validation</li><li>Product roadmap, prioritization</li><li>Ecosystem mapping</li><li>Experience strategy</li></ul>
         </div>
         <div class="leaf n2">
+          <svg class="page" viewBox="0 0 600 576" aria-hidden="true"><mask id="t1" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="576"><path fill="#fff" d="M0 0H600V548L566 556L540 549L508 562L470 553L440 566L396 556L360 568L318 555L280 563L236 551L196 564L150 554L112 566L70 552L36 560L0 548Z"/><g fill="#000"><circle cx="24" cy="54" r="12"/><path d="M-4 50H24V58H-4Z"/><circle cx="24" cy="110" r="12"/><path d="M-4 106H24V114H-4Z"/><circle cx="24" cy="166" r="12"/><path d="M-4 162H24V170H-4Z"/><circle cx="24" cy="222" r="12"/><path d="M-4 218H24V226H-4Z"/></g></mask>
+            <g mask="url(#t1)"><path fill="#f3ead6" d="M0 0H600V576H0Z"/><path fill="url(#squares)" d="M0 0H600V576H0Z"/><path fill="none" stroke="#fffaf0" stroke-width="9" d="M600 548L566 556L540 549L508 562L470 553L440 566L396 556L360 568L318 555L280 563L236 551L196 564L150 554L112 566L70 552L36 560L0 548"/></g><g class="ink" transform="translate(545 -20) scale(.62) rotate(-16) translate(-975 -185)" fill="none"><use href="#clip" stroke="#8d6f3c" stroke-width="13"/><use href="#clip" stroke="#d9bb7c" stroke-width="5"/></g></svg>
           <svg class="fig" data-fig="drafter" viewBox="6 0 124 110" aria-hidden="true"></svg>
           <h3>Craft &amp; research</h3>
-          <ul><li>Interaction design</li><li>Enterprise workflow design</li><li>Developer experience design</li><li>Information architecture</li><li>Visual design</li><li>Design systems</li><li>Generative research</li><li>Usability testing</li><li>Jobs to be done</li><li>Co-design workshops</li><li>Data visualization design</li></ul>
+          <ul><li>Interaction design</li><li>Enterprise workflow design</li><li>Design systems</li><li>Generative research</li></ul>
         </div>
         <div class="leaf n3">
+          <svg class="page" viewBox="0 0 600 576" aria-hidden="true"><mask id="t2" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="576"><path fill="#fff" d="M0 0H600V572L560 566L520 573L470 562L430 568L380 558L330 563L270 548L230 552L180 534L150 546L110 530L84 528L58 510L34 504L0 482Z"/><g fill="#000"><circle cx="24" cy="54" r="12"/><path d="M-4 50H24V58H-4Z"/><circle cx="24" cy="110" r="12"/><path d="M-4 106H24V114H-4Z"/><circle cx="24" cy="166" r="12"/><path d="M-4 162H24V170H-4Z"/><circle cx="24" cy="222" r="12"/><path d="M-4 218H24V226H-4Z"/></g></mask>
+            <g mask="url(#t2)"><path fill="#f3ead6" d="M0 0H600V576H0Z"/><path fill="url(#squares)" d="M0 0H600V576H0Z"/><path fill="none" stroke="#fffaf0" stroke-width="9" d="M600 572L560 566L520 573L470 562L430 568L380 558L330 563L270 548L230 552L180 534L150 546L110 530L84 528L58 510L34 504L0 482"/></g><path fill="#bfae95" opacity=".82" d="M206 -16L216 -12L396 -30L392 -18L400 -8L395 4L402 16L214 36L217 24L208 13L213 0Z"/></svg>
           <svg class="fig" data-fig="marchers" viewBox="0 0 134 110" aria-hidden="true"></svg>
           <h3>Leadership</h3>
-          <ul><li>Coaching &amp; mentorship</li><li>Craft direction &amp; quality standards</li><li>Cross-functional partnerships</li><li>Influence without authority</li><li>Design operations</li><li>Executive communication</li><li>UX collaboration process</li></ul>
+          <ul><li>Coaching &amp; mentorship</li><li>Cross-functional partnerships</li><li>Influence without authority</li><li>Design operations</li></ul>
         </div>
-        <div class="leaf n4">
+        <div class="leaf n4 pad">
           <svg class="fig" data-fig="buddies" viewBox="10 0 116 110" aria-hidden="true"></svg>
           <h3>AI powered Design</h3>
-          <ul><li>AI-native interaction design</li><li>AI-assisted prototyping</li><li>Vibecoding</li><li>AI-assisted research synthesis</li><li>AI agents for DesignOps</li><li>AI-assisted product strategy</li><li>Prompt engineering</li><li>Agent-experience design</li></ul>
+          <ul><li>AI-native interaction design</li><li>AI-assisted prototyping</li><li>AI agents for DesignOps</li><li>Agent-experience design</li></ul>
         </div>
       </div>
     </section>
@@ -464,7 +497,7 @@
     </section>
   </main>
 
-  <script src="./js/site.js?v=27"></script>
+  <script src="./js/site.js?v=31"></script>
 </body>
 
 </html>

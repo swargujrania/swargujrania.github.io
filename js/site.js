@@ -355,12 +355,13 @@
 
   // Behind the title of the about page: looks round the last letter, comes out a little, waves, and goes back.
   function peeper(t) {
-    const s = still.matches ? 3.5 : t % 8, out = 0.42 * span(s, 0.6, 1) + 0.58 * span(s, 1.7, 2.1) - span(s, 6.2, 6.6), wave = span(s, 2.1, 2.5) - span(s, 5.6, 5.9);
-    const x = -112 * (1 - out), w = 15 * sin(t * 9) * wave, n = 3 * sin(t * 2.2), hand = [mix(74, 112, wave) + w, mix(150, 44, wave)];
-    const at = list => list.map(p => add(p, x, 0));
-    return [[RED, 10, at([[-6, 152], [24, 182], [18, 212], [36, 213]])], [RED, 10, at([[30 + n, 92], [14, 122], [-6, 152]])],
-      [RED, 10, [...at([[29 + n, 100]]), [22 + x * 0.4, 128], [3 - 14 * (1 - min(1, out * 3)), 116]]], [RED, 10, at([[30 + n, 100], [mix(56, 78, wave), mix(126, 98, wave)], hand])],
-      [RED, 9, 48 + n * 1.6 + x, 60, 22]];
+    // a look round the corner, then out in full to wave, and back behind the word
+    const s = still.matches ? 4.5 : t % 9.5, peep = span(s, 0.6, 1), go = span(s, 1.8, 2.7), wave = span(s, 2.7, 3) - span(s, 7.1, 7.4);
+    const x = -150 + 88 * peep + 62 * go - 150 * span(s, 7.6, 8.7), a = x * 0.1, lean = 12 * peep * (1 - go) + 2 * sin(t * 2.2) * wave, w = 16 * sin(t * 9) * wave;
+    const at = (...list) => list.map(p => add(p, x, 0)), hip = [72, 150], sh = [74 + lean, 102];
+    const leg = (dx, up) => { const f = [72 + dx, 213 - 9 * max(0, up)]; return [RED, 10, at(hip, knee(hip, f, 34, 34, 1), f, add(f, 17, 0))]; };
+    return [leg(-21 * cos(a), sin(a)), leg(21 * cos(a), -sin(a)), [RED, 10, at([75 + lean, 88], hip)], [RED, 10, at(sh, [48 + lean, 124], [57 + lean * 0.4, 148])],
+      [RED, 10, at(sh, [mix(98, 120, wave) + lean, mix(126, 98, wave)], [mix(110, 134, wave) + w, mix(148, 44, wave)])], [RED, 9, 77 + lean * 1.4 + x, 62, 22]];
   }
 
   // Runs the length of the rule and back.
