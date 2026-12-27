@@ -7,7 +7,7 @@
 @font-face{font-family:"DM Sans";src:url(../fonts/site/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:"Caveat";src:url(../fonts/site/caveat-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
-  --bg:#1b1a17;--dot:#45403a;--line:#5a473f;--cream:#f8eedc;--soft:#d9ccb6;--mute:#b2a08a;
+  --bg:#1b1a17;--dot:#302d29;--line:#5a473f;--cream:#f8eedc;--soft:#d9ccb6;--mute:#b2a08a;
   --card:#fbf5e8;--mat:#e9dcca;--ink:#191714;--brown:#6d5a4b;
   --lit:#b34526;--gold:#eeb064;--note:#e9a441;--red:#c9502f;--coral:#cf5f41;--blue:#8cc4de;
   --serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--hand:"Caveat","Segoe Print",cursive;
@@ -264,7 +264,9 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .sockets{fill:#352d27;stroke:#5d4e41;stroke-width:1.2}
 .credit{position:absolute;inset:auto 0 1.1rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.1rem .7rem;color:#b9a893;font-size:.85rem;line-height:1.5}
 .credit svg{width:1.15em;height:1.15em;vertical-align:-.2em}
-.credit .heart{margin-left:.15em;fill:var(--coral)}
+.credit .heart{width:1.45em;height:1.35em;margin-left:.1em;vertical-align:-.28em;color:var(--coral);rotate:6deg}
+.credit a{text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:#b9a89388;transition:color .25s}
+.credit a:is(:hover,:focus-visible){color:var(--gold);text-decoration-color:currentColor}
 .credit i{font-style:normal;color:#6a5a4b}
 @media(max-width:480px){.credit{flex-direction:column;align-items:center}.credit i{display:none}}
 .dash{stroke-dasharray:7 5}
