@@ -262,6 +262,10 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .bob{animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{translate:0 -3px}}
 .sockets{fill:#352d27;stroke:#5d4e41;stroke-width:1.2}
+.credit{position:absolute;inset:auto 0 1.1rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.1rem .7rem;color:#b9a893;font-size:.85rem;line-height:1.5}
+.credit svg{width:1.15em;height:1.15em;vertical-align:-.2em}
+.credit i{font-style:normal;color:#6a5a4b}
+@media(max-width:480px){.credit{flex-direction:column;align-items:center}.credit i{display:none}}
 .dash{stroke-dasharray:7 5}
 /* on this page the runner makes way for someone on a rope, hung from the tab */
 .dangler{position:absolute;right:2.7rem;top:100%;width:5rem;margin-top:.1rem;transform-origin:58% 0;opacity:0;scale:1 0;transition:scale .35s,opacity .35s}
@@ -351,7 +355,8 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .acts{flex-wrap:wrap}
   .contact .sticky{position:relative}
   .sticky.place{order:2;z-index:1;justify-self:end;margin:-7.4rem .3rem -2.7rem 0;rotate:4deg}
-  .email{order:0}.linkedin{order:3;margin-bottom:3rem}
+  .email{order:0}.linkedin{order:3;margin-bottom:2.4rem}
+  .credit{position:static;padding-bottom:1.6rem}
   .sticky.reply{order:1;justify-self:start;margin:-3.1rem 0 0 .3rem;rotate:-2deg}
 }
 @media(max-width:1023px) and (min-width:700px){
