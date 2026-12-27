@@ -53,7 +53,7 @@ img{display:block}
 .tabs{position:relative;display:flex;gap:.6rem;margin-bottom:.4rem}
 .tabs a{position:relative;z-index:1;height:2.5rem;padding:0 1rem;display:flex;align-items:center;font-size:1.06rem;text-decoration:none;white-space:nowrap;border:1.5px solid #55443c;border-bottom:0;border-radius:.65rem .65rem 0 0;background:linear-gradient(#3a302b,#2c2522);transition:background-color .3s,color .3s,translate .3s var(--ease)}
 .tabs a:not([aria-current]):hover{background:#4a3c34}
-.tabs a[aria-current]{background:var(--gold) url(../img/site/grain.png) 0 0/160px;background-blend-mode:soft-light;border-color:var(--gold);color:var(--ink)}
+.tabs a[aria-current]{background:var(--coral) url(../img/site/grain.png) 0 0/160px;background-blend-mode:soft-light;border-color:var(--coral);color:var(--ink)}
 .runner{position:absolute;z-index:2;left:0;bottom:0;width:2.95rem;pointer-events:none}
 .curl{position:absolute;left:100%;top:-1.35rem;width:1.8rem;margin-left:-.35rem}
 
@@ -129,21 +129,21 @@ h2{font:5.85rem/1 var(--serif);text-shadow:0 2px 14px #0006}
 .hint span{position:relative;rotate:-5deg;padding:.2rem .9rem}
 .hint span::before,.hint span::after{content:"";position:absolute;inset:-.15rem auto -.35rem 0;width:.9rem;border-left:1.5px solid #e6cfa9;border-radius:50%}
 .hint span::after{left:auto;right:0;border:0;border-right:1.5px solid #e6cfa9}
-.shelf{display:grid;grid-template-columns:9.6rem 1fr;gap:1.9rem;align-items:start;margin-top:2.3rem}
+.shelf{display:grid;grid-template-columns:11.6rem 1fr;gap:1.9rem;align-items:start;margin-top:2.3rem}
 /* the gap is the room of the one who sits there; it closes up in a very low window */
 .filters{position:sticky;z-index:6;top:calc(var(--head) + 2.6rem);display:flex;flex-direction:column;gap:clamp(.5rem,(100svh - 33rem)/4,2.75rem)}
-.filters::before{content:"";position:absolute;inset:0 auto 0 0;border-left:1.5px dashed #51483f}
 .filters button{position:relative;height:2.6rem;padding:0 1.08rem;border:0;border-radius:.45rem;color:#d2ac7a;font:400 1.06rem/1 var(--sans);text-align:left;white-space:nowrap;cursor:pointer;background:none;transition:color .25s,rotate .3s var(--ease),translate .3s var(--ease)}
 .filters button:hover{color:var(--cream);translate:3px 0}
 /* only the pressed one is a piece of paper */
 .filters [aria-pressed=true],.filters [aria-pressed=true]:hover{height:3.1rem;margin:-.25rem 0;color:var(--ink);background:url(../img/site/grain.png) 0 0/160px,var(--gold);background-blend-mode:soft-light;box-shadow:0 .2rem .5rem #0006;rotate:-1.6deg;translate:none;border-radius:.25rem}
 .filters span{position:relative}
+.icon{width:1.25em;height:1.25em;margin-right:.6em;vertical-align:-.27em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:url(#chalk)}
 .filters [aria-pressed=true] span::after{content:"";position:absolute;inset:auto -.1rem -.55rem;height:.5rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M2 6C30 2 70 1 98 3C70 4 40 7 26 11C45 8 60 8 74 10' fill='none' stroke='%23c9502f' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100%}
 .clip{display:none;position:absolute;right:.6rem;top:-.75rem;width:.9rem;fill:none;stroke:#a9a39a;stroke-width:3.4;stroke-linecap:round}
 [aria-pressed=true] .clip{display:block}
 /* site.js puts it on the filter that is pressed */
 .sitter{position:absolute;z-index:1;left:0;top:0;width:4.1rem}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 1.6rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:2.7rem 2.8rem}
 .card{position:relative;display:flex;gap:1.2rem;min-height:12.1rem;padding:.9rem 1.05rem;border-radius:.6rem;color:var(--ink);background:url(../img/site/grain.png) 0 0/160px,var(--card);background-blend-mode:soft-light;box-shadow:0 .4rem 1rem #0007;transition:rotate .45s var(--ease),box-shadow .45s,opacity .3s,scale .3s}
 .card[hidden]{display:none}
 .shot{flex:none;width:10.9rem;height:10.3rem;border-radius:.45rem;background:var(--mat);overflow:hidden}
@@ -153,14 +153,14 @@ h2{font:5.85rem/1 var(--serif);text-shadow:0 2px 14px #0006}
 .card:nth-child(2n) .shot img{rotate:1.6deg}
 .card:is(:hover,:focus-within,.open) .shot img{rotate:0deg}
 .info{padding-top:.05rem}
-.meta{font-size:1rem;line-height:1.35;color:var(--brown)}
+.meta{font-size:.86rem;line-height:1.4;letter-spacing:.045em;text-transform:uppercase;color:var(--brown)}
 h3{margin-top:.42rem;font:700 1.45rem/1.3 var(--sans);letter-spacing:-.015em}
 h3 a{text-decoration:none}
 h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .what{margin:.25rem 0 .4rem;font-size:1.06rem;line-height:1.42}
 .tape{position:absolute;z-index:3;width:3rem;height:1.25rem;background:#cdbda5d9;box-shadow:0 1px 3px #0003;clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0)}
 .tl{left:-.95rem;top:0;rotate:-42deg}.tr{right:-.95rem;top:0;rotate:42deg}.bl{left:-.95rem;bottom:0;rotate:42deg}.br{right:-.95rem;bottom:0;rotate:-42deg}
-.f-lens{position:absolute;z-index:3;left:26rem;bottom:-.1rem;width:3.7rem;transition:left .8s cubic-bezier(.5,0,.3,1)}
+.f-lens{position:absolute;z-index:3;left:25.7rem;bottom:-.1rem;width:3.1rem;transition:left .8s cubic-bezier(.5,0,.3,1)}
 .f-pencil{position:absolute;z-index:3;right:1.4rem;top:-2.95rem;width:3.1rem}
 .f-edge{position:absolute;z-index:3;right:-2.2rem;bottom:.6rem;width:3.4rem}
 /* what turns up when a card is pointed at */
@@ -168,7 +168,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .scrib{position:absolute;left:0;top:0;width:100%;overflow:visible;opacity:0;transition:opacity .3s}
 .cap{font:500 40px var(--hand);fill:#d9bd95;translate:-120px -24px}
 /* these two stand on the bottom edge of the card */
-[data-fig=pointer]{translate:-70px 36px}[data-fig=poler]{translate:0 36px}
+[data-fig=pointer]{translate:-70px 64px}[data-fig=poler]{translate:0 64px}
 .note{--c:var(--note);position:absolute;padding:.7rem .4rem .5rem .6rem;color:#231a12;font:500 1.02rem/1.03 var(--hand);box-shadow:0 .1rem .2rem #0004,0 .6rem .9rem -.3rem #0009;opacity:0;scale:.6;translate:0 1rem;transition:opacity .2s,scale .45s var(--ease),translate .45s var(--ease)}
 .note b{display:block;margin-bottom:.2rem;font-size:1.14em;font-weight:700;white-space:nowrap}
 .n-red{--c:#d9583b;left:6rem;top:-.9rem;width:6.9rem;min-height:5.6rem;rotate:-5deg}
@@ -300,7 +300,6 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .hint,.edge{display:none}
   .shelf{display:block;margin-top:0}
   .filters{position:relative;top:0;flex-flow:row wrap;justify-content:flex-start;gap:1.9rem .6rem;margin-top:2.6rem}
-  .filters::before{display:none}
   .filters button,.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{height:2.75rem;margin:0}
   .cards{gap:2.6rem;margin-top:2.4rem}
 }

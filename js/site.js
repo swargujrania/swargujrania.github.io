@@ -345,7 +345,7 @@
       me = blend(blend(shift(haul(UP, high), -26, high), run(s, GOLD, GOLD, 13), span(q, 0, 0.2)), standing(t), span(q, WALK - 0.2, WALK));
     }
     el.style.translate = `${((x - 190) * k).toFixed(1)}px ${((y + 20) * k).toFixed(1)}px`;
-    return me;
+    return me.map(l => l[0] === GOLD ? [RED, ...l.slice(1)] : l);
   }
 
   // Runs the length of the rule and back.
