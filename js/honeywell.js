@@ -26,8 +26,6 @@
   // the cap of the security staff, for a head at (x, y); it looks to the right
   const cap = (x, y, c = GOLD, fill = BROWN) => [closed([c, 3, [[x - 12, y - 4], [x - 11, y - 13], [x - 2, y - 17], [x + 9, y - 14], [x + 11, y - 5], [x - 12, y - 4]]], fill), line(c, 3.4, [x + 9, y - 5], [x + 19, y - 3])];
   const stride = (x, p, l = 9) => [[x - l * sin(p), 105 - 5 * max(0, cos(p))], [x + l * sin(p), 105 - 5 * max(0, -cos(p))]];
-  // a small chart of the hierarchy, its top middle at (x, y)
-  const chart = (x, y) => [line(TAN, 2.6, [x, y + 9], [x, y + 17], [x - 17, y + 17], [x - 17, y + 24]), line(TAN, 2.6, [x, y + 17], [x + 17, y + 17], [x + 17, y + 24]), box(GOLD, 3, x - 7, y - 2, 14, 11, BROWN), box(GOLD, 3, x - 23, y + 24, 12, 10, BROWN), box(GOLD, 3, x + 11, y + 24, 12, 10, BROWN)];
   const tick = (c, w, x, y, s) => line(c, w, [x - s, y], [x - s * 0.3, y + s * 0.7], [x + s, y - s * 0.8]);
 
   /* ---------- the eight levels ---------- */
@@ -84,12 +82,6 @@
         line(CREAM, 3.2, [X + 52, -50], [X + 52, -78]), ...bell(ALERT, X + 52, -78, 1, ring, '#5a2c1f'),
         ...[-1, 1].flatMap(s => [15, 22].map(r => arc(ALERT, on ? 2.6 : 0, X + 52, -66, r, s < 0 ? PI - 0.5 : -0.5, s < 0 ? PI + 0.5 : 0.5))),
         ...who(RED, 46, 0, 3, [[34, 54], [42, 68]], [[62, 56], [74, 51 + a * 3]], [34, 57]), ...cap(50.5, 18), closed([GOLD, 3, [[72, 47 + a * 3], [80, 46 + a * 4], [86, 43 + a * 4], [86, 57 + a * 4], [80, 54 + a * 4], [72, 55 + a * 3], [72, 47 + a * 3]]], BROWN), [TAN, 2.6, [[10, 106], [100, 105], [200, 106.5], [288, 105.5]]]];
-    },
-    // carries the hierarchy over to the alarms, and comes back for more
-    carrier(t) {
-      const q = (t * 0.2) % 1, go = q < 0.58, x = go ? mix(26, 184, q / 0.58) : mix(184, 26, (q - 0.58) / 0.42), p = t * 7, b = 1.5 * abs(cos(p)), sw = 7 * sin(p);
-      const c = chart(x + 2, -28 - b);
-      return [...(go ? who(RED, x, b, 2, [[x - 13, 22], [x - 11, 4 - b]], [[x + 17, 22], [x + 14, 4 - b]], ...stride(x, p)) : flip(who(RED, 0, b, 2, [[-7 - sw * 0.5, 52], [-2 - sw, 66]], [[9 + sw * 0.5, 52], [6 + sw, 65]], ...stride(0, p)), x * 2 - x)), ...(go ? c : gone(c))];
     },
 
     // a camera follows whoever walks by
