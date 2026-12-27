@@ -376,8 +376,49 @@
       [RED, 10, at(sh, [mix(98, 120, wave) + lean - 6 * sway, mix(126, 98, wave)], [mix(110, 134, wave) + w - 12 * sway, mix(148, 44, wave)])], [RED, 9, 77 + lean * 1.4 + x, 62, 22]];
   }
 
-  // Runs the length of the rule and back.
-  const lane = { x: null, dir: 1, face: 1, f: 1, turning: 0, was: 0 };
+  // Runs the length of the rule and back, and every second or two does one of these on the way, picked at random. A trick takes
+  // `secs`, covers about `far` and is given how far it has got, 0 to 1. Its strokes are in the same order as those of run(), so the two can be
+  // blended. With `plants`, the hand or foot that is on the ground stays where it is and the body moves over it.
+  const body = (hip, neck, head, legs, arms) => {
+    const sh = add(neck, -2, 6);
+    return [[RED, 13, [sh, ...arms[0]]], [RED, 13, [hip, ...legs[0]]], [RED, 13, [neck, hip]], [RED, 13, [hip, ...legs[1]]], [RED, 13, [sh, ...arms[1]]], [CREAM, 10.4, ...head, 28]];
+  };
+  const lowest = list => max(...list.map(s => s.length === 5 ? s[3] + s[4] : max(...s[2].map(p => p[1]))));
+  const landed = list => shift(list, 0, -lowest(list));          // whatever is lowest touches the ground
+  const support = list => {
+    let at = [0, 0], y = -1e9;
+    list.forEach((s, i) => { if (s.length < 5) s[2].forEach((p, j) => { if (p[1] > y) { y = p[1]; at = [i, j]; } }); });
+    return at;
+  };
+  const TUCK = body([-22, 48], [-40, -34], [2, -56], [[[46, -8], [22, 52], [48, 60]], [[38, 2], [12, 58], [38, 66]]], [[[4, 8], [44, 20]], [[-4, 16], [36, 30]]]);
+  const STAR = body([0, 0], [0, -88], [0, -134], [[[-52, 40], [-100, 82], [-122, 74]], [[52, 40], [100, 82], [122, 74]]], [[[-52, -106], [-106, -132]], [[52, -106], [106, -132]]]);
+  const SQUAT = body([-34, -72], [16, -146], [38, -186], [[[34, -84], [-4, -12], [24, -2]], [[42, -78], [6, -12], [34, -2]]], [[[-32, -112], [-74, -92]], [[-24, -106], [-64, -80]]]);
+  const TRICKS = [
+    // cartwheel
+    { secs: 1.8, far: 900, plants: true, draw: u => landed(turn(STAR, 2 * PI * u, 0, -24)) },
+    // two rolls
+    { secs: 1.7, far: 800, draw: u => landed(turn(TUCK, 4 * PI * u, 0, 0)) },
+    // somersault in the air
+    { secs: 1.2, far: 520, draw: u => {
+      const q = min(1, max(0, (u - 0.16) / 0.68));
+      return blend(SQUAT, shift(turn(TUCK, 2 * PI * q, 0, 0), 0, -88 - 118 * sin(PI * q)), span(u, 0.1, 0.24) - span(u, 0.78, 0.9));
+    } },
+    // leap with the legs split
+    { secs: 1.15, far: 560, draw: u => {
+      const h = -96 - 54 * sin(PI * min(1, max(0, (u - 0.2) / 0.6)));
+      return blend(SQUAT, body([0, h], [26, h - 90], [42, h - 134], [[[-62, h + 2], [-126, h + 22], [-146, h + 4]], [[60, h - 14], [126, h + 8], [146, h - 8]]], [[[-34, h - 100], [-78, h - 128]], [[74, h - 100], [120, h - 124]]]), span(u, 0.16, 0.36) - span(u, 0.68, 0.86));
+    } },
+    // half a cartwheel into a walk on the hands, and the other half out of it
+    { secs: 3.3, far: 1080, plants: true, draw: u => {
+      const q = u * 26, kick = 26 * sin(q * 0.5), up = span(u, 0.2, 0.32) - span(u, 0.68, 0.8);
+      const straight = body([0, 0], [0, -88], [2, -134], [[[-24 - kick * 0.4, 58], [-10 - kick, 112], [-14 - kick, 136]], [[28 + kick * 0.4, 54], [34 + kick, 110], [30 + kick, 134]]],
+        [[[-24, -130], [-14 + 20 * sin(q), -184 + 12 * max(0, -cos(q))]], [[24, -130], [14 - 20 * sin(q), -184 + 12 * max(0, cos(q))]]]);
+      return landed(turn(blend(STAR, straight, up), PI * (min(1, u / 0.27) + max(0, (u - 0.73) / 0.27)), 0, -24));
+    } },
+  ];
+  const lane = { x: null, dir: 1, face: 1, f: 1, turning: 0, was: 0, next: 1.2, trick: null, pick: null, s: 0 };
+  const another = () => { const can = TRICKS.filter(c => c !== lane.pick); lane.pick = can[Math.floor(Math.random() * can.length)]; };   // never the same one twice in a row
+  another();
   function sprinter(t, el) {
     const wide = el.parentNode.clientWidth, k = el.clientWidth / 330, dt = min(0.2, max(0, t - lane.was)), from = 62 * k, to = wide - 86 * k;
     lane.was = t;
@@ -385,16 +426,29 @@
     if (lane.turning > 0) {
       lane.turning -= dt;
       lane.face += max(-dt * 7, min(dt * 7, lane.dir - lane.face));
+    } else if (lane.trick) {
+      const c = lane.trick, was = c.draw(lane.s), end = 0.2 / c.secs;
+      lane.s = min(1, lane.s + dt / c.secs);
+      let go = dt * c.far / c.secs;
+      if (c.plants) { const now = c.draw(lane.s), [i, j] = support(was); go = was[i][2][j][0] - now[i][2][j][0]; }
+      lane.x += lane.dir * k * mix(dt * 300, go, span(lane.s, 0, end) - span(lane.s, 1 - end, 1));
+      if (lane.s >= 1) { lane.trick = null; lane.next = 0.5 + Math.random() * 1.5; another(); }
     } else {
       lane.face = lane.dir;
       lane.f += dt * 11;
       lane.x += lane.dir * dt * 300 * k;
-      if (lane.x > to && lane.dir > 0 || lane.x < from && lane.dir < 0) { lane.x = min(to, max(from, lane.x)); lane.dir = -lane.dir; lane.turning = 0.4; }
+      lane.next -= dt;
+      // it waits for the way back when there is no room left for it before the end
+      if (lane.next < 0 && !still.matches && lane.pick.far < (lane.dir > 0 ? to - lane.x : lane.x - from) / k) { lane.trick = lane.pick; lane.s = 0; }
+      if (lane.x > to && lane.dir > 0 || lane.x < from && lane.dir < 0) { lane.x = min(to, max(from, lane.x)); lane.dir = -lane.dir; lane.turning = 0.4; lane.next = 0.2 + Math.random() * 0.7; }
     }
     lane.x = min(lane.x, to);
     el.style.translate = `${(lane.x - 190 * k).toFixed(1)}px`;
     el.style.scale = `${abs(lane.face) < 0.15 ? 0.15 : lane.face.toFixed(2)} 1`;
-    return run(lane.f / 11, RED, CREAM, 13);
+    const running = run(lane.f / 11, RED, CREAM, 13);
+    if (!lane.trick) return running;
+    const part = 0.2 / lane.trick.secs, on = span(lane.s, 0, part) - span(lane.s, 1 - part, 1);
+    return [...blend(running.slice(0, 6), lane.trick.draw(lane.s), on), ...running.slice(6).map(l => [l[0], l[1] * (1 - on), l[2]])];
   }
 
   // Drops in from above when the page opens and hops along the letters. From then on: peeks out from behind the name in two places, climbs up, hops along the letters and drops behind
