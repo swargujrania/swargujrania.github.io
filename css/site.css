@@ -273,15 +273,17 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .contact h2{left:4.3rem;top:3.75rem}
   .hello{left:4.4rem;top:10.45rem}
   .plane{left:30.6rem;top:2.75rem;width:12.5rem}
-  .way{top:18.94rem;height:15.5rem;padding:2.05rem 2.15rem}
-  .email{left:4.38rem;width:36.56rem}
-  .linkedin{left:43.06rem;width:36.56rem}
+  .way{top:18.94rem;width:32.2rem;height:15.5rem;padding:1.6rem 2.15rem}
+  .email{left:4.38rem}
+  .linkedin{left:47.42rem}
   .way:hover{box-shadow:0 .5rem 1.6rem #000a,0 .6rem 3rem #a5683855}
-  .marks{left:0;top:0;width:18.75rem;height:15.5rem}
-  .way .art{right:0;top:0;height:15.5rem;width:19.06rem}
-  .linkedin .art{width:18.69rem}
+  .marks{left:0;top:-.45rem;width:18.75rem;height:15.5rem}
+  .linkedin .marks{top:0}
+  .way .art{right:0;bottom:0;height:14.26rem;width:17.54rem;overflow:visible}
+  .linkedin .art{width:17.2rem}
   .acts{position:absolute;left:2.15rem;bottom:2.05rem}
-  .sticky.place{z-index:3;left:48.1rem;top:9.5rem;width:11.1rem;height:10rem;padding-top:2.75rem;rotate:-5.5deg}
+  .email .acts{flex-wrap:wrap;width:10rem}
+  .sticky.place{z-index:3;left:49.6rem;top:9.3rem;width:11.1rem;height:10rem;padding-top:2.75rem;rotate:-5.5deg}
   .sticky.reply{z-index:3;left:14.6rem;top:33.6rem;rotate:-1.2deg;padding-top:2.6rem}
 }
 .place .pin{left:4.6em;top:-1.1em;width:2.1em}
