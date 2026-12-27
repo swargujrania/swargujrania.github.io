@@ -320,8 +320,25 @@
      To add a drawing, add an entry here: its size, its strokes by colour, and its heads
      (centre x, centre y, radius). */
   // Which drawings are in play. The rest stay saved here: add a name to bring it back.
-  const SHOWING = ['sticks', 'dancers', 'blooms'];
+  const SHOWING = ['shapes'];
   const DOODLES = [
+    // abstract shapes: discs (outline points), brush lines (x,y,half width along the middle of
+    // the line, in the order the brush went) and the dots at the ends of some of the lines.
+    // `at` is the group a part is placed with (see spots in shapes()); `edge` marks a line that
+    // comes in from the top or the left edge of the window.
+    { name: 'shapes', behind: true, parts: [
+      { at: 'left', color: '#c93c1b', disc: '453,1383 436,1492 390,1590 320,1671 232,1730 134,1766 32,1782 -72,1770 -168,1730 -251,1666 -315,1583 -355,1487 -369,1383 -355,1280 -315,1183 -252,1100 -169,1036 -72,996 32,982 136,993 237,1028 326,1090 395,1174 439,1274' },
+      { at: 'right', color: '#fda033', disc: '1817,1035 1801,1160 1754,1277 1678,1379 1578,1459 1461,1509 1334,1526 1206,1509 1088,1459 988,1380 912,1278 865,1160 849,1035 865,909 911,791 988,689 1088,610 1206,560 1334,543 1461,560 1578,611 1678,690 1754,792 1801,909' },
+      { at: 'left', color: '#fbe5cf', line: '325,4,55 335,300,55 327,600,55 323,900,51 321,1250,47 315,1583,47', edge: 'top', flat: true },
+      { at: 'left', color: '#fbe5cf', line: '9,1587,9.1 352,1583,9.2', edge: 'left' },
+      { at: 'left', color: '#fbe5cf', line: '427,9,5.6 427,151,5.1 411,577,4.7 407,795,4.4 406,1385,4.2 399,1611,4.8', edge: 'top', dot: '443,1680 434,1705 409,1716 382,1708 375,1680 385,1656 409,1642 435,1655', dotColor: '#c93c1b' },
+      { at: 'level', color: '#fbe5cf', line: '9,1273,4.7 119,1274,4.9 348,1271,4.6 795,1252,4.2 1091,1246,3.6', edge: 'left', dot: '1207,1249 1197,1275 1171,1289 1144,1276 1134,1249 1144,1221 1171,1209 1199,1221' },
+      { at: 'right', color: '#fbe5cf', line: '1577,9,6.4 1573,584,6.4 1568,881,4.8', edge: 'top' },
+      { at: 'right', color: '#fbe5cf', line: '1624,9,7.8 1621,182,7.1 1621,969,5.5 1619,1135,5.1 1621,1254,5.5 1620,1298,6.4 1598,1267,6.8 1517,1173,7.4 1376,1021,7.8 1285,933,8 1187,853,8.1 1123,808,8 1059,770,7.8 1010,744,7.4 971,729,7.1 934,721,6.7 908,725,6.5 896,730,6.4 888,738,6.3 884,754,6.1 892,770,6 912,784,5.9 942,793,5.8 981,795,6 1251,780,7.6 1499,759,8.3 1607,747,8.5 1733,724,8.9 1780,710,9 1821,694,9.1 1857,675,9.1 1882,656,9.2 1905,631,9.2 1915,609,9.2 1916,593,9.2 1911,576,9.2 1900,560,9.2 1887,546,9.2 1869,534,9.2 1844,521,9.2 1791,504,9.2 1728,495,9.2 1639,492,9.1 1554,494,8.9 1442,503,8.4', edge: 'top', dot: '1405,505 1396,528 1373,539 1348,529 1340,505 1347,479 1373,472 1395,482' },
+      { at: 'peek', color: '#c93c1b', line: '891,9,5.1 880,251,5.4 876,445,5.1 872,514,5.6 866,538,5.6 852,560,5.7 832,574,5.9 814,576,6.2 802,573,6.6 791,566,7.1 774,545,8.5 765,519,10.3 763,487,12.7 769,456,15.2 783,415,18.9 804,369,22.8 829,329,26.6 878,260,32 912,216,34.7 977,148,37.8 1037,94,40.3 1075,64,40.9 1100,47,39.3 1122,37,36.5 1175,20,28.1 1290,-60,38' },
+      { at: 'arch', color: '#fbe5cf', line: '604,1159,4.3 639,1146,4.6 669,1139,4.9 706,1134,5.3 738,1133,5.6 763,1136,5.8 788,1144,6.1 810,1155,6.3 830,1170,6.5 850,1193,6.8 866,1219,7 877,1248,7.2 885,1278,7.4 888,1309,7.6 886,1344,7.8 880,1379,8 869,1415,8.2 830,1501,8.6 784,1578,9 730,1651,9.5 652,1740,10 566,1826,10.6 480,1901,11 364,1988,11.1 283,2041,10.4' },
+      { at: 'low', color: '#c93c1b', line: '2120,1378,8 2041,1417,9.5 1924,1479,14.9 1873,1511,17.2 1809,1556,20.7 1758,1597,23.5 1710,1642,26.2 1681,1672,28.6 1651,1709,32.4 1618,1757,38.7 1592,1805,45.6 1576,1850,51.9 1569,1887,55.2 1568,1919,56.1 1574,1947,54.6 1589,1968,49.7 1599,1977,44.8 1605,1980,40.7 1612,1983,33.6 1624,1982,26 1641,1978,18.8 1652,1973,14.7 1660,1965,11.4 1670,1950,8 1686,1916,5.1 1712,1828,4.5 1732,1724,4.4 1745,1604,4.1 1749,1501,4', dot: '1781,1430 1771,1450 1751,1460 1731,1450 1721,1430 1726,1405 1751,1400 1773,1409' },
+    ] },
     // faces blooming like roses  : a face (1), its stem (2) and its swirl (0). `draw` makes each
     // one sketch itself; without it each face nods on its stem instead.
     { name: 'blooms', w: 1024, h: 1024, draw: true, nod: true, slow: 1.7, moves: ['sway', 'lean'],
@@ -360,13 +377,199 @@
     const art = ART;
     // the old one is rubbed out first
     const old = [...doodles.children].flatMap(o => o.paper ? [o, o.paper] : [o]);
-    for (const o of old) o.classList.remove('drawn');
+    for (const o of old) { o.classList.remove('drawn'); if (o.leave) o.leave(); }
     setTimeout(() => { for (const o of old) if (o.parentNode) o.parentNode.removeChild(o); }, 420);
-    const el = art.who || art.slides ? troupe(art) : sketch(art);
+    const el = art.behind ? shapes(art) : art.who || art.slides ? troupe(art) : sketch(art);
     doodles.append(el);
     const both = el.paper ? [el, el.paper] : [el];
     if (still.matches) for (const o of both) o.classList.add('drawn', 'calm');
     else setTimeout(() => { for (const o of both) o.classList.add('drawn'); }, 440);
+  }
+  // Abstract shapes behind the notepad. Every part is drawn by itself, as a brush would: a line
+  // grows along its middle, a disc is filled in with a fat zigzag. It then drifts for a while,
+  // is wiped away from the end it was started at, and is drawn again. No two keep the same time.
+  const nums = s => s.split(' ').map(p => p.split(',').map(Number));
+  // Rounds off a traced line: a curve through all its points (x, y and width), in short steps.
+  const flow = pts => pts.flatMap((b, i) => {
+    const c = pts[i + 1];
+    if (!c) return [b];
+    const a = pts[i - 1] || b, e = pts[i + 2] || c, gap = (p, q) => Math.sqrt(Math.hypot(q[0] - p[0], q[1] - p[1])) || 1;
+    const g1 = gap(a, b), g2 = gap(b, c), g3 = gap(c, e), steps = Math.min(8, Math.max(1, Math.round(g2 * g2 / 7)));
+    return Array.from({ length: steps }, (_, n) => {
+      const t = n / steps, t2 = t * t, t3 = t2 * t;
+      return b.map((v, k) => {
+        const m1 = ((v - a[k]) / g1 - (c[k] - a[k]) / (g1 + g2) + (c[k] - v) / g2) * g2;
+        const m2 = ((c[k] - v) / g2 - (e[k] - v) / (g2 + g3) + (e[k] - c[k]) / g3) * g2;
+        return (2 * t3 - 3 * t2 + 1) * v + (t3 - 2 * t2 + t) * m1 + (3 * t2 - 2 * t3) * c[k] + (t3 - t2) * m2;
+      });
+    });
+  });
+  function shapes(art) {
+    const W = stage.clientWidth, H = stage.clientHeight, box = frame.getBoundingClientRect();
+    const stageTop = stage.getBoundingClientRect().top;
+    const side = box.left, top = box.top - stageTop;
+    const small = phone.matches, home = (now < 0 ? toView(location.hash) : now) === 0;
+    // Where each group goes: scale, then the window position of the drawing's own 0,0.
+    const spots = {};
+    if (small) {
+      const s = 0.115;
+      spots.right = { s, x: W - 46 - 1333 * s, y: top - 14 - 1034 * s };
+      spots.peek = { s: 0.17, x: W * 0.54 - 800 * 0.17, y: top - 50 + 580 * 0.17, up: -1 };
+    } else {
+      const tabs = $('.tabs').getBoundingClientRect().top - stageTop;
+      const l = Math.min(side * 0.94 / 453, (tabs - 14) / 1785);
+      const r = (side - 8) / 615, b = side * 0.95 / 538, p = top / 350, a = top / 330;
+      spots.left = { s: l, x: 0, y: 0 };
+      spots.level = { s: l, x: side - 14 - 1207 * l, y: 0 };
+      spots.right = { s: r, x: W - side - 1330 * r, y: 0 };
+      spots.low = { s: b, x: W + 6 - 2048 * b, y: H - 22 - 2025 * b };
+      // these two look out over the top of the pad
+      spots.peek = { s: p, x: W * 0.3 - 800 * p, y: 12 + 582 * p, up: -1 };
+      spots.arch = { s: a, x: W * 0.6 - 750 * a, y: 14 - 1122 * a };
+    }
+    // the name sits in the top left corner of every page but home, so lines start below it there
+    const corner = home || small ? 0 : $('.corner').getBoundingClientRect().height + H * 0.034 + 12;
+
+    const make = (tag, into, attrs) => {
+      const e = document.createElementNS(NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      into.append(e);
+      return e;
+    };
+    const el = document.createElementNS(NS, 'svg');
+    el.setAttribute('class', 'shapes');
+    const round = pts => {                                        // a smooth closed outline
+      const mid = (p, q) => `${((p[0] + q[0]) / 2).toFixed(1)} ${((p[1] + q[1]) / 2).toFixed(1)}`;
+      return `M${mid(pts[pts.length - 1], pts[0])}` + pts.map((p, i) =>
+        `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${mid(p, pts[(i + 1) % pts.length])}`).join('') + 'Z';
+    };
+    const middle = pts => [0, 1].map(k => pts.reduce((sum, p) => sum + p[k], 0) / pts.length);
+
+    const parts = art.parts.filter(p => spots[p.at]).map((p, n) => {
+      const { s, x, y, up = 1 } = spots[p.at];
+      const thick = Math.max(s, small ? 0.2 : 0.3);              // thin lines stay visible when small
+      const put = q => [x + q[0] * s, y + q[1] * s * up, (q[2] || 0) * thick];
+      const g = make('g', el, {});
+      const part = { g, amp: rnd(3, 6), beat: rnd(9, 15), phase: rnd(0, 6.3), turn: rnd(0.4, 1), last: [-1, -1] };
+      if (p.disc) {
+        const pts = nums(p.disc).map(put), [cx, cy] = middle(pts), R = Math.max(...pts.map(q => Math.hypot(q[0] - cx, q[1] - cy)));
+        const id = 'disc' + n + '-' + scribbles++;
+        make('path', make('clipPath', g, { id }), { d: round(pts) });
+        const pen = R * 0.34, step = pen * 0.45, lean = rnd(-0.9, -0.5), far = R + pen * 0.4;
+        let d = '', left = true;
+        for (let v = -R - pen * 0.3; v < R + pen; v += step, left = !left) {
+          const u = left ? -far : far;
+          d += `${d ? 'L' : 'M'}${(cx + u * Math.cos(lean) - v * Math.sin(lean)).toFixed(1)} ${(cy + u * Math.sin(lean) + v * Math.cos(lean)).toFixed(1)}`;
+        }
+        const ink = make('path', make('g', g, { 'clip-path': `url(#${id})` }), { d, pathLength: 1, stroke: p.color, 'stroke-width': pen.toFixed(1), class: 'fat' });
+        part.amp = rnd(6, 10);
+        part.pivot = [cx, cy];
+        part.draw = 2.6;
+        part.show = (from, to) => {
+          ink.style.visibility = to > from ? '' : 'hidden';
+          ink.style.strokeDasharray = `${(to - from).toFixed(4)} 2`;
+          ink.style.strokeDashoffset = (-from).toFixed(4);
+        };
+      } else {
+        let pts = nums(p.line).map(put);
+        // lines from outside start a little beyond the window, so drifting never shows their ends
+        if (p.edge === 'top') pts[0] = [pts[0][0], -24, pts[0][2]];
+        if (p.edge === 'left') pts[0] = [-24, pts[0][1], pts[0][2]];
+        if (corner && p.at === 'left' && p.edge === 'top') {
+          const k = pts.findIndex(q => q[1] > corner), a = pts[k - 1], b = pts[k], t = (corner - a[1]) / (b[1] - a[1]);
+          pts = [a.map((v, i) => v + (b[i] - v) * t), ...pts.slice(k)];
+        }
+        pts = flow(pts);
+        const far = [0];
+        for (let i = 1; i < pts.length; i++) far.push(far[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+        const whole = far[far.length - 1];
+        const ink = make('path', g, { fill: p.color });
+        const f1 = v => v.toFixed(2);
+        // the diameter is exactly twice the rounded radius, or the arcs come out lumpy
+        const dab = ([px, py, r0]) => {
+          const r = Math.round(r0 * 100) / 100, o = `a${r} ${r} 0 0 1`, w = (2 * r).toFixed(2);
+          return `M${(px - r).toFixed(2)} ${py.toFixed(2)}${o} ${w} 0${o} -${w} 0Z`;
+        };
+        part.pivot = middle(pts);
+        part.draw = Math.min(3.2, 0.7 + whole / 420);
+        part.show = (from, to) => {
+          if (to <= from) { ink.setAttribute('d', ''); return; }
+          // the stretch of the line that is there now, as one piece per corner
+          const a = from * whole, b = to * whole, run = [];
+          for (let i = 1; i < pts.length; i++) {
+            if (far[i] <= a || far[i - 1] >= b) continue;
+            const cut = v => { const t = (v - far[i - 1]) / (far[i] - far[i - 1]); return pts[i - 1].map((q, k) => q + (pts[i][k] - q) * t); };
+            if (!run.length) run.push(cut(Math.max(a, far[i - 1])));
+            run.push(cut(Math.min(b, far[i])));
+          }
+          if (p.flat) {                                             // the broad brush: square ends, one smooth outline
+            const sides = [1, -1].map(k => run.map(([px, py, r], i) => {
+              const u = run[Math.max(0, i - 1)], v = run[Math.min(run.length - 1, i + 1)], len = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1;
+              return `${f1(px + k * r * (v[1] - u[1]) / len)} ${f1(py - k * r * (v[0] - u[0]) / len)}`;
+            }));
+            ink.setAttribute('d', `M${[...sides[0], ...sides[1].reverse()].join('L')}Z`);
+            return;
+          }
+          let d = dab(run[0]);
+          for (let i = 1; i < run.length; i++) {
+            const [ax, ay, ar] = run[i - 1], [bx, by, br] = run[i], len = Math.hypot(bx - ax, by - ay) || 1;
+            const nx = (by - ay) / len, ny = (ax - bx) / len;
+            d += `M${f1(ax + nx * ar)} ${f1(ay + ny * ar)}L${f1(bx + nx * br)} ${f1(by + ny * br)}L${f1(bx - nx * br)} ${f1(by - ny * br)}L${f1(ax - nx * ar)} ${f1(ay - ny * ar)}Z` + dab(run[i]);
+          }
+          ink.setAttribute('d', d);
+        };
+        if (p.dot) {
+          const pts2 = nums(p.dot).map(put);
+          part.dot = make('path', g, { d: round(pts2), fill: p.dotColor || p.color });
+          part.dotAt = middle(pts2);
+        }
+      }
+      part.begin = 0.44 + n * 0.22 + rnd(0, 0.5);
+      part.hold = rnd(9, 20);
+      return part;
+    });
+
+    const ease = t => t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+    const clamp = t => Math.min(1, Math.max(0, t));
+    const t0 = performance.now();
+    let gone = 0;
+    const frameAt = ms => {
+      const t = (ms - t0) / 1000;
+      for (const p of parts) {
+        let on = t - p.begin;
+        const wipe = p.draw * 0.7;
+        if (on > p.draw + 0.3 + p.hold + wipe && !gone) {         // all gone: a short rest, then again
+          p.begin = t + rnd(0.6, 2.5);
+          p.hold = rnd(9, 20);
+          on = -1;
+        }
+        const to = ease(clamp(on / p.draw));
+        let from = ease(clamp((on - p.draw - 0.3 - p.hold) / wipe));
+        if (gone) from = Math.max(from, to * clamp((ms - gone) / 380));
+        if (from !== p.last[0] || to !== p.last[1]) { p.show(from, to); p.last = [from, to]; }
+        if (p.dot) {
+          const pop = clamp((on - p.draw) / 0.3), k = pop * (1.7 - 0.7 * pop) * (1 - clamp(from * 5)), [dx, dy] = p.dotAt;
+          p.dot.setAttribute('transform', `translate(${dx.toFixed(1)} ${dy.toFixed(1)}) scale(${k.toFixed(3)}) translate(${(-dx).toFixed(1)} ${(-dy).toFixed(1)})`);
+        }
+        if (to > from) {
+          const w = t * 6.283 / p.beat + p.phase;
+          p.g.setAttribute('transform', `translate(${(p.amp * Math.sin(w)).toFixed(2)} ${(p.amp * Math.cos(w * 0.8)).toFixed(2)}) `
+            + `rotate(${(p.turn * Math.sin(w * 0.7)).toFixed(3)} ${p.pivot[0].toFixed(1)} ${p.pivot[1].toFixed(1)})`);
+        }
+      }
+    };
+    if (still.matches) {                                          // no animation wanted: the finished drawing
+      for (const p of parts) p.show(0, 1);
+      return el;
+    }
+    el.leave = () => { gone = gone || performance.now(); };
+    const tick = ms => {
+      if (gone && !el.isConnected) return;
+      frameAt(ms);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    return el;
   }
   // A line drawing: one picture whose strokes draw themselves.
   function sketch(art) {

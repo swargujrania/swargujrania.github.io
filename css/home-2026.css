@@ -87,6 +87,10 @@ ul,ol{list-style:none}
 .doodles circle{fill:#fbe5cf;transform-box:fill-box;transform-origin:50% 50%;scale:0;transition:scale .25s}
 .doodles .drawn circle{scale:1;transition:scale .4s var(--ease) var(--at,0s);animation:hop var(--t,2s) ease-in-out calc(var(--at,0s) + .6s) infinite alternate}
 @keyframes hop{to{translate:0 calc(var(--up,8px)*-1)}}
+/* abstract shapes behind the pad: the script draws every frame of these itself */
+.doodles .shapes{inset:0;width:100%;height:100%;stroke:none;filter:none;rotate:none}
+.doodles .shapes path{stroke-dasharray:none;stroke-dashoffset:0;transition:none}
+.doodles .shapes .fat{fill:none;stroke-linecap:round;stroke-linejoin:round}
 /* a troupe: cut-out characters, each dancing on its own and all at the same time */
 .troupe{position:absolute;inset:0;pointer-events:none}
 .troupe.row{inset:auto}
