@@ -55,7 +55,6 @@
       [body, w, [[1390, 502 + b], [1325, 458 + k], [1322, 545 + f], [1292, 540 + f]]],
       [body, w, [[1400, 520 + b], [1362, 575 + k], [1358, 660 + f], [1330, 672 + f]]], [head, w * 0.75, 1425, 352 + b, 24]];
   }
-  const glass = (c, w, a) => turn([[c, w, 280, 140, 40], [c, w * 0.8, 280, 140, 31], [c, w, [[258, 176], [208, 226], [216, 234], [266, 184]]]], a, 215, 200);
 
   const closed = (s, colour) => Object.assign(s, { fill: colour });
 
@@ -107,7 +106,35 @@
     },
     stroller,
     sitter,
-    walker: t => looker(t, CREAM, 7),
+
+    /* the papers on the about page, in the units of their own drawings */
+    // on the way up, waving to whoever comes next
+    hiker(t) {
+      const b = 4 * sin(t * 2.4), w = 12 * sin(t * 4.8), l = (list, wide = 7) => [DARK, wide, list, true];
+      return [[DARK, 7, 946, 330 + b, 28], l([[958, 366 + b], [925, 366 + b], [893, 350 + b], [872 + w * 0.6, 331 + b]]), [DARK, 7, 864 + w * 0.7, 321 + b, 10],
+        l([[958, 366 + b], [1000, 380 + b], [1014, 408 + b], [1015 - w * 0.4, 430 + b]]), [DARK, 7, 1016 - w * 0.4, 440 + b, 9], l([[958, 362 + b], [966, 402 + b], [964, 442 + b]]),
+        [DARK, 7, [[964, 442 + b], [914, 432 + b * 0.5], [908, 470], [888, 472]]], [DARK, 7, [[964, 442 + b], [982, 494 + b * 0.6], [1002, 534], [984, 552]]],
+        l([[852, 466], [900, 484], [944, 520], [984, 566]], 5.5), l([[986, 572], [994, 588], [1000, 606]], 5.5), l([[1006, 574], [1013, 590], [1018, 610]], 5.5), l([[868 + w * 0.3, 352], [874, 372], [884, 390]], 5)];
+    },
+    // sits on the edge, legs over it, and writes
+    writer(t) {
+      const x = 14 * sin(t * 2.6), y = 5 * sin(t * 5.2), a = 7 * sin(t * 1.7), l = list => [DARK, 7, list, true];
+      const pencil = [[1088, 850], [1112, 852], [1116, 874], [1026, 1004], [992, 1032], [1000, 986], [1088, 850]].map(p => add(p, x, y));
+      return [l([[864, 1026], [900, 1008], [922, 1014], [914, 1032], [944, 1024], [974 + x, 1036 + y]]), [DARK, 7, 1204, 870, 51], [DARK, 9, 1174, 872, 2], [DARK, 9, 1198, 870, 2], l([[1180, 900], [1196, 908], [1216, 896]]),
+        l([[1222, 926], [1262, 960], [1274, 1020], [1264, 1080]]), l([[1220, 932], [1170, 980], [1110, 984], [1072 + x, 952 + y]]), l([[1226, 936], [1212, 1000], [1170, 1036], [1114, 1032]]), [DARK, 7, 1096, 1030, 15],
+        closed([DARK, 6, pencil], '#e4a748'), [DARK, 5, [[1000, 986], [1026, 1004]].map(p => add(p, x, y))], [DARK, 5, [[1072, 874], [1100, 894]].map(p => add(p, x, y))], [DARK, 4, [[1084, 886], [1014, 994]].map(p => add(p, x, y))],
+        l([[1264, 1080], [1190, 1062], [1120, 1062], [1100, 1086]]), l([[1264, 1080], [1210, 1088], [1172, 1096], [1164, 1106]]),
+        [CREAM, 7, [[1100, 1100], [1096 + a, 1166], [1062 + a, 1174]]], [CREAM, 7, [[1164, 1110], [1168 - a, 1188], [1134 - a, 1198]]]];
+    },
+    // looks up from the page to say hello
+    reader(t) {
+      const w = 16 * sin(t * 5), n = 3 * sin(t * 1.4), l = list => [DARK, 7, list, true];
+      return [[DARK, 7, 1223 + n, 556, 50], [DARK, 9, 1204 + n, 550, 2], [DARK, 9, 1230 + n, 550, 2], l([[1202 + n, 578], [1220 + n, 588], [1240 + n, 574]]),
+        l([[1216, 622], [1160, 632], [1118, 602], [1100 + w * 0.7, 556]]), [DARK, 7, 1093 + w, 534, 18], l([[1226, 608], [1222, 660], [1222, 740]]), l([[1230, 622], [1286, 650], [1306, 696], [1270, 714]]),
+        [DARK, 7, [[1204, 760], [1197, 908], [1160, 914]]], [DARK, 7, [[1246, 756], [1272, 908], [1238, 916]]],
+        closed([DARK, 6, [[1122, 646], [1190, 684], [1256, 648], [1270, 750], [1198, 776], [1140, 744], [1122, 646]]], '#efc48f'), [DARK, 6, [[1190, 684], [1198, 776]]],
+        [DARK, 4, [[1142, 684], [1174, 702]]], [DARK, 4, [[1148, 712], [1178, 728]]], [DARK, 4, [[1208, 700], [1244, 680]]], [DARK, 4, [[1212, 728], [1248, 708]]], closed([DARK, 6, 1132, 706, 13], '#efc48f'), closed([DARK, 6, 1262, 714, 13], '#efc48f')];
+    },
 
     /* the contact page, in the pixels of its key image */
     // a paper plane that loops the loop, and someone who nearly has it
@@ -389,21 +416,16 @@
     };
     return [arm(-way), leg(-1), [GOLD, 12, [neck, hip]], leg(1), arm(way), [CREAM, 9, neck[0] + look * 9, neck[1] - 31, 22]];
   }
-  function looker(t, c, w) {
-    const a = 0.16 * sin(t * 1.5), n = 3 * sin(t * 1.5);
-    return [[c, w, 197 + n, 95, 31], [c, w, [[166, 130], [140, 172], [115, 210]]], [c, w, [[160, 126], [106, 150], [114, 194]]], [c, w, [[166, 134], [181, 190], [220, 194]]],
-      [c, w, [[115, 210], [110, 280], [85, 336], [106, 340]]], [c, w, [[116, 212], [152, 268], [160, 335], [184, 338]]], ...glass(c, w, a)];
-  }
   // arms up, legs flying
   function tumble(w, body, head) {
     return [[body, 14, [[1190, 660], [1143, 628], [1125 - w * 0.5, 562 + w * 0.5]]], [body, 14, [[1235, 655], [1277, 628], [1286 + w * 0.5, 565 - w * 0.5]]], [body, 14, [[1211, 656], [1226, 704], [1258, 729]]],
       [body, 14, [[1266, 725], [1322, 699], [1362, 755 + w * 0.6], [1386, 740 + w * 0.6]]], [body, 14, [[1256, 731], [1312, 758], [1323, 825 - w * 0.6], [1350, 826 - w * 0.6]]], [head, 9, 1210, 608, 24]];
   }
 
-  // Figures on a contact card move only while it is pointed at, and each card keeps its own time, so they carry on
+  // Figures on a contact card or a paper move only while it is pointed at, and each card keeps its own time, so they carry on
   // from where they stopped.
-  const gates = new Map($$('.way').map(el => [el, { el, time: 2.1, on: false }]));
-  const cast = $$('[data-fig],[data-prop]').map((el, i) => ({ el, draw: el.dataset.prop ? PROPS[el.dataset.prop] : FIGS[el.dataset.fig], nodes: [], seen: false, late: i * 0.37, gate: gates.get(el.dataset.fig === 'winch' ? $('.linkedin') : el.closest('.way')) }));
+  const gates = new Map($$('.way,.leaf').map(el => [el, { el, time: 2.1, on: false }]));
+  const cast = $$('[data-fig],[data-prop]').map((el, i) => ({ el, draw: el.dataset.prop ? PROPS[el.dataset.prop] : FIGS[el.dataset.fig], nodes: [], seen: false, late: i * 0.37, gate: gates.get(el.dataset.fig === 'winch' ? $('.linkedin') : el.closest('.way,.leaf')) }));
   let beat = 0;
   const shake = (i, j) => (sin(i * 12.9898 + j * 78.233 + (beat % 3) * 37.7) * 43758.5453 % 1) - 0.5;
   function show(c, t) {
@@ -526,6 +548,6 @@
   /* ---------- notes without a mouse: the card nearest the middle of the screen opens ---------- */
   if (matchMedia('(hover: none)').matches) {
     const open = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('open', e.isIntersecting); }, { rootMargin: '-38% 0px -38% 0px' });
-    [...cards, ...$$('.way')].forEach(c => open.observe(c));
+    [...cards, ...$$('.way,.leaf')].forEach(c => open.observe(c));
   }
 })();
