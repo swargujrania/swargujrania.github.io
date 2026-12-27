@@ -210,6 +210,7 @@
     reel.addEventListener('scroll', check, { passive: true });
     new ResizeObserver(check).observe(reel);
     // a video comes only when it is asked for
+    let playing;
     reel.addEventListener('click', e => {
       const a = e.target.closest('[data-play]');
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -218,6 +219,9 @@
       box.className = 'pic';
       Object.assign(film, { src: a.dataset.play + '?autoplay=1', title: a.getAttribute('aria-label').replace(/^Play /, ''), allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' });
       box.append(film);
+      // one at a time: the one before goes back to its picture
+      if (playing) playing.box.replaceWith(playing.a);
+      playing = { a, box };
       a.replaceWith(box);
       film.focus();
     });
