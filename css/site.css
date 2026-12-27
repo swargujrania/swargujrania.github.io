@@ -131,16 +131,16 @@ h2{font:5.85rem/1 var(--serif);text-shadow:0 2px 14px #0006}
 .hint span::after{left:auto;right:0;border:0;border-right:1.5px solid #e6cfa9}
 .shelf{display:grid;grid-template-columns:11.6rem 1fr;gap:1.9rem;align-items:start;margin-top:2.3rem}
 /* the gap is the room of the one who sits there; it closes up in a very low window */
-.filters{position:sticky;z-index:6;top:calc(var(--head) + 2.6rem);display:flex;flex-direction:column;gap:clamp(.5rem,(100svh - 33rem)/4,2.75rem)}
+.filters{position:sticky;z-index:6;top:calc(var(--head) + 2.6rem);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(.5rem,(100svh - 33rem)/4,2.75rem)}
 .filters button{position:relative;height:2.6rem;padding:0 1.08rem;border:0;border-radius:.45rem;color:#d2ac7a;font:400 1.06rem/1 var(--sans);text-align:left;white-space:nowrap;cursor:pointer;background:none;transition:color .25s,rotate .3s var(--ease),translate .3s var(--ease)}
 .filters button:hover{color:var(--cream);translate:3px 0}
-/* only the pressed one is a piece of paper */
-.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{height:3.1rem;margin:-.25rem 0;color:var(--ink);background:url(../img/site/grain.png) 0 0/160px,var(--gold);background-blend-mode:soft-light;box-shadow:0 .2rem .5rem #0006;rotate:-1.6deg;translate:none;border-radius:.25rem}
-.filters span{position:relative}
+/* the pressed one has a loop drawn around it */
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{height:3.3rem;margin:-.35rem 0;color:var(--cream);translate:none}
+.ring{display:none;position:absolute;left:-.35rem;top:0;width:calc(100% + .7rem);height:100%;rotate:-2deg;overflow:visible;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;filter:url(#chalk);animation:wipe .45s ease-out backwards}
+.ring path{vector-effect:non-scaling-stroke}
+[aria-pressed=true] .ring{display:block}
+@keyframes wipe{from{clip-path:inset(-20% 105% -30% -10%)}to{clip-path:inset(-20% -10% -30% -10%)}}
 .icon{width:1.25em;height:1.25em;margin-right:.6em;vertical-align:-.27em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:url(#chalk)}
-.filters [aria-pressed=true] span::after{content:"";position:absolute;inset:auto -.1rem -.55rem;height:.5rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M2 6C30 2 70 1 98 3C70 4 40 7 26 11C45 8 60 8 74 10' fill='none' stroke='%23c9502f' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100%}
-.clip{display:none;position:absolute;right:.6rem;top:-.75rem;width:.9rem;fill:none;stroke:#a9a39a;stroke-width:3.4;stroke-linecap:round}
-[aria-pressed=true] .clip{display:block}
 /* site.js puts it on the filter that is pressed */
 .sitter{position:absolute;z-index:1;left:0;top:0;width:4.1rem}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:2.7rem 2.8rem}
@@ -182,7 +182,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .card:is(:hover,:focus,:focus-within,.open) .n-gold{transition-delay:.08s}
 .card:is(:hover,:focus,:focus-within,.open) .n-blue{transition-delay:.16s}
 .edge{position:absolute;width:2rem}
-.e1{left:2.2rem;top:10.8rem}.e2{left:1.4rem;top:23.8rem}.e3{left:1rem;top:33rem}.e4{right:1.6rem;top:21.4rem;width:2.1rem}.e5{right:1.5rem;top:33.2rem}
+.e1{left:2rem;top:4.6rem}.e2{left:1.4rem;top:23.8rem}.e3{left:1rem;top:33rem}.e4{right:1.6rem;top:21.4rem;width:2.1rem}.e5{right:1.5rem;top:33.2rem}
 
 /* ---------- placeholders ---------- */
 .soon{min-height:var(--view);display:flex;align-items:center;gap:2.4rem;padding-block:5rem;scroll-margin-top:0}

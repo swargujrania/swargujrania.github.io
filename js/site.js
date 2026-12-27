@@ -301,7 +301,7 @@
     return limbs([-4, -136 + b * 0.5], [4, -222 + b], [14 + n, -267 + b], [[-36, -132 + b], [44, -130 + b]], [[-30, 0], [18, 0]]);
   };
   // `spot` gives the middle of a tab's top edge; what comes back is where the figure is and its strokes.
-  function perched(p, t, dt, spot, goal, colour) {
+  function perched(p, t, dt, spot, goal, colour, legs) {
     if (still.matches) { p.at = goal; p.hop = null; p.sit = 1; }
     else if (p.hop === null && p.at !== goal) { p.way = goal > p.at ? 1 : -1; p.next = p.at + p.way; p.hop = 0; }
     else if (p.hop !== null && (p.hop += dt / 0.5) >= 1) { p.at = p.next; p.hop = null; }
@@ -318,14 +318,14 @@
     const a = 7 * sin(t * 2.6), b = 7 * sin(t * 2.6 + 2), n = 5 * sin(t * 0.9), k = ease(p.sit);
     const sit = limbs([0, -8], [-4, -94], [4 + n, -140], [[-46, -6], [42, -12]], [[0, 0], [0, 0]]);
     sit[1][2] = [[0, -8], [26, 3], [18 + a, 50], [36 + a, 54]]; sit[3][2] = [[4, -8], [52, 1], [48 + b, 46], [66 + b, 49]];
-    me = blend(me, sit, k).map((l, i) => [k > 0.5 && (i === 1 || i === 3) ? DARK : l[0] === GOLD ? colour : l[0], ...l.slice(1)]);   // the legs hang in front of the tab
+    me = blend(me, sit, k).map((l, i) => [k > 0.5 && (i === 1 || i === 3) ? legs : l[0] === GOLD ? colour : l[0], ...l.slice(1)]);   // the legs hang in front of the tab
     if (p.way < 0) me = me.map(l => l.length === 5 ? [l[0], l[1], -l[2], l[3], l[4]] : [l[0], l[1], l[2].map(q => [-q[0], q[1]])]);
     return [x, y, me];
   }
   function sitter(t, el) {
     const k = el.clientWidth / 330, all = $$('.filters button'), dt = min(0.2, max(0, t - seat.was));
     seat.was = t;
-    const [x, y, me] = perched(seat, t, dt, i => [(all[i].offsetLeft + all[i].offsetWidth * 0.45) / k, all[i].offsetTop / k], max(0, all.findIndex(b => b.getAttribute('aria-pressed') === 'true')), CREAM);
+    const [x, y, me] = perched(seat, t, dt, i => [(all[i].offsetLeft + all[i].offsetWidth * 0.5) / k, (all[i].offsetTop + all[i].offsetHeight * 0.07) / k], max(0, all.findIndex(b => b.getAttribute('aria-pressed') === 'true')), CREAM, CREAM);
     el.style.translate = `${((x - 190) * k).toFixed(1)}px ${((y - 270) * k).toFixed(1)}px`;
     return me;
   }
@@ -337,7 +337,7 @@
     perch.s = perch.s === null ? 0 : perch.s + dt;
     const s = perch.s - WAIT;
     let x, y = -high, me;
-    if (still.matches || s >= UP + WALK) [x, y, me] = perched(perch, t, dt, spot, max(0, all.findIndex(a => a.hasAttribute('aria-current'))), GOLD);
+    if (still.matches || s >= UP + WALK) [x, y, me] = perched(perch, t, dt, spot, max(0, all.findIndex(a => a.hasAttribute('aria-current'))), GOLD, DARK);
     else if (s < UP) { x = wall; y = 0; me = haul(max(0, s), high); }
     else {
       const q = s - UP;
