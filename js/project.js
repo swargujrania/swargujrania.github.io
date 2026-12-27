@@ -112,17 +112,20 @@
       return [[WHITE, W, [[-6, -88], [-42, -50], [-46, -6]]], [WHITE, W, [[0, -8], [26, 3], [18 + a, 50], [36 + a, 54]]], [WHITE, W, [[-4, -94], [0, -8]]],
         [WHITE, W, [[4, -8], [52, 1], [48 + b, 46], [66 + b, 49]]], [WHITE, W, [[-6, -88], [34, -52], [42, -12]]], [WHITE, 10.4, 4 + n, -140, 28]];
     },
-    // the three who work on the slabs: one looks closely, one turns the dial, one walks with a robot
+    // on the slabs: one goes over a database with a magnifying glass, one turns its gear with a wrench, the robot lifts a layer off and puts it back
     crew(t) {
       const small = (list, k, x, y) => list.map(s => { const n = s.length === 5 ? [s[0], s[1] * k, x + s[2] * k, y + s[3] * k, s[4] * k] : [s[0], s[1] * k, s[2].map(p => [x + p[0] * k, y + p[1] * k]), s[3]]; return s.fill ? closed(n, s.fill) : n; });
-      const x = 5 * sin(t * 1.6), y = 4 * sin(t * 2.3), a = 0.9 * sin(t * 1.8), w = 3 * sin(t * 3), b = 2 * abs(sin(t * 3)), g = (...l) => [GOLD, 3.8, l.map(q => add(q, 0, -b))];
-      const look = mirror([...who(RED, 46, 0, 7, [[36, 54], [46, 66]], [[70, 56], [86 + x, 50 + y]], [36, 58]), [GOLD, 4.6, [[86 + x, 50 + y], [96 + x, 39 + y]]], closed([GOLD, 4, 106 + x, 28 + y, 14], '#ecb87322')], 130);
-      const dial = [[GOLD, 3.8, [[-9, 24], [-15, 40], [15, 40], [9, 24]]], closed([GOLD, 4, 0, 0, 27], '#3a3029'), ...[-2.2, -1.1, 0, 1.1, 2.2].map(q => [CREAM, 3, [[sin(q) * 19, -cos(q) * 19], [sin(q) * 22, -cos(q) * 22]]]), [RED, 4.6, [[0, 0], [sin(a) * 15, -cos(a) * 15]]], [GOLD, 3.4, 0, 0, 4]];
-      const turner = who(RED, 0, 0, -6, [[-22, 46], [-38, 58 + 5 * sin(a)]], [[-20, 58], [-36, 72 + 5 * sin(a)]], [-8, 14]);
-      const walker = who(RED, 0, 0, 2, [[-14, 52], [-19 - w, 66]], [[16, 54], [31, 64 - b]], [-13 - w, 12 + w]);
-      const robot = [closed(g([40, 30], [74, 30], [75, 53], [39, 53], [40, 30]), '#3a3029'), g([57, 30], [57, 21]), [GOLD, 3.4, 57, 17 - b, 3.6], [CREAM, 2.8, 49, 41 - b, 2.4], [CREAM, 2.8, 65, 41 - b, 2.4], closed(g([43, 59], [71, 59], [68, 88], [46, 88], [43, 59]), '#3a3029'),
-        g([42, 63], [31, 64]), g([72, 63], [82, 74]), [GOLD, 3.8, [[51, 88 - b], [50, 104], [45, 104]]], [GOLD, 3.8, [[63, 88 - b], [64, 104], [69, 104]]]];
-      return [...small(look, 0.96, 330, 60), ...small(dial, 0.86, 402, 306), ...small(turner, 0.9, 463, 239), ...small(walker, 0.88, 386, 420), ...small(robot, 0.88, 386, 420)];
+      const y = 66 + 22 * sin(t * 1.5), x = 14 + 5 * cos(t * 1.5), glow = d => oval(GOLD, 4.6, 0, y + d - 6, 33, 11, PI, 0);
+      const look = [...store(CREAM, 0, 105, 66, 86, 3.6), glow(-5), glow(5), ...who(RED, 94, 0, -7, [[66, 40 + (y - 40) * 0.6], [x + 26, y + 14]], [[108, 54], [98, 68]], [84, 106]), [GOLD, 5, [[x + 28, y + 15], [x + 13, y + 9]]], closed([GOLD, 4.4, x, y, 17], '#ecb87333')];
+      const n = Math.floor(t * 0.6), q = t * 0.6 - n, step = PI / 4, k = ease(min(1, q / 0.6)), a = -0.5 + step * (q < 0.6 ? k : 1 - ease((q - 0.6) / 0.4)), g = (n + k) * step, G = [52, 62], at = (r, b, o = 0) => [G[0] + cos(b) * r + sin(b) * o, G[1] + sin(b) * r - cos(b) * o];
+      const teeth = Array.from({ length: 8 }, (_, i) => [[18, -0.24], [26, -0.17], [26, 0.17], [18, 0.24]].map(([r, d]) => at(r, g + i * step + d))).flat(), hand = at(44, a);
+      const fix = [...store(CREAM, 0, 105, 54, 78, 3.6), oval(GOLD, 4.2, 0, 105 - 9 - [0, 20, 40][n % 3], 27, 9, PI, 0), closed([GOLD, 4, [...teeth, teeth[0]]], '#4a3820'), [GOLD, 3.4, ...G, 6],
+        [WHITE, 5.4, [at(15, a), hand]], [WHITE, 4.4, [at(-5, a, 10), at(6, a, 11), at(14, a, 5), at(14, a, -5), at(6, a, -11), at(-5, a, -10)], true], ...who(RED, 128, 0, -8, [[112, 60], hand], [[106, 66], at(37, a)], [118, 142])];
+      const VIOLET = '#b49be6', DEEP = '#3d3158', b = 1.5 * sin(t * 4), lift = ease(0.5 + 0.5 * max(-1, min(1, 1.5 * sin(t * 1.6)))), d = 58 - 26 * lift, X = -86, p = (...l) => [VIOLET, 4, l.map(o => add(o, 0, b))], blink = t % 2.8 > 2.65 ? 0.6 : 3.4;
+      const bot = [...store(CREAM, X, 105, 56, 44, 3.6), closed([GOLD, 3.8, [[X - 28, d], ...oval(GOLD, 3, X, d + 12, 28, 9.5, PI, 0)[2], [X + 28, d]]], '#4a3820'), closed(oval(GOLD, 3.8, X, d, 28, 9.5), '#4a3820'),
+        closed(p([-24, 10], [24, 10], [25, 42], [-25, 42], [-24, 10]), DEEP), p([0, 10], [0, -1]), [VIOLET, 3.6, 0, -6 + b, 4], [CREAM, blink, -10, 25 + b, 2.6], [CREAM, blink, 10, 25 + b, 2.6], p([-7, 34], [7, 34]),
+        closed(p([-20, 48], [20, 48], [16, 82], [-16, 82], [-20, 48]), DEEP), p([-20, 54], [-40, 62 - 8 * lift], [X + 29, d + 6 - b]), p([20, 54], [34, 66], [30, 78 + b]), [VIOLET, 4, [[-9, 82 + b], [-10, 104], [-17, 104]]], [VIOLET, 4, [[9, 82 + b], [10, 104], [17, 104]]]];
+      return [...small(look, 1.2, 214, 38), ...small(fix, 0.86, 80, 241), ...small(bot, 1, 438, 417)];
     },
     // plays: keeps kicking the ball
     player(t) {

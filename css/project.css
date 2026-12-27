@@ -45,11 +45,12 @@
 
 .first{display:grid;grid-template-columns:minmax(0,1fr) 24rem;gap:2.8rem 3rem;align-items:center;margin-top:2.6rem}
 /* three slabs on one pillar */
+.first:has(.stack){grid-template-columns:minmax(0,1fr) 18rem}
 .stack{position:relative;color:#e9d9bd}
 .stack>svg{display:block;width:100%;overflow:visible}
 .stack>svg:first-child{filter:url(#chalk)}
 .stack .fig{position:absolute;inset:0;height:100%}
-.stack text{font:600 25px var(--sans);fill:var(--cream);text-anchor:middle}
+.stack text{font:600 27px var(--sans);fill:var(--cream);text-anchor:middle}
 .stack .spine{font-size:23px}
 
 /* a page elsewhere, in a small browser window */
@@ -187,14 +188,14 @@ a.pic:hover::after{scale:1.1}
   .roles{gap:2rem}.role{gap:1rem}.role .fig{width:5rem}
   .aside,.up{text-align:center}
   .up{order:1;margin:1.6rem auto 0}
-  .first{grid-template-columns:minmax(0,1fr) 19rem;column-gap:2.2rem}
+  .first{grid-template-columns:minmax(0,1fr) 19rem;column-gap:2.2rem}.first:has(.stack){grid-template-columns:minmax(0,1fr) 16rem}
   .hops,.round{--size:8.4rem;--gap:2.9rem}.to{width:2.3rem;right:calc(100% + var(--gap)/2 - 1.15rem)}
   :is(.chain,.asks) li{font-size:1rem}
 }
 @media(max-width:699px){
   .tabs .sit{left:calc(74% - 1.1rem)}
   .first{display:block}
-  .stack{width:min(100%,23rem);margin:2rem auto 1.2rem}
+  .stack{width:min(100%,18rem);margin:2rem auto 2.4rem}
   .clip .bar{padding:0 .8rem;font-size:.86rem}.clip .bar i{display:none}
   .clip .bar span{margin:0 auto 0 0;padding-inline:.7rem}.clip .bar:not(:has(a)) span{margin-inline:auto}.clip .bar:not(:has(a))::after{display:none}
   .post{display:block;padding:1.3rem 1.2rem 1.4rem}.case .post h3{font-size:1.4rem}.post .fig{display:block;width:8rem;margin:1.6rem auto 0}
