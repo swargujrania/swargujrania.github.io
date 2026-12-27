@@ -76,7 +76,7 @@
   };
 
   const FIGS = {
-    runner: t => run(t, GOLD, GOLD, 11),
+    runner,
     sprinter,
     hopper,
     climber: t => climb(t, RED, CREAM, '#a08c74', 15),
@@ -287,6 +287,53 @@
     return [[TAN, 2.6, [[14, 94], [170, 95.5], [340, 94], [506, 95.5]]], ...placed];
   }
 
+  /* Comes in at the left edge of the window, runs along the line to the first tab, pulls itself up on
+     it, runs over the tops of the tabs, jumps off the last one and leaves on the right. */
+  const lap = { s: null, was: 0 };
+  const CLIMB = [                       // seconds; hip, neck, two hands, two feet, from the foot of the tab; "up" ones from its top edge
+    [0, [-64, -116], [-34, -196], [2, -226], [10, -190], [-84, 0], [-40, 0]],
+    [0.3, [-66, -138], [-48, -224], [4, 'up'], [16, 'up'], [-88, 0], [-46, 0]],
+    [0.7, [-104, -122], [-68, -200], [4, 'up'], [16, 'up'], [-6, -58], [-70, 0]],
+    [1.1, [-108, -168], [-66, -244], [4, 'up'], [16, 'up'], [-6, -58], [-6, -128]],
+    [1.5, [-84, 'up', 14], [-34, 'up', -62], [4, 'up'], [20, 'up'], [-6, -172], [-6, -128]],
+    [1.9, [-34, 'up', -62], [30, 'up', -112], [30, 'up'], [50, 'up'], [-30, 'up', 66], [16, 'up']],
+    [2.3, [22, 'up', -126], [60, 'up', -206], [58, 'up', -106], [90, 'up', -122], [-6, 'up'], [44, 'up']],
+  ];
+  function haul(s, high) {
+    let i = 0;
+    while (i < CLIMB.length - 2 && s > CLIMB[i + 1][0]) i++;
+    const a = CLIMB[i], b = CLIMB[i + 1], q = span(s, a[0], b[0]), spot = p => [p[0], p[1] === 'up' ? -high + (p[2] || 0) : p[1]];
+    const [hip, neck, h1, h2, f1, f2] = a.slice(1).map((p, j) => { const m = spot(p), n = spot(b[j + 1]); return [mix(m[0], n[0], q), mix(m[1], n[1], q)]; });
+    const arm = h => { const sh = add(neck, -2, 6); return [GOLD, 13, [sh, knee(sh, h, 56, 54, 1), h]]; };
+    const leg = f => { const wall = f[1] > -high + 1 && f[1] < -20; return [GOLD, 13, [hip, knee(hip, f, 74, 70, 1), f, add(f, wall ? 4 : 26, wall ? -24 : -1)]]; };
+    const gone = [[0, -128], [0, -128]];
+    return [arm(h1), leg(f1), [GOLD, 13, [neck, hip]], leg(f2), arm(h2), [GOLD, 10.4, neck[0] + 14 - 34 * (span(s, 0, 0.3) - span(s, 1.2, 1.8)), neck[1] - 44, 28], [GOLD, 0, gone], [GOLD, 0, gone], [GOLD, 0, gone]];
+  }
+  function runner(t, el) {
+    const k = el.clientWidth / 330, all = $$('.tabs a'), left = el.parentNode.getBoundingClientRect().left / k, dt = min(0.2, max(0, t - lap.was));
+    const edge = all.map(a => [a.offsetLeft / k, (a.offsetLeft + a.offsetWidth) / k]), high = all[0].offsetHeight / k, wall = edge[0][0], end = edge[edge.length - 1][1];
+    const FAST = 880, TOP = 470, FALL = 0.5, start = -left - 160, foot = wall - 40, off = innerWidth / k - left + 220, UP = CLIMB[CLIMB.length - 1][0];
+    const t1 = (foot - start) / FAST, t2 = t1 + UP, t3 = t2 + (end - 10 - wall - 26) / TOP, t4 = t3 + FALL, t5 = t4 + max(0, off - end - 130) / FAST;
+    lap.was = t;
+    if (lap.s === null) lap.s = t1 * 0.45;                      // already on the way when the page opens
+    else if ((lap.s += dt) > t5 + 1.6) lap.s = 0;
+    const s = still.matches ? max(0, t1 - 0.12) : lap.s, gait = q => run(q * 1.4, GOLD, GOLD, 13);
+    let x, y = 0, me;
+    if (s < t1) { x = mix(start, foot, s / t1); me = blend(gait(s), shift(haul(0, high), wall - foot, 0), span(s, t1 - 0.12, t1)); }
+    else if (s < t2) { x = wall; me = haul(s - t1, high); }
+    else if (s < t3) {
+      x = wall + 26 + (s - t2) * TOP; y = -high;
+      for (let i = 1; i < edge.length; i++) {                    // over the gap to the next tab
+        const a = edge[i - 1][1] - 50, b = edge[i][0] + 50;
+        if (x > a && x < b) y -= 34 * sin(PI * (x - a) / (b - a));
+      }
+      me = blend(shift(haul(UP, high), -26, high), gait(s), span(s, t2, t2 + 0.2));
+    } else if (s < t4) { const q = (s - t3) / FALL; x = mix(end - 10, end + 130, q); y = -high * (1 - q * q) - 120 * q * (1 - q); me = gait(t3 + (s - t3) * 0.35); }
+    else { x = end + 130 + (s - t4) * FAST; me = gait(s); }
+    el.style.translate = `${((x - 190) * k).toFixed(1)}px ${((y + 20) * k).toFixed(1)}px`;
+    return me;
+  }
+
   // Runs the length of the rule and back, and ducks where the text hangs low.
   const lane = { x: null, dir: 1, face: 1, low: 0, f: 1, turning: 0, was: 0 };
   function sprinter(t, el) {
@@ -404,7 +451,7 @@
     return d + `L${f(e[0])} ${f(e[1])}`;
   }
   const watch = new IntersectionObserver(es => {
-    for (const e of es) cast.filter(c => (c.el.ownerSVGElement || c.el) === e.target).forEach(c => { c.seen = e.isIntersecting; });
+    for (const e of es) cast.filter(c => (c.el.ownerSVGElement || c.el) === e.target).forEach(c => { c.seen = e.isIntersecting || c.draw === runner; });
   }, { rootMargin: '60px' });
   new Set(cast.map(c => c.el.ownerSVGElement || c.el)).forEach(el => watch.observe(el));
   const setStage = () => { measure(); for (const c of cast) show(c, c.gate ? c.gate.time : 2.1 + c.late); };
@@ -428,9 +475,8 @@
   });
 
   /* ---------- tabs ----------
-     The tab of the section in view is lit, and the runner goes to it: beside the first tab, or
-     up on top of the others. */
-  const tabs = $$('.tabs a'), runner = $('.runner'), sections = $$('main > section');
+     The tab of the section in view is lit. */
+  const tabs = $$('.tabs a'), sections = $$('main > section');
   const [down, up] = $$('.go');
   let current = null;
   function light(id) {
@@ -440,10 +486,6 @@
     const at = sections.findIndex(x => x.id === id);
     if (sections[at + 1]) down.hash = sections[at + 1].id;
     if (sections[at - 1]) up.hash = sections[at - 1].id;
-    if (innerWidth < 1024) { runner.style.scale = runner.style.translate = ''; return; }   // there it stays in its corner
-    const first = tab === tabs[0], w = runner.clientWidth || 80;
-    runner.style.scale = first ? '' : 0.62;
-    runner.style.translate = first ? '' : `${(tab.offsetLeft + tab.offsetWidth * 0.55 - w * 0.62).toFixed(1)}px ${-tab.offsetHeight + 2}px`;
   }
   function look() {
     const line = innerHeight * 0.45;
@@ -452,9 +494,8 @@
     if (s.id !== current) light(current = s.id);
   }
   addEventListener('scroll', look, { passive: true });
-  addEventListener('resize', () => { light(current); look(); });
+  addEventListener('resize', look);
   look();
-  document.fonts.ready.then(() => light(current));
 
   // In a section taller than the window, the footer moves one screenful before it moves on.
   const page = way => e => {
