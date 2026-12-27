@@ -24,10 +24,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="preload" href="./fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/site.css?v=2">
+  <link rel="stylesheet" href="./css/site.css?v=3">
 </head>
 
-<body>
+<body data-at="home">
   <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
     <!-- gives drawn lines the dry, broken edge of chalk -->
     <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
@@ -47,9 +47,9 @@
       <nav class="tabs" aria-label="Main">
         <svg class="fig runner" data-fig="runner" viewBox="-190 -270 330 290" aria-hidden="true"></svg>
         <svg class="fig dangler" data-fig="dangler" viewBox="1130 90 80 200" aria-hidden="true"></svg>
-        <a href="#work" aria-current="true">Work</a>
+        <a href="#home" aria-current="true">Home</a>
+        <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a href="#after-hours">After Hours</a>
         <a href="#contact">Contact</a>
         <svg class="doodle curl" viewBox="0 0 90 80" aria-hidden="true"><path class="ink c-tan" stroke-width="3" d="M8 42C26 40 44 20 36 8C26 4 24 40 34 46C46 44 56 26 68 30C58 40 56 62 62 70C70 76 78 74 82 70"/></svg>
       </nav>
@@ -59,8 +59,7 @@
   <main>
     <section id="home" class="hero wrap" aria-label="Introduction">
       <div class="intro">
-        <svg class="fig slider" data-fig="slider" viewBox="55 55 400 285" aria-hidden="true"></svg>
-        <h1>Swar Gujrania</h1>
+        <div class="name"><svg class="fig hopper" data-fig="hopper" viewBox="-120 -260 240 280" aria-hidden="true"></svg><h1>Swar Gujrania</h1></div>
         <p class="motto">Think. Design. <span>Create.<svg viewBox="0 0 310 34" preserveAspectRatio="none" aria-hidden="true"><path class="ink c-red" stroke-width="3.4" d="M4 14C90 4 210 3 306 9C210 9 120 14 66 26C120 20 190 19 246 24" pathLength="1"/></svg></span></p>
         <p class="lead">Product designer &amp; researcher. Currently crafting thoughtful, delightful digital experiences at Microsoft.</p>
         <div class="rule"><svg class="fig sprinter" data-fig="sprinter" viewBox="-190 -300 330 320" aria-hidden="true"></svg></div>
@@ -69,15 +68,6 @@
           <img src="./img/site/logo-mastercard.png" alt="Mastercard" style="height:1.12em"><i></i>
           <img src="./img/site/logo-honeywell.png" alt="Honeywell" style="height:1em"><i></i>
           <img src="./img/site/logo-gatech.png" alt="Georgia Tech" style="height:1.5em"></div>
-        <a class="scroll" href="#work" aria-label="Scroll down to work">
-          <svg viewBox="30 10 1010 350" aria-hidden="true"><g class="ink c-cream" stroke-width="7">
-            <path d="M76 48C48 70 46 120 90 146C140 160 165 120 146 108C120 104 100 150 120 175C136 192 160 192 176 188"/>
-            <path d="M788 134C820 104 884 110 890 180C890 214 850 240 838 218C836 190 884 176 912 200C940 236 928 290 900 326M890 284L898 330L938 308"/>
-            <path d="M258 276C370 232 520 206 672 212C560 226 460 246 400 270C460 256 530 252 568 258" stroke-width="6"/>
-            <g class="nudge"><path d="M694 86C700 116 702 146 702 176M682 150L702 178L724 140"/></g></g>
-            <g class="twinkle"><path class="ink c-tan" stroke-width="5" d="M144 297L175 300M140 306L152 320M130 309L127 340M121 305L107 317M118 295L87 292M122 286L110 272M132 283L135 252M141 287L155 275"/></g><g class="twinkle b"><path class="ink c-tan" stroke-width="5" d="M1002 127L1027 129M998 134L1008 146M990 137L988 162M983 133L971 143M980 125L955 123M984 118L974 106M992 115L994 90M999 119L1011 109"/></g>
-            <path class="ink c-tan" stroke-width="6" d="M252 30V46M254 66V90M230 60H246M262 58H280"/><circle class="ink c-red" cx="1006" cy="210" r="11" stroke-width="5"/>
-            <text class="hand c-fill" x="240" y="222" transform="rotate(-8 240 222)">scroll down</text></svg></a>
       </div>
 
       <div class="collage">
@@ -85,19 +75,22 @@
           <mask id="m1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="720" height="620"><path fill="#fff" d="M0 0H666V560H0Z"/><g fill="#000"><circle cx="42" cy="62" r="23"/><path d="M-4 55H40V69H-4Z"/><circle cx="42" cy="154" r="23"/><path d="M-4 147H40V161H-4Z"/></g></mask>
           <mask id="m2" maskUnits="userSpaceOnUse" x="200" y="980" width="820" height="780"><path fill="#fff" d="M215 1120L878 1006L993 1677L968 1683L940 1684L918 1695L890 1700L868 1717L836 1712L800 1714L772 1722L740 1725L716 1737L690 1739L668 1712L650 1697L640 1672L625 1657L590 1628L560 1607L548 1588L530 1577L510 1561L490 1557L470 1548L455 1547L440 1526L430 1522L412 1500L395 1487L366 1466L340 1457L300 1434L268 1422Z"/>
             <g fill="#000"><circle cx="276" cy="1174" r="23"/><path d="M215 1170L276 1167V1181L218 1185Z"/><circle cx="291" cy="1263" r="23"/><path d="M230 1259L291 1256V1270L233 1274Z"/><circle cx="306" cy="1349" r="23"/><path d="M245 1345L306 1342V1356L248 1360Z"/><circle cx="322" cy="1433" r="23"/></g></mask></defs>
-          <g class="drop d1"><g class="sheet"><g transform="translate(640 97) rotate(16.8)"><g mask="url(#m1)"><path fill="#f3ead6" d="M0 0H666V560H0Z"/><path fill="url(#grid)" d="M0 0H666V560H0Z"/></g></g></g>
+          <g data-fig="climber"></g><g data-fig="tug"></g>
+          <g class="pull p1"><path class="reach" d="M640 97L1278 289L1116 825L478 633Z"/><g class="drop d1"><g class="sheet"><g transform="translate(640 97) rotate(16.8)"><g mask="url(#m1)"><path fill="#f3ead6" d="M0 0H666V560H0Z"/><path fill="url(#grid)" d="M0 0H666V560H0Z"/></g></g></g>
           <g class="ink c-dark" stroke-width="5"><path d="M1016 362L1170 406L1112 612M1168 408L1108 606L958 560L1014 364M1010 384L1164 428M1020 392L1154 430L1136 486L1004 448ZM1020 392L1136 486M1154 430L1004 448M1006 466L1052 478L1038 518L992 504ZM1006 466L1038 518M1052 478L992 504M990 522L1032 534L1022 564L982 552ZM1066 484L1126 502M1062 498L1120 516M1058 512L1096 522M1050 538L1106 554M1046 552L1100 568M1042 566L1080 577"/>
             <path d="M872 398C904 380 944 380 980 404M966 388L984 407L960 410M1064 368C1076 350 1090 340 1110 334M1024 538C970 530 920 556 914 592L922 594M934 592L984 606M930 604L978 616M1118 326C1130 316 1134 336 1144 328S1156 334 1166 336S1180 344 1194 344M1122 340L1184 358M1026 380C1032 366 1040 370 1038 382C1044 378 1050 384 1056 386"/></g>
           <g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#4c3a1c" stroke-width="15" transform="translate(3 5)" opacity=".5"><path id="clip" d="M892 238L912 168C914 158 922 156 932 158L1046 188C1056 192 1058 198 1054 208L1036 284M892 238L940 252M892 226L942 240L978 130C950 100 980 82 1008 88C1050 96 1050 134 1014 142L984 262M940 252L984 262L1040 284M984 250L1042 270"/></g><use href="#clip" stroke="#8d6f3c" stroke-width="13"/><use href="#clip" stroke="#d9bb7c" stroke-width="5"/></g></g>
-          <g class="drop d3"><g class="sheet"><g mask="url(#m2)"><path fill="#f3ead6" d="M180 980H1020V1760H180Z"/><path fill="url(#grid)" transform="translate(215 1120) rotate(-9.8)" d="M-60 -60H760V760H-60Z"/><path fill="none" stroke="#fffaf0" stroke-width="12" d="M993 1677L868 1717L740 1725L690 1739L650 1697L625 1657L560 1607L530 1577L455 1547L395 1487L268 1422"/></g></g>
+          </g>
+          <g class="pull p2"><path class="reach" d="M215 1120L878 1006L993 1677L690 1739L560 1607L268 1422Z"/><g class="drop d3"><g class="sheet"><g mask="url(#m2)"><path fill="#f3ead6" d="M180 980H1020V1760H180Z"/><path fill="url(#grid)" transform="translate(215 1120) rotate(-9.8)" d="M-60 -60H760V760H-60Z"/><path fill="none" stroke="#fffaf0" stroke-width="12" d="M993 1677L868 1717L740 1725L690 1739L650 1697L625 1657L560 1607L530 1577L455 1547L395 1487L268 1422"/></g></g>
             <path fill="#bfae95" opacity=".82" d="M430 1040L444 1036L678 990L684 1003L681 1016L690 1028L688 1042L698 1054L700 1067L446 1120L448 1106L439 1094L441 1080L433 1068L436 1054Z"/>
             <g class="ink c-dark" stroke-width="5"><path d="M402 1396C420 1390 432 1360 422 1358C410 1366 412 1400 432 1390C446 1376 452 1364 456 1372C456 1386 470 1370 478 1370C480 1380 494 1366 502 1366L528 1362M410 1414L528 1392M412 1434L528 1412M414 1456L486 1442M746 1376C790 1390 806 1430 806 1476M790 1456L806 1480L818 1454M642 1512L738 1493L766 1646L668 1666ZM744 1518L886 1492L897 1552M768 1532L862 1514L866 1534L772 1553ZM772 1574L872 1556M780 1592L872 1573M784 1608L846 1594"/></g><g data-fig="swinger"></g></g>
+          </g>
           <g class="ink c-red" stroke-width="5"><path class="wire" pathLength="1" d="M165 778C140 800 128 825 128 845M290 754C200 770 150 850 156 930C162 985 240 1000 254 990C262 960 200 950 168 990C110 1060 130 1190 232 1230"/><path class="wire" pathLength="1" d="M1466 710C1540 770 1564 850 1548 920C1536 965 1480 980 1472 950C1480 915 1530 925 1546 975C1566 1060 1540 1150 1480 1216M1476 1172L1477 1220L1518 1206"/></g>
           <path class="ink c-gold" stroke-width="10" d="M412 180L456 256M382 240L432 277M484 206L488 248"/>
           <g class="twinkle"><path class="ink c-cream" stroke-width="6" d="M1212 135L1237 137M1208 142L1218 154M1200 145L1198 170M1193 141L1181 151M1190 133L1165 131M1194 126L1184 114M1202 123L1204 98M1209 127L1221 117"/></g><circle class="ink c-red" cx="1123" cy="163" r="14" stroke-width="5"/>
           <g class="twinkle b"><path class="ink c-gold" stroke-width="6" d="M1063 1375L1098 1378M1058 1385L1071 1401M1047 1389L1044 1424M1037 1384L1021 1397M1033 1373L998 1370M1038 1363L1025 1347M1049 1359L1052 1324M1059 1364L1075 1351"/></g><g class="twinkle"><path class="ink c-tan" stroke-width="5" d="M1079 1743L1114 1746M1074 1753L1087 1769M1063 1757L1060 1792M1053 1752L1037 1765M1049 1741L1014 1738M1054 1731L1041 1715M1065 1727L1068 1692M1075 1732L1091 1719"/></g>
           <path class="ink c-gold" stroke-width="6" d="M345 1008V1022M345 1042V1058M320 1032H336M354 1032H370"/><circle cx="397" cy="996" r="8" fill="#cf5f41"/>
-          <g data-fig="climber"></g><g data-fig="tug"></g><g data-fig="faller"></g>
+          <g data-fig="faller"></g>
         </svg>
         <div class="sticky a drop d2"><p>Product designer<br>+ researcher</p><p class="sm">systems, craft,<br>&amp; curiosity</p></div>
         <div class="sticky b drop d4"><p>After hours:<br>dance, sketches,<br>prose &amp; poetry</p>
@@ -222,10 +215,6 @@
       <svg class="fig" data-fig="walker" viewBox="70 40 270 320" aria-hidden="true"></svg>
       <div><h2 id="about-h">About</h2><p>Still sketching this page. Coming soon.</p></div>
     </section>
-    <section id="after-hours" class="soon wrap" aria-labelledby="after-h">
-      <svg class="fig" data-fig="dancer" viewBox="1070 540 340 310" aria-hidden="true"></svg>
-      <div><h2 id="after-h">After Hours</h2><p>Dance, sketches, prose &amp; poetry. Coming soon.</p></div>
-    </section>
     <section id="contact" class="contact" aria-labelledby="contact-h">
       <div class="stage">
         <!-- wiring between the cards; desktop only -->
@@ -311,7 +300,26 @@
       </div>
     </section>
   </main>
-  <script src="./js/site.js?v=2"></script>
+
+  <footer class="foot">
+    <nav class="wrap" aria-label="Move through the page">
+      <a class="go down" href="#work">
+        <svg viewBox="40 36 150 164" aria-hidden="true"><path class="ink c-cream" stroke-width="7" d="M76 48C48 70 46 120 90 146C140 160 165 120 146 108C120 104 100 150 120 175C136 192 160 192 176 188"/></svg>
+        <span>scroll down<svg class="under" viewBox="250 200 430 80" preserveAspectRatio="none" aria-hidden="true"><path class="ink c-cream" stroke-width="6" d="M258 276C370 232 520 206 672 212C560 226 460 246 400 270C460 256 530 252 568 258"/></svg></span>
+        <svg class="arrow" viewBox="674 78 58 108" aria-hidden="true"><path class="ink c-cream" stroke-width="7" d="M694 86C700 116 702 146 702 176M682 150L702 178L724 140"/></svg>
+        <svg viewBox="780 106 166 232" aria-hidden="true"><path class="ink c-cream" stroke-width="8" d="M788 134C820 104 884 110 890 180C890 214 850 240 838 218C836 190 884 176 912 200C940 236 928 290 900 326M890 284L898 330L938 308"/></svg>
+      </a>
+      <a class="go up" href="#about">
+        <svg class="arrow flip" viewBox="674 78 58 108" aria-hidden="true"><path class="ink c-cream" stroke-width="7" d="M694 86C700 116 702 146 702 176M682 150L702 178L724 140"/></svg>
+        <span>scroll up<svg class="under" viewBox="250 200 430 80" preserveAspectRatio="none" aria-hidden="true"><path class="ink c-cream" stroke-width="6" d="M258 276C370 232 520 206 672 212C560 226 460 246 400 270C460 256 530 252 568 258"/></svg></span>
+      </a>
+      <a class="go up" href="#home">
+        <svg class="arrow flip" viewBox="674 78 58 108" aria-hidden="true"><path class="ink c-gold" stroke-width="7" d="M680 184H726M694 86C700 116 702 146 702 176M682 150L702 178L724 140"/></svg>
+        <span>go to top<svg class="under" viewBox="250 200 430 80" preserveAspectRatio="none" aria-hidden="true"><path class="ink c-gold" stroke-width="6" d="M258 276C370 232 520 206 672 212C560 226 460 246 400 270C460 256 530 252 568 258"/></svg></span>
+      </a>
+    </nav>
+  </footer>
+  <script src="./js/site.js?v=3"></script>
 </body>
 
 </html>

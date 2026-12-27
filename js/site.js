@@ -77,21 +77,11 @@
 
   const FIGS = {
     runner: t => run(t, GOLD, GOLD, 11),
-    sprinter: t => run(t + 0.2, RED, CREAM, 13),
+    sprinter,
+    hopper,
     climber: t => climb(t, RED, CREAM, '#a08c74', 15),
     // on the card the same climber is smaller and in ink
     poler: t => shift(zoom(climb(t + 2, DARK, DARK, '#a58b6e', 13), 0.47), 646, 362),
-    // slides down the curve towards the name, limbs in the air
-    slider(t) {
-      const p = (t / 4.6) % 1, s = span(p, 0, 0.42) - (p > 0.94 ? span(p, 0.94, 1) : 0), w = sin(t * 7) * (s > 0.95 ? 9 : 4);
-      const dx = mix(-72, 0, s), dy = mix(-62, 0, s ** 1.4);
-      const tube = [[[248, 188], [258, 226], [278, 238]], [[236, 192], [200, 180], [182 - w * 0.4, 134 + w]], [[258, 184], [282, 158], [272 + w * 0.4, 110 - w]],
-        [[284, 224], [326, 208], [358, 224 + w * 0.5], [373, 206 + w * 0.5]], [[276, 238], [326, 240], [346, 274 - w * 0.5], [361, 266 - w * 0.5]]].map(l => l.map(q => add(q, dx, dy)));
-      const curve = [[90, 70], [104, 112], [126, 152], [156, 192], [196, 232], [246, 266], [304, 290], [362, 302], [424, 305]];
-      return [[CREAM, 4, curve, true], [CREAM, 4, [[418, 289], [443, 303], [420, 325]]], [TAN, 3, [[132, 106], [146, 134], [168, 160]]],
-        [TAN, 2.6, [[62, 240], [94, 222], [126, 220], [164, 230], [206, 246], [252, 244], [300, 234], [344, 236], [386, 256], [420, 258], [446, 250]], true],
-        ...tube.map(l => [CREAM, 14, l]), ...tube.map(l => [BG, 8, l]), [CREAM, 4, 240 + dx, 151 + dy, 18]];
-    },
     // hanging from the string on the lower sheet of paper
     swinger(t) {
       const y = 952, a = 0.1 * sin(t * 2.1), k = 8 * sin(t * 2.1 + 1);
@@ -253,6 +243,102 @@
         [DARK, 2.3, [[1227 + n * 0.3, 577], [1219, 593], [1218, 611], [1212, 611]]], [DARK, 2.3, [[1227 + n * 0.3, 577], [1229, 593], [1236, 610], [1229, 612]]]];
     },
   };
+  const blend = (P, Q, k) => P.map((s, i) => s.length === 5 ? [s[0], s[1], mix(s[2], Q[i][2], k), mix(s[3], Q[i][3], k), s[4]] : [s[0], mix(s[1], Q[i][1], k), s[2].map((p, j) => [mix(p[0], Q[i][2][j][0], k), mix(p[1], Q[i][2][j][1], k)]), s[3]]);
+  // where the knee is, for a leg of two lengths that reaches from hip to foot
+  function knee(hip, foot, a, b, way) {
+    const dx = foot[0] - hip[0], dy = foot[1] - hip[1], d = min(a + b - 0.5, Math.hypot(dx, dy)), h = (a * a - b * b + d * d) / (2 * d), o = Math.sqrt(max(0, a * a - h * h)) * way;
+    return [hip[0] + dx / d * h + dy / d * o, hip[1] + dy / d * h - dx / d * o];
+  }
+  // tiptoeing with the head down, in the same strokes as run()
+  function sneak(f, body, head, w) {
+    const hip = [-26, -84 - 4 * abs(sin(f))], neck = [42, -122];
+    const leg = p => { const foot = [-12 + 46 * cos(p), -24 * max(0, -sin(p))]; return [body, w, [hip, knee(hip, foot, 74, 70, 1), foot, add(foot, 26, -1)]]; };
+    const arm = p => [body, w, [add(neck, -2, 6), [58 + 8 * sin(p), -72], [98 + 10 * sin(p), -78]]];
+    const gone = [[0, -82], [0, -82]];
+    return [arm(f), leg(f + PI), [body, w, [neck, hip]], leg(f), arm(f + PI), [head, w * 0.8, 80, -132, 28], [head, 0, gone], [head, 0, gone], [head, 0, gone]];
+  }
+
+  /* What the two on the landing page need to know: the letters of the name, and how far the last
+     line of the introduction reaches along the rule below it. */
+  let letters = [], text = [0, 0];
+  function measure() {
+    const h1 = $('h1'), node = h1.firstChild, css = getComputedStyle(h1), box = h1.getBoundingClientRect();
+    const pen = document.createElement('canvas').getContext('2d'), r = document.createRange();
+    pen.font = `${css.fontSize} ${css.fontFamily}`;
+    const m = pen.measureText('x'), base = (box.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+    letters = [...node.data].map((ch, i) => {
+      r.setStart(node, i); r.setEnd(node, i + 1);
+      const b = r.getBoundingClientRect();
+      return { ch, x: b.left + b.width / 2 - box.left, y: base - pen.measureText(ch).actualBoundingBoxAscent };
+    }).filter(l => l.ch.trim());
+    r.selectNodeContents($('.lead'));
+    const last = [...r.getClientRects()].pop(), rule = $('.rule').getBoundingClientRect();
+    text = [last.left - rule.left, last.right - rule.left];
+  }
+
+  // Runs the length of the rule and back, and ducks where the text hangs low.
+  const lane = { x: null, dir: 1, face: 1, low: 0, f: 1, turning: 0, was: 0 };
+  function sprinter(t, el) {
+    const wide = el.parentNode.clientWidth, k = el.clientWidth / 330, dt = min(0.2, max(0, t - lane.was)), from = 62 * k, to = wide - 86 * k;
+    lane.was = t;
+    if (lane.x === null || still.matches) lane.x = to - 40 * k;
+    const under = lane.x > text[0] - 110 * k && lane.x < text[1] + 115 * k;
+    lane.low = min(1, max(0, lane.low + (under ? dt : -dt) * 5));
+    if (lane.turning > 0) {
+      lane.turning -= dt;
+      lane.face += max(-dt * 7, min(dt * 7, lane.dir - lane.face));
+    } else {
+      lane.face = lane.dir;
+      lane.f += dt * mix(11, 8.5, lane.low);
+      lane.x += lane.dir * dt * mix(300, 170, lane.low) * k;
+      if (lane.x > to && lane.dir > 0 || lane.x < from && lane.dir < 0) { lane.x = min(to, max(from, lane.x)); lane.dir = -lane.dir; lane.turning = 0.4; }
+    }
+    el.style.translate = `${(lane.x - 190 * k).toFixed(1)}px`;
+    el.style.scale = `${abs(lane.face) < 0.15 ? 0.15 : lane.face.toFixed(2)} 1`;
+    return blend(run(lane.f / 11, RED, CREAM, 13), sneak(lane.f, RED, CREAM, 13), ease(lane.low));
+  }
+
+  // Peeks out from behind the name in two places, climbs up, hops along the letters and drops behind
+  // the last one; then the same the other way.
+  const HOP = 0.52;
+  function hopper(t, el) {
+    if (!letters.length) return [];
+    const n = letters.length, k = el.clientWidth / 240, round = 5.6 + (n - 1) * HOP + 2.2;
+    let s = still.matches ? 1.4 : t % (2 * round);
+    const back = s >= round, L = back ? [...letters].reverse() : letters, way = back ? -1 : 1, HIDE = 215, PEEK = 148;
+    if (back) s -= round;
+    let at = L[0], x, y, deep = HIDE, low = 0, air = 0, look = 0, wave = 0;
+    if (s < 2.9) { deep = mix(HIDE, PEEK, span(s, 0.5, 0.8) - span(s, 2.3, 2.5)); look = sin((s - 0.8) * 4); }
+    else if (s < 4.4) { at = L.find(l => l.ch === 'G') || L[n >> 1]; deep = mix(HIDE, PEEK, span(s, 3, 3.25) - span(s, 4.1, 4.3)); look = sin((s - 3) * 6); }
+    else if (s < 5.6) { deep = mix(HIDE, PEEK, span(s, 4.5, 4.75)) - PEEK * span(s, 5.05, 5.45); look = way; low = span(s, 4.9, 5.2) - span(s, 5.3, 5.6); }
+    else deep = 0;
+    x = at.x; y = at.y + deep * k;
+    const h = (s - 5.6) / HOP;
+    if (h >= 0 && h < n - 1) {
+      const i = Math.floor(h), q = h - i, u = min(1, max(0, (q - 0.2) / 0.62)), a = L[i], b = L[i + 1];
+      at = b; look = way;
+      air = sin(PI * u);
+      low = q < 0.2 ? sin(q / 0.2 * PI / 2) : q > 0.82 ? cos((q - 0.82) / 0.18 * PI / 2) : 0;
+      x = mix(a.x, b.x, u); y = mix(a.y, b.y, u) - air * (52 * k + abs(a.y - b.y) * 0.35);
+    } else if (h >= n - 1) {                                    // a wave, then down behind the last letter
+      const e = s - 5.6 - (n - 1) * HOP;
+      at = L[n - 1]; wave = span(e, 0.1, 0.3) - span(e, 1.15, 1.3);
+      air = e > 1.3 ? sin(PI * min(1, (e - 1.3) / 0.35)) * 0.7 : 0;
+      deep = HIDE * span(e, 1.6, 1.95); x = at.x; y = at.y + deep * k - air * 40 * k;
+    }
+    el.style.translate = `${(x - 120 * k).toFixed(1)}px ${(y - 260 * k).toFixed(1)}px`;
+    // behind a letter only what is above it shows, so nothing comes through its gaps
+    el.style.clipPath = deep > 0 ? `inset(-20% -20% ${(20 * k + deep * k - 26 * k).toFixed(1)}px -20%)` : 'none';
+    const grip = min(1, deep / 60), edge = -deep - 2 + max(0, deep - PEEK) * 0.7, hip = [0, -88 + 34 * low], neck = [5 * way, -148 + 44 * low];
+    const leg = o => { const foot = [o * 15 + air * way * o * 16, -air * (o > 0 ? 26 : 12)]; return [GOLD, 12, [hip, knee(hip, foot, 48, 46, way), foot, add(foot, 13 * way, 0)]]; };
+    const arm = o => {
+      const sh = add(neck, 0, 8), free = [[neck[0] + o * 25, mix(neck[1] + 34, neck[1] + 6, air)], [neck[0] + o * mix(32, 46, air), mix(neck[1] + 62, neck[1] - 34, air)]];
+      if (o === way) { const w = 12 * sin(t * 13) * wave; free[0][1] -= 26 * wave; free[1] = [free[1][0] + 8 * wave + w, free[1][1] - 98 * wave]; }
+      const hold = [[o * 42, edge - 16], [o * 34, edge]];
+      return [GOLD, 11, [sh, ...free.map((p, i) => [mix(p[0], hold[i][0], grip), mix(p[1], hold[i][1], grip)])]];
+    };
+    return [arm(-way), leg(-1), [GOLD, 12, [neck, hip]], leg(1), arm(way), [CREAM, 9, neck[0] + look * 9, neck[1] - 31, 22]];
+  }
   function looker(t, c, w) {
     const a = 0.16 * sin(t * 1.5), n = 3 * sin(t * 1.5);
     return [[c, w, 197 + n, 95, 31], [c, w, [[166, 130], [140, 172], [115, 210]]], [c, w, [[160, 126], [106, 150], [114, 194]]], [c, w, [[166, 134], [181, 190], [220, 194]]],
@@ -268,7 +354,7 @@
   let beat = 0;
   const shake = (i, j) => (sin(i * 12.9898 + j * 78.233 + (beat % 3) * 37.7) * 43758.5453 % 1) - 0.5;
   function show(c, t) {
-    const drawn = c.draw(t);
+    const drawn = c.draw(t, c.el);
     if (typeof drawn === 'string') return c.el.setAttribute('transform', drawn);   // a thing that is moved, not redrawn
     drawn.forEach((s, i) => {
       let n = c.nodes[i];
@@ -307,7 +393,10 @@
     for (const e of es) cast.filter(c => (c.el.ownerSVGElement || c.el) === e.target).forEach(c => { c.seen = e.isIntersecting; });
   }, { rootMargin: '60px' });
   new Set(cast.map(c => c.el.ownerSVGElement || c.el)).forEach(el => watch.observe(el));
-  for (const c of cast) show(c, 2.1 + c.late);
+  const setStage = () => { measure(); for (const c of cast) show(c, 2.1 + c.late); };
+  setStage();
+  document.fonts.ready.then(setStage);
+  addEventListener('resize', measure);
   const mail = $('.email');
   let last = 0;
   requestAnimationFrame(function tick(ms) {
@@ -321,13 +410,17 @@
 
   /* ---------- tabs ----------
      The tab of the section in view is lit, and the runner goes to it: beside the first tab, or
-     up on top of the others. The landing page belongs to Work, as the way in. */
+     up on top of the others. */
   const tabs = $$('.tabs a'), runner = $('.runner'), sections = $$('main > section');
+  const [down, up] = $$('.go');
   let current = null;
   function light(id) {
     const tab = tabs.find(a => a.hash === '#' + id) || tabs[0];
     for (const a of tabs) if (a === tab) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     document.body.dataset.at = id;
+    const at = sections.findIndex(x => x.id === id);
+    if (sections[at + 1]) down.hash = sections[at + 1].id;
+    if (sections[at - 1]) up.hash = sections[at - 1].id;
     if (innerWidth < 1024) { runner.style.scale = runner.style.translate = ''; return; }   // there it stays in its corner
     const first = tab === tabs[0], w = runner.clientWidth || 80;
     runner.style.scale = first ? '' : 0.62;
@@ -344,8 +437,18 @@
   look();
   document.fonts.ready.then(() => light(current));
 
+  // In a section taller than the window, the footer moves one screenful before it moves on.
+  const page = way => e => {
+    const s = $('#' + current).getBoundingClientRect(), top = $('.top').offsetHeight, end = innerHeight - $('.foot').offsetHeight;
+    if (way > 0 ? s.bottom <= end + 40 : s.top >= top - 40) return;
+    e.preventDefault();
+    scrollBy({ top: way * (end - top) * 0.85 });
+  };
+  down.addEventListener('click', page(1));
+  up.addEventListener('click', page(-1));
+
   // The case-study pages link to the section names of the old site.
-  const old = { '#projects': '#work', '#art-intro': '#after-hours' }[location.hash];
+  const old = { '#projects': '#work', '#art-intro': '#about', '#after-hours': '#about' }[location.hash];
   if (old) location.replace(old);
 
   /* ---------- filters ---------- */

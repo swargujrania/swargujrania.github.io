@@ -3,6 +3,7 @@
    and it grows and shrinks with the window so the layout keeps its proportions. */
 @font-face{font-family:"DM Serif Display";src:url(../fonts/site/dm-serif-display-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"DM Serif Display";font-style:italic;src:url(../fonts/site/dm-serif-display-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Fredericka the Great";src:url(../fonts/site/fredericka-the-great-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"DM Sans";src:url(../fonts/site/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:"Caveat";src:url(../fonts/site/caveat-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
@@ -10,12 +11,12 @@
   --card:#fbf5e8;--mat:#e9dcca;--ink:#191714;--brown:#6d5a4b;
   --gold:#eeb064;--note:#e9a441;--red:#c9502f;--coral:#cf5f41;--blue:#8cc4de;
   --serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--hand:"Caveat","Segoe Print",cursive;
-  --head:6rem;--ease:cubic-bezier(.2,.9,.25,1);
+  --head:6rem;--foot:3.4rem;--view:calc(100svh - var(--head) - var(--foot));--paper:#f3ead6;--ease:cubic-bezier(.2,.9,.25,1);
 }
 html{font-size:16px;scroll-behavior:smooth;scroll-padding-top:var(--head)}
-@media(min-width:1024px){html{font-size:clamp(12.5px,min(100vw/84,100svh/45),22px)}}
+@media(min-width:1024px){html{font-size:clamp(12.5px,min(100vw/84,100svh/47.6),22px)}}
 *{box-sizing:border-box}
-body{margin:0;color:var(--cream);font:400 1rem/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;
+body{margin:0;padding-bottom:var(--foot);color:var(--cream);font:400 1rem/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;
   background:url(../img/site/grain.png) 0 0/160px,radial-gradient(circle,var(--dot) 0 1.1px,#0000 1.7px) 50% 0/1.32rem 1.32rem,var(--bg);background-blend-mode:soft-light,normal,normal}
 h1,h2,h3,p{margin:0;font-weight:400}
 a{color:inherit}
@@ -31,7 +32,7 @@ img{display:block}
 .c-cream{color:#e6cfa9}.c-tan{color:#bf9f79}.c-gold{color:#ecb873}.c-red{color:var(--coral)}.c-dark{color:#26221d}.c-sketch{color:#75614f}
 .c-fill{fill:#e6cfa9}
 .fig,.doodle,.edge,.art{overflow:visible;pointer-events:none}
-.fig,.doodle,.edge,.scroll svg,.scrib{filter:url(#chalk)}
+.fig,.doodle,.edge,.go svg,.scrib{filter:url(#chalk)}
 .twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 3.4s ease-in-out infinite}
 .twinkle.b{animation-delay:-1.7s}
 @keyframes twinkle{50%{scale:.72;rotate:18deg;opacity:.65}}
@@ -44,6 +45,9 @@ img{display:block}
 .top .wrap{height:100%;display:flex;justify-content:space-between;align-items:flex-end}
 .logo{position:relative;align-self:flex-start;margin-top:2.15rem;font:1.62rem/1.2 var(--serif);text-decoration:none;white-space:nowrap}
 .star{position:absolute;left:100%;top:-.65rem;width:1.7rem;margin-left:.35rem}
+.logo{transition:opacity .35s,translate .45s var(--ease),visibility 0s}
+/* the landing page already says the name */
+[data-at=home] .logo{opacity:0;visibility:hidden;translate:0 -.8rem;transition-delay:0s,0s,.35s}
 .logo:hover .star{animation:spin .8s var(--ease)}
 @keyframes spin{to{rotate:144deg}}
 .tabs{position:relative;display:flex;gap:.6rem;margin-bottom:.4rem}
@@ -54,28 +58,35 @@ img{display:block}
 .curl{position:absolute;left:100%;top:-1.35rem;width:1.8rem;margin-left:-.35rem}
 
 /* ---------- landing ---------- */
-.hero{min-height:calc(100svh - var(--head));display:flex;justify-content:space-between;align-items:center;padding-block:1rem 1.5rem}
-.intro{width:41.5rem;padding-top:5rem}
-.slider{position:absolute;width:9.6rem;margin:-6.3rem 0 0 -.4rem}
-h1{font:6.44rem/1 var(--serif);letter-spacing:0;white-space:nowrap;text-shadow:0 2px 14px #0006}
-.motto{margin-top:.85rem;font:italic 2.45rem/1.25 var(--serif);color:var(--coral);white-space:nowrap}
+.hero{min-height:var(--view);display:flex;justify-content:space-between;align-items:center;padding-block:1rem 1.5rem}
+.intro{width:41.5rem;padding-top:3rem}
+.name{position:relative;width:max-content}
+/* stands behind the letters; site.js moves it along them */
+.hopper{position:absolute;left:0;top:0;width:5.2rem}
+h1{position:relative;font:6.44rem/1 var(--serif);letter-spacing:0;white-space:nowrap;text-shadow:0 2px 14px #0006}
+.motto{margin-top:.75rem;font:2.6rem/1.25 "Fredericka the Great",var(--serif);color:var(--coral);white-space:nowrap}
 .motto span{position:relative;display:inline-block}
 .motto svg{position:absolute;left:0;bottom:-.42rem;width:100%;height:.75rem}
 .motto path{stroke-dasharray:1;animation:draw 1s .5s ease-out backwards}
 .lead{margin-top:1.75rem;max-width:32rem;font-size:1.31rem;line-height:1.6;color:var(--cream);letter-spacing:-.018em}
-.rule{position:relative;height:1.5px;margin-top:2.2rem;background:#574c42}
-.sprinter{position:absolute;right:0;bottom:-.12rem;width:5.7rem;animation:cross 5s ease-in-out infinite alternate}
-/* pulls ahead and falls back, without running over the words above */
-@keyframes cross{from{translate:-4.6rem 0}to{translate:.2rem 0}}
-.past{margin-top:2.1rem;display:flex;align-items:center;gap:1.05rem;font-size:1.03rem;color:var(--mute);white-space:nowrap}
+.rule{position:relative;height:1.5px;margin-top:3.1rem;background:#574c42}
+.sprinter{position:absolute;left:0;bottom:-.12rem;width:5.7rem;transform-origin:57.6% 100%}
+.past{margin-top:2.1rem;display:flex;align-items:center;gap:1.05rem;font-size:1.03rem;color:var(--paper);white-space:nowrap}
 .past span{margin-right:.3rem}
-.past i{width:.25rem;height:.25rem;border-radius:50%;background:var(--mute)}
+.past i{width:.25rem;height:.25rem;border-radius:50%;background:var(--paper)}
 .past img{width:auto}
-.scroll{display:block;width:18.6rem;margin-top:1.6rem}
-.scroll svg{display:block;width:100%;overflow:visible}
-.scroll text{font:600 92px var(--hand);letter-spacing:1px}
-.nudge{animation:nudge 1.5s ease-in-out infinite}
-@keyframes nudge{50%{translate:0 16px}}
+/* pointed at, each paper and note slides out of the pile the way it already leans, and straightens */
+.pull>.drop,.collage .sticky{transition:translate .5s var(--ease),rotate .5s var(--ease),scale .5s var(--ease),box-shadow .4s}
+.pull>.drop{transform-box:fill-box;transform-origin:center}
+.pull{pointer-events:visiblePainted}
+.reach{fill:none;pointer-events:all}
+.p1:hover>.drop{translate:84px -84px;rotate:-7deg;scale:1.08}
+.p2:hover>.drop{translate:-96px 72px;rotate:6deg;scale:1.06}
+.collage .sticky:hover{z-index:2;animation:none;box-shadow:0 .2em .3em #0004,0 1.8em 2em -.6em #000c}
+.collage .a:hover{translate:-2.4em -1.3em;rotate:-1.5deg;scale:1.1}
+.collage .b:hover{translate:1.5em 1.2em;rotate:1deg;scale:1.1}
+/* keeps hold of the pointer where the note was */
+.collage .sticky:hover::after{content:"";position:absolute;inset:-2.6em;z-index:-1}
 /* papers and notes: 1em here is 16 pixels of the key image, whatever the size of the collage */
 .collage{position:relative;flex:none;width:30em;height:35.6em;font-size:1rem;margin-right:-1.2rem}
 .art{position:absolute;inset:0;width:100%;height:100%}
@@ -96,16 +107,16 @@ h1{font:6.44rem/1 var(--serif);letter-spacing:0;white-space:nowrap;text-shadow:0
 @keyframes drop{from{opacity:0;transform:translateY(-2rem) rotate(4deg)}}
 
 /* ---------- work ---------- */
-.work{min-height:100svh;padding-block:2.4rem 3.5rem}
+.work{min-height:var(--view);padding-block:1.5rem 1.1rem}
 h2{font:2.55rem/1.15 var(--serif)}
 .lounger{display:inline-block;width:4.6rem;vertical-align:-.35rem}
 .sub{margin-top:.3rem;font-size:1.08rem;color:var(--soft)}
-.hint{position:absolute;left:39.7rem;top:3.3rem;display:flex;font:500 1.38rem/.95 var(--hand);color:#e6cfa9;text-align:center}
+.hint{position:absolute;left:39.7rem;top:2rem;display:flex;font:500 1.38rem/.95 var(--hand);color:#e6cfa9;text-align:center}
 .hint svg{width:2.6rem;height:2.9rem;margin:1.5rem .2rem 0 0;overflow:visible}
 .hint span{position:relative;rotate:-5deg;padding:.2rem .9rem}
 .hint span::before,.hint span::after{content:"";position:absolute;inset:-.15rem auto -.35rem 0;width:.9rem;border-left:1.5px solid #e6cfa9;border-radius:50%}
 .hint span::after{left:auto;right:0;border:0;border-right:1.5px solid #e6cfa9}
-.filters{position:relative;display:flex;justify-content:center;gap:.72rem;margin-top:1.75rem}
+.filters{position:relative;display:flex;justify-content:center;gap:.72rem;margin-top:1.2rem}
 .filters::before{content:"";position:absolute;inset:50% 0 auto;border-top:1.5px dashed #51483f}
 .filters button{position:relative;height:2.6rem;padding:0 1.08rem;border:0;border-radius:.45rem;color:var(--ink);font:400 1.06rem/1 var(--sans);white-space:nowrap;cursor:pointer;background:url(../img/site/grain.png) 0 0/160px,#efe2cd;background-blend-mode:soft-light;box-shadow:0 .2rem .5rem #0006;transition:background-color .25s,rotate .3s var(--ease),translate .3s var(--ease)}
 .filters button:hover{translate:0 -2px}
@@ -114,7 +125,7 @@ h2{font:2.55rem/1.15 var(--serif)}
 .clip{display:none;position:absolute;right:.6rem;top:-.75rem;width:.9rem;fill:none;stroke:#a9a39a;stroke-width:3.4;stroke-linecap:round}
 [aria-pressed=true] .clip{display:block}
 .sitter{position:absolute;right:0;top:-2.27rem;width:2.45rem}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.9rem;margin-top:2.15rem}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:1.55rem}
 .card{position:relative;display:flex;gap:1.5rem;min-height:12.05rem;padding:1.05rem;border-radius:.6rem;color:var(--ink);background:url(../img/site/grain.png) 0 0/160px,var(--card);background-blend-mode:soft-light;box-shadow:0 .4rem 1rem #0007;transition:rotate .45s var(--ease),box-shadow .45s,opacity .3s,scale .3s}
 .card[hidden]{display:none}
 .shot{flex:none;width:15.5rem;height:9.95rem;border-radius:.45rem;background:var(--mat);overflow:hidden}
@@ -149,17 +160,33 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .card:is(:hover,:focus,:focus-within,.open) .n-blue{transition-delay:.16s}
 .none{grid-column:1/-1;padding:4rem 0;text-align:center;font:500 1.9rem/1.2 var(--hand);color:#e6cfa9}
 .edge{position:absolute;width:2rem}
-.e1{left:2.2rem;top:12rem}.e2{left:1.4rem;top:25.5rem}.e3{left:1rem;top:35.4rem}.e4{right:1.6rem;top:23rem;width:2.1rem}.e5{right:1.5rem;top:35.6rem}
+.e1{left:2.2rem;top:10rem}.e2{left:1.4rem;top:23.3rem}.e3{left:1rem;top:33rem}.e4{right:1.6rem;top:20.8rem;width:2.1rem}.e5{right:1.5rem;top:33.2rem}
 
 /* ---------- placeholders ---------- */
-.soon{min-height:26rem;display:flex;align-items:center;gap:2.4rem;padding-block:5rem;scroll-margin-top:0}
+.soon{min-height:var(--view);display:flex;align-items:center;gap:2.4rem;padding-block:5rem;scroll-margin-top:0}
 .soon::before{content:"";position:absolute;inset:0 4.38rem auto;border-top:1.5px dashed #51483f}
 .soon .fig{flex:none;width:auto;height:9rem}
 .soon p{margin-top:.5rem;font:500 1.75rem/1.2 var(--hand);color:#e6cfa9}
 
+/* ---------- the way on, at the foot of the window ---------- */
+.foot{position:fixed;inset:auto 0 0;z-index:9;height:var(--foot);background:url(../img/site/grain.png) 0 0/160px,var(--bg);background-blend-mode:soft-light;border-top:1.5px solid var(--line)}
+.foot::before{content:"";position:absolute;inset:.32rem 0 auto;border-top:1.5px solid var(--line)}
+.foot .wrap{height:100%;padding-block:.35rem .2rem;display:flex;justify-content:center;align-items:center;gap:3.2rem}
+.go{display:flex;align-items:center;gap:.7rem;height:100%;color:#e6cfa9;font:600 1.6rem/1 var(--hand);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.go svg{height:1.75rem;overflow:visible}
+.go span{position:relative;rotate:-3deg;transition:rotate .3s var(--ease)}
+.go:hover span{rotate:0deg}
+.go .under{position:absolute;left:0;bottom:-.42rem;width:100%;height:.5rem}
+.go .arrow{height:1.5rem;animation:nudge 1.5s ease-in-out infinite}
+.go .flip{transform:scaleY(-1);animation-name:nudgeup}
+@keyframes nudge{50%{translate:0 .25rem}}
+@keyframes nudgeup{50%{translate:0 -.25rem}}
+.go.up,[data-at=contact] .go.down{display:none}
+[data-at=contact] .go.up{display:flex}
+
 /* ---------- contact ---------- */
 /* the same 1em = 16 pixels of the key image; .stage is the image below the header */
-.contact{position:relative;overflow-y:clip;min-height:calc(100svh - var(--head));display:flex;align-items:center}
+.contact{position:relative;overflow-y:clip;min-height:var(--view);display:flex;align-items:center}
 .contact h2{font:5.85rem/1 var(--serif);text-shadow:0 2px 14px #0006}
 .hello{color:#e6cfa9;font:500 2.12rem/1.2 var(--hand)}
 .way{position:relative;color:var(--ink);border-radius:.6rem;background:url(../img/site/grain.png) 0 0/160px,var(--card);background-blend-mode:soft-light;box-shadow:0 .4rem 1rem #0007;transition:rotate .45s var(--ease),box-shadow .45s}
@@ -211,7 +238,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .runner{transition:translate .9s cubic-bezier(.5,0,.3,1),scale .5s,opacity .25s}
   [data-at=contact] .runner{opacity:0;transition-delay:0s,0s,.8s}
   [data-at=contact] .dangler{opacity:1;scale:1;transition:scale .7s .95s var(--ease),opacity .2s .95s}
-  .stage{position:relative;flex:none;width:84em;height:41.25em;margin-inline:calc(50% - 42em)}
+  .stage{position:relative;flex:none;width:84em;height:41.25em;margin:-1.5em calc(50% - 42em) -1.6em}
   .stage>*{position:absolute}
   .wires{inset:0;width:100%;height:100%;overflow:visible}
   .contact h2{left:4.3rem;top:3.75rem}
@@ -243,7 +270,8 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 
 /* ---------- tablets and phones ---------- */
 @media(max-width:1023px){
-  :root{--head:5.6rem}
+  :root{--head:5.6rem;--foot:3.2rem}
+  .go{font-size:1.5rem}
   .wrap{padding-inline:max(1.25rem,5vw)}
   .top .wrap{display:block}
   .logo{position:absolute;margin-top:.55rem;font-size:1.45rem}
@@ -251,15 +279,15 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .tabs a{flex:auto;justify-content:center;height:2.35rem;padding:0 .5rem;font-size:.95rem}
   .runner{left:auto;right:.2rem;bottom:2.3rem;width:3rem;translate:none}.curl{display:none}
   .hero{display:block;padding-block:2rem 3rem}
-  .intro{width:auto;padding-top:6rem}
+  .intro{width:auto;padding-top:5rem}
+  .hopper{width:clamp(2.6rem,11.5vw,5.2rem)}
   h1{font-size:clamp(2.9rem,14.2vw,6.4rem)}
-  .motto{margin-top:.6rem;font-size:clamp(1.6rem,7.4vw,2.45rem)}
+  .motto{margin-top:.6rem;font-size:clamp(1.6rem,7.6vw,2.6rem)}
   .lead{margin-top:1.3rem;font-size:1.2rem}
-  .rule{margin-top:4.2rem}
-  .sprinter{width:4.6rem}
+  .rule{margin-top:2.75rem}
+  .sprinter{width:4.9rem}
   .past{flex-wrap:wrap;gap:.9rem 1rem;margin-top:1.4rem}
   .past span{flex-basis:100%}
-  .scroll{width:15rem}
   h2{white-space:nowrap}.lounger{width:4rem}
   .collage{margin:1.5rem auto 0;font-size:min(16px,(100vw - 1.5rem)/30)}
   .work{padding-block:3rem}
@@ -302,7 +330,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .n-gold{right:auto;left:-.4rem;top:7.4rem;font-size:1.1rem;width:7rem;min-height:5.4rem}
   .f-lens{left:auto;right:1.2rem}
   .f-edge{right:-.7rem;bottom:-.6rem;width:2.8rem}
-  .soon{min-height:20rem;gap:1.4rem;padding-block:3.5rem}
+  .soon{gap:1.4rem;padding-block:3.5rem}
   .soon .fig{height:7rem}
   .soon p{font-size:1.5rem}
 }
