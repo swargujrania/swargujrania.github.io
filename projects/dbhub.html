@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=66">
-  <link rel="stylesheet" href="../css/project.css?v=9">
+  <link rel="stylesheet" href="../css/project.css?v=12">
 </head>
 
 <body data-at="project">
@@ -169,6 +169,23 @@
         </div>
       </section>
 
+      <section id="news" class="part" aria-labelledby="h5">
+        <div class="reel-top">
+          <h2 id="h5">Announcements &amp; videos</h2>
+          <button type="button" class="back-one" aria-label="Previous cards" disabled><svg viewBox="0 0 38 32" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M36 16.500C26 15 14 17 4 16M13 8L3 16L13 24"/></svg></button><button type="button" class="on-one" aria-label="Next cards" disabled><svg viewBox="0 0 38 32" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M2 16.500C12 15 24 17 34 16M25 8L35 16L25 24"/></svg></button>
+        </div>
+        <!-- One <li> for each link:
+          a post    <li class="tile"><div class="bar"><i></i><i></i><i></i></div><div class="pic"><img src="PICTURE" alt=""></div>
+                      <div class="told"><p class="from">SOURCE · DATE</p><h3><a href="LINK" target="_blank" rel="noopener">TITLE</a></h3></div></li>
+          a video   <li class="tile"><a class="pic" href="LINK" target="_blank" rel="noopener" data-play="https://www.youtube-nocookie.com/embed/ID" aria-label="Play TITLE"><img src="PICTURE" alt=""></a>
+                      <div class="told"><p class="from">SOURCE</p><h3>TITLE</h3></div></li>
+                    plays in the card when it is clicked; without data-play it opens the link -->
+        <ul class="reel" tabindex="0" aria-label="Announcements and videos">
+        </ul>
+        <div class="dots" aria-hidden="true"></div>
+        <a class="more" target="_blank" rel="noopener" href="https://www.google.com/search?q=Database+Hub+in+Fabric">More about Database Hub in Fabric <i aria-hidden="true">→</i></a>
+      </section>
+
       <footer class="outro">
         <p>To learn more, please reach out to <a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
         <svg class="doodle" viewBox="0 0 66 48" aria-hidden="true"><path class="ink c-cream" stroke-width="2.4" d="M4 14L46 11L49 41L6 44ZM4 14.500L27 30L46 11.500M6 43.500L21 26.500M49 40.500L33 25.500"/><path class="ink c-gold" stroke-width="2.200" d="M52 9L56 2M56 13L63 8M57 18L64 19"/></svg>
@@ -181,7 +198,7 @@
   </main>
 
   <script src="../js/figures.js?v=1"></script>
-  <script src="../js/project.js?v=9"></script>
+  <script src="../js/project.js?v=11"></script>
 </body>
 
 </html>
