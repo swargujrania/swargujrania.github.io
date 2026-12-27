@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <title>Swar Gujrania</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Swar Gujrania is a product designer and researcher. Selected work in UX strategy, product design, research and development.">
-  <meta name="theme-color" content="#372017">
+  <meta name="description" content="Swar Gujrania is a product designer and researcher, currently crafting thoughtful, delightful digital experiences at Microsoft.">
+  <meta name="theme-color" content="#1b1a17">
 
   <meta name="twitter:site" content="@thevoidview">
   <meta name="twitter:creator" content="@thevoidview">
@@ -23,212 +23,213 @@
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="./img/favicon-32.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="preload" href="./fonts/home/caveat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/home-2026.css?v=24">
-  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preload" href="./fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/site.css?v=1">
 </head>
 
-<body data-view="home">
-  <!-- makes flat shapes and lettering look drawn with a wax crayon: wobbly edges and a grainy fill -->
-  <svg class="defs" width="0" height="0" aria-hidden="true">
-    <filter id="wax" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="wobble"/>
-      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="shaky"/>
-      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="grain"/>
-      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="gaps"/>
-      <feComposite in="shaky" in2="gaps" operator="in"/>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <!-- gives drawn lines the dry, broken edge of chalk -->
+    <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" result="d"/>
+      <feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.75" result="g"/>
+      <feComposite in="d" in2="g" operator="in"/>
     </filter>
-    <!-- a slow wobble for the doodles; the script changes its seed to make the lines "boil" -->
-    <filter id="boil" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="1" seed="1"/>
-      <feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </svg>
-  <div class="track">
-  <div class="stage">
+  </defs></svg>
+  <a class="skip" href="#work">Skip to work</a>
 
-    <!-- Things tucked behind the frame -->
-    <svg class="thread" viewBox="0 0 1488 880" preserveAspectRatio="none" aria-hidden="true">
-      <path pathLength="1" d="M1240 186 C1330 170 1400 190 1412 250 C1424 312 1352 330 1346 284 C1340 236 1440 250 1446 340 C1452 440 1392 500 1412 610 C1424 680 1450 700 1436 778" />
-    </svg>
-    <svg class="needle" viewBox="0 0 24 110" aria-hidden="true"><path d="M12 2 C17 2 17 22 15 40 L12 108 L9 40 C7 22 7 2 12 2 Z M12 8 V22" /></svg>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#home">Swar Gujrania
+        <svg class="doodle star" viewBox="0 0 60 60" aria-hidden="true"><path class="ink c-tan" stroke-width="2.6" d="M14 54L31 5L43 52L4 23L56 21L13 55"/></svg></a>
+      <nav class="tabs" aria-label="Main">
+        <svg class="fig runner" data-fig="runner" viewBox="-190 -270 330 290" aria-hidden="true"></svg>
+        <a href="#work" aria-current="true">Work</a>
+        <a href="#about">About</a>
+        <a href="#after-hours">After Hours</a>
+        <a href="#contact">Contact</a>
+        <svg class="doodle curl" viewBox="0 0 90 80" aria-hidden="true"><path class="ink c-tan" stroke-width="3" d="M8 42C26 40 44 20 36 8C26 4 24 40 34 46C46 44 56 26 68 30C58 40 56 62 62 70C70 76 78 74 82 70"/></svg>
+      </nav>
+    </div>
+  </header>
 
-    <!-- doodles are drawn here by the script, in new places every time -->
-    <div class="doodles" aria-hidden="true"></div>
-
-    <nav class="tabs" aria-label="Main">
-      <a href="#about"><span>about</span></a>
-      <a href="#work"><span>work</span></a>
-      <a href="#contact"><span>contact</span></a>
-    </nav>
-
-    <a class="corner" href="#home">Swar Gujrania</a>
-
-    <main class="frame">
-      <div class="band" aria-hidden="true"></div>
-      <div class="pad">
-        <div class="sheets" aria-hidden="true"><i></i><i></i><i></i></div>
-
-        <section class="page p-home" id="page-home" aria-label="Home" tabindex="-1"><div class="view v-home" id="view-home">
-          <h1 class="name">Swar Gujrania</h1>
-          <p class="tagline wax">Think . Design . Create</p>
-          <p class="now wax">Currently designing delightful experiences for
-            <span class="co"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#f25022" d="M2 3 L20 2 L21 20 L3 21 Z"/><path fill="#7fba00" d="M24 2 L42 3 L41 21 L23 20 Z"/><path fill="#00a4ef" d="M3 24 L21 23 L20 42 L2 41 Z"/><path fill="#ffb900" d="M23 23 L41 24 L42 41 L24 42 Z"/></svg>Microsoft</span></p>
-          <p class="past wax"><span>Past experiences:</span>
-            <span class="co"><svg viewBox="0 0 46 44" aria-hidden="true"><path fill="none" stroke="#2b2522" stroke-width="13" stroke-linecap="round" d="M20 9 L35 35"/><path fill="#2b2522" d="M11 26 C16 26 19 30 18 34 C18 38 14 41 10 40 C6 40 3 36 4 32 C4 28 7 26 11 26 Z"/></svg>anrok</span> <i aria-hidden="true"></i>
-            <span class="co"><svg viewBox="0 0 66 44" aria-hidden="true"><path fill="#eb001b" d="M22 3 C34 2 42 11 41 22 C41 34 32 42 21 41 C10 41 2 32 3 21 C3 11 11 3 22 3 Z"/><path fill="#f79e1b" fill-opacity=".86" d="M45 3 C56 3 64 11 63 22 C63 33 55 42 44 41 C33 41 25 33 26 21 C26 11 34 2 45 3 Z"/></svg>mastercard</span> <i aria-hidden="true"></i>
-            <span class="co hw">Honeywell</span> <i aria-hidden="true"></i>
-            <span class="co gt"><b>GT</b> Georgia Tech</span></p>
-          <!-- These can be dragged around -->
-          <div class="sticky s1"><p>Product designer + researcher</p></div>
-          <div class="sticky s2"><p>After hours:<br>dance, sketches, prose and poetry</p></div>
-        </div><a class="peel" href="#about" aria-label="Turn to about"></a></section>
-
-        <section class="page p-about" id="page-about" aria-label="About" tabindex="-1"><div class="view v-about" id="view-about">
-          <div class="bio">
-            <p>I'm a product designer and researcher with a three-pronged approach to UX: user centered, evidence based, and driving value for the organization. I enjoy complex problems that sit in multi-stakeholder ecosystems and need a careful balance between everyone's needs.</p>
-            <p>Years of practicing Bharatanatyam, an Indian classical dance form, taught me the importance of Abhinaya, the act of storytelling. It takes an acute understanding of people, and that empathy carries into my design process.</p>
-          </div>
-          <ol class="steps" aria-label="My process">
-          <li tabindex="0"><h3>Discover</h3><ul><li>User research</li><li>Secondary research</li></ul></li>
-          <li tabindex="0"><h3>Deliberate</h3><ul><li>Affinity mapping</li><li>Empathy mapping</li><li>Personas</li><li>Ecosystem mapping</li><li>Behavioral statements</li><li>Product pressures</li></ul></li>
-          <li tabindex="0"><h3>Define</h3><ul><li>Problem and value</li><li>Goals, metrics, heuristics</li><li>Use case scenarios</li><li>User journeys</li><li>Interaction model</li></ul></li>
-          <li tabindex="0"><h3>Design</h3><ul><li>Information architecture</li><li>Sketching</li><li>Mockups, wireframes</li><li>Visual design</li><li>Design handoff</li></ul></li>
-          <li tabindex="0"><h3>Test</h3><ul><li>Value testing</li><li>Usability testing</li><li>Heuristic evaluation</li><li>Usage data analysis</li></ul></li>
-          </ol>
-        </div><a class="peel" href="#work" aria-label="Turn to work"></a></section>
-
-        <section class="page p-work" id="page-work" aria-label="Work" tabindex="-1"><div class="view v-work" id="view-work">
-          <div class="cats" role="tablist" aria-label="Type of work">
-          <button role="tab" id="cat-0" aria-controls="grp-0" aria-selected="false" tabindex="-1">UX strategy</button>
-          <button role="tab" id="cat-1" aria-controls="grp-1" aria-selected="true">Product design</button>
-          <button role="tab" id="cat-2" aria-controls="grp-2" aria-selected="false" tabindex="-1">Research</button>
-          <button role="tab" id="cat-3" aria-controls="grp-3" aria-selected="false" tabindex="-1">Development</button>
-          </div>
-          <div class="board">
-          <div class="group" role="tabpanel" id="grp-0" aria-labelledby="cat-0" hidden>
-            <a class="card" href="projects/honeywell.html">
-              <span class="shot"><img src="img/home/work/honeywell.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c1">UX design<br>information architecture</span>
-              <strong>Hierarchical Alarms</strong>
-              <span class="short">Managing alarms for large enterprises</span>
-            </a>
-            <a class="card" href="projects/parqr.html">
-              <span class="shot"><img src="img/home/work/parqr.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c2">Human-AI interaction<br>user research</span>
-              <strong>PARQR</strong>
-              <span class="short">Related questions for Piazza</span>
-            </a>
-            <a class="card" href="projects/aso.html">
-              <span class="shot"><img src="img/home/work/aso.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c3">Service design<br>UX design</span>
-              <strong>Audience&#x27;s Voice</strong>
-              <span class="short">Feedback for the Atlanta Symphony</span>
-            </a>
-            <a class="card slot" href="mailto:swar.gujrania@gmail.com">
-              <span>Looking for my latest projects?<br>Email me.</span>
-            </a>
-          </div>
-          <div class="group" role="tabpanel" id="grp-1" aria-labelledby="cat-1">
-            <a class="card" href="projects/researchRepo.html">
-              <span class="shot"><img src="img/home/work/researchRepo.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c4">HCI<br>UX design</span>
-              <strong>Research Repository</strong>
-              <span class="short">Knowledge management for Focus Brands</span>
-            </a>
-            <a class="card" href="projects/hashtag.html">
-              <span class="shot"><img src="img/home/work/hashtag.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c5">HCI<br>UX design</span>
-              <strong>Hashtag Guru</strong>
-              <span class="short">Content tagging for artisans</span>
-            </a>
-            <a class="card" href="projects/hyperloop.html">
-              <span class="shot"><img src="img/home/work/hyperloop.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c0">Visual design</span>
-              <strong>Hyperloop</strong>
-              <span class="short">A visual identity for SpaceX&#x27;s Hyperloop</span>
-            </a>
-            <a class="card" href="projects/poison.html">
-              <span class="shot"><img src="img/home/work/poison.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c1">Visual design<br>brand development</span>
-              <strong>Poison</strong>
-              <span class="short">Branding a luxury lingerie line</span>
-            </a>
-          </div>
-          <div class="group" role="tabpanel" id="grp-2" aria-labelledby="cat-2" hidden>
-            <a class="card" href="projects/emoi.html">
-              <span class="shot"><img src="img/home/work/emoi.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c2">UX research<br>affective computing</span>
-              <strong>Emoi</strong>
-              <span class="short">Users&#x27; emotions in real time</span>
-            </a>
-            <a class="card" href="projects/wheelchair.html">
-              <span class="shot"><img src="img/home/work/wheelchair.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c3">UX research<br>anthropometry</span>
-              <strong>Medline Wheelchair</strong>
-              <span class="short">Anthropometry and recommendations</span>
-            </a>
-            <a class="card" href="projects/flow.html">
-              <span class="shot"><img src="img/home/work/flow.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c4">UX research<br>cognitive science</span>
-              <strong>Are you in Flow?</strong>
-              <span class="short">The physiology of happiness</span>
-            </a>
-            <a class="card slot" href="mailto:swar.gujrania@gmail.com">
-              <span>Looking for my latest projects?<br>Email me.</span>
-            </a>
-          </div>
-          <div class="group" role="tabpanel" id="grp-3" aria-labelledby="cat-3" hidden>
-            <a class="card" href="projects/luminai.html">
-              <span class="shot"><img src="img/home/work/luminai.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c5">AI research<br>creative systems</span>
-              <strong>LuminAI</strong>
-              <span class="short">An AI agent that dances with you</span>
-            </a>
-            <a class="card" href="projects/drone.html">
-              <span class="shot"><img src="img/home/work/drone.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c0">HCI<br>IoT<br>prototyping</span>
-              <strong>DIY drone kit</strong>
-              <span class="short">Flying drones from a phone</span>
-            </a>
-            <a class="card" href="projects/infoviz.html">
-              <span class="shot"><img src="img/home/work/infoviz.webp" alt="" width="360" height="360" loading="lazy"></span>
-              <span class="sticker c1">Information visualization</span>
-              <strong>Abled_D</strong>
-              <span class="short">Visualizing disability in US census data</span>
-            </a>
-            <a class="card slot" href="mailto:swar.gujrania@gmail.com">
-              <span>Looking for my latest projects?<br>Email me.</span>
-            </a>
-          </div>
-          </div>
-        </div><a class="peel" href="#contact" aria-label="Turn to contact"></a></section>
-
-        <section class="page p-contact" id="page-contact" aria-label="Contact" tabindex="-1"><div class="view v-contact" id="view-contact">
-          <h2>Say hello</h2>
-          <p class="hint">pick whichever you like, I read them all</p>
-          <ul class="ways">
-            <li><a href="mailto:swar.gujrania@gmail.com">
-              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 11 C18 10 32 10 43 11 C44 20 44 30 43 38 C30 39 17 39 5 38 C4 28 4 19 5 11 Z M5 12 L24 27 L43 12" /></svg>
-              <span class="what">email</span><span class="where">swar.gujrania@gmail.com<svg class="line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C40 3 72 12 112 7 S190 3 232 8 S282 10 297 5" /></svg></span>
-            </a></li>
-            <li><a href="https://www.linkedin.com/in/swargujrania/">
-              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 7 C18 6 31 6 42 7 C43 19 43 31 42 42 C30 43 18 43 6 42 C5 30 5 18 6 7 Z M15 21 V34 M15 14 V15 M23 34 V21 M23 26 C25 20 34 19 34 27 V34" /></svg>
-              <span class="what">linkedin</span><span class="where">in/swargujrania<svg class="line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C40 3 72 12 112 7 S190 3 232 8 S282 10 297 5" /></svg></span>
-            </a></li>
-            <li><a href="https://x.com/thevoidview">
-              <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 8 L34 41 H40 L15 8 Z M39 8 L27 21 M21 28 L9 41" /></svg>
-              <span class="what">x</span><span class="where">@thevoidview<svg class="line" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C40 3 72 12 112 7 S190 3 232 8 S282 10 297 5" /></svg></span>
-            </a></li>
-          </ul>
-        </div></section>
-
+  <main>
+    <section id="home" class="hero wrap" aria-label="Introduction">
+      <div class="intro">
+        <svg class="fig slider" data-fig="slider" viewBox="55 55 400 285" aria-hidden="true"></svg>
+        <h1>Swar Gujrania</h1>
+        <p class="motto">Think. Design. <span>Create.<svg viewBox="0 0 310 34" preserveAspectRatio="none" aria-hidden="true"><path class="ink c-red" stroke-width="3.4" d="M4 14C90 4 210 3 306 9C210 9 120 14 66 26C120 20 190 19 246 24" pathLength="1"/></svg></span></p>
+        <p class="lead">Product designer &amp; researcher. Currently crafting thoughtful, delightful digital experiences at Microsoft.</p>
+        <div class="rule"><svg class="fig sprinter" data-fig="sprinter" viewBox="-190 -300 330 320" aria-hidden="true"></svg></div>
+        <div class="past"><span>Past experiences:</span>
+          <img src="./img/site/logo-anrok.png" alt="Anrok" style="height:1.15em"><i></i>
+          <img src="./img/site/logo-mastercard.png" alt="Mastercard" style="height:1.12em"><i></i>
+          <img src="./img/site/logo-honeywell.png" alt="Honeywell" style="height:1em"><i></i>
+          <img src="./img/site/logo-gatech.png" alt="Georgia Tech" style="height:1.5em"></div>
+        <a class="scroll" href="#work" aria-label="Scroll down to work">
+          <svg viewBox="30 10 1010 350" aria-hidden="true"><g class="ink c-cream" stroke-width="7">
+            <path d="M76 48C48 70 46 120 90 146C140 160 165 120 146 108C120 104 100 150 120 175C136 192 160 192 176 188"/>
+            <path d="M788 134C820 104 884 110 890 180C890 214 850 240 838 218C836 190 884 176 912 200C940 236 928 290 900 326M890 284L898 330L938 308"/>
+            <path d="M258 276C370 232 520 206 672 212C560 226 460 246 400 270C460 256 530 252 568 258" stroke-width="6"/>
+            <g class="nudge"><path d="M694 86C700 116 702 146 702 176M682 150L702 178L724 140"/></g></g>
+            <g class="twinkle"><path class="ink c-tan" stroke-width="5" d="M144 297L175 300M140 306L152 320M130 309L127 340M121 305L107 317M118 295L87 292M122 286L110 272M132 283L135 252M141 287L155 275"/></g><g class="twinkle b"><path class="ink c-tan" stroke-width="5" d="M1002 127L1027 129M998 134L1008 146M990 137L988 162M983 133L971 143M980 125L955 123M984 118L974 106M992 115L994 90M999 119L1011 109"/></g>
+            <path class="ink c-tan" stroke-width="6" d="M252 30V46M254 66V90M230 60H246M262 58H280"/><circle class="ink c-red" cx="1006" cy="210" r="11" stroke-width="5"/>
+            <text class="hand c-fill" x="240" y="222" transform="rotate(-8 240 222)">scroll down</text></svg></a>
       </div>
-    </main>
 
-  </div>
-  </div>
-  <script src="./js/home-2026.js?v=24"></script>
+      <div class="collage">
+        <svg class="art" viewBox="0 0 1632 1938" aria-hidden="true"><defs><pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0V56H0" fill="none" stroke="#d9ccb2" stroke-width="2.4"/></pattern>
+          <mask id="m1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="720" height="620"><path fill="#fff" d="M0 0H666V560H0Z"/><g fill="#000"><circle cx="42" cy="62" r="23"/><path d="M-4 55H40V69H-4Z"/><circle cx="42" cy="154" r="23"/><path d="M-4 147H40V161H-4Z"/></g></mask>
+          <mask id="m2" maskUnits="userSpaceOnUse" x="200" y="980" width="820" height="780"><path fill="#fff" d="M215 1120L878 1006L993 1677L968 1683L940 1684L918 1695L890 1700L868 1717L836 1712L800 1714L772 1722L740 1725L716 1737L690 1739L668 1712L650 1697L640 1672L625 1657L590 1628L560 1607L548 1588L530 1577L510 1561L490 1557L470 1548L455 1547L440 1526L430 1522L412 1500L395 1487L366 1466L340 1457L300 1434L268 1422Z"/>
+            <g fill="#000"><circle cx="276" cy="1174" r="23"/><path d="M215 1170L276 1167V1181L218 1185Z"/><circle cx="291" cy="1263" r="23"/><path d="M230 1259L291 1256V1270L233 1274Z"/><circle cx="306" cy="1349" r="23"/><path d="M245 1345L306 1342V1356L248 1360Z"/><circle cx="322" cy="1433" r="23"/></g></mask></defs>
+          <g class="drop d1"><g class="sheet"><g transform="translate(640 97) rotate(16.8)"><g mask="url(#m1)"><path fill="#f3ead6" d="M0 0H666V560H0Z"/><path fill="url(#grid)" d="M0 0H666V560H0Z"/></g></g></g>
+          <g class="ink c-dark" stroke-width="5"><path d="M1016 362L1170 406L1112 612M1168 408L1108 606L958 560L1014 364M1010 384L1164 428M1020 392L1154 430L1136 486L1004 448ZM1020 392L1136 486M1154 430L1004 448M1006 466L1052 478L1038 518L992 504ZM1006 466L1038 518M1052 478L992 504M990 522L1032 534L1022 564L982 552ZM1066 484L1126 502M1062 498L1120 516M1058 512L1096 522M1050 538L1106 554M1046 552L1100 568M1042 566L1080 577"/>
+            <path d="M872 398C904 380 944 380 980 404M966 388L984 407L960 410M1064 368C1076 350 1090 340 1110 334M1024 538C970 530 920 556 914 592L922 594M934 592L984 606M930 604L978 616M1118 326C1130 316 1134 336 1144 328S1156 334 1166 336S1180 344 1194 344M1122 340L1184 358M1026 380C1032 366 1040 370 1038 382C1044 378 1050 384 1056 386"/></g>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#4c3a1c" stroke-width="15" transform="translate(3 5)" opacity=".5"><path id="clip" d="M892 238L912 168C914 158 922 156 932 158L1046 188C1056 192 1058 198 1054 208L1036 284M892 238L940 252M892 226L942 240L978 130C950 100 980 82 1008 88C1050 96 1050 134 1014 142L984 262M940 252L984 262L1040 284M984 250L1042 270"/></g><use href="#clip" stroke="#8d6f3c" stroke-width="13"/><use href="#clip" stroke="#d9bb7c" stroke-width="5"/></g></g>
+          <g class="drop d3"><g class="sheet"><g mask="url(#m2)"><path fill="#f3ead6" d="M180 980H1020V1760H180Z"/><path fill="url(#grid)" transform="translate(215 1120) rotate(-9.8)" d="M-60 -60H760V760H-60Z"/><path fill="none" stroke="#fffaf0" stroke-width="12" d="M993 1677L868 1717L740 1725L690 1739L650 1697L625 1657L560 1607L530 1577L455 1547L395 1487L268 1422"/></g></g>
+            <path fill="#bfae95" opacity=".82" d="M430 1040L444 1036L678 990L684 1003L681 1016L690 1028L688 1042L698 1054L700 1067L446 1120L448 1106L439 1094L441 1080L433 1068L436 1054Z"/>
+            <g class="ink c-dark" stroke-width="5"><path d="M402 1396C420 1390 432 1360 422 1358C410 1366 412 1400 432 1390C446 1376 452 1364 456 1372C456 1386 470 1370 478 1370C480 1380 494 1366 502 1366L528 1362M410 1414L528 1392M412 1434L528 1412M414 1456L486 1442M746 1376C790 1390 806 1430 806 1476M790 1456L806 1480L818 1454M642 1512L738 1493L766 1646L668 1666ZM744 1518L886 1492L897 1552M768 1532L862 1514L866 1534L772 1553ZM772 1574L872 1556M780 1592L872 1573M784 1608L846 1594"/></g><g data-fig="swinger"></g></g>
+          <g class="ink c-red" stroke-width="5"><path class="wire" pathLength="1" d="M165 778C140 800 128 825 128 845M290 754C200 770 150 850 156 930C162 985 240 1000 254 990C262 960 200 950 168 990C110 1060 130 1190 232 1230"/><path class="wire" pathLength="1" d="M1466 710C1540 770 1564 850 1548 920C1536 965 1480 980 1472 950C1480 915 1530 925 1546 975C1566 1060 1540 1150 1480 1216M1476 1172L1477 1220L1518 1206"/></g>
+          <path class="ink c-gold" stroke-width="10" d="M412 180L456 256M382 240L432 277M484 206L488 248"/>
+          <g class="twinkle"><path class="ink c-cream" stroke-width="6" d="M1212 135L1237 137M1208 142L1218 154M1200 145L1198 170M1193 141L1181 151M1190 133L1165 131M1194 126L1184 114M1202 123L1204 98M1209 127L1221 117"/></g><circle class="ink c-red" cx="1123" cy="163" r="14" stroke-width="5"/>
+          <g class="twinkle b"><path class="ink c-gold" stroke-width="6" d="M1063 1375L1098 1378M1058 1385L1071 1401M1047 1389L1044 1424M1037 1384L1021 1397M1033 1373L998 1370M1038 1363L1025 1347M1049 1359L1052 1324M1059 1364L1075 1351"/></g><g class="twinkle"><path class="ink c-tan" stroke-width="5" d="M1079 1743L1114 1746M1074 1753L1087 1769M1063 1757L1060 1792M1053 1752L1037 1765M1049 1741L1014 1738M1054 1731L1041 1715M1065 1727L1068 1692M1075 1732L1091 1719"/></g>
+          <path class="ink c-gold" stroke-width="6" d="M345 1008V1022M345 1042V1058M320 1032H336M354 1032H370"/><circle cx="397" cy="996" r="8" fill="#cf5f41"/>
+          <g data-fig="climber"></g><g data-fig="tug"></g><g data-fig="faller"></g>
+        </svg>
+        <div class="sticky a drop d2"><p>Product designer<br>+ researcher</p><p class="sm">systems, craft,<br>&amp; curiosity</p></div>
+        <div class="sticky b drop d4"><p>After hours:<br>dance, sketches,<br>prose &amp; poetry</p>
+          <svg viewBox="1260 780 120 130" class="w1" aria-hidden="true"><g class="ink c-dark" stroke-width="4"><path d="M1282 796C1276 815 1282 835 1290 836C1298 830 1296 805 1282 796ZM1300 858C1310 830 1335 800 1352 802C1360 815 1330 845 1300 858ZM1312 880C1330 870 1352 874 1358 886C1345 896 1325 892 1312 880Z"/></g></svg><svg viewBox="1260 780 120 130" class="w2" aria-hidden="true"><g class="ink c-dark" stroke-width="4"><path d="M1282 796C1276 815 1282 835 1290 836C1298 830 1296 805 1282 796ZM1300 858C1310 830 1335 800 1352 802C1360 815 1330 845 1300 858ZM1312 880C1330 870 1352 874 1358 886C1345 896 1325 892 1312 880Z"/></g></svg></div>
+      </div>
+    </section>
+
+    <section id="work" class="work wrap" aria-labelledby="work-h">
+      <h2 id="work-h">Selected Works <svg class="fig lounger" data-fig="lounger" viewBox="680 38 200 92" aria-hidden="true"></svg></h2>
+      <p class="sub">Selected works / Rigor, curiosity, and crafted details.</p>
+      <p class="hint" aria-hidden="true"><svg viewBox="0 0 80 90"><path class="ink c-cream" stroke-width="3.4" d="M72 6C40 10 20 34 14 74M4 60L13 78L30 64"/></svg><span>hover over cards for<br>process notes &amp; sketches</span></p>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button aria-pressed="true" data-f="all">All Work<svg class="clip" viewBox="0 0 30 60" aria-hidden="true"><path d="M8 20V44C8 54 22 54 22 44V12C22 2 6 2 6 14V40" /></svg></button>
+        <button aria-pressed="false" data-f="product">Product Design</button>
+        <button aria-pressed="false" data-f="research">UX Research</button>
+        <button aria-pressed="false" data-f="systems">Systems &amp; Strategy<svg class="fig sitter" data-fig="sitter" viewBox="1335 20 90 135" aria-hidden="true"></svg></button>
+        <button aria-pressed="false" data-f="after">After Hours</button>
+      </div>
+      <div class="cards">
+          <article class="card" data-tags="product" tabindex="0">
+            <i class="tape tl"></i><i class="tape tr"></i><i class="tape br"></i>
+            <div class="shot"><img src="./img/work/copilot.svg" alt="" class="s-copilot"></div>
+            <div class="info">
+              <p class="meta">Microsoft / AI Workspace</p>
+              <h3>Microsoft Copilot</h3>
+              <p class="what">Designing next-gen workspace intelligence</p>
+              <p class="meta">Product Design • AI</p>
+            </div>
+            <svg class="fig f-lens" data-fig="lens" viewBox="50 40 300 320" aria-hidden="true"></svg>
+            <div class="extra">
+              <svg class="scrib" viewBox="28 98 1644 538" aria-hidden="true"><path class="ink c-tan" stroke-width="4" d="M208 98C190 125 186 155 197 188M185 176L198 190L205 172"/><g class="ink c-sketch" stroke-width="4"><path d="M274 126L320 122L322 146L277 150ZM282 134L312 131M283 141L304 139M332 146L366 144L367 164L333 166ZM282 168L336 163L338 188L285 191ZM291 176L328 172M292 183L318 181M268 138C250 148 250 170 268 182M259 181L270 183L268 172M420 178C440 148 470 132 504 132M490 122L506 132L492 144"/></g><g class="ink c-sketch" stroke-width="4" transform="translate(48 -14)"><path d="M1366 151L1462 138L1480 264L1384 279ZM1376 161L1456 150L1462 192L1383 203ZM1376 161L1462 192M1456 150L1383 203M1386 214L1414 210L1417 234L1390 238ZM1386 214L1417 234M1414 210L1390 238M1390 247L1418 243L1420 260L1394 264ZM1426 212L1458 207M1427 221L1450 218M1429 230L1455 226M1430 246L1462 241M1432 255L1452 252"/>
+<path d="M1484 186C1496 168 1512 160 1532 162M1521 154L1534 162L1523 171M1454 282C1462 300 1476 312 1498 320M1487 308L1500 321L1484 322"/>
+<path d="M1547 119L1587 116L1589 136L1549 139ZM1568 138V150M1568 150L1587 163L1569 177L1550 164ZM1569 177V194M1563 187L1569 195L1575 187M1587 163L1614 162L1615 192M1609 184L1615 193L1621 184M1548 196L1580 194L1581 214L1549 216ZM1599 195L1631 193L1632 213L1600 215Z"/></g>
+                <text class="cap" x="192" y="86" transform="rotate(-6 192 86)">User feedback loop</text>
+                <g data-fig="drawer"></g><g data-fig="pointer"></g><g data-fig="poler"></g>
+                <path class="ink c-tan" stroke-width="3" d="M1709 111L1724 112M1706 115L1712 122M1701 117L1700 132M1697 114L1690 120M1695 109L1680 108M1698 105L1692 98M1703 103L1704 88M1707 106L1714 100"/><path class="ink c-tan" stroke-width="4" d="M1676 40V66M1663 53H1689"/>
+              </svg>
+              <div class="note n-red"><b>The Challenge:</b>Making complex AI natural &amp; human<br>Lead UX + research</div>
+              <div class="note n-gold"><b>Key Impact:</b>40% faster workspace tasks<br>18+ customer sessions<svg class="chart" viewBox="0 0 70 60" aria-hidden="true"><path class="ink" stroke-width="2.4" d="M2 56H68M8 56V40H16V56M22 56V32H30V56M36 56V24H44V56M50 56V16H58V56M6 28L24 18L36 22L62 4M53 3L63 3L62 13"/></svg></div>
+              <div class="note n-blue"><i class="tape"></i>Iterated on 19+ UI prototypes</div>
+            </div>
+          </article>
+          <article class="card" data-tags="research systems" tabindex="0">
+            <i class="tape tl"></i>
+            <div class="shot"><img src="./img/work/anrok.svg" alt="" class="s-anrok"></div>
+            <div class="info">
+              <p class="meta">Anrok / Tax Platform</p>
+              <h3>Anrok FinTech</h3>
+              <p class="what">Simplifying global tax compliance for software teams</p>
+              <p class="meta">UX &amp; Systems</p>
+            </div>
+            <svg class="fig f-pencil" data-fig="pencil" viewBox="70 40 240 330" aria-hidden="true"></svg>
+            <div class="extra">
+              <svg class="scrib" viewBox="28 98 1644 538" aria-hidden="true"><path class="ink c-tan" stroke-width="4" d="M208 98C190 125 186 155 197 188M185 176L198 190L205 172"/><g class="ink c-sketch" stroke-width="4"><path d="M274 126L320 122L322 146L277 150ZM282 134L312 131M283 141L304 139M332 146L366 144L367 164L333 166ZM282 168L336 163L338 188L285 191ZM291 176L328 172M292 183L318 181M268 138C250 148 250 170 268 182M259 181L270 183L268 172M420 178C440 148 470 132 504 132M490 122L506 132L492 144"/></g><g class="ink c-sketch" stroke-width="4" transform="translate(48 -14)"><path d="M1366 151L1462 138L1480 264L1384 279ZM1376 161L1456 150L1462 192L1383 203ZM1376 161L1462 192M1456 150L1383 203M1386 214L1414 210L1417 234L1390 238ZM1386 214L1417 234M1414 210L1390 238M1390 247L1418 243L1420 260L1394 264ZM1426 212L1458 207M1427 221L1450 218M1429 230L1455 226M1430 246L1462 241M1432 255L1452 252"/>
+<path d="M1484 186C1496 168 1512 160 1532 162M1521 154L1534 162L1523 171M1454 282C1462 300 1476 312 1498 320M1487 308L1500 321L1484 322"/>
+<path d="M1547 119L1587 116L1589 136L1549 139ZM1568 138V150M1568 150L1587 163L1569 177L1550 164ZM1569 177V194M1563 187L1569 195L1575 187M1587 163L1614 162L1615 192M1609 184L1615 193L1621 184M1548 196L1580 194L1581 214L1549 216ZM1599 195L1631 193L1632 213L1600 215Z"/></g>
+                <text class="cap" x="192" y="86" transform="rotate(-6 192 86)">one clear overview</text>
+                <g data-fig="drawer"></g><g data-fig="pointer"></g><g data-fig="poler"></g>
+                <path class="ink c-tan" stroke-width="3" d="M1709 111L1724 112M1706 115L1712 122M1701 117L1700 132M1697 114L1690 120M1695 109L1680 108M1698 105L1692 98M1703 103L1704 88M1707 106L1714 100"/><path class="ink c-tan" stroke-width="4" d="M1676 40V66M1663 53H1689"/>
+              </svg>
+              <div class="note n-red"><b>The Challenge:</b>Making global tax rules feel simple</div>
+              <div class="note n-gold"><b>My focus:</b>UX &amp; systems, for software teams</div>
+              <div class="note n-blue"><i class="tape"></i>Process notes coming soon</div>
+            </div>
+          </article>
+          <article class="card" data-tags="product systems" tabindex="0">
+            <i class="tape bl"></i>
+            <div class="shot"><img src="./img/work/fleet.svg" alt="" class="s-fleet"></div>
+            <div class="info">
+              <p class="meta">Bespoke Logistics / Fleet UX</p>
+              <h3>Fleet OS</h3>
+              <p class="what">Designing for dispatchers &amp; frontline operators</p>
+              <p class="meta">Mobile Product Design</p>
+            </div>
+            <svg class="fig f-edge" data-fig="edge" viewBox="20 40 210 420" aria-hidden="true"></svg>
+            <div class="extra">
+              <svg class="scrib" viewBox="28 98 1644 538" aria-hidden="true"><path class="ink c-tan" stroke-width="4" d="M208 98C190 125 186 155 197 188M185 176L198 190L205 172"/><g class="ink c-sketch" stroke-width="4"><path d="M274 126L320 122L322 146L277 150ZM282 134L312 131M283 141L304 139M332 146L366 144L367 164L333 166ZM282 168L336 163L338 188L285 191ZM291 176L328 172M292 183L318 181M268 138C250 148 250 170 268 182M259 181L270 183L268 172M420 178C440 148 470 132 504 132M490 122L506 132L492 144"/></g><g class="ink c-sketch" stroke-width="4" transform="translate(48 -14)"><path d="M1366 151L1462 138L1480 264L1384 279ZM1376 161L1456 150L1462 192L1383 203ZM1376 161L1462 192M1456 150L1383 203M1386 214L1414 210L1417 234L1390 238ZM1386 214L1417 234M1414 210L1390 238M1390 247L1418 243L1420 260L1394 264ZM1426 212L1458 207M1427 221L1450 218M1429 230L1455 226M1430 246L1462 241M1432 255L1452 252"/>
+<path d="M1484 186C1496 168 1512 160 1532 162M1521 154L1534 162L1523 171M1454 282C1462 300 1476 312 1498 320M1487 308L1500 321L1484 322"/>
+<path d="M1547 119L1587 116L1589 136L1549 139ZM1568 138V150M1568 150L1587 163L1569 177L1550 164ZM1569 177V194M1563 187L1569 195L1575 187M1587 163L1614 162L1615 192M1609 184L1615 193L1621 184M1548 196L1580 194L1581 214L1549 216ZM1599 195L1631 193L1632 213L1600 215Z"/></g>
+                <text class="cap" x="192" y="86" transform="rotate(-6 192 86)">always on the move</text>
+                <g data-fig="drawer"></g><g data-fig="pointer"></g><g data-fig="poler"></g>
+                <path class="ink c-tan" stroke-width="3" d="M1709 111L1724 112M1706 115L1712 122M1701 117L1700 132M1697 114L1690 120M1695 109L1680 108M1698 105L1692 98M1703 103L1704 88M1707 106L1714 100"/><path class="ink c-tan" stroke-width="4" d="M1676 40V66M1663 53H1689"/>
+              </svg>
+              <div class="note n-red"><b>The Challenge:</b>One tool for dispatchers &amp; the people on the road</div>
+              <div class="note n-gold"><b>My focus:</b>Mobile product design</div>
+              <div class="note n-blue"><i class="tape"></i>Process notes coming soon</div>
+            </div>
+          </article>
+          <article class="card" data-tags="research">
+            <i class="tape br"></i>
+            <div class="shot"><img src="./img/work/hyperloop.svg" alt="" class="s-hyperloop"></div>
+            <div class="info">
+              <p class="meta">Hyperloop / Spatial Transit</p>
+              <h3><a href="projects/hyperloop.html">SpaceX Hyperloop UI</a></h3>
+              <p class="what">Wayfinding &amp; control systems for high-speed transit</p>
+              <p class="meta">Research &amp; Vision</p>
+            </div>
+            
+            <div class="extra">
+              <svg class="scrib" viewBox="28 98 1644 538" aria-hidden="true"><path class="ink c-tan" stroke-width="4" d="M208 98C190 125 186 155 197 188M185 176L198 190L205 172"/><g class="ink c-sketch" stroke-width="4"><path d="M274 126L320 122L322 146L277 150ZM282 134L312 131M283 141L304 139M332 146L366 144L367 164L333 166ZM282 168L336 163L338 188L285 191ZM291 176L328 172M292 183L318 181M268 138C250 148 250 170 268 182M259 181L270 183L268 172M420 178C440 148 470 132 504 132M490 122L506 132L492 144"/></g><g class="ink c-sketch" stroke-width="4" transform="translate(48 -14)"><path d="M1366 151L1462 138L1480 264L1384 279ZM1376 161L1456 150L1462 192L1383 203ZM1376 161L1462 192M1456 150L1383 203M1386 214L1414 210L1417 234L1390 238ZM1386 214L1417 234M1414 210L1390 238M1390 247L1418 243L1420 260L1394 264ZM1426 212L1458 207M1427 221L1450 218M1429 230L1455 226M1430 246L1462 241M1432 255L1452 252"/>
+<path d="M1484 186C1496 168 1512 160 1532 162M1521 154L1534 162L1523 171M1454 282C1462 300 1476 312 1498 320M1487 308L1500 321L1484 322"/>
+<path d="M1547 119L1587 116L1589 136L1549 139ZM1568 138V150M1568 150L1587 163L1569 177L1550 164ZM1569 177V194M1563 187L1569 195L1575 187M1587 163L1614 162L1615 192M1609 184L1615 193L1621 184M1548 196L1580 194L1581 214L1549 216ZM1599 195L1631 193L1632 213L1600 215Z"/></g>
+                <text class="cap" x="192" y="86" transform="rotate(-6 192 86)">next stop?</text>
+                <g data-fig="drawer"></g><g data-fig="pointer"></g><g data-fig="poler"></g>
+                <path class="ink c-tan" stroke-width="3" d="M1709 111L1724 112M1706 115L1712 122M1701 117L1700 132M1697 114L1690 120M1695 109L1680 108M1698 105L1692 98M1703 103L1704 88M1707 106L1714 100"/><path class="ink c-tan" stroke-width="4" d="M1676 40V66M1663 53H1689"/>
+              </svg>
+              <div class="note n-red"><b>The Challenge:</b>Helping people find their way at high speed</div>
+              <div class="note n-gold"><b>My focus:</b>Research &amp; vision</div>
+              <div class="note n-blue"><i class="tape"></i>Open the case study</div>
+            </div>
+          </article>
+        <p class="none" hidden>Dance, sketches, prose &amp; poetry are on their way.</p>
+      </div>
+      <svg class="edge e1" viewBox="0 0 60 60" aria-hidden="true"><path class="ink c-tan" stroke-width="3" d="M22 6L36 26M8 20L30 34M4 40L24 42"/></svg>
+      <svg class="edge e2 twinkle" viewBox="0 0 60 60" aria-hidden="true"><path class="ink c-tan" stroke-width="3" d="M38 31L56 32M35 36L42 44M29 38L28 56M24 35L16 42M22 29L4 28M25 24L18 16M31 22L32 4M36 25L44 18"/></svg>
+      <svg class="edge e3 twinkle b" viewBox="0 0 60 60" aria-hidden="true"><path class="ink c-tan" stroke-width="3" d="M38 31L56 32M35 36L42 44M29 38L28 56M24 35L16 42M22 29L4 28M25 24L18 16M31 22L32 4M36 25L44 18"/></svg>
+      <svg class="edge e4" viewBox="30 50 130 400" aria-hidden="true"><path class="ink c-tan wire" pathLength="1" stroke-width="5" d="M75 70C130 110 156 180 130 240C110 268 68 256 70 228C84 206 128 214 136 256C142 320 100 390 52 430M64 388L50 432L98 416"/></svg>
+      <svg class="edge e5 twinkle" viewBox="0 0 60 60" aria-hidden="true"><path class="ink c-tan" stroke-width="3" d="M38 31L56 32M35 36L42 44M29 38L28 56M24 35L16 42M22 29L4 28M25 24L18 16M31 22L32 4M36 25L44 18"/></svg>
+    </section>
+
+    <section id="about" class="soon wrap" aria-labelledby="about-h">
+      <svg class="fig" data-fig="walker" viewBox="70 40 270 320" aria-hidden="true"></svg>
+      <div><h2 id="about-h">About</h2><p>Still sketching this page. Coming soon.</p></div>
+    </section>
+    <section id="after-hours" class="soon wrap" aria-labelledby="after-h">
+      <svg class="fig" data-fig="dancer" viewBox="1070 540 340 310" aria-hidden="true"></svg>
+      <div><h2 id="after-h">After Hours</h2><p>Dance, sketches, prose &amp; poetry. Coming soon.</p></div>
+    </section>
+    <section id="contact" class="soon wrap" aria-labelledby="contact-h">
+      <svg class="fig" data-fig="waver" viewBox="1335 20 90 135" aria-hidden="true"></svg>
+      <div><h2 id="contact-h">Contact</h2><p>Coming soon. Until then, <a href="mailto:swar.gujrania@gmail.com">send me an email</a>.</p></div>
+    </section>
+  </main>
+  <script src="./js/site.js?v=1"></script>
 </body>
 
 </html>
