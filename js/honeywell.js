@@ -46,8 +46,8 @@
   function tell() {
     const li = rise.items[rise.to];
     rise.items.forEach(l => l.classList.toggle('on', l === li));
-    $('.told b').textContent = $('button span', li).textContent;
-    $('.told span').textContent = $('.def', li).textContent;
+    $('.meaning b').textContent = $('button span', li).textContent;
+    $('.meaning span').textContent = $('.def', li).textContent;
   }
   function levels(t) {
     const dt = min(0.2, max(0, t - rise.was));

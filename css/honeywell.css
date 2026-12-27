@@ -76,8 +76,8 @@
 .levels .on button{color:var(--cream)}
 .levels .def{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .rise .fig{position:absolute;left:0;top:0;width:100%;height:100%}
-.case .told{display:flex;gap:.2rem .9rem;flex-wrap:wrap;align-items:baseline;min-height:3.8rem;margin-top:1.5rem}
-.told b{font:1.35rem/1.2 var(--serif)}
+.case .meaning{display:flex;gap:.2rem .9rem;flex-wrap:wrap;align-items:baseline;min-height:3.8rem;margin-top:1.5rem}
+.meaning b{font:1.35rem/1.2 var(--serif)}
 .case .levels .aside{margin-top:.9rem}
 
 /* ---------- objectives ---------- */
