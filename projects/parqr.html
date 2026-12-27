@@ -1,474 +1,221 @@
 <!doctype html>
-<!--
-Website By Miradontsoa / MiVFX
-http://twitter.com/miradontsoa
-http://miradontsoa.com
--->
-
-<html class="no-js" lang="en">
+<html lang="en" prefix="og: http://ogp.me/ns#">
 
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <title>P.A.R.Q.R | Swar Gujrania</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PARQR is a machine learning driven recommender for Piazza that reduces duplicate questions and highlights important class activity for students and instructors.">
+  <meta name="theme-color" content="#1b1a17">
 
-  <!-- Page Title Here -->
-  <title>Swar Gujrania's story</title>
+  <meta name="twitter:site" content="@thevoidview">
+  <meta name="twitter:creator" content="@thevoidview">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="P.A.R.Q.R | Swar Gujrania">
+  <meta name="twitter:description" content="Related question recommendations for Piazza">
+  <meta name="twitter:image" content="https://swargujrania.com/img/parqr/parqr0.jpg">
+  <meta property="og:url" content="https://swargujrania.com/projects/parqr.html">
+  <meta property="og:title" content="P.A.R.Q.R | Swar Gujrania">
+  <meta property="og:description" content="Related question recommendations for Piazza">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://swargujrania.com/img/parqr/parqr0.jpg">
 
-  <!-- Meta -->
-  <!-- Page Description Here -->
-  <meta name="description" content="Story of my works, art and passion">
-
-  <!-- Disable screen scaling-->
-  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1, user-scalable=0">
-
- <!-- Twitter Meta -->
- <meta name="twitter:site" content="@thevoidview">
- <meta name="twitter:creator" content="@thevoidview">
- <meta name="twitter:card" content="summary">
- <meta name="twitter:title" content="Swar Gujrania">
- <meta name="twitter:description" content="Swar Gujrania's Portfolio">
-
- <!--TODO: CHANGE-->
- <!-- Facebook Meta -->
- <meta property="og:url" content="swargujrania.com">
- <meta property="og:title" content="Swar Gujrania">
- <meta property="og:description" content="Swar Gujrania's Portfolio">
- <meta property="og:type" content="website">
- <meta property="og:image:type" content="image/jpg">
- <meta property="og:image:width" content="1200">
- <meta property="og:image:height" content="630">
-
-  <!-- Place favicon.ico and apple-touch-icon(s) in the root directory -->
-  <!-- Web fonts and Web Icons -->
-  <link rel="stylesheet" href="../fonts/opensans/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/bebas/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/ionicons.min.css">
-  <link rel="stylesheet" href="../fonts/font-awesome.min.css">
-
-  <!-- Vendor CSS style -->
-  <link rel="stylesheet" href="../css/pageloader.css">
-
-  <!-- Uncomment below to load individualy vendor CSS -->
-  <link rel="stylesheet" href="../css/bootstrap.min.css">
-  <link rel="stylesheet" href="../js/vendor/swiper.min.css">
-  <link rel="stylesheet" href="../js/vendor/jquery.fullpage.min.css">
-  <link rel="stylesheet" href="../js/vegas/vegas.min.css">
-
-  <!-- Main CSS files -->
-  <link rel="stylesheet" href="../css/main.css">
-
-  <!-- add alt layout here -->
-  <link rel="stylesheet" href="../css/style-default.css">
-  <link rel="stylesheet" href="../css/case-study.css?v=25">
-
-  <script src="../js/vendor/modernizr-2.7.1.min.js"></script>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/site.css?v=68">
+  <link rel="stylesheet" href="../css/project.css?v=21">
+  <link rel="stylesheet" href="../css/case-four.css?v=1">
 </head>
 
-<body id="menu" class="body-item">
+<body data-at="project">
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <!-- gives drawn lines the dry, broken edge of chalk -->
+    <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" result="d"/>
+      <feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.75" result="g"/>
+      <feComposite in="d" in2="g" operator="in"/>
+    </filter>
+  </defs></svg>
+  <a class="skip" href="#summary">Skip to the project</a>
 
-
-  <!-- Page Loader : just comment these lines to remove it -->
-  <div class="page-loader" id="page-loader">
-    <div>
-      <div class="icon ion-spin"></div>
-      <p>loading</p>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="../index.html#home">Swar Gujrania
+        <svg class="doodle star" viewBox="0 0 60 60" aria-hidden="true"><path class="ink c-tan" stroke-width="2.6" d="M14 54L31 5L43 52L4 23L56 21L13 55"/></svg></a>
+      <nav class="tabs" aria-label="Main">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#work" aria-current="true">Works<svg class="fig sit" data-fig="sitter" viewBox="-110 -180 220 245" aria-hidden="true"></svg></a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <svg class="fig rope" data-fig="climber" viewBox="1130 90 80 200" aria-hidden="true"></svg>
+      </nav>
     </div>
-  </div>
-
-  <!-- BEGIN OF site header Menu -->
-  <header class="page-header navbar page-header-alpha scrolled-white menu-right topmenu-right">
-
-    <!-- Begin of menu icon toggler -->
-    <button class="navbar-toggler site-menu-icon" id="navMenuIcon">
-      <!-- Available class : menu-icon-dot / menu-icon-thick /menu-icon-random -->
-      <span class="menu-icon menu-icon-random">
-        <span class="bars">
-          <span class="bar1"></span>
-          <span class="bar2"></span>
-          <span class="bar3"></span>
-        </span>
-      </span>
-    </button>
-    <!-- End of menu icon toggler -->
-
-    <!-- Begin of logo/brand -->
-    <a class="navbar-brand" href="../index.html#projects">
-      <span class="logo">
-        <img class="light-logo" style="height: 20px;" src="../img/back.png" alt="Back">
-      </span>
-      <span class="text">
-        <span class="line">Back</span>
-
-      </span>
-    </a>
-    <!-- End of logo/brand -->
-
-    <!-- begin of menu wrapper -->
-    <div class="all-menu-wrapper" id="navbarMenu">
-      <!-- Begin of top menu -->
-      <nav class="navbar-topmenu">
-        <!-- Begin of CTA Actions, & Icons menu -->
-
-        <!-- End of CTA & Icons menu -->
-      </nav>
-      <!-- End of top menu -->
-
-      <!-- Begin of hamburger mainmenu menu -->
-      <nav class="navbar-mainmenu">
-
-
-        <ul class="navbar-nav mr-auto">
-          <li class="nav-item active">
-            <a class="nav-link" href="../index.html#home">Home
-              <span class="sr-only">(current)</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#projects">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#art-intro">Arts</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#contact">Contact</a>
-          </li>
-        </ul>
-      </nav>
-      <!-- End of hamburger mainmenu menu -->
-
-      <!-- Begin of sidebar nav menu params class: text-only / icon-only-->
-      <nav class="navbar-sidebar icon-only">
-        <ul class="navbar-nav" id="qmenu">
-          <li class="nav-item">
-            <a href="#summary">
-              <i class="icon ion-ios-information-outline"></i>
-              Summary
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#problem">
-              <i class="icon ion-ios-information-outline"></i>
-              Problem
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#research">
-              <i class="icon ion-ios-information-outline"></i>
-              User research 
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#features">
-              <i class="icon ion-ios-information-outline"></i>
-              Solution Design
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#feedback">
-              <i class="icon ion-ios-information-outline"></i>
-              User Feedback
-            </a>
-          </li>
-
-        </ul>
-      </nav>
-      <!-- End of sidebar nav menu -->
-    </div>
-    <!-- end of menu wrapper -->
-
   </header>
-  <!-- END OF site header Menu-->
 
-  <!-- BEGIN OF page main content -->
-  <main class="page-main page-fullpage main-anim" id="itempage">
-
-    <!-- Begin of list two side 1 section -->
-    <div class="section section-twoside fp-auto-height-responsive section-item" data-section="item-alpha">
-      <div class="section-cover-tier mask-black" style="background-image:url('../img/parqr/parqr0.jpg')">
-        <div class="cover-content">
-          <div class="title-desc">
-            <h2 class="display-4 display-title">P.A.R.Q.R</h2>
-            <p>Related question recommendations for Piazza </p>
-          </div>
-        </div>
-      </div>
-      <!-- Begin of section wrapper -->
-      <div class="section-wrapper largewidth" style="max-width:100%;">
-
-        <!-- text or illustration order are manipulated via Bootstrap order-md-1, order-md-2 class -->
-
-
-        <!-- begin of item -->
-        <div class="item row">
-          <!-- margi reservation -->
-          <div class="col-12 col-md-4">
-          </div>
-
-          <!-- begin of text content -->
-          <div class="col-12 col-md-8 center-vh">
-            <!-- content -->
-            <div class="section-content anim scrollable fullwidth">
-
-              <article class="article article-light">
-
-                <div class="article-content">
-                  <div class="wrapper partialwidth cs">
-
-                    <!-- ============ SUMMARY ============ -->
-                    <p class="cs-dashnote cs-reveal">This work was published at ACM Conference on Learning @ Scale.<br><br><a href="https://dl.acm.org/doi/abs/10.1145/3386527.3405914" target="_blank" rel="noopener">Link to the publication</a></p>
-                    <h2 id="summary">SUMMARY</h2>
-                    <p class="cs-lead cs-reveal"><strong class="cs-accent">PARQR</strong> (Piazza Automated Related Question Recommender) is a <strong>Machine Learning driven recommendation system</strong> that improves the experience for online distance learning programs for both students and instructors. It <strong>reduces duplicate content</strong> and highlights <strong>important class activity</strong> to help users <strong>navigate the volume of content</strong> in a typical class of 200-300 students.</p>
-                    <p class="cs-reveal">Currently, it works as an add-on for Piazza - a widely used platform for student collaboration and communication by many universities for both their in-class offerings as well as distance learning programs. It’s been actively used by Georgia Tech for its <strong>Online Master’s of Science (OMS) programs</strong> since 2018.</p>
-
-                    <h3 class="cs-h is-big">USERS</h3>
-                    <p class="cs-reveal">PARQR focuses on two main user groups:</p>
-                    <div class="cs-users cs-stagger">
-                      <div class="cs-user">
-                        <img src="../img/parqr/figures/icon-student.png" alt="" width="84" height="84">
-                        <div>
-                          <h4>College Students</h4>
-                          <p>who engage in class discussions. Their main tasks include posting questions, adding follow-ups to an existing post and answering questions.</p>
-                        </div>
-                      </div>
-                      <div class="cs-user">
-                        <img src="../img/parqr/figures/icon-instructor.png" alt="" width="84" height="84">
-                        <div>
-                          <h4>Instructors &amp; TAs</h4>
-                          <p>who respond to students’ questions and keep on top of all class activity and discussions. Many TAs are students supporting the professors.</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- ============ PROBLEM ============ -->
-                    <h2 id="problem">PROBLEM</h2>
-                    <p class="cs-reveal">This is what a typical Piazza forum looks like:</p>
-                    <figure class="cs-figure cs-reveal">
-                      <a href="../img/parqr/figures/piazza-forum-annotated.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../img/parqr/figures/piazza-forum-annotated.jpg" alt="Annotated Piazza forum: different groups of content, general search, a large number of questions, follow-up discussions and post stats"></a>
-                      <figcaption>A Piazza class forum: content groups, general search, a long list of questions, follow-up discussions and post stats</figcaption>
-                    </figure>
-
-                    <div class="cs-problems cs-stagger">
-                      <div class="cs-problems-hub">Problems</div>
-                      <div class="cs-problem"><h4>Volume of content</h4><p>Users feel overwhelmed when navigating through large volumes of class content.</p></div>
-                      <div class="cs-problem"><h4>Redundancy</h4><p>It’s difficult for students to track what content has already been posted in the system, resulting in redundancy, particularly in case of private content.</p></div>
-                      <div class="cs-problem"><h4>What to search?</h4><p>Students often don’t know which keywords to search on until after they complete their post.</p></div>
-                      <div class="cs-problem"><h4>Content quality</h4><p>A lot of students post content to show class participation. This makes it difficult to find quality content.</p></div>
-                      <div class="cs-problem"><h4>Limited search</h4><p>Static search responses limit what we can present to students and many times the results are less contextual.</p></div>
-                    </div>
-
-                    <p class="cs-reveal">To summarize, we focused on</p>
-                    <p class="cs-hmw cs-reveal">How might we make online forums<br><strong>more efficient, less redundant,</strong> and <strong>better focused?</strong></p>
-
-                    <!-- ============ USER RESEARCH ============ -->
-                    <h2 id="research">USER RESEARCH</h2>
-                    <p class="cs-reveal">Every semester, the PARQR team rolls out a survey to a large number of OMS students of Georgia Tech to gather their feedback on the developments on PARQR.</p>
-
-                    <h3 class="cs-h is-red">Qualitative Feedback</h3>
-                    <p class="cs-reveal">The surveys we rolled out always have quantitative as well as qualitative components. We asked certain questions to identify:</p>
-                    <ol class="cs-reveal">
-                      <li>Current pain-points with Piazza</li>
-                      <li>Current feedback on PARQR</li>
-                      <li>Potential improvements for PARQR</li>
-                    </ol>
-
-                    <h3 class="cs-h">Piazza pain-points:</h3>
-                    <div class="cs-clusters cs-stagger">
-                      <div class="cs-cluster">
-                        <div class="cs-sticky">Too many posts</div>
-                        <ul class="cs-quotes"><li>Piazza is overwhelming</li><li>post volume discouraged me from using Piazza</li><li>Too many conversations to follow</li></ul>
-                      </div>
-                      <div class="cs-cluster">
-                        <div class="cs-sticky">Duplicate posts</div>
-                        <ul class="cs-quotes"><li>Tons of duplicate posts</li><li>Information is scattered</li><li>would be nice if posts are found before user posts them</li></ul>
-                      </div>
-                      <div class="cs-cluster">
-                        <div class="cs-sticky">Hard to search</div>
-                        <ul class="cs-quotes"><li>you have to learn how to search</li><li>Unable to find right information at the right time</li><li>difficult to find information in threads</li><li>no good way to distinguish valuable content from low-value content</li></ul>
-                      </div>
-                    </div>
-                    <div class="cs-stickies-small cs-stagger">
-                      <div class="cs-sticky">Delayed replies</div>
-                      <div class="cs-sticky">UX</div>
-                      <div class="cs-sticky">Posting anonymously</div>
-                      <div class="cs-sticky">Spam posts</div>
-                      <div class="cs-sticky">Post for participation</div>
-                    </div>
-
-                    <h3 class="cs-h">Current PARQR Experience - Positive:</h3>
-                    <div class="cs-pstrip cs-observe" style="position:relative;height:32.89cqw" role="img" aria-label="Themes in positive feedback, sized by how often they came up: simple, unobstructive, convenient; find relevant posts easily; reduces redundancy; makes Piazza better; good recommendations and suggestions; better search; integrates well with Piazza; good concept; easy to install; dashboard">
-                      <div class="cs-pstrip-block" style="position:absolute;left:0.40%;width:18.53%;top:2.76cqw;height:18.49cqw;background:#084f87">Simple,<br>unobstructive,<br>convenient</div>
-                      <div class="cs-pstrip-block" style="position:absolute;left:19.20%;width:13.20%;top:2.76cqw;height:18.49cqw;background:#066095">Find relevant<br>posts easily</div>
-                      <div class="cs-pstrip-block" style="position:absolute;left:32.67%;width:10.53%;top:2.76cqw;height:18.49cqw;background:#157196">Reduces<br>redundancy</div>
-                      <div class="cs-pstrip-block" style="position:absolute;left:43.47%;width:10.13%;top:2.76cqw;height:18.49cqw;background:#0095bd">Makes Piazza<br>better</div>
-                      <div class="cs-pstrip-block" style="position:absolute;left:53.87%;width:9.20%;top:2.76cqw;height:18.49cqw;background:#00c4ee"></div>
-                      <span class="cs-pstrip-pin" style="position:absolute;left:58.31%;top:19.56cqw;height:5.69cqw"></span>
-                      <div class="cs-pstrip-note is-label" style="position:absolute;left:58.84%;top:25.91cqw;transform:translateX(-50%);text-align:center;white-space:nowrap">Good<br>recommendations<br>&amp; suggestions</div>
-                      <div class="cs-pstrip-block" style="position:absolute;left:63.33%;width:9.20%;top:2.76cqw;height:18.49cqw;background:#0ab5cf"></div>
-                      <span class="cs-pstrip-pin" style="position:absolute;left:68.04%;top:19.69cqw;height:5.56cqw"></span>
-                      <div class="cs-pstrip-note is-label" style="position:absolute;left:68.31%;top:25.91cqw;transform:translateX(-50%);text-align:center;white-space:nowrap">Better<br>Search</div>
-                      <div class="cs-pstrip-block" style="position:absolute;left:72.80%;width:8.00%;top:2.76cqw;height:18.49cqw;background:#40b1c3">Integrates<br>well with<br>Piazza</div>
-                      <div class="cs-pstrip-block is-dark" style="position:absolute;left:81.07%;width:7.87%;top:2.76cqw;height:18.49cqw;background:#72d0d2">Good<br>concept</div>
-                      <div class="cs-pstrip-block is-dark" style="position:absolute;left:89.20%;width:5.87%;top:2.76cqw;height:18.49cqw;background:#b0ddd8">Easy to<br>install</div>
-                      <div class="cs-pstrip-block is-dark" style="position:absolute;left:95.33%;width:4.67%;top:2.76cqw;height:18.49cqw;background:#ffffff"><span class="is-vertical">Dashboard</span></div>
-                      <div class="cs-pstrip-box" style="position:absolute;left:52.89%;width:20.36%;top:0;height:32.89cqw"></div>
-                      <div class="cs-pstrip-box" style="position:absolute;left:95.02%;width:4.98%;top:0;height:32.89cqw"></div>
-                    </div>
-                    <p class="cs-reveal">While students appreciated features like search, recommendations and the dashboard view, the <strong>quality of these features presented more scope of improvement.</strong> This was further reinforced by their feedback on what could be improved about PARQR.</p>
-
-                    <h3 class="cs-h">Current PARQR Experience - Improvements:</h3>
-                    <div class="cs-pstrip cs-observe" style="position:relative;height:32.80cqw" role="img" aria-label="Themes in improvement feedback, sized by how often they came up: improved recommendations, search, UX, other browser extensions, privacy concerns">
-                      <div class="cs-pstrip-block is-semibold" style="position:absolute;left:0.40%;width:32.27%;top:2.58cqw;height:18.49cqw;background:#9f3825">Improved<br>recommendations</div>
-                      <span class="cs-pstrip-pin" style="position:absolute;left:16.58%;top:19.16cqw;height:5.64cqw"></span>
-                      <div class="cs-pstrip-note is-quote" style="position:absolute;left:4.53%;top:25.69cqw;text-align:left;white-space:nowrap">“Provide reason for recommendation”<br>“Show relevance score”<br>“More training / should be more accurate”</div>
-                      <div class="cs-pstrip-block is-semibold" style="position:absolute;left:32.93%;width:27.33%;top:2.58cqw;height:18.49cqw;background:#ce4d23">Search</div>
-                      <span class="cs-pstrip-pin" style="position:absolute;left:46.58%;top:19.73cqw;height:5.07cqw"></span>
-                      <div class="cs-pstrip-note is-quote" style="position:absolute;left:34.76%;top:25.96cqw;text-align:left;white-space:nowrap">“direct, without going to new post page”<br>“Search should extend to follow-ups also”<br>“Advanced search”</div>
-                      <div class="cs-pstrip-block is-bold" style="position:absolute;left:60.53%;width:18.27%;top:2.58cqw;height:18.49cqw;background:#ee701c">UX</div>
-                      <span class="cs-pstrip-pin" style="position:absolute;left:70.44%;top:19.47cqw;height:5.33cqw"></span>
-                      <div class="cs-pstrip-note is-quote" style="position:absolute;left:70.22%;top:25.42cqw;transform:translateX(-50%);text-align:center;white-space:nowrap">“difficult to understand”</div>
-                      <div class="cs-pstrip-block is-warm" style="position:absolute;left:79.07%;width:13.33%;top:2.58cqw;height:18.49cqw;background:#f6a144">Other browser<br>extensions</div>
-                      <div class="cs-pstrip-block is-warm" style="position:absolute;left:92.67%;width:7.33%;top:2.58cqw;height:18.49cqw;background:#f3d068">Privacy<br>concerns</div>
-                      <span class="cs-pstrip-pin" style="position:absolute;left:96.44%;top:19.16cqw;height:5.64cqw"></span>
-                      <div class="cs-pstrip-note is-quote" style="position:absolute;right:0;top:25.42cqw;text-align:center;white-space:nowrap">“I don’t know how my<br>data is being used for<br>these recommendations”</div>
-                      <div class="cs-pstrip-box" style="position:absolute;left:0.18%;width:60.36%;top:0;height:32.80cqw"></div>
-                    </div>
-
-                    <h3 class="cs-h">‘Good’ Recommendation ???</h3>
-                    <p class="cs-reveal">We decided to dive deeper into users’ expectations of what makes a good recommendation. Of the things users recommended, we decided to focus on some (highlighted below) for the current iteration of the project.</p>
-                    <div class="cs-ideas-q cs-reveal">What type of information would you like PARQR to recommend to you?</div>
-                    <ul class="cs-ideas cs-stagger">
-                      <li class="c1 is-focus">Sorted Recommendations</li>
-                      <li class="c3 is-focus">Instructor or student endorsed answers</li>
-                      <li class="c5">Activity level - no. of follow-up discussions</li>
-                      <li class="c2">Recommendations according to class schedule</li>
-                      <li class="c4 is-focus">Finding popular posts with many replies</li>
-                      <li class="c1 is-focus">Questions with recent replies</li>
-                      <li class="c3 is-future">Semantic similarity, beyond word search</li>
-                      <li class="c5">Information related to class logistics</li>
-                      <li class="c2">Recommendations relevant to my most recent search</li>
-                      <li class="c4">Best Answers</li>
-                    </ul>
-                    <p class="cs-reveal">The decision was based on the <strong>type of information we had access to</strong>, since we were piggybacking on the <strong>information available from Piazza</strong>.</p>
-
-                    <!-- ============ SOLUTION DESIGN ============ -->
-                    <h2 id="features">SOLUTION DESIGN</h2>
-                    <p class="cs-reveal">Our team created an ML based post recommendation system, aimed specifically at reducing duplicate posts and focusing on making the process of consuming and managing large volumes of information efficient for students and instructors.</p>
-
-                    <div class="cs-audience">FOR STUDENTS</div>
-                    <h3 class="cs-feature-title">In-line recommendation when creating posts</h3>
-                    <p class="cs-reveal">PARQR suggests relevant content when users are typing the questions out. The recommendations <strong>update in real-time</strong> as students type. This <strong>prevents duplicate questions</strong>, and <strong>gets answers to students more quickly</strong>.</p>
-                    <figure class="cs-figure cs-reveal">
-                      <a href="../img/parqr/figures/inline-recommendations-annotated.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../img/parqr/figures/inline-recommendations-annotated.jpg" alt="Annotated new-post form showing PARQR's in-line recommendations: recommended posts, instructor-answered and resolved markers, metrics like age and follow-ups, and highlighted matching text explaining why a post was recommended"></a>
-                      <figcaption>Recommended posts with answered and resolved markers, metrics to judge relevance, and highlighted text showing why each post was recommended</figcaption>
-                    </figure>
-
-                    <h3 class="cs-feature-title">Student recommendation dashboard</h3>
-                    <p class="cs-reveal">When students return to Piazza, PARQR shows them the <strong>important content that they may have missed out on,</strong> while they were away, through a recommendation dashboard.</p>
-                    <p class="cs-hint"><i class="fa fa-hand-pointer-o" aria-hidden="true"></i>Click on the prototype to interact with it</p>
-                    <iframe class="cs-embed" loading="lazy" height="600" src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/?fullscreen" title="Student recommendation dashboard prototype" allowfullscreen></iframe>
-
-                    <div class="cs-audience">FOR INSTRUCTORS</div>
-                    <h3 class="cs-feature-title">Recommending similar questions that have been answered</h3>
-                    <p class="cs-reveal">When answering a question, PARQR suggests similar posts that have already been answered. The instructors can then simply add a reference to that answer to redirect students. This is really helpful when instructors have to answer large volumes of questions, many of which could be duplicate.</p>
-                    <p class="cs-hint"><i class="fa fa-hand-pointer-o" aria-hidden="true"></i>Click on the prototype to interact with it</p>
-                    <iframe class="cs-embed" loading="lazy" height="600" src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/c91814fd-381d-4cda-9a36-ef443219622d/Artboard-5/?fullscreen" title="Similar answered questions prototype" allowfullscreen></iframe>
-
-                    <h3 class="cs-feature-title">Linking similar unanswered questions</h3>
-                    <p class="cs-reveal">In order to handle duplicate questions, PARQR provides the capability of combining multiple unanswered questions together such that the instructors can answer all the questions in one go. However, this functionality, as of now, does not allow modifying content for each linked question separately.</p>
-                    <p class="cs-hint"><i class="fa fa-hand-pointer-o" aria-hidden="true"></i>Click on the prototype to interact with it</p>
-                    <iframe class="cs-embed" loading="lazy" height="600" src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/f9fc0037-823a-468d-b1e3-5ebf3c7328e2/Artboard-9/?fullscreen" title="Linking unanswered questions prototype" allowfullscreen></iframe>
-
-                    <!-- ============ USER FEEDBACK ============ -->
-                    <h2 id="feedback">USER FEEDBACK <span class="cs-muted" style="font-size:.5em">(from MVP)</span></h2>
-                    <p class="cs-reveal">The <strong>development and testing of the current project is underway</strong>. But here are some results from <strong>previous user research</strong> that inspired the current designs.</p>
-
-                    <h3 class="cs-h is-red">Last year’s Stats from a class</h3>
-                    <p class="cs-reveal">Every semester, the PARQR team rolls out a survey to a large number of OMS students of Georgia Tech to gather their feedback on the developments on PARQR. Below are some of last year’s stats from a class.</p>
-
-                    <table class="cs-compare cs-reveal">
-                      <caption>Piazza metrics during an assignment</caption>
-                      <thead><tr><th scope="col">Statistic</th><th scope="col">Spring 2017</th><th scope="col">Spring 2019</th></tr></thead>
-                      <tbody>
-                        <tr><td>Enrolled students</td><td>390</td><td>590</td></tr>
-                        <tr><td>Active students on Piazza</td><td>385</td><td>590</td></tr>
-                        <tr><td>PARQR users (%)</td><td>0 (0%)</td><td class="is-better">578 (98.0%)<i class="fa fa-arrow-up" aria-label="increase"></i></td></tr>
-                        <tr><td>Number of posts</td><td>195</td><td class="is-better">168<i class="fa fa-arrow-down" aria-label="decrease"></i></td></tr>
-                        <tr><td>Number of duplicate posts (%)</td><td>50 (25.6%)</td><td class="is-better">30 (17.8%)<i class="fa fa-arrow-down" aria-label="decrease"></i></td></tr>
-                        <tr><td>Posts per active student</td><td>0.506</td><td class="is-better">0.291<i class="fa fa-arrow-down" aria-label="decrease"></i></td></tr>
-                      </tbody>
-                    </table>
-
-                    <p class="cs-reveal" style="margin-top:2.5rem">These results were taken after the MVP of PARQR was released in production (2019). This version only focused on the <strong>inline recommendations for students</strong> and <strong>dashboards for students and TAs</strong>, which were as follows:</p>
-                    <div class="cs-figure-pair cs-reveal">
-                      <figure class="cs-figure">
-                        <figcaption>Inline recommendations for students</figcaption>
-                        <a href="../img/parqr/figures/mvp-inline-recommendations.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../img/parqr/figures/mvp-inline-recommendations.jpg" alt="MVP new-post form with PARQR's inline recommendations under the summary field"></a>
-                      </figure>
-                      <figure class="cs-figure">
-                        <figcaption>Recommendation dashboards</figcaption>
-                        <a href="../img/parqr/figures/mvp-recommendation-dashboard.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../img/parqr/figures/mvp-recommendation-dashboard.jpg" alt="MVP PARQR recommendations dashboard listing posts with follow-ups, views and tags"></a>
-                      </figure>
-                    </div>
-
-                  </div>
-                </div>
-                <footer class="article-footer">
-                  <div class="article-details">
-
-                      <!-- Action button -->
-                    <div class="footer-right btns-action mt-4 ml-4 mr-4">
-                      <a class="btn btn-transp-arrow btn-outline btn-primary btn-round btn-faint" style="float:right" href="aso.html">
-                        <span class="icon arrow-right"></span>
-                        <span class="text">Next</span>
-                      </a>
-                    </div>
-
-                    <div class="footer-left btns-action mt-4 ml-4 mr-4">
-                      <a class="btn btn-transp-arrow btn-outline btn-primary btn-round icon-left btn-faint" style="float:left" href="honeywell.html">
-                        <span class="icon arrow-left"></span>
-                        <span class="text">Prev</span>
-                      </a>
-                    </div>
-                  </div>
-                </footer>
-              </article>
-            </div>
-          </div>
-          <!-- end of text content -->
-        </div>
-        <!-- end of item -->
-
-      </div>
-      <!-- End of section wrapper -->
+  <main class="case wrap">
+    <div class="side">
+      <a class="back" href="../index.html#work"><i aria-hidden="true">←</i> Back to Works</a>
+      <nav class="toc" aria-labelledby="toc-h">
+        <p id="toc-h">Contents</p>
+        <ol>
+            <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#problem">02 / Problem<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#research">03 / User Research<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#features">04 / Solution Design<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#feedback">05 / User Feedback<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+        </ol>
+      </nav>
+      <a class="up" href="#top">scroll <b>↑</b> for top,<br>you’ve reached the end</a>
     </div>
-    <!-- End of list two side 1 section -->
+
+    <article>
+      <h1>P.A.R.Q.R</h1>
+      <p class="sub">Related question recommendations for Piazza</p>
+      <ul class="chips"><li>User research</li><li>UX design</li><li>Machine learning</li><li>Human-AI interaction</li><li>Georgia Tech</li></ul>
+
+      <section id="summary" class="part first" aria-labelledby="h1">
+        <div>
+          <h2 id="h1"><span>01 /</span> Summary</h2>
+          <p><b>PARQR (Piazza Automated Related Question Recommender)</b> is a Machine Learning driven recommendation system that improves the experience for online distance learning programs for both students and instructors. It <b>reduces duplicate content</b> and highlights <b>important class activity</b> to help users <b>navigate the volume of content</b> in a typical class of 200-300 students.</p>
+        </div>
+        <div class="live"><svg class="fig" data-fig="asker" viewBox="8 -44 276 154" aria-hidden="true"></svg></div>
+      </section>
+      <div class="part">
+        <p>Currently, it works as an add-on for Piazza - a widely used platform for student collaboration and communication by many universities for both their in-class offerings as well as distance learning programs. It’s been actively used by Georgia Tech for its <b>Online Master’s of Science (OMS) programs</b> since 2018.</p>
+        <p class="slip">This work was published at <b>ACM Conference on Learning @ Scale.</b> &nbsp;<a href="https://dl.acm.org/doi/abs/10.1145/3386527.3405914" target="_blank" rel="noopener" style="color:var(--lit)">Link to the publication</a></p>
+        <h3 class="next">Users</h3>
+        <p>PARQR focuses on two main user groups:</p>
+        <div class="people">
+          <div class="who live"><svg class="fig" data-fig="pupil" viewBox="8 -6 104 116" aria-hidden="true"></svg><div><h4>College Students</h4><p>who engage in class discussions. Their main tasks include posting questions, adding follow-ups to an existing post and answering questions.</p></div></div>
+          <div class="who live"><svg class="fig" data-fig="tutor" viewBox="8 -4 114 114" aria-hidden="true"></svg><div><h4>Instructors &amp; TAs</h4><p>who respond to students’ questions and keep on top of all class activity and discussions. Many TAs are students supporting the professors.</p></div></div>
+        </div>
+      </div>
+      <section id="problem" class="part" aria-labelledby="h2">
+        <h2 id="h2"><span>02 /</span> Problem</h2>
+        <p>This is what a typical Piazza forum looks like:</p>
+        <figure class="framed night full"><a href="../img/parqr/figures/piazza-forum-annotated.jpg" target="_blank" rel="noopener"><img src="../img/parqr/figures/piazza-forum-annotated.jpg" width="2000" height="946" alt="Annotated Piazza forum: different groups of content, general search capabilities, a large number of questions, follow-up discussion and some stats" loading="lazy"></a><figcaption>A Piazza class forum: content groups, general search, a long list of questions, follow-up discussions and post stats</figcaption></figure>
+        <div class="fan crowded live">
+          <p class="hub" style="margin:auto 0">Problems<svg class="fig" data-fig="flood" viewBox="-4 -48 206 158" aria-hidden="true"></svg></p>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M2 50C40 50 50 10.0 98 10.0M2 50C40 50 50 30.0 98 30.0M2 50C40 50 50 50.0 98 50.0M2 50C40 50 50 70.0 98 70.0M2 50C40 50 50 90.0 98 90.0"/></svg>
+          <ul>
+            <li><b>Volume of content</b>Users feel overwhelmed when navigating through large volumes of class content.</li>
+            <li><b>Redundancy</b>It’s difficult for students to track what content has already been posted in the system, resulting in redundancy, particularly in case of private content.</li>
+            <li><b>What to search?</b>Students often don’t know which keywords to search on until after they complete their post.</li>
+            <li><b>Content quality</b>A lot of students post content to show class participation. This makes it difficult to find quality content.</li>
+            <li><b>Limited search</b>Static search responses limit what we can present to students and many times the results are less contextual.</li>
+          </ul>
+        </div>
+        <p style="margin-top:2.4rem">To summarize, we focused on</p>
+        <p class="slip ask" style="margin-top:1rem">How might we make online forums <b>more efficient, less redundant,</b> and <b>better focused?</b></p>
+      </section>
+      <section id="research" class="part" aria-labelledby="h3">
+        <h2 id="h3"><span>03 /</span> User Research</h2>
+        <p>Every semester, the PARQR team rolls out a survey to a large number of OMS students of Georgia Tech to gather their feedback on the developments on PARQR.</p>
+        <h3 class="next">Qualitative Feedback</h3>
+        <p>The surveys we rolled out always have quantitative as well as qualitative components. We asked certain questions to identify:</p>
+        <ul class="plain"><li>Current pain-points with Piazza</li><li>Current feedback on PARQR</li><li>Potential improvements for PARQR</li></ul>
+        <h4 class="kind">Piazza pain-points</h4>
+        <div class="clusters">
+          <div><p class="pad " style="margin-top:0;font:700 1.5rem/1.05 var(--hand);color:#231a12">Too many posts</p><ul><li>Piazza is overwhelming</li><li>post volume discouraged me from using Piazza</li><li>Too many conversations to follow</li></ul></div>
+          <div class=lean><p class="pad red" style="margin-top:0;font:700 1.5rem/1.05 var(--hand);color:#231a12">Duplicate posts</p><ul><li>Tons of duplicate posts</li><li>Information is scattered</li><li>would be nice if posts are found before user posts them</li></ul></div>
+          <div><p class="pad blue" style="margin-top:0;font:700 1.5rem/1.05 var(--hand);color:#231a12">Hard to search</p><ul><li>you have to learn how to search</li><li>Unable to find right information at the right time</li><li>difficult to find information in threads</li><li>no good way to distinguish valuable content from low-value content</li></ul></div>
+        </div>
+        <ul class="pads"><li class="pad">Delayed replies</li><li class="pad blue">UX</li><li class="pad red">Posting anony&shy;mously</li><li class="pad">Spam posts</li><li class="pad blue">Post for partici&shy;pation</li></ul>
+        <h4 class="kind" style="margin-top:3rem">Current PARQR Experience - Positive</h4>
+        <ul class="strip">
+          <li class="dark" style="--w:18.5;--c:#7a3520">Simple,<br> unobstructive,<br> convenient</li>
+          <li class="dark" style="--w:13.2;--c:#9c4527">Find relevant posts easily</li>
+          <li class="dark" style="--w:11.4;--c:#b34f2c">Reduces redundancy</li>
+          <li class="" style="--w:10.1;--c:#cf6f42">Makes Piazza better</li>
+          <li class="up-text pick" style="--w:9.2;--c:#eeb064">Good recommendations<br> &amp; suggestions</li>
+          <li class="up-text pick" style="--w:9.2;--c:#eeb064">Better Search</li>
+          <li class="up-text" style="--w:8;--c:#dd8f55">Integrates well<br> with Piazza</li>
+          <li class="up-text" style="--w:7.9;--c:#e6b98c">Good concept</li>
+          <li class="up-text" style="--w:5.9;--c:#edd2ae">Easy to install</li>
+          <li class="up-text pick" style="--w:4.7;--c:#fbf0dc">Dashboard</li>
+        </ul>
+        <p>While students appreciated features like search, recommendations and the dashboard view, the <b>quality of these features presented more scope of improvement.</b> This was further reinforced by their feedback on what could be improved about PARQR.</p>
+        <h4 class="kind">Current PARQR Experience - Improvements</h4>
+        <ul class="strip">
+          <li class="dark pick" style="--w:32.3;--c:#9f3825">Improved recommendations</li>
+          <li class="dark pick" style="--w:27.3;--c:#b84a2a">Search</li>
+          <li class="" style="--w:18.3;--c:#e07b3c">UX</li>
+          <li class="" style="--w:13.3;--c:#eeb064">Other browser extensions</li>
+          <li class="up-text" style="--w:7.3;--c:#f3d9a0">Privacy concerns</li>
+        </ul>
+        <dl class="quotes">
+          <div style="--c:#b84a2a"><dt>Improved recommendations</dt><dd>“Provide reason for recommendation”</dd><dd>“Show relevance score”</dd><dd>“More training / should be more accurate”</dd></div>
+          <div style="--c:#cf5f41"><dt>Search</dt><dd>“direct, without going to new post page”</dd><dd>“Search should extend to follow-ups also”</dd><dd>“Advanced search”</dd></div>
+          <div style="--c:#e07b3c"><dt>UX</dt><dd>“difficult to understand”</dd></div>
+          <div style="--c:#f3d9a0"><dt>Privacy concerns</dt><dd>“I don’t know how my data is being used for these recommendations”</dd></div>
+        </dl>
+        <p class="minor">The wider a block, the more often it came up.</p>
+        <h3 class="next">‘Good’ Recommendation ???</h3>
+        <p>We decided to dive deeper into users’ expectations of what makes a good recommendation. Of the things users recommended, we decided to focus on some (highlighted below) for the current iteration of the project.</p>
+        <p class="wish">What type of information would you like PARQR to recommend to you?</p>
+        <ul class="wishes"><li class="is">Sorted Recommendations</li><li class="is">Instructor or student endorsed answers</li><li>Activity level - no. of follow-up discussions</li><li>Recommendations according to class schedule</li><li class="is">Finding popular posts with many replies</li><li class="is">Questions with recent replies</li><li class="later">Semantic similarity, beyond word search<small>Future work</small></li><li>Information related to class logistics</li><li>Recommendations relevant to my most recent search</li><li>Best Answers</li></ul>
+        <p style="margin-top:2rem">The decision was based on the <b>type of information we had access to</b>, since we were piggybacking on the <b>information available from Piazza</b>.</p>
+      </section>
+      <section id="features" class="part" aria-labelledby="h4">
+        <h2 id="h4"><span>04 /</span> Solution Design</h2>
+        <p>Our team created an ML based post recommendation system, aimed specifically at reducing duplicate posts and focusing on making the process of consuming and managing large volumes of information efficient for students and instructors.</p>
+        <h3 class="next phase">For students</h3>
+        <div class="flowhead live" style="margin-top:1.4rem"><div><h3 class="next">In-line recommendation when creating posts</h3><p>PARQR suggests relevant content when users are typing the questions out. The recommendations <b>update in real-time</b> as students type. This <b>prevents duplicate questions</b>, and <b>gets answers to students more quickly</b>.</p></div><svg class="fig" data-fig="typer" viewBox="10 -12 138 122" aria-hidden="true"></svg></div>
+        <figure class="framed night full"><a href="../img/parqr/figures/inline-recommendations-annotated.jpg" target="_blank" rel="noopener"><img src="../img/parqr/figures/inline-recommendations-annotated.jpg" width="2000" height="1025" alt="Annotated new-post form showing PARQR’s in-line recommendations: recommended questions or posts; this question has been answered by an instructor; the question has been resolved; metrics about the recommended post to help students decide what recommendation might be relevant; highlighting why the system recommended this post based on similarity in content" loading="lazy"></a><figcaption>Recommended posts with answered and resolved markers, metrics to judge relevance, and highlighted text showing why each post was recommended</figcaption></figure>
+        <div class="flowhead live"><div><h3 class="next">Student recommendation dashboard</h3><p>When students return to Piazza, PARQR shows them the <b>important content that they may have missed out on,</b> while they were away, through a recommendation dashboard.</p></div><svg class="fig" data-fig="returner" viewBox="-4 -8 172 118" aria-hidden="true"></svg></div>
+        <p class="click"><svg class="down" viewBox="0 0 24 34" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M12 3C10.500 12 13.500 20 12 30M4 21C7 24 10 27 12 31C14 27 17 24 20 21"/></svg>Click on the prototype to interact with it</p>
+        <figure class="clip night proto">
+          <div class="bar"><i></i><i></i><i></i><span>Student recommendation dashboard</span><a href="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/?fullscreen" target="_blank" rel="noopener">Open <b>↗</b></a></div>
+          <iframe src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/?fullscreen" title="Prototype: student recommendation dashboard" loading="lazy" allowfullscreen></iframe>
+        </figure>
+        <h3 class="next phase">For instructors</h3>
+        <div class="flowhead live" style="margin-top:1.4rem"><div><h3 class="next">Recommending similar questions that have been answered</h3><p>When answering a question, PARQR suggests similar posts that have already been answered. The instructors can then simply add a reference to that answer to redirect students. This is really helpful when instructors have to answer large volumes of questions, many of which could be duplicate.</p></div><svg class="fig" data-fig="pointer" viewBox="8 -14 172 124" aria-hidden="true"></svg></div>
+        <p class="click"><svg class="down" viewBox="0 0 24 34" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M12 3C10.500 12 13.500 20 12 30M4 21C7 24 10 27 12 31C14 27 17 24 20 21"/></svg>Click on the prototype to interact with it</p>
+        <figure class="clip night proto">
+          <div class="bar"><i></i><i></i><i></i><span>Similar questions that have been answered</span><a href="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/c91814fd-381d-4cda-9a36-ef443219622d/Artboard-5/?fullscreen" target="_blank" rel="noopener">Open <b>↗</b></a></div>
+          <iframe src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/c91814fd-381d-4cda-9a36-ef443219622d/Artboard-5/?fullscreen" title="Prototype: recommending similar answered questions" loading="lazy" allowfullscreen></iframe>
+        </figure>
+        <div class="flowhead live"><div><h3 class="next">Linking similar unanswered questions</h3><p>In order to handle duplicate questions, PARQR provides the capability of combining multiple unanswered questions together such that the instructors can answer all the questions in one go. However, this functionality, as of now, does not allow modifying content for each linked question separately.</p></div><svg class="fig" data-fig="bundler" viewBox="22 -4 152 114" aria-hidden="true"></svg></div>
+        <p class="click"><svg class="down" viewBox="0 0 24 34" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M12 3C10.500 12 13.500 20 12 30M4 21C7 24 10 27 12 31C14 27 17 24 20 21"/></svg>Click on the prototype to interact with it</p>
+        <figure class="clip night proto">
+          <div class="bar"><i></i><i></i><i></i><span>Linking similar unanswered questions</span><a href="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/f9fc0037-823a-468d-b1e3-5ebf3c7328e2/Artboard-9/?fullscreen" target="_blank" rel="noopener">Open <b>↗</b></a></div>
+          <iframe src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/f9fc0037-823a-468d-b1e3-5ebf3c7328e2/Artboard-9/?fullscreen" title="Prototype: linking similar unanswered questions" loading="lazy" allowfullscreen></iframe>
+        </figure>
+      </section>
+      <section id="feedback" class="part" aria-labelledby="h5">
+        <h2 id="h5"><span>05 /</span> User Feedback (from MVP)</h2>
+        <p>The <b>development and testing of the current project is underway</b>. But here are some results from <b>previous user research</b> that inspired the current designs.</p>
+        <h3 class="next">Last year’s Stats from a class</h3>
+        <p>Every semester, the PARQR team rolls out a survey to a large number of OMS students of Georgia Tech to gather their feedback on the developments on PARQR. Below are some of last year’s stats from a class.</p>
+        <div class="beside table">
+          <table class="stats"><caption>Piazza metrics during an assignment</caption>
+            <thead><tr><th scope="col">Statistic</th><th scope="col">Spring 2017</th><th scope="col">Spring 2019</th></tr></thead>
+            <tbody><tr><th scope="row">Enrolled students</th><td>390</td><td>590</td></tr><tr><th scope="row">Active students on Piazza</th><td>385</td><td>590</td></tr><tr><th scope="row">PARQR users (%)</th><td>0 (0%)</td><td class="good">578 (98.0%) ↑</td></tr><tr><th scope="row">Number of posts</th><td>195</td><td class="good">168 ↓</td></tr><tr><th scope="row">Number of duplicate posts (%)</th><td>50 (25.6%)</td><td class="good">30 (17.8%) ↓</td></tr><tr><th scope="row">Posts per active student</th><td>0.506</td><td class="good">0.291 ↓</td></tr></tbody></table>
+          <div class="live"><svg class="fig" data-fig="cheer" viewBox="10 -14 146 124" aria-hidden="true"></svg></div>
+        </div>
+        <p style="margin-top:2.2rem">These results were taken after the MVP of PARQR was released in production (2019). This version only focused on the <b>inline recommendations for students</b> and <b>dashboards for students and TAs</b>, which were as follows:</p>
+        <div class="papers">
+          <figure><a href="../img/parqr/figures/mvp-inline-recommendations.jpg" target="_blank" rel="noopener"><img src="../img/parqr/figures/mvp-inline-recommendations.jpg" width="993" height="702" alt="MVP new-post form with PARQR’s inline recommendations under the summary field" loading="lazy"></a><figcaption>Inline recommendations for students</figcaption></figure>
+          <figure><a href="../img/parqr/figures/mvp-recommendation-dashboard.jpg" target="_blank" rel="noopener"><img src="../img/parqr/figures/mvp-recommendation-dashboard.jpg" width="858" height="702" alt="MVP PARQR recommendations dashboard listing posts with follow-ups, views and tags" loading="lazy"></a><figcaption>Recommendation dashboards</figcaption></figure>
+        </div>
+      </section>
+      <footer class="outro">
+        <p>To learn more, please reach out to <a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
+        <svg class="doodle" viewBox="0 0 66 48" aria-hidden="true"><path class="ink c-cream" stroke-width="2.4" d="M4 14L46 11L49 41L6 44ZM4 14.500L27 30L46 11.500M6 43.500L21 26.500M49 40.500L33 25.500"/><path class="ink c-gold" stroke-width="2.200" d="M52 9L56 2M56 13L63 8M57 18L64 19"/></svg>
+      </footer>
+      <nav class="turn" aria-label="More projects">
+        <a href="honeywell.html"><i aria-hidden="true">←</i><span><small>Prev</small>Hierarchical Alarms</span></a>
+        <a href="aso.html"><span><small>Next</small>Audience’s voice</span><i aria-hidden="true">→</i></a>
+      </nav>
+    </article>
   </main>
-  <!-- END OF page main content -->
 
-
-
-  <!-- scripts -->
-  <!-- All Javascript plugins goes here -->
-  <script src="../js/vendor/jquery-1.12.4.min.js"></script>
-
-  <!-- All vendor scripts -->
-  <script src="../js/vendor/scrolloverflow.min.js"></script>
-  <script src="../js/vendor/all.js"></script>
-  <script src="../js/particlejs/particles.min.js"></script>
-
-  <!-- Countdown script -->
-  <script src="../js/jquery.downCount.js"></script>
-
-  <!-- Form script -->
-  <script src="../js/form_script.js"></script>
-
-  <!-- Javascript main files -->
-  <script src="../js/main.js"></script>
-  <script src="../js/case-study.js?v=26"></script>
-
-
+  <script src="../js/figures.js?v=1"></script>
+  <script src="../js/project.js?v=17"></script>
+  <script src="../js/case-four.js?v=1"></script>
 </body>
 
 </html>
