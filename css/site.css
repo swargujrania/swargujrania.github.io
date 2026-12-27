@@ -29,7 +29,7 @@ img{display:block}
 
 /* ---------- drawn lines ---------- */
 .ink{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-.c-cream{color:#e6cfa9}.c-tan{color:#bf9f79}.c-gold{color:#ecb873}.c-red{color:var(--coral)}.c-dark{color:#26221d}.c-sketch{color:#75614f}
+.c-cream{color:#e6cfa9}.c-tan{color:#bf9f79}.c-wire{color:#5d4e41}.c-gold{color:#ecb873}.c-red{color:var(--coral)}.c-dark{color:#26221d}.c-sketch{color:#75614f}
 .c-fill{fill:#e6cfa9}
 .fig,.doodle,.edge,.art{overflow:visible;pointer-events:none}
 .fig,.doodle,.edge,.go svg,.scrib{filter:url(#chalk)}
@@ -109,7 +109,7 @@ h1{position:relative;font:6.44rem/1 var(--serif);letter-spacing:0;white-space:no
 /* ---------- work ---------- */
 .work{min-height:var(--view);padding-block:1.5rem 1.1rem}
 h2{font:2.55rem/1.15 var(--serif)}
-.lounger{display:inline-block;width:4.6rem;vertical-align:-.35rem}
+.stroller{display:inline-block;width:12rem;margin-left:.4rem;vertical-align:-.32rem}
 .sub{margin-top:.3rem;font-size:1.08rem;color:var(--soft)}
 .hint{position:absolute;left:39.7rem;top:2rem;display:flex;font:500 1.38rem/.95 var(--hand);color:#e6cfa9;text-align:center}
 .hint svg{width:2.6rem;height:2.9rem;margin:1.5rem .2rem 0 0;overflow:visible}
@@ -129,14 +129,17 @@ h2{font:2.55rem/1.15 var(--serif)}
 .card{position:relative;display:flex;gap:1.5rem;min-height:12.05rem;padding:1.05rem;border-radius:.6rem;color:var(--ink);background:url(../img/site/grain.png) 0 0/160px,var(--card);background-blend-mode:soft-light;box-shadow:0 .4rem 1rem #0007;transition:rotate .45s var(--ease),box-shadow .45s,opacity .3s,scale .3s}
 .card[hidden]{display:none}
 .shot{flex:none;width:15.5rem;height:9.95rem;border-radius:.45rem;background:var(--mat);overflow:hidden}
-.shot img{width:85%;margin:1.05rem auto 0;border-radius:.35rem;filter:drop-shadow(0 .3rem .5rem #3b2a1a66)}
-.shot .s-fleet{width:86%}
-.info{padding-top:.55rem}
-.meta{font-size:1rem;color:var(--brown)}
+/* the project's picture, as a print laid on the mat */
+.shot{display:grid;place-items:center}
+.shot img{width:8.8rem;height:8.8rem;object-fit:cover;border:.3rem solid #fdfaf2;border-radius:.2rem;box-shadow:0 .2rem .55rem #3b2a1a77;rotate:-2deg;transition:rotate .45s var(--ease)}
+.card:nth-child(2n) .shot img{rotate:1.6deg}
+.card:is(:hover,:focus-within,.open) .shot img{rotate:0deg}
+.info{padding-top:.3rem}
+.meta{font-size:1rem;line-height:1.35;color:var(--brown)}
 h3{margin-top:.42rem;font:700 1.45rem/1.3 var(--sans);letter-spacing:-.015em}
 h3 a{text-decoration:none}
 h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
-.what{margin:.3rem 0 .5rem;font-size:1.06rem;line-height:1.42}
+.what{margin:.25rem 0 .4rem;font-size:1.06rem;line-height:1.42}
 .tape{position:absolute;z-index:3;width:3rem;height:1.25rem;background:#cdbda5d9;box-shadow:0 1px 3px #0003;clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0)}
 .tl{left:-.95rem;top:0;rotate:-42deg}.tr{right:-.95rem;top:0;rotate:42deg}.bl{left:-.95rem;bottom:0;rotate:42deg}.br{right:-.95rem;bottom:0;rotate:-42deg}
 .f-lens{position:absolute;z-index:3;left:30.5rem;bottom:-.1rem;width:3.7rem;transition:left .8s cubic-bezier(.5,0,.3,1)}
@@ -150,7 +153,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .note b{display:block;margin-bottom:.2rem;font-size:1.14em;font-weight:700;white-space:nowrap}
 .n-red{--c:#d9583b;left:10.1rem;top:-1.05rem;width:7.3rem;min-height:5.6rem;rotate:-5deg}
 .n-gold{right:-3.1rem;top:3.2rem;width:6.7rem;min-height:5.9rem;rotate:5deg}
-.n-blue{--c:var(--blue);right:2.3rem;top:9.2rem;width:5.6rem;padding:.75rem .5rem .8rem;line-height:1.1;rotate:-4deg;clip-path:polygon(-20% -30%,120% -30%,100% 90%,92% 96%,84% 92%,73% 98%,62% 93%,50% 100%,38% 94%,26% 99%,14% 94%,0 98%)}
+.n-blue{--c:var(--blue);right:2.3rem;top:8.5rem;width:5.9rem;padding:.75rem .5rem .8rem;line-height:1.1;rotate:-4deg;clip-path:polygon(-20% -30%,120% -30%,100% 90%,92% 96%,84% 92%,73% 98%,62% 93%,50% 100%,38% 94%,26% 99%,14% 94%,0 98%)}
 .n-blue .tape{left:1.2rem;top:-.4rem;width:2.8rem;height:.9rem}
 .chart{position:absolute;right:.35rem;bottom:.3rem;width:1.7rem}
 .card:is(:hover,:focus,:focus-within,.open){z-index:5}
@@ -158,7 +161,6 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .card:is(:hover,:focus,:focus-within,.open) .note{opacity:1;scale:1;translate:0 0}
 .card:is(:hover,:focus,:focus-within,.open) .n-gold{transition-delay:.08s}
 .card:is(:hover,:focus,:focus-within,.open) .n-blue{transition-delay:.16s}
-.none{grid-column:1/-1;padding:4rem 0;text-align:center;font:500 1.9rem/1.2 var(--hand);color:#e6cfa9}
 .edge{position:absolute;width:2rem}
 .e1{left:2.2rem;top:10rem}.e2{left:1.4rem;top:23.3rem}.e3{left:1rem;top:33rem}.e4{right:1.6rem;top:20.8rem;width:2.1rem}.e5{right:1.5rem;top:33.2rem}
 
@@ -223,15 +225,9 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 @keyframes steam{50%{translate:0 -2px;opacity:.35}}
 .bob{animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{translate:0 -3px}}
-.wires text{font:400 13px var(--sans);letter-spacing:.3px;fill:#bf9f79}
-.sockets{fill:#6d5a4b;stroke:#bf9f79;stroke-width:1.2}
-.flow{stroke-dasharray:7 5;animation:flow 1.4s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-24}}
-.pulse{stroke:var(--gold);stroke-width:3.4;stroke-dasharray:5 115;stroke-dashoffset:6;animation:pulse 4.5s linear infinite}
-.p2{animation-delay:-1.6s}.p3{animation-direction:reverse;animation-delay:-3s}
-@keyframes pulse{to{stroke-dashoffset:-114}}
-.needle{transform-box:fill-box;transform-origin:center;animation:needle 5s ease-in-out infinite}
-@keyframes needle{20%{rotate:28deg}35%{rotate:12deg}50%{rotate:20deg}75%{rotate:-22deg}}
+.wires text{font:400 13px var(--sans);letter-spacing:.3px;fill:#6f5f50}
+.sockets{fill:#352d27;stroke:#5d4e41;stroke-width:1.2}
+.dash{stroke-dasharray:7 5}
 /* on this page the runner makes way for someone on a rope, hung from the tab */
 .dangler{position:absolute;right:2.7rem;top:100%;width:5rem;margin-top:.1rem;transform-origin:58% 0;opacity:0;scale:1 0;transition:scale .35s,opacity .35s}
 @media(min-width:1024px){
@@ -258,7 +254,8 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .place .pin{left:4.6em;top:-1.1em;width:2.1em}
 .place .spot{left:1.3em;bottom:.7em;width:1.5em}
 .place .cup{right:1em;bottom:.95em;width:1.9em}
-.reply .cup{position:static;display:inline-block;width:1em;height:1em;vertical-align:-.1em}
+.sticky.reply{text-decoration:none}
+.reply .page{position:static;display:inline-block;width:.8em;height:1em;vertical-align:-.12em}
 
 @media(min-width:1024px){
   .card:is(:hover,:focus,:focus-within,.open){rotate:-1.3deg;box-shadow:0 .5rem 1.6rem #000a,0 .6rem 3rem #a5683866}
@@ -288,7 +285,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .sprinter{width:4.9rem}
   .past{flex-wrap:wrap;gap:.9rem 1rem;margin-top:1.4rem}
   .past span{flex-basis:100%}
-  h2{white-space:nowrap}.lounger{width:4rem}
+  h2{white-space:nowrap}.stroller{width:10.4rem}
   .collage{margin:1.5rem auto 0;font-size:min(16px,(100vw - 1.5rem)/30)}
   .work{padding-block:3rem}
   .hint,.edge{display:none}
@@ -315,12 +312,13 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 }
 @media(max-width:1023px) and (min-width:700px){
   .shot{width:42%}
-  .f-lens{left:auto;right:3rem}
+  .f-lens{left:auto;right:1.5rem}
 }
 @media(max-width:1023px){.cards{grid-template-columns:1fr}}
 @media(max-width:699px){
   .card{display:block;padding:.85rem .85rem 1.2rem}
   .shot{width:auto;height:14rem}
+  .shot img{width:12.4rem;height:12.4rem}
   .info{padding:1rem .3rem 0}
   .past{gap:.9rem .95rem;font-size:.92rem}.past i{display:none}
   .past img{max-width:calc(25% - .8rem);object-fit:contain}
@@ -328,7 +326,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .f-pencil{right:6.5rem}
   .n-red{left:auto;right:-.4rem;top:-1rem;font-size:1.1rem;width:7rem}
   .n-gold{right:auto;left:-.4rem;top:7.4rem;font-size:1.1rem;width:7rem;min-height:5.4rem}
-  .f-lens{left:auto;right:1.2rem}
+  .f-lens{display:none}
   .f-edge{right:-.7rem;bottom:-.6rem;width:2.8rem}
   .soon{gap:1.4rem;padding-block:3.5rem}
   .soon .fig{height:7rem}

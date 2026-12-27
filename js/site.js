@@ -10,7 +10,7 @@
      Each one is a function of time that returns its strokes: [colour, width, points] for a line, with
      true after the points when it is a curve, and [colour, width, x, y, r] for a head. They are redrawn a dozen times a second with a slight
      tremble, like animation on paper, and only while they can be seen. */
-  const CREAM = '#e6cfa9', GOLD = '#ecb873', RED = '#cf5f41', TAN = '#c5a27b', DARK = '#26221d', BG = '#1b1a17', CARD = '#fbf5e8', SKETCH = '#a08a74';
+  const CREAM = '#e6cfa9', GOLD = '#ecb873', RED = '#cf5f41', TAN = '#c5a27b', DARK = '#26221d', BG = '#1b1a17', CARD = '#fbf5e8', SKETCH = '#a08a74', WIRE = '#5d4e41';
   const { sin, cos, PI, max, abs, min } = Math;
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = t => t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
@@ -108,15 +108,7 @@
       return shift([[CREAM, 8, arc, true], [CREAM, 8, [[1286, 910], [1322, 941], [1338, 900]]],
         ...turn(tumble(w, RED, CREAM), 0.12 * sin(t * 1.7), 1230, 690).map(s => shift([s], dx, dy)[0])], 0, 952);
     },
-    dancer(t) {
-      return turn(tumble(16 * sin(t * 4), RED, CREAM), 0.16 * sin(t * 2), 1250, 730);
-    },
-    lounger(t) {
-      const k = 4 * sin(t * 2.4);
-      return [[TAN, 3, [[690, 124], [780, 126], [876, 123]]], [CREAM, 3.6, 728, 68, 16], [CREAM, 3.6, [[735, 90], [769, 64], [738, 48]]],
-        [CREAM, 3.6, [[732, 88], [748, 104], [772, 118]]], [CREAM, 3.6, [[730, 92], [711, 121], [756, 123]]],
-        [CREAM, 3.6, [[772, 118], [800, 87], [826, 118]]], [CREAM, 3.6, [[772, 118], [849, 119], [855 + k, 102]]]];
-    },
+    stroller,
     sitter(t) {
       const a = 5 * sin(t * 2.6), b = 5 * sin(t * 2.6 + 2), n = sin(t * 1.1);
       return [[CREAM, 3, 1378 + n, 40, 14], [CREAM, 3, [[1378, 55], [1370, 102]]], [CREAM, 3, [[1373, 57], [1359, 80], [1349, 106]]], [CREAM, 3, [[1382, 57], [1393, 82], [1402, 99]]],
@@ -210,8 +202,8 @@
     },
     // the pulleys outside the card, and the rope down to it
     winch(t) {
-      const wheel = (x, y, r) => { const a = lift(t) / 4; return [[TAN, 1.7, x, y, r], [TAN, 1.4, x, y, r * 0.55], [TAN, 1.4, [[x - cos(a) * r * 0.9, y - sin(a) * r * 0.9], [x + cos(a) * r * 0.9, y + sin(a) * r * 0.9]]]]; };
-      return [...wheel(1033, 218, 11), ...wheel(1044, 383, 9), [TAN, 1.7, [[1044, 219], [1044, 374]]], [TAN, 1.7, [[1053, 383], [1053, 400]]], [TAN, 1.7, [[1034, 388], [1034, 399]]]];
+      const wheel = (x, y, r) => { const a = lift(t) / 4; return [[WIRE, 1.7, x, y, r], [WIRE, 1.4, x, y, r * 0.55], [WIRE, 1.4, [[x - cos(a) * r * 0.9, y - sin(a) * r * 0.9], [x + cos(a) * r * 0.9, y + sin(a) * r * 0.9]]]]; };
+      return [...wheel(1033, 218, 11), ...wheel(1044, 383, 9), [WIRE, 1.7, [[1044, 219], [1044, 374]]], [WIRE, 1.7, [[1053, 383], [1053, 400]]], [WIRE, 1.7, [[1034, 388], [1034, 399]]]];
     },
     measure(t) {
       const y = 488 - lift(t);
@@ -274,6 +266,25 @@
     r.selectNodeContents($('.lead'));
     const last = [...r.getClientRects()].pop(), rule = $('.rule').getBoundingClientRect();
     text = [last.left - rule.left, last.right - rule.left];
+  }
+
+  // Strolls beside the heading, slower and slower, sits down, lies back and sleeps; then up again and back.
+  function stroller(t) {
+    const WALK = 4.6, ROUND = 13.4, trip = Math.floor(t / ROUND), s = still.matches ? 9 : t % ROUND, way = trip % 2 && !still.matches ? -1 : 1;
+    const u = min(1, s / WALK), gone = 1 - (1 - u) ** 1.7, x = way > 0 ? mix(56, 440, gone) : mix(440, 56, gone), tired = span(u, 0.35, 1);
+    const sit = span(s, WALK + 0.2, WALK + 1) - span(s, 12.4, 13.2), lie = span(s, WALK + 1.4, WALK + 2.2) - span(s, 11.5, 12.3);
+    const p = gone * 30, breath = lie * sin(t * 2.2), nap = span(s, 7.4, 7.8) - span(s, 11.2, 11.5), W = 3.6;
+    const foot = q => [13 * cos(q) * (1 - 0.4 * u), -7 * max(0, -sin(q)) * (1 - 0.5 * tired)];
+    const pose = (hip, neck, head, legs, arms) => [...arms.map(a => [CREAM, W, a]), [CREAM, W, [neck, hip]], ...legs.map(l => [CREAM, W, l]), [CREAM, W * 0.85, ...head, 9.5]];
+    const hip = [0, -37 - abs(sin(p))], neck = [2 + 9 * tired, -66 + 5 * tired], hang = q => [neck, [neck[0] + 6 * sin(q) - 2, -50 + 4 * tired], [neck[0] + 12 * sin(q) * (1 - tired) + 5, -35 + 6 * tired]];
+    const step = q => { const f = foot(q); return [hip, knee(hip, f, 20, 20, 1), f, add(f, 7, 0)]; };
+    const walk = pose(hip, neck, [neck[0] + 3 + 5 * tired, neck[1] - 13 + 5 * tired], [step(p + PI), step(p)], [hang(p), hang(p + PI)]);
+    const down = pose([0, -5], [-7, -34], [-3, -47], [[[0, -5], [16, -25], [27, 0], [34, 0]], [[0, -5], [20, -20], [34, 0], [41, 0]]], [[[-7, -33], [-17, -17], [-19, 0]], [[-7, -33], [7, -24], [17, -22]]]);
+    const flat = pose([8, -5], [-24, -7 - breath], [-37, -11 - breath * 0.5], [[[8, -5], [25, -26], [36, 0], [43, 0]], [[8, -5], [32, -4], [54, -2], [57, -9]]], [[[-24, -8], [-34, -24], [-46, -10]], [[-24, -8], [-13, -13 - breath], [0, -9 - breath]]]);
+    const zs = [0, 1].map(i => { const q = (t * 0.45 + i * 0.5) % 1, r = 3 + 3.5 * q, a = -46 - 16 * q - 4 * i, b = -30 - 40 * q, w = 2.4 * nap * sin(PI * q); return [GOLD, w, [[a - r, b - r], [a + r, b - r], [a - r, b + r], [a + r, b + r]]]; });
+    const me = [...blend(blend(walk, down, sit), flat, lie), ...zs];
+    const placed = me.map((l, i) => l.length === 5 ? [l[0], l[1], x + way * l[2], 92 + l[3], l[4]] : [l[0], l[1], l[2].map(q => [x + (i > 5 ? q[0] + (way < 0 ? 92 : 0) : way * q[0]), 92 + q[1]])]);
+    return [[TAN, 2.6, [[14, 94], [170, 95.5], [340, 94], [506, 95.5]]], ...placed];
   }
 
   // Runs the length of the rule and back, and ducks where the text hangs low.
@@ -350,7 +361,10 @@
       [body, 14, [[1266, 725], [1322, 699], [1362, 755 + w * 0.6], [1386, 740 + w * 0.6]]], [body, 14, [[1256, 731], [1312, 758], [1323, 825 - w * 0.6], [1350, 826 - w * 0.6]]], [head, 9, 1210, 608, 24]];
   }
 
-  const cast = $$('[data-fig],[data-prop]').map((el, i) => ({ el, draw: el.dataset.prop ? PROPS[el.dataset.prop] : FIGS[el.dataset.fig], nodes: [], seen: false, late: el.closest('#contact') ? 0 : i * 0.37, card: el.closest('.extra') && el.closest('.card') }));
+  // Figures on a card move only while it is pointed at, and each card keeps its own time, so they carry on
+  // from where they stopped.
+  const gates = new Map($$('.card,.way').map(el => [el, { el, time: 2.1, on: false }]));
+  const cast = $$('[data-fig],[data-prop]').map((el, i) => ({ el, draw: el.dataset.prop ? PROPS[el.dataset.prop] : FIGS[el.dataset.fig], nodes: [], seen: false, late: i * 0.37, gate: gates.get(el.dataset.fig === 'winch' ? $('.linkedin') : el.closest('.way') || el.closest('.extra') && el.closest('.card')) }));
   let beat = 0;
   const shake = (i, j) => (sin(i * 12.9898 + j * 78.233 + (beat % 3) * 37.7) * 43758.5453 % 1) - 0.5;
   function show(c, t) {
@@ -393,7 +407,7 @@
     for (const e of es) cast.filter(c => (c.el.ownerSVGElement || c.el) === e.target).forEach(c => { c.seen = e.isIntersecting; });
   }, { rootMargin: '60px' });
   new Set(cast.map(c => c.el.ownerSVGElement || c.el)).forEach(el => watch.observe(el));
-  const setStage = () => { measure(); for (const c of cast) show(c, 2.1 + c.late); };
+  const setStage = () => { measure(); for (const c of cast) show(c, c.gate ? c.gate.time : 2.1 + c.late); };
   setStage();
   document.fonts.ready.then(setStage);
   addEventListener('resize', measure);
@@ -402,10 +416,15 @@
   requestAnimationFrame(function tick(ms) {
     requestAnimationFrame(tick);
     if (still.matches || ms - last < 80) return;
+    const dt = min(200, ms - last) / 1000;
     last = ms;
     beat++;
-    near += ((mail.matches(':hover,:focus-within') || ms < plugged ? 1 : 0) - near) * 0.22;
-    for (const c of cast) if (c.seen && (!c.card || c.card.matches(':hover,:focus,:focus-within,.open'))) show(c, ms / 1000 + c.late);
+    near += ((mail.matches(':hover,:focus-within,.open') || ms < plugged ? 1 : 0) - near) * 0.22;
+    for (const g of gates.values()) {
+      g.on = g.el.matches(':hover,:focus-within,.open') || g.el === mail && near > 0.03;
+      if (g.on) g.time += dt;
+    }
+    for (const c of cast) if (c.seen && (!c.gate || c.gate.on)) show(c, c.gate ? c.gate.time : ms / 1000 + c.late);
   });
 
   /* ---------- tabs ----------
@@ -452,14 +471,13 @@
   if (old) location.replace(old);
 
   /* ---------- filters ---------- */
-  const buttons = $$('.filters button'), cards = $$('.card'), none = $('.none');
+  const buttons = $$('.filters button'), cards = $$('.card');
   for (const b of buttons) {
     b.addEventListener('click', () => {
       for (const x of buttons) x.setAttribute('aria-pressed', x === b);
       const f = b.dataset.f;
       const swap = () => {
         for (const c of cards) c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f);
-        none.hidden = cards.some(c => !c.hidden);
       };
       swap();
       if (!still.matches) cards.filter(c => !c.hidden).forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
@@ -483,6 +501,6 @@
   /* ---------- notes without a mouse: the card nearest the middle of the screen opens ---------- */
   if (matchMedia('(hover: none)').matches) {
     const open = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('open', e.isIntersecting); }, { rootMargin: '-38% 0px -38% 0px' });
-    cards.forEach(c => open.observe(c));
+    [...cards, ...$$('.way')].forEach(c => open.observe(c));
   }
 })();
