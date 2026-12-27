@@ -1,7 +1,7 @@
 /* The project pages. Goes with site.css, which has the colours, the fonts, the header and the drawn lines.
    Left, the contents, which stay; right, the numbered parts. */
 .case{display:grid;grid-template-columns:12.6rem minmax(0,1fr);column-gap:5.2rem;align-items:start;padding-block:2.6rem 2.4rem}
-.case :is(h1,h2,h3){text-wrap:balance;white-space:normal;text-shadow:none}
+.case :is(h1,h2,h3,h4){margin:0;text-wrap:balance;white-space:normal;text-shadow:none}
 .case [id]{scroll-margin-top:2rem}
 
 /* ---------- header ---------- */
@@ -56,19 +56,20 @@
 @keyframes flow{to{stroke-dashoffset:11.2}}
 
 /* a page elsewhere, in a small browser window */
-.clip{grid-column:1/-1;margin:0;border:1.5px solid #6d584b;border-radius:.8rem;overflow:hidden;background:#26211d}
-.clip .bar{display:flex;align-items:center;gap:.45rem;height:2.7rem;padding:0 1.1rem;border-bottom:1.5px solid #4c3f37;background:#322b26;font-size:.92rem;color:var(--soft)}
+.clip{grid-column:1/-1;margin:0;border-radius:.8rem;overflow:hidden;background:url(../img/site/grain.png) 0 0/160px,var(--card);background-blend-mode:soft-light;color:var(--ink);box-shadow:0 .2rem .4rem #0005,0 1.2rem 2.4rem #0006}
+.clip .bar{display:flex;align-items:center;gap:.45rem;height:2.7rem;padding:0 1.1rem;border-bottom:1.5px solid #d5c3ab;background:var(--mat);font-size:.92rem;color:#5b4a3d}
 .clip .bar i{flex:none;width:.65rem;height:.65rem;border-radius:50%;background:var(--coral)}
-.clip .bar i+i{background:var(--gold)}.clip .bar i+i+i{background:#7fb59f}
-.clip .bar span{flex:0 1 26rem;min-width:0;margin:0 auto;padding:.2rem .9rem;border-radius:1rem;background:#1f1b18;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.clip .bar a{flex:none;color:#f0a183;text-decoration:none}.clip .bar a:hover{text-decoration:underline;text-underline-offset:.25em}
+.clip .bar i+i{background:var(--note)}.clip .bar i+i+i{background:#5f9c86}
+.clip .bar span{flex:0 1 26rem;min-width:0;margin:0 auto;padding:.2rem .9rem;border-radius:1rem;background:var(--card);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clip .bar a{flex:none;color:#9c3a1e;text-decoration:none}.clip .bar a:hover{text-decoration:underline;text-underline-offset:.25em}
 .clip .bar b{font-weight:400;color:inherit}
-.sheet{display:flex;align-items:center;gap:3rem;padding:1.7rem 2.2rem 1.8rem}
-.sheet .from{margin:0;color:var(--mute);font-size:.94rem;line-height:1.4}
-.sheet h3{margin-top:.45rem;color:var(--cream);font-size:1.6rem;line-height:1.22}
-.sheet p{margin-top:.7rem;font-size:1.06rem;line-height:1.55}
-.sheet .btn{margin-top:1.2rem}
-.sheet .fig{flex:none;width:9.6rem;margin-right:.4rem}
+.clip :focus-visible{outline-color:var(--lit)}
+.post{display:flex;align-items:center;gap:3rem;padding:1.7rem 2.2rem 1.8rem}
+.post .from{margin:0;color:var(--brown);font-size:.94rem;line-height:1.4}
+.case .post h3{margin-top:.45rem;color:var(--ink);font-size:1.6rem;line-height:1.22}
+.post p{margin-top:.7rem;color:#3a3029;font-size:1.06rem;line-height:1.55}
+.post .btn{margin-top:1.2rem}
+.post .fig{flex:none;width:9.6rem;margin-right:.4rem}
 
 .roles{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:3rem;margin-top:1.6rem}
 .role{display:flex;align-items:flex-end;gap:2.2rem}
@@ -104,13 +105,11 @@
 .tip{position:absolute;top:calc(100% + .4rem);left:calc(50% - 1.5*(var(--size) + var(--gap)) - .55rem);width:1.1rem;overflow:visible;color:#d5bf9b;stroke-width:2.6;filter:url(#chalk)}
 .case .round+.aside{margin-top:3.1rem}
 
-.aims{display:grid;grid-template-columns:1fr 1fr;gap:3.6rem 4rem;margin-top:2rem}
-.aim{position:relative;display:flex;flex-direction:column;padding-left:1.3rem}
-.aim::before{content:"";position:absolute;left:0;top:.2rem;bottom:0;width:.7rem;border:2px solid #a283c6;border-right:0;border-radius:.6rem 0 0 .6rem;-webkit-mask:linear-gradient(90deg,#000 30%,#0000);mask:linear-gradient(90deg,#000 30%,#0000);filter:url(#chalk)}
-.aim h3{color:#e58a68;font-size:1.4rem}.aim h3 span{white-space:nowrap}
-.aim p{margin-top:.6rem}
-.aim .fig{height:8.4rem;margin-top:auto;padding-top:0;align-self:flex-start}
-.aim p{margin-bottom:2.2rem}
+.case .next{margin-top:3.2rem;color:var(--cream);font-size:1.7rem}
+.aims{display:grid;grid-template-columns:1fr 1fr;gap:2.8rem 4rem;margin-top:1.5rem}
+.aim h4{color:#e58a68;font:1.4rem/1.25 var(--serif)}.aim h4 span{white-space:nowrap}
+.aim p{margin-top:.5rem}
+.aim .fig{display:block;height:5.6rem;margin-top:.9rem}
 
 .outro{display:flex;align-items:center;gap:.9rem;margin-top:4.5rem;padding-top:1.9rem;border-top:1.5px solid var(--line);font-size:1.18rem}
 .outro a{color:#e58a68;text-underline-offset:.25em;text-decoration-thickness:1px}
@@ -154,7 +153,7 @@
   .venn .fig{right:-.4rem;bottom:-1.2rem;width:5.4rem}
   .clip .bar{padding:0 .8rem;font-size:.86rem}.clip .bar i{display:none}
   .clip .bar span{margin:0 auto 0 0;padding-inline:.7rem}
-  .sheet{display:block;padding:1.3rem 1.2rem 1.4rem}.sheet h3{font-size:1.4rem}.sheet .fig{display:block;width:8rem;margin:1.6rem auto 0}
+  .post{display:block;padding:1.3rem 1.2rem 1.4rem}.case .post h3{font-size:1.4rem}.post .fig{display:block;width:8rem;margin:1.6rem auto 0}
   /* the circles go down the page, with room to stand on each */
   .hops{--size:8.6rem;--gap:7.4rem;margin-top:7.6rem}
   .chain{flex-direction:column;align-items:center}
@@ -173,7 +172,6 @@
   .case .round+.aside{margin-top:1.4rem}
   .roles,.aims{grid-template-columns:1fr;gap:2.6rem}
   .role{justify-content:space-between}
-  .aim p{margin-bottom:1.6rem}
   .case h2{font-size:1.8rem}
   .part p{font-size:1.08rem}
   .outro{flex-wrap:wrap;font-size:1.1rem}
