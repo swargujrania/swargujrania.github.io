@@ -355,13 +355,25 @@
 
   // Behind the title of the about page: looks round the last letter, comes out a little, waves, and goes back.
   function peeper(t) {
-    // a look round the corner, then out in full to wave, and back behind the word
-    const s = still.matches ? 4.5 : t % 9.5, peep = span(s, 0.6, 1), go = span(s, 1.8, 2.7), wave = span(s, 2.7, 3) - span(s, 7.1, 7.4);
-    const x = -150 + 88 * peep + 62 * go - 150 * span(s, 7.6, 8.7), a = x * 0.1, lean = 12 * peep * (1 - go) + 2 * sin(t * 2.2) * wave, w = 16 * sin(t * 9) * wave;
-    const at = (...list) => list.map(p => add(p, x, 0)), hip = [72, 150], sh = [74 + lean, 102];
-    const leg = (dx, up) => { const f = [72 + dx, 213 - 9 * max(0, up)]; return [RED, 10, at(hip, knee(hip, f, 34, 34, 1), f, add(f, 17, 0))]; };
-    return [leg(-21 * cos(a), sin(a)), leg(21 * cos(a), -sin(a)), [RED, 10, at([75 + lean, 88], hip)], [RED, 10, at(sh, [48 + lean, 124], [57 + lean * 0.4, 148])],
-      [RED, 10, at(sh, [mix(98, 120, wave) + lean, mix(126, 98, wave)], [mix(110, 134, wave) + w, mix(148, 44, wave)])], [RED, 9, 77 + lean * 1.4 + x, 62, 22]];
+    // a look round the corner, a walk out to wave, and a moonwalk back behind the word
+    const s = still.matches ? 5 : t % 12, peep = span(s, 0.6, 1), go = span(s, 1.8, 3.4), wave = span(s, 3.4, 3.7) - span(s, 6.6, 6.9);
+    const gone = 320 * min(1, max(0, (s - 7.3) / 3.6)), moon = span(s, 6.9, 7.3), x = -150 + 88 * peep + 232 * go - gone;
+    const a = (x - 170) * 0.06, n = Math.floor(gone / 44), f = gone / 44 - n, sway = sin(gone / 44 * PI) * moon;
+    const lean = 12 * peep * (1 - go) + 2 * sin(t * 2.2) * wave + 9 * moon, w = 16 * sin(t * 9) * wave;
+    const at = (...list) => list.map(p => add(p, x, 0)), hip = [72, 150 + 2 * moon], sh = [74 + lean, 102];
+    // walking, a foot is lifted forward; moonwalking, one stands on its toes while the other slides back flat
+    const leg = side => {
+      let heel = [72 + side * 21 * cos(a), 213 - 9 * max(0, -side * sin(a))], toe = add(heel, 17, 0), long = 34;
+      if (gone) {
+        const stands = (n % 2 ? 1 : -1) === side, dx = stands ? 44 * f - 22 : 22 - 44 * f, up = stands ? min(1, f * 6, (1 - f) * 6) : 0;
+        toe = [89 + dx, 213];
+        heel = [72 + dx + 5 * up, 213 - 15 * up];
+        if (!stands) long = Math.hypot(heel[0] - hip[0], heel[1] - hip[1]) / 2 + 0.3;   // the sliding leg is straight
+      }
+      return [RED, 10, at(hip, knee(hip, heel, long, long, 1), heel, toe)];
+    };
+    return [leg(-1), leg(1), [RED, 10, at([75 + lean, 88], hip)], [RED, 10, at(sh, [48 + lean + 6 * sway, 124], [57 + lean * 0.4 + 16 * sway, 148])],
+      [RED, 10, at(sh, [mix(98, 120, wave) + lean - 6 * sway, mix(126, 98, wave)], [mix(110, 134, wave) + w - 12 * sway, mix(148, 44, wave)])], [RED, 9, 77 + lean * 1.4 + x, 62, 22]];
   }
 
   // Runs the length of the rule and back.
