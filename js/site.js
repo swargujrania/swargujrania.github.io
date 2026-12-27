@@ -56,6 +56,12 @@
       [body, w, [[1400, 520 + b], [1362, 575 + k], [1358, 660 + f], [1330, 672 + f]]], [head, w * 0.75, 1425, 352 + b, 24]];
   }
 
+  // someone 105 units tall at x: up by h, leaning, with the elbow and hand of each arm and where the feet are
+  const person = (c, x, h, lean, left, right, f, g) => {
+    const hip = [x, 68 - h], neck = [x + lean, 32 - h], sh = add(neck, 0, 6), foot = p => typeof p === 'number' ? [p, 105] : p, leg = p => [c, 4.6, [hip, knee(hip, foot(p), 20, 20, 1), foot(p), add(foot(p), 6, 0)]];
+    const [a, b] = Array.isArray(f) && g === undefined ? f : [f, g];
+    return [leg(a), leg(b), [c, 4.6, [neck, hip]], [c, 4.6, [sh, ...left]], [c, 4.6, [sh, ...right]], [c, 4, x + lean * 1.5, 18 - h, 11]];
+  };
   const closed = (s, colour) => Object.assign(s, { fill: colour });
 
   /* The contact cards: what the figures and the things they lift or carry have in common.
@@ -108,33 +114,34 @@
     peeper,
     sitter,
 
-    /* the papers on the about page, in the units of their own drawings */
-    // on the way up, waving to whoever comes next
-    hiker(t) {
-      const b = 4 * sin(t * 2.4), w = 12 * sin(t * 4.8), l = (list, wide = 7) => [DARK, wide, list, true];
-      return [[DARK, 7, 946, 330 + b, 28], l([[958, 366 + b], [925, 366 + b], [893, 350 + b], [872 + w * 0.6, 331 + b]]), [DARK, 7, 864 + w * 0.7, 321 + b, 10],
-        l([[958, 366 + b], [1000, 380 + b], [1014, 408 + b], [1015 - w * 0.4, 430 + b]]), [DARK, 7, 1016 - w * 0.4, 440 + b, 9], l([[958, 362 + b], [966, 402 + b], [964, 442 + b]]),
-        [DARK, 7, [[964, 442 + b], [914, 432 + b * 0.5], [908, 470], [888, 472]]], [DARK, 7, [[964, 442 + b], [982, 494 + b * 0.6], [1002, 534], [984, 552]]],
-        l([[852, 466], [900, 484], [944, 520], [984, 566]], 5.5), l([[986, 572], [994, 588], [1000, 606]], 5.5), l([[1006, 574], [1013, 590], [1018, 610]], 5.5), l([[868 + w * 0.3, 352], [874, 372], [884, 390]], 5)];
+    /* on top of the four notes on the about page: 110 units tall, feet at 105 */
+    // has got there, and holds the flag
+    flagger(t) {
+      const w = 3 * sin(t * 3), edge = o => [0, 1, 2, 3, 4].map(i => [64 + i * 9.5, 8 + o + 1.7 * i * sin(t * 5.5 - i * 1.1)]);
+      return [[TAN, 4.5, [[64, 105], [64, 4]]], closed([RED, 3.6, [...edge(0), ...edge(23).reverse(), [64, 8]]], '#cf5f4166'),
+        ...person(CREAM, 38, 0, 1, [[24, 48], [15 + w, 33 - w]], [[52, 52], [64, 46]], [28, 47])];
     },
-    // sits on the edge, legs over it, and writes
-    writer(t) {
-      const x = 14 * sin(t * 2.6), y = 5 * sin(t * 5.2), a = 7 * sin(t * 1.7), l = list => [DARK, 7, list, true];
-      const pencil = [[1088, 850], [1112, 852], [1116, 874], [1026, 1004], [992, 1032], [1000, 986], [1088, 850]].map(p => add(p, x, y));
-      return [l([[864, 1026], [900, 1008], [922, 1014], [914, 1032], [944, 1024], [974 + x, 1036 + y]]), [DARK, 7, 1204, 870, 51], [DARK, 9, 1174, 872, 2], [DARK, 9, 1198, 870, 2], l([[1180, 900], [1196, 908], [1216, 896]]),
-        l([[1222, 926], [1262, 960], [1274, 1020], [1264, 1080]]), l([[1220, 932], [1170, 980], [1110, 984], [1072 + x, 952 + y]]), l([[1226, 936], [1212, 1000], [1170, 1036], [1114, 1032]]), [DARK, 7, 1096, 1030, 15],
-        closed([DARK, 6, pencil], '#e4a748'), [DARK, 5, [[1000, 986], [1026, 1004]].map(p => add(p, x, y))], [DARK, 5, [[1072, 874], [1100, 894]].map(p => add(p, x, y))], [DARK, 4, [[1084, 886], [1014, 994]].map(p => add(p, x, y))],
-        l([[1264, 1080], [1190, 1062], [1120, 1062], [1100, 1086]]), l([[1264, 1080], [1210, 1088], [1172, 1096], [1164, 1106]]),
-        [CREAM, 7, [[1100, 1100], [1096 + a, 1166], [1062 + a, 1174]]], [CREAM, 7, [[1164, 1110], [1168 - a, 1188], [1134 - a, 1198]]]];
+    // draws a line with a pencil as big as they are
+    drafter(t) {
+      const p = 15 * sin(t * 1.8), y = 1.5 * sin(t * 7), at = (u, v) => [68 + p + u * 0.42 - v * 0.9, 103 + y - u * 0.9 - v * 0.42];
+      return [[TAN, 3.4, [[22, 104], [36, 102], [48, 105], [58 + p * 0.6, 102], [68 + p, 104]], true],
+        ...person(CREAM, 40 + p * 0.6, 0, 4, [[58 + p * 0.8, 52], at(46, 5)], [[56 + p * 0.8, 58], at(34, 5)], [30, 50]),
+        closed([GOLD, 3.6, [at(0, 0), at(17, 7), at(92, 7), at(92, -7), at(17, -7), at(0, 0)]], '#4a3820'), [GOLD, 3, [at(17, 7), at(17, -7)]], [GOLD, 3, [at(80, 7), at(80, -7)]]];
     },
-    // looks up from the page to say hello
-    reader(t) {
-      const w = 16 * sin(t * 5), n = 3 * sin(t * 1.4), l = list => [DARK, 7, list, true];
-      return [[DARK, 7, 1223 + n, 556, 50], [DARK, 9, 1204 + n, 550, 2], [DARK, 9, 1230 + n, 550, 2], l([[1202 + n, 578], [1220 + n, 588], [1240 + n, 574]]),
-        l([[1216, 622], [1160, 632], [1118, 602], [1100 + w * 0.7, 556]]), [DARK, 7, 1093 + w, 534, 18], l([[1226, 608], [1222, 660], [1222, 740]]), l([[1230, 622], [1286, 650], [1306, 696], [1270, 714]]),
-        [DARK, 7, [[1204, 760], [1197, 908], [1160, 914]]], [DARK, 7, [[1246, 756], [1272, 908], [1238, 916]]],
-        closed([DARK, 6, [[1122, 646], [1190, 684], [1256, 648], [1270, 750], [1198, 776], [1140, 744], [1122, 646]]], '#efc48f'), [DARK, 6, [[1190, 684], [1198, 776]]],
-        [DARK, 4, [[1142, 684], [1174, 702]]], [DARK, 4, [[1148, 712], [1178, 728]]], [DARK, 4, [[1208, 700], [1244, 680]]], [DARK, 4, [[1212, 728], [1248, 708]]], closed([DARK, 6, 1132, 706, 13], '#efc48f'), closed([DARK, 6, 1262, 714, 13], '#efc48f')];
+    // one points the way, two follow in step
+    marchers(t) {
+      const c = t * 4.6, step = (x, o) => { const a = sin(c + o); return [abs(a) * 3, [x - 9 * a, 105 - 6 * max(0, cos(c + o))], [x + 9 * a, 105 - 6 * max(0, -cos(c + o))], 9 * a]; };
+      const one = (colour, x, o) => { const [h, l, r, s] = step(x, o); return person(colour, x, h, 2, [[x - 7 - s * 0.4, 52 - h], [x + s, 64 - h]], [[x + 9 + s * 0.4, 52 - h], [x + 6 - s, 63 - h]], l, r); };
+      const [h, l, r, s] = step(88, 0), n = 2 * sin(c);
+      return [...one(CREAM, 20, 0.7), ...one(CREAM, 53, 0.35), ...person(RED, 88, h, 4, [[79 - s * 0.4, 52 - h], [86 + s, 64 - h]], [[106, 36 - h + n], [122, 27 - h + n]], l, r)];
+    },
+    // a person and a machine say hello
+    buddies(t) {
+      const w = 5 * sin(t * 6), v = 5 * sin(t * 6 + 1.5), b = 1.6 * sin(t * 3), k = t % 2.6 > 2.45 ? 0.5 : 2.4, z = 4 + 3 * abs(sin(t * 2.4)), g = list => [GOLD, 4, list.map(q => add(q, 0, b))];
+      return [...person(CREAM, 30, 0, 1, [[20, 52], [19, 66]], [[45, 45], [49 + w, 28]], [21, 39]),
+        g([[77, 27], [111, 27], [111, 52], [77, 52], [77, 27]]), g([[80, 58], [108, 58], [108, 86], [80, 86], [80, 58]]), g([[94, 27], [94, 15]]), [GOLD, 4, 94, 11 + b, 3],
+        [GOLD, 3, 87, 39 + b, k], [GOLD, 3, 101, 39 + b, k], g([[80, 64], [69, 58], [65 + v, 44]]), g([[108, 64], [118, 72], [115, 82]]),
+        [GOLD, 4, [[87, 86 + b], [87, 105], [82, 105]]], [GOLD, 4, [[101, 86 + b], [101, 105], [106, 105]]], [RED, 3, [[58, 15 - z], [58, 15 + z]]], [RED, 3, [[58 - z, 15], [58 + z, 15]]]];
     },
 
     /* the contact page, in the pixels of its key image */
