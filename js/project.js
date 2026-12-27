@@ -201,6 +201,8 @@
       back.disabled = reel.scrollLeft < 4;
       on.disabled = end;
       reel.classList.toggle('goes', !end);
+      // on a touch screen the front card is the lit one
+      cards.forEach((card, i) => card.classList.toggle('open', touch.matches && i === (end ? cards.length - 1 : first)));
       // the dots of the cards that are wholly in view
       [...dots.children].forEach((d, i) => d.classList.toggle('on', end ? i >= cards.length - n : i >= first && i < first + n));
     };
@@ -209,22 +211,23 @@
     on.addEventListener('click', () => go(1));
     reel.addEventListener('scroll', check, { passive: true });
     new ResizeObserver(check).observe(reel);
-    // a video comes only when it is asked for
-    let playing;
-    reel.addEventListener('click', e => {
-      const a = e.target.closest('[data-play]');
-      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      const box = document.createElement('div'), film = document.createElement('iframe');
-      box.className = 'pic';
-      Object.assign(film, { src: a.dataset.play + '?autoplay=1', title: a.getAttribute('aria-label').replace(/^Play /, ''), allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' });
-      box.append(film);
-      // one at a time: the one before goes back to its picture
-      if (playing) playing.box.replaceWith(playing.a);
-      playing = { a, box };
-      a.replaceWith(box);
-      film.focus();
-    });
+  });
+
+  // a video comes only when it is asked for
+  let playing;
+  addEventListener('click', e => {
+    const a = e.target.closest('[data-play]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const box = document.createElement('div'), film = document.createElement('iframe');
+    box.className = 'pic';
+    Object.assign(film, { src: a.dataset.play + '?autoplay=1', title: a.getAttribute('aria-label').replace(/^Play /, ''), allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' });
+    box.append(film);
+    // one at a time: the one before goes back to its picture
+    if (playing) playing.box.replaceWith(playing.a);
+    playing = { a, box };
+    a.replaceWith(box);
+    film.focus();
   });
 
   /* ---------- contents ---------- */
