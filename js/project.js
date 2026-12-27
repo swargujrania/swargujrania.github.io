@@ -3,7 +3,7 @@
    near the middle), or always when there is no .live around it. */
 (function () {
   'use strict';
-  const { WHITE, CREAM, GOLD, RED, TAN, DARK, mix, ease, add, shift, turn, run, person, closed, blend, draw, tremble } = window.Figures;
+  const { WHITE, CREAM, GOLD, RED, TAN, mix, ease, add, shift, turn, run, person, closed, blend, draw, tremble } = window.Figures;
   const { sin, cos, PI, max, abs, min, hypot } = Math;
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const $ = (s, el = document) => el.querySelector(s);
@@ -131,12 +131,12 @@
         closed([GOLD, 3.4, [[60, 40], [88, 34], [94, 70], [66, 76], [60, 40]]], '#3a3029'), [GOLD, 3.4, [[70, 39], [79, 37]]],
         [CREAM, 2.4, [[67, 51], [82, 48]]], [CREAM, 2.4, [[69, 58], [84, 55]]], [CREAM, 2.4, [[70, 65], [80, 63]]], [RED, 3.4, [[72 + w * 0.6, y], [79 + w * 0.6, y - 10]]]];
     },
-    // has news to tell; on a cream page
+    // has news to tell
     herald(t) {
       const y = 3 * sin(t * 5), g = (t * 1.4) % 1, at = (u, v) => [70 + u, 26 + v + y * 0.5 - u * 0.16];
-      return [...who(RED, 40, 0, 2, [[24, 52], [34, 66]], [[58, 50], [76, 36 + y * 0.5]], [30, 52]).map((s, i) => i === 5 ? [DARK, ...s.slice(1)] : s),
-        closed([DARK, 3.4, [at(-8, -5), at(6, -7), at(36, -22), at(36, 22), at(6, 7), at(-8, 5), at(-8, -5)]], '#e9a441'), [DARK, 3, [at(6, -7), at(6, 7)]],
-        ...[-0.5, 0, 0.5].map(a => [DARK, 3.2 * (1 - g * 0.6), [[116 + cos(a) * 8 * (1 + g), 18 + y * 0.5 + sin(a) * 34], [128 + cos(a) * 8 * (1 + g), 16 + y * 0.5 + sin(a) * 46]]])];
+      return [...who(RED, 40, 0, 2, [[24, 52], [34, 66]], [[58, 50], [76, 36 + y * 0.5]], [30, 52]),
+        closed([GOLD, 3.6, [at(-8, -5), at(6, -7), at(36, -22), at(36, 22), at(6, 7), at(-8, 5), at(-8, -5)]], '#4a3820'), [GOLD, 3, [at(6, -7), at(6, 7)]],
+        ...[-0.5, 0, 0.5].map(a => [CREAM, 3.2 * (1 - g * 0.6), [[116 + cos(a) * 8 * (1 + g), 18 + y * 0.5 + sin(a) * 34], [128 + cos(a) * 8 * (1 + g), 16 + y * 0.5 + sin(a) * 46]]])];
     },
     hopper: t => hopper(t),
     // two teams, two databases, one language between them
