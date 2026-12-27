@@ -241,18 +241,8 @@
     const dx = foot[0] - hip[0], dy = foot[1] - hip[1], d = min(a + b - 0.5, Math.hypot(dx, dy)), h = (a * a - b * b + d * d) / (2 * d), o = Math.sqrt(max(0, a * a - h * h)) * way;
     return [hip[0] + dx / d * h + dy / d * o, hip[1] + dy / d * h - dx / d * o];
   }
-  // tiptoeing with the head down, in the same strokes as run()
-  function sneak(f, body, head, w) {
-    const hip = [-26, -84 - 4 * abs(sin(f))], neck = [42, -122];
-    const leg = p => { const foot = [-12 + 46 * cos(p), -24 * max(0, -sin(p))]; return [body, w, [hip, knee(hip, foot, 74, 70, 1), foot, add(foot, 26, -1)]]; };
-    const arm = p => [body, w, [add(neck, -2, 6), [58 + 8 * sin(p), -72], [98 + 10 * sin(p), -78]]];
-    const gone = [[0, -82], [0, -82]];
-    return [arm(f), leg(f + PI), [body, w, [neck, hip]], leg(f), arm(f + PI), [head, w * 0.8, 80, -132, 28], [head, 0, gone], [head, 0, gone], [head, 0, gone]];
-  }
-
-  /* What the two on the landing page need to know: the letters of the name, and how far the last
-     line of the introduction reaches along the rule below it. */
-  let letters = [], text = [0, 0];
+  // The letters of the name, for the one who hops along them.
+  let letters = [];
   function measure() {
     const h1 = $('h1'), node = h1.firstChild, css = getComputedStyle(h1), box = h1.getBoundingClientRect();
     const pen = document.createElement('canvas').getContext('2d'), r = document.createRange();
@@ -263,9 +253,6 @@
       const b = r.getBoundingClientRect();
       return { ch, x: b.left + b.width / 2 - box.left, y: base - pen.measureText(ch).actualBoundingBoxAscent };
     }).filter(l => l.ch.trim());
-    r.selectNodeContents($('.lead'));
-    const last = [...r.getClientRects()].pop(), rule = $('.rule').getBoundingClientRect();
-    text = [last.left - rule.left, last.right - rule.left];
   }
 
   // Strolls beside the heading, slower and slower, sits down, lies back and sleeps; then up again and back.
@@ -287,9 +274,9 @@
     return [[TAN, 2.6, [[14, 94], [170, 95.5], [340, 94], [506, 95.5]]], ...placed];
   }
 
-  /* Comes in at the left edge of the window, runs along the line to the first tab, pulls itself up on
-     it, runs over the tops of the tabs, jumps off the last one and leaves on the right. */
-  const lap = { s: null, was: 0 };
+  /* Climbs the first tab when the page opens, and from then on stands on the lit one: when another is lit
+     it hops there, from tab to tab. */
+  const perch = { s: null, was: 0, at: 0, next: 0, hop: null, way: 1 };
   const CLIMB = [                       // seconds; hip, neck, two hands, two feet, from the foot of the tab; "up" ones from its top edge
     [0, [-64, -116], [-34, -196], [2, -226], [10, -190], [-84, 0], [-40, 0]],
     [0.3, [-66, -138], [-48, -224], [4, 'up'], [16, 'up'], [-88, 0], [-46, 0]],
@@ -304,73 +291,92 @@
     while (i < CLIMB.length - 2 && s > CLIMB[i + 1][0]) i++;
     const a = CLIMB[i], b = CLIMB[i + 1], q = span(s, a[0], b[0]), spot = p => [p[0], p[1] === 'up' ? -high + (p[2] || 0) : p[1]];
     const [hip, neck, h1, h2, f1, f2] = a.slice(1).map((p, j) => { const m = spot(p), n = spot(b[j + 1]); return [mix(m[0], n[0], q), mix(m[1], n[1], q)]; });
+    return limbs(hip, neck, [neck[0] + 14 - 34 * (span(s, 0, 0.3) - span(s, 1.2, 1.8)), neck[1] - 44], [h1, h2], [f1, f2], high);
+  }
+  // The same strokes as run(). A foot between the ground and `high` is against the wall, toes up.
+  function limbs(hip, neck, head, hands, feet, high = 0) {
     const arm = h => { const sh = add(neck, -2, 6); return [GOLD, 13, [sh, knee(sh, h, 56, 54, 1), h]]; };
     const leg = f => { const wall = f[1] > -high + 1 && f[1] < -20; return [GOLD, 13, [hip, knee(hip, f, 74, 70, 1), f, add(f, wall ? 4 : 26, wall ? -24 : -1)]]; };
     const gone = [[0, -128], [0, -128]];
-    return [arm(h1), leg(f1), [GOLD, 13, [neck, hip]], leg(f2), arm(h2), [GOLD, 10.4, neck[0] + 14 - 34 * (span(s, 0, 0.3) - span(s, 1.2, 1.8)), neck[1] - 44, 28], [GOLD, 0, gone], [GOLD, 0, gone], [GOLD, 0, gone]];
+    return [arm(hands[0]), leg(feet[0]), [GOLD, 13, [neck, hip]], leg(feet[1]), arm(hands[1]), [GOLD, 10.4, ...head, 28], [GOLD, 0, gone], [GOLD, 0, gone], [GOLD, 0, gone]];
   }
   function runner(t, el) {
-    const k = el.clientWidth / 330, all = $$('.tabs a'), left = el.parentNode.getBoundingClientRect().left / k, dt = min(0.2, max(0, t - lap.was));
-    const edge = all.map(a => [a.offsetLeft / k, (a.offsetLeft + a.offsetWidth) / k]), high = all[0].offsetHeight / k, wall = edge[0][0], end = edge[edge.length - 1][1];
-    const FAST = 880, TOP = 470, FALL = 0.5, start = -left - 160, foot = wall - 40, off = innerWidth / k - left + 220, UP = CLIMB[CLIMB.length - 1][0];
-    const t1 = (foot - start) / FAST, t2 = t1 + UP, t3 = t2 + (end - 10 - wall - 26) / TOP, t4 = t3 + FALL, t5 = t4 + max(0, off - end - 130) / FAST;
-    lap.was = t;
-    if (lap.s === null) lap.s = t1 * 0.45;                      // already on the way when the page opens
-    else if ((lap.s += dt) > t5 + 1.6) lap.s = 0;
-    const s = still.matches ? max(0, t1 - 0.12) : lap.s, gait = q => run(q * 1.4, GOLD, GOLD, 13);
-    let x, y = 0, me;
-    if (s < t1) { x = mix(start, foot, s / t1); me = blend(gait(s), shift(haul(0, high), wall - foot, 0), span(s, t1 - 0.12, t1)); }
-    else if (s < t2) { x = wall; me = haul(s - t1, high); }
-    else if (s < t3) {
-      x = wall + 26 + (s - t2) * TOP; y = -high;
-      for (let i = 1; i < edge.length; i++) {                    // over the gap to the next tab
-        const a = edge[i - 1][1] - 50, b = edge[i][0] + 50;
-        if (x > a && x < b) y -= 34 * sin(PI * (x - a) / (b - a));
+    const k = el.clientWidth / 330, all = $$('.tabs a'), high = all[0].offsetHeight / k, wall = all[0].offsetLeft / k, UP = CLIMB[CLIMB.length - 1][0], WAIT = 0.5, WALK = 0.7;
+    // on a phone the name is above the tabs on the left, so it stands more to the right
+    const spot = i => (all[i].offsetLeft + all[i].offsetWidth * (innerWidth < 1024 ? 0.74 : 0.5)) / k, lit = max(0, all.findIndex(a => a.hasAttribute('aria-current')));
+    const dt = min(0.2, max(0, t - perch.was)), b = 2.5 * sin(t * 2.2), n = 7 * sin(t * 0.8);
+    const stand = limbs([-4, -136 + b * 0.5], [4, -222 + b], [14 + n, -267 + b], [[-36, -132 + b], [44, -130 + b]], [[-30, 0], [18, 0]]);
+    perch.was = t;
+    perch.s = perch.s === null ? 0 : perch.s + dt;
+    const s = perch.s - WAIT;
+    let x, y = -high, me = stand;
+    if (still.matches) x = spot(lit);
+    else if (s < UP) { x = wall; y = 0; me = haul(max(0, s), high); }
+    else if (s < UP + WALK) {
+      const q = s - UP;
+      x = mix(wall + 26, spot(0), q / WALK);
+      me = blend(blend(shift(haul(UP, high), -26, high), run(s, GOLD, GOLD, 13), span(q, 0, 0.2)), stand, span(q, WALK - 0.2, WALK));
+    } else {
+      if (perch.hop === null && perch.at !== lit) { perch.way = lit > perch.at ? 1 : -1; perch.next = perch.at + perch.way; perch.hop = 0; }
+      else if (perch.hop !== null && (perch.hop += dt / 0.48) >= 1) { perch.at = perch.next; perch.hop = null; }
+      x = spot(perch.at);
+      if (perch.hop !== null) {
+        const q = perch.hop, u = min(1, max(0, (q - 0.2) / 0.6)), air = sin(PI * u), low = q < 0.2 ? sin(q / 0.2 * PI / 2) : q > 0.8 ? cos((q - 0.8) / 0.2 * PI / 2) : 0;
+        const crouch = limbs([-24, -92], [16, -170], [36, -212], [[-40, -96], [-14, -84]], [[-30, 0], [18, 0]]);
+        const leap = limbs([-6, -128], [16, -210], [34, -252], [[-62, -200], [82, -216]], [[-62, -34], [48, -22]]);
+        x = mix(x, spot(perch.next), u); y -= 42 * air;
+        me = blend(blend(stand, crouch, low), leap, air);
       }
-      me = blend(shift(haul(UP, high), -26, high), gait(s), span(s, t2, t2 + 0.2));
-    } else if (s < t4) { const q = (s - t3) / FALL; x = mix(end - 10, end + 130, q); y = -high * (1 - q * q) - 120 * q * (1 - q); me = gait(t3 + (s - t3) * 0.35); }
-    else { x = end + 130 + (s - t4) * FAST; me = gait(s); }
+      if (perch.way < 0) me = me.map(l => l.length === 5 ? [l[0], l[1], -l[2], l[3], l[4]] : [l[0], l[1], l[2].map(p => [-p[0], p[1]])]);
+    }
     el.style.translate = `${((x - 190) * k).toFixed(1)}px ${((y + 20) * k).toFixed(1)}px`;
     return me;
   }
 
-  // Runs the length of the rule and back, and ducks where the text hangs low.
-  const lane = { x: null, dir: 1, face: 1, low: 0, f: 1, turning: 0, was: 0 };
+  // Runs the length of the rule and back.
+  const lane = { x: null, dir: 1, face: 1, f: 1, turning: 0, was: 0 };
   function sprinter(t, el) {
     const wide = el.parentNode.clientWidth, k = el.clientWidth / 330, dt = min(0.2, max(0, t - lane.was)), from = 62 * k, to = wide - 86 * k;
     lane.was = t;
     if (lane.x === null || still.matches) lane.x = to - 40 * k;
-    const under = lane.x > text[0] - 110 * k && lane.x < text[1] + 115 * k;
-    lane.low = min(1, max(0, lane.low + (under ? dt : -dt) * 5));
     if (lane.turning > 0) {
       lane.turning -= dt;
       lane.face += max(-dt * 7, min(dt * 7, lane.dir - lane.face));
     } else {
       lane.face = lane.dir;
-      lane.f += dt * mix(11, 8.5, lane.low);
-      lane.x += lane.dir * dt * mix(300, 170, lane.low) * k;
+      lane.f += dt * 11;
+      lane.x += lane.dir * dt * 300 * k;
       if (lane.x > to && lane.dir > 0 || lane.x < from && lane.dir < 0) { lane.x = min(to, max(from, lane.x)); lane.dir = -lane.dir; lane.turning = 0.4; }
     }
     el.style.translate = `${(lane.x - 190 * k).toFixed(1)}px`;
     el.style.scale = `${abs(lane.face) < 0.15 ? 0.15 : lane.face.toFixed(2)} 1`;
-    return blend(run(lane.f / 11, RED, CREAM, 13), sneak(lane.f, RED, CREAM, 13), ease(lane.low));
+    return run(lane.f / 11, RED, CREAM, 13);
   }
 
-  // Peeks out from behind the name in two places, climbs up, hops along the letters and drops behind
+  // Drops in from above when the page opens and hops along the letters. From then on: peeks out from behind the name in two places, climbs up, hops along the letters and drops behind
   // the last one; then the same the other way.
-  const HOP = 0.52;
+  const HOP = 0.52, LAND = 1.1, fall = { s: null, was: 0 };
   function hopper(t, el) {
     if (!letters.length) return [];
     const n = letters.length, k = el.clientWidth / 240, round = 5.6 + (n - 1) * HOP + 2.2;
-    let s = still.matches ? 1.4 : t % (2 * round);
+    fall.s = fall.s === null ? 0 : fall.s + min(0.2, max(0, t - fall.was));
+    fall.was = t;
+    const e0 = fall.s - LAND - 0.5;                              // below 0 while it is still arriving
+    let s = still.matches ? 1.4 : e0 < 0 ? e0 : (5.6 + e0) % (2 * round);
     const back = s >= round, L = back ? [...letters].reverse() : letters, way = back ? -1 : 1, HIDE = 215, PEEK = 148;
     if (back) s -= round;
     let at = L[0], x, y, deep = HIDE, low = 0, air = 0, look = 0, wave = 0;
-    if (s < 2.9) { deep = mix(HIDE, PEEK, span(s, 0.5, 0.8) - span(s, 2.3, 2.5)); look = sin((s - 0.8) * 4); }
+    if (s < 0) deep = 0;
+    else if (s < 2.9) { deep = mix(HIDE, PEEK, span(s, 0.5, 0.8) - span(s, 2.3, 2.5)); look = sin((s - 0.8) * 4); }
     else if (s < 4.4) { at = L.find(l => l.ch === 'G') || L[n >> 1]; deep = mix(HIDE, PEEK, span(s, 3, 3.25) - span(s, 4.1, 4.3)); look = sin((s - 3) * 6); }
     else if (s < 5.6) { deep = mix(HIDE, PEEK, span(s, 4.5, 4.75)) - PEEK * span(s, 5.05, 5.45); look = way; low = span(s, 4.9, 5.2) - span(s, 5.3, 5.6); }
     else deep = 0;
     x = at.x; y = at.y + deep * k;
+    if (s < 0) {
+      const q = min(1, max(0, (fall.s - LAND + 0.6) / 0.6));
+      air = q < 1 ? 1 : 0; low = q < 1 ? 0 : sin(PI * min(1, (fall.s - LAND) / 0.35)); look = way;
+      y -= (max(160, el.parentNode.getBoundingClientRect().top) + 40) * (1 - q * q);
+    }
     const h = (s - 5.6) / HOP;
     if (h >= 0 && h < n - 1) {
       const i = Math.floor(h), q = h - i, u = min(1, max(0, (q - 0.2) / 0.62)), a = L[i], b = L[i + 1];
@@ -451,7 +457,7 @@
     return d + `L${f(e[0])} ${f(e[1])}`;
   }
   const watch = new IntersectionObserver(es => {
-    for (const e of es) cast.filter(c => (c.el.ownerSVGElement || c.el) === e.target).forEach(c => { c.seen = e.isIntersecting || c.draw === runner; });
+    for (const e of es) cast.filter(c => (c.el.ownerSVGElement || c.el) === e.target).forEach(c => { c.seen = e.isIntersecting; });
   }, { rootMargin: '60px' });
   new Set(cast.map(c => c.el.ownerSVGElement || c.el)).forEach(el => watch.observe(el));
   const setStage = () => { measure(); for (const c of cast) show(c, c.gate ? c.gate.time : 2.1 + c.late); };
@@ -477,15 +483,12 @@
   /* ---------- tabs ----------
      The tab of the section in view is lit. */
   const tabs = $$('.tabs a'), sections = $$('main > section');
-  const [down, up] = $$('.go');
   let current = null;
   function light(id) {
     const tab = tabs.find(a => a.hash === '#' + id) || tabs[0];
     for (const a of tabs) if (a === tab) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     document.body.dataset.at = id;
-    const at = sections.findIndex(x => x.id === id);
-    if (sections[at + 1]) down.hash = sections[at + 1].id;
-    if (sections[at - 1]) up.hash = sections[at - 1].id;
+    if (still.matches) for (const c of cast) if (c.draw === runner) show(c, 0);
   }
   function look() {
     const line = innerHeight * 0.45;
@@ -496,16 +499,6 @@
   addEventListener('scroll', look, { passive: true });
   addEventListener('resize', look);
   look();
-
-  // In a section taller than the window, the footer moves one screenful before it moves on.
-  const page = way => e => {
-    const s = $('#' + current).getBoundingClientRect(), top = $('.top').offsetHeight, end = innerHeight - $('.foot').offsetHeight;
-    if (way > 0 ? s.bottom <= end + 40 : s.top >= top - 40) return;
-    e.preventDefault();
-    scrollBy({ top: way * (end - top) * 0.85 });
-  };
-  down.addEventListener('click', page(1));
-  up.addEventListener('click', page(-1));
 
   // The case-study pages link to the section names of the old site.
   const old = { '#projects': '#work', '#art-intro': '#about', '#after-hours': '#about' }[location.hash];

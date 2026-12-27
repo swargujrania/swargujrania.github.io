@@ -11,12 +11,12 @@
   --card:#fbf5e8;--mat:#e9dcca;--ink:#191714;--brown:#6d5a4b;
   --gold:#eeb064;--note:#e9a441;--red:#c9502f;--coral:#cf5f41;--blue:#8cc4de;
   --serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--hand:"Caveat","Segoe Print",cursive;
-  --head:6rem;--foot:3.4rem;--view:calc(100svh - var(--head) - var(--foot));--paper:#f3ead6;--ease:cubic-bezier(.2,.9,.25,1);
+  --head:6rem;--view:calc(100svh - var(--head));--paper:#f3ead6;--ease:cubic-bezier(.2,.9,.25,1);
 }
 html{font-size:16px;scroll-behavior:smooth;scroll-padding-top:var(--head)}
 @media(min-width:1024px){html{font-size:clamp(12.5px,min(100vw/84,100svh/47.6),22px)}}
 *{box-sizing:border-box}
-body{margin:0;padding-bottom:var(--foot);color:var(--cream);font:400 1rem/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;
+body{margin:0;color:var(--cream);font:400 1rem/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;
   background:url(../img/site/grain.png) 0 0/160px,radial-gradient(circle,var(--dot) 0 1.1px,#0000 1.7px) 50% 0/1.32rem 1.32rem,var(--bg);background-blend-mode:soft-light,normal,normal}
 h1,h2,h3,p{margin:0;font-weight:400}
 a{color:inherit}
@@ -32,7 +32,7 @@ img{display:block}
 .c-cream{color:#e6cfa9}.c-tan{color:#bf9f79}.c-wire{color:#5d4e41}.c-gold{color:#ecb873}.c-red{color:var(--coral)}.c-dark{color:#26221d}.c-sketch{color:#75614f}
 .c-fill{fill:#e6cfa9}
 .fig,.doodle,.edge,.art{overflow:visible;pointer-events:none}
-.fig,.doodle,.edge,.go svg,.scrib{filter:url(#chalk)}
+.fig,.doodle,.edge,.scroll svg,.scrib{filter:url(#chalk)}
 .twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 3.4s ease-in-out infinite}
 .twinkle.b{animation-delay:-1.7s}
 @keyframes twinkle{50%{scale:.72;rotate:18deg;opacity:.65}}
@@ -69,12 +69,17 @@ h1{position:relative;font:6.44rem/1 var(--serif);letter-spacing:0;white-space:no
 .motto svg{position:absolute;left:0;bottom:-.42rem;width:100%;height:.75rem}
 .motto path{stroke-dasharray:1;animation:draw 1s .5s ease-out backwards}
 .lead{margin-top:1.75rem;max-width:32rem;font-size:1.31rem;line-height:1.6;color:var(--cream);letter-spacing:-.018em}
-.rule{position:relative;height:1.5px;margin-top:3.1rem;background:#574c42}
-.sprinter{position:absolute;left:0;bottom:-.12rem;width:5.7rem;transform-origin:57.6% 100%}
+.rule{position:relative;height:1.5px;margin-top:4.9rem;background:#574c42}
+.sprinter{position:absolute;left:0;bottom:-.12rem;width:4.7rem;transform-origin:57.6% 100%}
 .past{margin-top:2.1rem;display:flex;align-items:center;gap:1.05rem;font-size:1.03rem;color:var(--paper);white-space:nowrap}
 .past span{margin-right:.3rem}
 .past i{width:.25rem;height:.25rem;border-radius:50%;background:var(--paper)}
 .past img{width:auto}
+.scroll{display:block;width:18.6rem;margin-top:1.6rem}
+.scroll svg{display:block;width:100%;overflow:visible}
+.scroll text{font:600 92px var(--hand);letter-spacing:1px}
+.nudge{animation:nudge 1.5s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 16px}}
 /* pointed at, each paper and note slides out of the pile the way it already leans, and straightens */
 .pull>.drop,.collage .sticky{transition:translate .5s var(--ease),rotate .5s var(--ease),scale .5s var(--ease),box-shadow .4s}
 .pull>.drop{transform-box:fill-box;transform-origin:center}
@@ -84,6 +89,7 @@ h1{position:relative;font:6.44rem/1 var(--serif);letter-spacing:0;white-space:no
 .p2:hover>.drop{translate:-96px 72px;rotate:6deg;scale:1.06}
 .collage .sticky:hover{z-index:2;animation:none;box-shadow:0 .2em .3em #0004,0 1.8em 2em -.6em #000c}
 .collage .a:hover{translate:-2.4em -1.3em;rotate:-1.5deg;scale:1.1}
+.collage .c:hover{translate:-1.4em -1em;rotate:0deg;scale:1.1}
 .collage .b:hover{translate:1.5em 1.2em;rotate:1deg;scale:1.1}
 /* keeps hold of the pointer where the note was */
 .collage .sticky:hover::after{content:"";position:absolute;inset:-2.6em;z-index:-1}
@@ -94,12 +100,13 @@ h1{position:relative;font:6.44rem/1 var(--serif);letter-spacing:0;white-space:no
 .sticky{position:absolute;width:10.9em;height:10.7em;padding-top:3.1em;text-align:center;color:#231a12;box-shadow:0 .1em .2em #0005,0 .8em 1.1em -.3em #000b;font-family:var(--hand)}
 .sticky,.note{background:url(../img/site/grain.png) 0 0/160px,linear-gradient(#00000012 0 23%,#0000 23.5%),linear-gradient(160deg,#ffffff1f,#0000 60%),var(--c);background-blend-mode:soft-light,normal,normal,normal}
 .sticky p{font-size:1.52em;font-weight:500;line-height:1.08}
-.sticky .sm{margin-top:.4em;font-size:1.27em;line-height:1}
 .sticky svg{position:absolute;width:2em;overflow:visible}
-.sticky .w1{right:.7em;top:1.9em}
-.sticky .w2{left:.9em;bottom:.6em;rotate:180deg}
-.sticky.a{--c:var(--red);left:4.95em;top:5.5em;rotate:-7deg}
-.sticky.b{--c:var(--note);left:14.6em;top:12.7em;rotate:6.3deg;padding-top:3.3em}
+.sticky.a{--c:var(--red);left:4.95em;top:5.5em;rotate:-7deg;padding-top:4em}
+.sticky.b{--c:var(--note);left:14.6em;top:12.7em;rotate:6.3deg;padding-top:3em}
+.sticky.b p{font-size:1.4em;line-height:1.14}
+.sticky .ms{position:static;display:inline-block;width:.95em;margin-right:.3em;vertical-align:-.16em}
+.sticky.c{--c:var(--paper);left:-1.1em;top:-1.7em;width:9.3em;height:8.6em;rotate:4deg;padding-top:3em}
+.sticky.c p{font-size:1.4em}
 .sticky:hover{animation:wiggle .5s ease-in-out}
 @keyframes wiggle{30%{transform:rotate(-2.5deg)}70%{transform:rotate(2deg)}}
 .drop{animation:drop .7s var(--ease) backwards}
@@ -170,21 +177,6 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .soon .fig{flex:none;width:auto;height:9rem}
 .soon p{margin-top:.5rem;font:500 1.75rem/1.2 var(--hand);color:#e6cfa9}
 
-/* ---------- the way on, at the foot of the window ---------- */
-.foot{position:fixed;inset:auto 0 0;z-index:9;height:var(--foot);background:url(../img/site/grain.png) 0 0/160px,var(--bg);background-blend-mode:soft-light;border-top:1.5px solid var(--line)}
-.foot::before{content:"";position:absolute;inset:.32rem 0 auto;border-top:1.5px solid var(--line)}
-.foot .wrap{height:100%;padding-block:.35rem .2rem;display:flex;justify-content:center;align-items:center;gap:3.2rem}
-.go{display:flex;align-items:center;gap:.7rem;height:100%;color:#e6cfa9;font:600 1.6rem/1 var(--hand);letter-spacing:.02em;text-decoration:none;white-space:nowrap}
-.go svg{height:1.75rem;overflow:visible}
-.go span{position:relative;rotate:-3deg;transition:rotate .3s var(--ease)}
-.go:hover span{rotate:0deg}
-.go .under{position:absolute;left:0;bottom:-.42rem;width:100%;height:.5rem}
-.go .arrow{height:1.5rem;animation:nudge 1.5s ease-in-out infinite}
-.go .flip{transform:scaleY(-1);animation-name:nudgeup}
-@keyframes nudge{50%{translate:0 .25rem}}
-@keyframes nudgeup{50%{translate:0 -.25rem}}
-.go.up,[data-at=contact] .go.down{display:none}
-[data-at=contact] .go.up{display:flex}
 
 /* ---------- contact ---------- */
 /* the same 1em = 16 pixels of the key image; .stage is the image below the header */
@@ -232,7 +224,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .dangler{position:absolute;right:2.7rem;top:100%;width:5rem;margin-top:.1rem;transform-origin:58% 0;opacity:0;scale:1 0;transition:scale .35s,opacity .35s}
 @media(min-width:1024px){
   .runner{transition:opacity .25s}
-  [data-at=contact] .runner{opacity:0}
+  [data-at=contact] .runner{opacity:0;transition-delay:.8s}
   [data-at=contact] .dangler{opacity:1;scale:1;transition:scale .7s .95s var(--ease),opacity .2s .95s}
   .stage{position:relative;flex:none;width:84em;height:41.25em;margin:-1.5em calc(50% - 42em) -1.6em}
   .stage>*{position:absolute}
@@ -267,8 +259,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 
 /* ---------- tablets and phones ---------- */
 @media(max-width:1023px){
-  :root{--head:5.6rem;--foot:3.2rem}
-  .go{font-size:1.5rem}
+  :root{--head:5.6rem}
   .wrap{padding-inline:max(1.25rem,5vw)}
   .top .wrap{display:block}
   .logo{position:absolute;margin-top:.55rem;font-size:1.45rem}
@@ -281,8 +272,9 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   h1{font-size:clamp(2.9rem,14.2vw,6.4rem)}
   .motto{margin-top:.6rem;font-size:clamp(1.6rem,7.6vw,2.6rem)}
   .lead{margin-top:1.3rem;font-size:1.2rem}
-  .rule{margin-top:2.75rem}
-  .sprinter{width:4.9rem}
+  .rule{margin-top:4.3rem}
+  .sprinter{width:4.2rem}
+  .scroll{width:15rem}
   .past{flex-wrap:wrap;gap:.9rem 1rem;margin-top:1.4rem}
   .past span{flex-basis:100%}
   h2{white-space:nowrap}.stroller{width:10.4rem}
@@ -316,6 +308,8 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 }
 @media(max-width:1023px){.cards{grid-template-columns:1fr}}
 @media(max-width:699px){
+  /* leaves the top of the Work tab free for the one who stands there */
+  .logo{margin-top:.75rem;font-size:1.2rem}.star{display:none}
   .card{display:block;padding:.85rem .85rem 1.2rem}
   .shot{width:auto;height:14rem}
   .shot img{width:12.4rem;height:12.4rem}
@@ -332,7 +326,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .soon .fig{height:7rem}
   .soon p{font-size:1.5rem}
 }
-@media(max-width:380px){.tabs a{padding:0 .3rem;font-size:.86rem}.star{display:none}}
+@media(max-width:380px){.tabs a{padding:0 .3rem;font-size:.86rem}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
