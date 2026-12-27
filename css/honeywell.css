@@ -181,6 +181,7 @@ h2+.scenario{margin-top:1.8rem}
 /* ---------- tablets and phones ---------- */
 @media(max-width:1023px){
   .case .next{scroll-margin-top:7rem}
+  .cover{margin-top:2.2rem}
   .split{grid-template-columns:minmax(0,1fr) 18rem;column-gap:2.2rem}
   .goals{grid-template-columns:12rem minmax(0,1fr) 12rem}
   .hows{column-gap:2.2rem}

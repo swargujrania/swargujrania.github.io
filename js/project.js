@@ -3,7 +3,7 @@
    near the middle), or always when there is no .live around it. */
 (function () {
   'use strict';
-  const { WHITE, CREAM, GOLD, RED, TAN, DARK, mix, ease, add, shift, turn, run, person, closed, blend, draw, tremble } = window.Figures;
+  const { WHITE, CREAM, GOLD, RED, TAN, mix, ease, add, shift, turn, run, person, closed, blend, draw, tremble } = window.Figures;
   const { sin, cos, PI, max, abs, min, hypot } = Math;
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const $ = (s, el = document) => el.querySelector(s);
@@ -112,11 +112,17 @@
       return [[WHITE, W, [[-6, -88], [-42, -50], [-46, -6]]], [WHITE, W, [[0, -8], [26, 3], [18 + a, 50], [36 + a, 54]]], [WHITE, W, [[-4, -94], [0, -8]]],
         [WHITE, W, [[4, -8], [52, 1], [48 + b, 46], [66 + b, 49]]], [WHITE, W, [[-6, -88], [34, -52], [42, -12]]], [WHITE, 10.4, 4 + n, -140, 28]];
     },
-    // looks into the circles through a magnifying glass
-    looker(t) {
-      const x = 5 * sin(t * 1.6), y = 4 * sin(t * 2.3);
-      return mirror([...who(RED, 46, 0, 7, [[36, 54], [46, 66]], [[70, 56], [86 + x, 50 + y]], [36, 58]),
-        [GOLD, 4.6, [[86 + x, 50 + y], [96 + x, 39 + y]]], closed([GOLD, 4, ...[106 + x, 28 + y], 14], '#ecb87322')], 130);
+    // the three who work on the slabs: one looks closely, one turns the dial, one walks with a robot
+    crew(t) {
+      const small = (list, k, x, y) => list.map(s => { const n = s.length === 5 ? [s[0], s[1] * k, x + s[2] * k, y + s[3] * k, s[4] * k] : [s[0], s[1] * k, s[2].map(p => [x + p[0] * k, y + p[1] * k]), s[3]]; return s.fill ? closed(n, s.fill) : n; });
+      const x = 5 * sin(t * 1.6), y = 4 * sin(t * 2.3), a = 0.9 * sin(t * 1.8), w = 3 * sin(t * 3), b = 2 * abs(sin(t * 3)), g = (...l) => [GOLD, 3.8, l.map(q => add(q, 0, -b))];
+      const look = mirror([...who(RED, 46, 0, 7, [[36, 54], [46, 66]], [[70, 56], [86 + x, 50 + y]], [36, 58]), [GOLD, 4.6, [[86 + x, 50 + y], [96 + x, 39 + y]]], closed([GOLD, 4, 106 + x, 28 + y, 14], '#ecb87322')], 130);
+      const dial = [[GOLD, 3.8, [[-9, 24], [-15, 40], [15, 40], [9, 24]]], closed([GOLD, 4, 0, 0, 27], '#3a3029'), ...[-2.2, -1.1, 0, 1.1, 2.2].map(q => [CREAM, 3, [[sin(q) * 19, -cos(q) * 19], [sin(q) * 22, -cos(q) * 22]]]), [RED, 4.6, [[0, 0], [sin(a) * 15, -cos(a) * 15]]], [GOLD, 3.4, 0, 0, 4]];
+      const turner = who(RED, 0, 0, -6, [[-22, 46], [-38, 58 + 5 * sin(a)]], [[-20, 58], [-36, 72 + 5 * sin(a)]], [-8, 14]);
+      const walker = who(RED, 0, 0, 2, [[-14, 52], [-19 - w, 66]], [[16, 54], [31, 64 - b]], [-13 - w, 12 + w]);
+      const robot = [closed(g([40, 30], [74, 30], [75, 53], [39, 53], [40, 30]), '#3a3029'), g([57, 30], [57, 21]), [GOLD, 3.4, 57, 17 - b, 3.6], [CREAM, 2.8, 49, 41 - b, 2.4], [CREAM, 2.8, 65, 41 - b, 2.4], closed(g([43, 59], [71, 59], [68, 88], [46, 88], [43, 59]), '#3a3029'),
+        g([42, 63], [31, 64]), g([72, 63], [82, 74]), [GOLD, 3.8, [[51, 88 - b], [50, 104], [45, 104]]], [GOLD, 3.8, [[63, 88 - b], [64, 104], [69, 104]]]];
+      return [...small(look, 0.96, 330, 60), ...small(dial, 0.86, 402, 306), ...small(turner, 0.9, 463, 239), ...small(walker, 0.88, 386, 420), ...small(robot, 0.88, 386, 420)];
     },
     // plays: keeps kicking the ball
     player(t) {
@@ -131,12 +137,12 @@
         closed([GOLD, 3.4, [[60, 40], [88, 34], [94, 70], [66, 76], [60, 40]]], '#3a3029'), [GOLD, 3.4, [[70, 39], [79, 37]]],
         [CREAM, 2.4, [[67, 51], [82, 48]]], [CREAM, 2.4, [[69, 58], [84, 55]]], [CREAM, 2.4, [[70, 65], [80, 63]]], [RED, 3.4, [[72 + w * 0.6, y], [79 + w * 0.6, y - 10]]]];
     },
-    // has news to tell; on a cream page
+    // has news to tell
     herald(t) {
       const y = 3 * sin(t * 5), g = (t * 1.4) % 1, at = (u, v) => [70 + u, 26 + v + y * 0.5 - u * 0.16];
-      return [...who(RED, 40, 0, 2, [[24, 52], [34, 66]], [[58, 50], [76, 36 + y * 0.5]], [30, 52]).map((s, i) => i === 5 ? [DARK, ...s.slice(1)] : s),
-        closed([DARK, 3.4, [at(-8, -5), at(6, -7), at(36, -22), at(36, 22), at(6, 7), at(-8, 5), at(-8, -5)]], '#e9a441'), [DARK, 3, [at(6, -7), at(6, 7)]],
-        ...[-0.5, 0, 0.5].map(a => [DARK, 3.2 * (1 - g * 0.6), [[116 + cos(a) * 8 * (1 + g), 18 + y * 0.5 + sin(a) * 34], [128 + cos(a) * 8 * (1 + g), 16 + y * 0.5 + sin(a) * 46]]])];
+      return [...who(RED, 40, 0, 2, [[24, 52], [34, 66]], [[58, 50], [76, 36 + y * 0.5]], [30, 52]),
+        closed([GOLD, 3.6, [at(-8, -5), at(6, -7), at(36, -22), at(36, 22), at(6, 7), at(-8, 5), at(-8, -5)]], '#4a3820'), [GOLD, 3, [at(6, -7), at(6, 7)]],
+        ...[-0.5, 0, 0.5].map(a => [CREAM, 3.2 * (1 - g * 0.6), [[116 + cos(a) * 8 * (1 + g), 18 + y * 0.5 + sin(a) * 34], [128 + cos(a) * 8 * (1 + g), 16 + y * 0.5 + sin(a) * 46]]])];
     },
     hopper: t => hopper(t),
     // two teams, two databases, one language between them
