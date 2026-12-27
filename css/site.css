@@ -145,7 +145,6 @@ h2{font:5.85rem/1 var(--serif);text-shadow:0 2px 14px #0006}
 /* the project's picture, as a print laid on the mat */
 .shot{display:grid;place-items:center}
 .shot .print{background:#1f1c18;color:#efe0c6}
-.print text{font:700 30px var(--sans);fill:#241c15;text-anchor:middle}
 .shot :is(img,.print){width:8.8rem;height:8.8rem;object-fit:cover;border:.3rem solid #fdfaf2;border-radius:.2rem;box-shadow:0 .2rem .55rem #3b2a1a77;rotate:-2deg;transition:rotate .45s var(--ease)}
 .card:nth-child(2n) .shot :is(img,.print){rotate:1.6deg}
 .card:is(:hover,:focus-within,.open) .shot :is(img,.print){rotate:0deg}
