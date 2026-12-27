@@ -10,7 +10,7 @@
      Each one is a function of time that returns its strokes: [colour, width, points] for a line, with
      true after the points when it is a curve, and [colour, width, x, y, r] for a head. They are redrawn a dozen times a second with a slight
      tremble, like animation on paper, and only while they can be seen. */
-  const CREAM = '#e6cfa9', GOLD = '#ecb873', RED = '#cf5f41', TAN = '#c5a27b', DARK = '#26221d', BG = '#1b1a17';
+  const CREAM = '#e6cfa9', GOLD = '#ecb873', RED = '#cf5f41', TAN = '#c5a27b', DARK = '#26221d', BG = '#1b1a17', CARD = '#fbf5e8', SKETCH = '#a08a74';
   const { sin, cos, PI, max, abs, min } = Math;
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = t => t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
@@ -57,6 +57,23 @@
       [body, w, [[1400, 520 + b], [1362, 575 + k], [1358, 660 + f], [1330, 672 + f]]], [head, w * 0.75, 1425, 352 + b, 24]];
   }
   const glass = (c, w, a) => turn([[c, w, 280, 140, 40], [c, w * 0.8, 280, 140, 31], [c, w, [[258, 176], [208, 226], [216, 234], [266, 184]]]], a, 215, 200);
+
+  const closed = (s, colour) => Object.assign(s, { fill: colour });
+
+  /* The contact cards: what the figures and the things they lift or carry have in common.
+     `near` goes to 1 when the email card is pointed at or the address is copied, and the plugs go in. */
+  let near = 0, plugged = 0;
+  const heave = t => 7 + 7 * sin(t * 1.2);
+  const lift = t => 6 + 6 * sin(t * 0.9);
+  const pushL = t => mix(3 * sin(t * 2), 11, near);
+  const pushR = t => mix(3 * sin(t * 2 + 1.5), -11, near);
+  const PROPS = {
+    envelope: t => `translate(0 ${(-heave(t)).toFixed(2)})`,
+    logo: t => `translate(0 ${(-lift(t)).toFixed(2)})`,
+    wheelA: t => `rotate(${(-heave(t) * 6.4).toFixed(1)} 512 432)`,
+    socketL: t => `translate(${pushL(t).toFixed(2)} 0)`,
+    plugR: t => `translate(${pushR(t).toFixed(2)} 0)`,
+  };
 
   const FIGS = {
     runner: t => run(t, GOLD, GOLD, 11),
@@ -115,11 +132,6 @@
       return [[CREAM, 3, 1378 + n, 40, 14], [CREAM, 3, [[1378, 55], [1370, 102]]], [CREAM, 3, [[1373, 57], [1359, 80], [1349, 106]]], [CREAM, 3, [[1382, 57], [1393, 82], [1402, 99]]],
         [DARK, 3, [[1371, 103], [1392, 109], [1384 + a, 143], [1393 + a, 145]]], [DARK, 3, [[1384, 101], [1408, 108], [1403 + b, 137], [1411 + b, 139]]]];
     },
-    waver(t) {
-      const a = 9 * sin(t * 7), n = sin(t * 1.4);
-      return [[CREAM, 3, 1378 + n, 40, 14], [CREAM, 3, [[1378, 55], [1376, 102]]], [CREAM, 3, [[1376, 60], [1360, 80], [1354, 100]]], [CREAM, 3, [[1380, 60], [1400, 50], [1404 + a, 22]]],
-        [CREAM, 3, [[1376, 102], [1366, 126], [1362, 150], [1354, 150]]], [CREAM, 3, [[1376, 102], [1388, 126], [1390, 150], [1398, 150]]]];
-    },
     pencil(t) {
       const a = 9 * sin(t * 2.2), b = 9 * sin(t * 2.2 + 2);
       return [[CREAM, 6, 178, 90, 30], [CREAM, 6, [[194, 120], [226, 172], [231, 218]]],
@@ -148,6 +160,98 @@
       return [[GOLD, 4.4, 478, 570, 16], [GOLD, 4.4, [[470, 588], [464, 612], [455, 640]]], [GOLD, 4.4, [[472, 592], [506, 592 + a * 0.4], [534 + a, 566]]], [GOLD, 4.4, [[468, 594], [436, 610], [418, 632 + a]]],
         [GOLD, 4.4, [[455, 640], [442, 668], [430, 698], [444, 700]]], [GOLD, 4.4, [[455, 640], [482, 664], [484, 694], [498, 694]]]];
     },
+
+    /* the contact page, in the pixels of its key image */
+    // a paper plane that loops the loop, and someone who nearly has it
+    plane(t) {
+      const p = (t / 7) % 1, loop = span(p, 0.62, 0.86), dx = 7 * sin(t * 1.3), dy = 5 * sin(t * 2.1), hop = 15 * max(0, sin(t * 2.6)) ** 1.5, k = hop * 0.4, arm = 3 * sin(t * 5.2);
+      const paper = [[[608, 156], [544, 170], [561, 179], [608, 156]], [[561, 179], [562, 196], [571, 183], [608, 156]], [[571, 183], [584, 195], [608, 156]], [[562, 196], [573, 187]]].map(l => [CREAM, 2, l]);
+      const flown = shift(turn(turn(paper, 0.09 * sin(t * 1.3 + 1), 575, 178), -2 * PI * loop, 575, 158), dx, dy);
+      const trail = [[485, 226], [500, 225], [516, 216], [525, 207], [524, 196], [516, 194], [512, 201], [518, 208], [532, 208], [545, 202], [554 + dx * 0.7, 194 + dy]];
+      return [[CREAM, 1.8, trail, true], ...flown,
+        ...shift([[CREAM, 2.2, 638, 209, 8.5], [CREAM, 2.8, [[636, 223], [635, 238], [637, 252]]], [CREAM, 2.8, [[633, 224], [619, 214 + arm * 0.3], [608, 197 + arm]]], [CREAM, 2.2, [[608, 197 + arm], [604, 198 + arm]]],
+          [CREAM, 2.8, [[638, 225], [651, 233 - k], [656, 251 - k * 2]]], [CREAM, 2.8, [[637, 252], [627, 270], [626 - k, 290], [618 - k, 290 + k * 0.4]]], [CREAM, 2.8, [[637, 252], [644, 269], [661, 274 + k], [660, 282 + k]]]], -hop * 0.3, -hop),
+        [TAN, 1.4, [[604 + hop, 292], [640, 291], [674 - hop, 292]]], [TAN, 1.1, [[618 + hop, 295], [650, 294.5]]]];
+    },
+    // up the rope that hangs from the Contact tab
+    dangler(t) {
+      const c = 0.5 - 0.5 * cos(t * 0.8), up = -14 * c, q = 4 * sin(t * 5) * abs(sin(t * 0.8)), a = 0.055 * sin(t * 1.7);
+      return turn([['#a08c74', 3, [[1177, 88], [1178, 160], [1181, 220], [1184, 284 + 6 * c]], true],
+        ...shift([[RED, 3.6, [[1159, 172], [1171, 158], [1177, 140 + q]]], [RED, 3.6, [[1158, 178], [1174, 180], [1181, 161 - q]]], [RED, 3.8, [[1156, 176], [1155, 192], [1161, 208]]],
+          [RED, 3.6, [[1162, 207], [1184, 191 - q], [1186, 219 - q], [1195, 215 - q]]], [RED, 3.6, [[1162, 210], [1174, 228 + q], [1177, 253 + q], [1186, 255 + q]]], [CREAM, 2.8, 1151, 163, 7.6],
+          [RED, 1.6, [[1142, 193], [1143, 200], [1146, 207]], true], [RED, 1.6, [[1146, 191], [1147, 198], [1150, 204]], true]], 0, up)], a, 1177, 88);
+    },
+    // swings on the end of the rope; as this one goes down the envelope goes up
+    puller(t) {
+      const h = heave(t), dx = -h * 0.84, dy = h * 0.54, k = 2.5 * sin(t * 2.4);
+      return [[DARK, 1.5, [[506, 424], [399 + dx, 494 + dy], [391 + dx, 503 + dy]]],
+        ...shift([[DARK, 2.2, 371, 491, 7], [DARK, 2.3, [[370, 500], [370, 512], [378, 522]]], [DARK, 2, [[370, 501], [386, 501], [399, 494]]], [DARK, 2, [[371, 503], [383, 506], [391, 503]]],
+          [DARK, 2.3, [[378, 522], [394, 518 - k], [409, 531 - k], [413, 525 - k]]], [DARK, 2.3, [[378, 522], [392, 528 + k * 0.5], [395 + k, 543], [401 + k, 544]]],
+          [TAN, 1.2, [[381, 471], [387, 478], [386, 491]], true], [TAN, 1.2, [[354, 518], [357, 525], [361, 528]], true], [TAN, 1.2, [[359, 511], [361, 520], [367, 527]], true]], dx, dy)];
+    },
+    // rides on top of the envelope, one hand over the other
+    hoister(t) {
+      const h = heave(t), g = 2 * sin(t * 2.4), n = sin(t * 1.2);
+      return [[DARK, 1.5, [[521, 432], [521, 476 - h]]], ...shift([[DARK, 1.5, [[521, 476], [523, 480], [521, 483], [525, 488], [521, 493], [517, 489]]],
+        [DARK, 2.2, 540 + n, 457, 7], [DARK, 2.3, [[546, 465], [553, 473], [557, 481]]], [DARK, 2, [[546, 465], [535, 469], [522, 463 + g]]], [DARK, 2, [[545, 466], [533, 473], [522, 474 - g]]],
+        [DARK, 2.3, [[557, 481], [540, 488], [540, 503], [534, 504]]], [DARK, 2.3, [[557, 481], [555, 496], [571, 499], [567, 504]]]], 0, -h)];
+    },
+    cordL(t) {
+      const x = pushL(t);
+      return [[DARK, 4, [[380, 608], [394, 608], [410, 600], [424, 582], [446 + x, 568]], true], [CARD, 1.6, [[380, 608], [394, 608], [410, 600], [424, 582], [446 + x, 568]], true]];
+    },
+    cordR(t) {
+      const x = pushR(t), l = [[594 + x, 567], [606 + x, 571], [618, 583], [630, 603], [644, 608], [655, 608]];
+      return [[DARK, 4, l, true], [CARD, 1.6, l, true]];
+    },
+    plugL(t) {
+      const x = pushL(t), w = x * 0.7;
+      return [[DARK, 2.2, 434 + w, 546, 7], [DARK, 2.3, [[431 + w, 556], [428 + w * 0.8, 580]]], [DARK, 2, [[431 + w, 556], [442 + w, 560], [450 + x, 557]]], [DARK, 2, [[431 + w, 557], [439 + w, 568], [446 + x, 566]]],
+        [DARK, 2.3, [[428 + w * 0.8, 580], [428, 596], [417, 609], [422, 612]]], [DARK, 2.3, [[428 + w * 0.8, 580], [440 + w * 0.5, 593], [443, 610], [450, 609]]]];
+    },
+    plugR(t) {
+      const x = pushR(t), w = x * 0.7;
+      return [[DARK, 2.2, 613 + w, 547, 7], [DARK, 2.3, [[612 + w, 558], [608 + w * 0.8, 580]]], [DARK, 2, [[612 + w, 558], [603 + w, 565], [594 + x, 564]]], [DARK, 2, [[612 + w, 559], [607 + w, 570], [597 + x, 568]]],
+        [DARK, 2.3, [[608 + w * 0.8, 580], [597 + w * 0.5, 595], [594, 611], [588, 611]]], [DARK, 2.3, [[608 + w * 0.8, 580], [608, 597], [619, 608], [615, 613]]]];
+    },
+    sparks(t) {
+      const s = max(0, near - 0.6) * 2.5 * (0.75 + 0.25 * sin(t * 14));
+      return [[487, 556, 1], [555, 552, -1]].flatMap(([x, y, d]) => [-0.8, 0, 0.8].map(a => [RED, 2 * min(1, s), [[x + d * cos(a) * 3, y + sin(a) * 3], [x + d * cos(a) * (3 + 9 * s), y + sin(a) * (3 + 9 * s)]]]));
+    },
+    // the pulleys outside the card, and the rope down to it
+    winch(t) {
+      const wheel = (x, y, r) => { const a = lift(t) / 4; return [[TAN, 1.7, x, y, r], [TAN, 1.4, x, y, r * 0.55], [TAN, 1.4, [[x - cos(a) * r * 0.9, y - sin(a) * r * 0.9], [x + cos(a) * r * 0.9, y + sin(a) * r * 0.9]]]]; };
+      return [...wheel(1033, 218, 11), ...wheel(1044, 383, 9), [TAN, 1.7, [[1044, 219], [1044, 374]]], [TAN, 1.7, [[1053, 383], [1053, 400]]], [TAN, 1.7, [[1034, 388], [1034, 399]]]];
+    },
+    measure(t) {
+      const y = 488 - lift(t);
+      return [[SKETCH, 1.2, [[988, y], [1042, y]]], [SKETCH, 1.2, [[988, 596], [1004, 596]]], [SKETCH, 1.2, [[996, y + 1], [996, 595]]], [SKETCH, 1.2, [[992, y + 8], [996, y + 1], [1000, y + 8]]], [SKETCH, 1.2, [[992, 588], [996, 595], [1000, 588]]]];
+    },
+    // stands on the logo while it is lifted
+    rigger(t) {
+      const h = lift(t), g = 3 * sin(t * 2.2), n = sin(t * 1.3);
+      return [[DARK, 1.5, [[1053, 399], [1053, 485 - h]]], [DARK, 1.5, [[1102, 399], [1102, 460 - h]]], ...shift([[DARK, 1.5, [[1102, 460], [1104, 463], [1102, 466], [1106, 470], [1102, 474], [1098, 470]]],
+        [DARK, 1.5, [[1101, 473], [1052, 514]]], [DARK, 1.5, [[1103, 473], [1158, 527]]], [DARK, 1.4, 1053, 514, 2.4], [DARK, 1.4, 1158, 528, 2.4],
+        [DARK, 2.2, 1074 + n, 454, 7], [DARK, 2.3, [[1073, 464], [1072, 487]]], [DARK, 2, [[1073, 465], [1060, 462], [1053, 450 + g]]], [DARK, 2, [[1072, 469], [1062, 473], [1053, 470 - g]]], [DARK, 2, [[1074, 464], [1086, 473], [1091, 487]]]], 0, -h)];
+    },
+    ladder(t) {
+      const s = t * 1.5, c = 0.5 - 0.5 * cos(s * 0.5), dx = 8 * c, dy = -22 * c, q = 4 * sin(s * 4) * abs(sin(s * 0.5));
+      const rung = [0.13, 0.31, 0.49, 0.67, 0.85].map(k => [DARK, 1.8, [[1043 - 30 * k, 514 + 87 * k], [1058 - 30 * k, 517 + 87 * k]]]);
+      return [[DARK, 2.2, [[1043, 514], [1013, 601]]], [DARK, 2.2, [[1058, 517], [1028, 605]]], ...rung,
+        ...shift([[DARK, 2.2, 1023, 528, 7], [DARK, 2.3, [[1020, 539], [1015, 551], [1014, 564]]], [DARK, 2, [[1020, 539], [1029, 540], [1037, 535 + q]]], [DARK, 2, [[1020, 540], [1033, 548], [1046, 542 - q]]],
+          [DARK, 2.3, [[1014, 564], [1031, 561 + q], [1027, 578 + q], [1032, 579 + q]]], [DARK, 2.3, [[1014, 564], [1014, 578 - q * 0.5], [1008, 595 - q], [1014, 598 - q]]]], dx, dy)];
+    },
+    // two of them hold the ruler up straight, more or less
+    rulers(t) {
+      const a = 0.05 * sin(t * 1.6), n = 60 * a, box = closed([DARK, 1.8, [[1192, 522], [1207, 522], [1207, 612], [1192, 612], [1192, 522]]], '#e2c59e');
+      const ticks = Array.from({ length: 14 }, (_, i) => [DARK, 1, [[1193, 528 + i * 6], [1193 + (i % 3 ? 3 : 6), 528 + i * 6]]]);
+      const [b, ...rest] = turn([box, ...ticks], a, 1200, 612);
+      return [closed(b, '#e2c59e'), ...rest,
+        [DARK, 2.2, 1177 + n * 0.8, 542, 7], [DARK, 2.3, [[1175 + n * 0.7, 552], [1172 + n * 0.3, 577]]], [DARK, 2, [[1175 + n * 0.7, 552], [1184 + n, 556], [1193 + n, 551]]], [DARK, 2, [[1175 + n * 0.7, 553], [1183 + n, 566], [1194 + n * 0.8, 566]]],
+        [DARK, 2.3, [[1172 + n * 0.3, 577], [1171, 593], [1164, 610], [1171, 612]]], [DARK, 2.3, [[1172 + n * 0.3, 577], [1180, 593], [1180, 611], [1186, 611]]],
+        [DARK, 2.2, 1221 + n * 0.8, 542, 7], [DARK, 2.3, [[1223 + n * 0.7, 552], [1227 + n * 0.3, 577]]], [DARK, 2, [[1223 + n * 0.7, 552], [1214 + n, 556], [1206 + n, 551]]], [DARK, 2, [[1223 + n * 0.7, 553], [1216 + n, 566], [1205 + n * 0.8, 566]]],
+        [DARK, 2.3, [[1227 + n * 0.3, 577], [1219, 593], [1218, 611], [1212, 611]]], [DARK, 2.3, [[1227 + n * 0.3, 577], [1229, 593], [1236, 610], [1229, 612]]]];
+    },
   };
   function looker(t, c, w) {
     const a = 0.16 * sin(t * 1.5), n = 3 * sin(t * 1.5);
@@ -160,11 +264,13 @@
       [body, 14, [[1266, 725], [1322, 699], [1362, 755 + w * 0.6], [1386, 740 + w * 0.6]]], [body, 14, [[1256, 731], [1312, 758], [1323, 825 - w * 0.6], [1350, 826 - w * 0.6]]], [head, 9, 1210, 608, 24]];
   }
 
-  const cast = $$('[data-fig]').map((el, i) => ({ el, draw: FIGS[el.dataset.fig], nodes: [], seen: false, late: i * 0.37, card: el.closest('.extra') && el.closest('.card') }));
+  const cast = $$('[data-fig],[data-prop]').map((el, i) => ({ el, draw: el.dataset.prop ? PROPS[el.dataset.prop] : FIGS[el.dataset.fig], nodes: [], seen: false, late: el.closest('#contact') ? 0 : i * 0.37, card: el.closest('.extra') && el.closest('.card') }));
   let beat = 0;
   const shake = (i, j) => (sin(i * 12.9898 + j * 78.233 + (beat % 3) * 37.7) * 43758.5453 % 1) - 0.5;
   function show(c, t) {
-    c.draw(t).forEach((s, i) => {
+    const drawn = c.draw(t);
+    if (typeof drawn === 'string') return c.el.setAttribute('transform', drawn);   // a thing that is moved, not redrawn
+    drawn.forEach((s, i) => {
       let n = c.nodes[i];
       if (!n) {
         n = c.nodes[i] = document.createElementNS(NS, 'path');
@@ -185,6 +291,7 @@
         d = s[3] ? smooth(pts) : 'M' + pts.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L');
       }
       n.setAttribute('d', d);
+      if (s.fill) n.style.fill = s.fill;
       n.style.stroke = s[0];
       n.style.strokeWidth = w;
     });
@@ -201,12 +308,14 @@
   }, { rootMargin: '60px' });
   new Set(cast.map(c => c.el.ownerSVGElement || c.el)).forEach(el => watch.observe(el));
   for (const c of cast) show(c, 2.1 + c.late);
+  const mail = $('.email');
   let last = 0;
   requestAnimationFrame(function tick(ms) {
     requestAnimationFrame(tick);
     if (still.matches || ms - last < 80) return;
     last = ms;
     beat++;
+    near += ((mail.matches(':hover,:focus-within') || ms < plugged ? 1 : 0) - near) * 0.22;
     for (const c of cast) if (c.seen && (!c.card || c.card.matches(':hover,:focus,:focus-within,.open'))) show(c, ms / 1000 + c.late);
   });
 
@@ -218,6 +327,7 @@
   function light(id) {
     const tab = tabs.find(a => a.hash === '#' + id) || tabs[0];
     for (const a of tabs) if (a === tab) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    document.body.dataset.at = id;
     if (innerWidth < 1024) { runner.style.scale = runner.style.translate = ''; return; }   // there it stays in its corner
     const first = tab === tabs[0], w = runner.clientWidth || 80;
     runner.style.scale = first ? '' : 0.62;
@@ -252,6 +362,20 @@
       if (!still.matches) cards.filter(c => !c.hidden).forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
     });
   }
+
+  /* ---------- copy the address ---------- */
+  const copy = $('.copy'), said = $('.said');
+  let back;
+  copy.addEventListener('click', async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(copy.dataset.copy); } catch (e) { ok = false; }
+    if (ok) plugged = performance.now() + 2200;
+    else getSelection().selectAllChildren($('.email .addr'));      // leave it selected, ready to copy by hand
+    copy.firstElementChild.textContent = ok ? 'Copied!' : 'Selected';
+    said.textContent = ok ? 'Email address copied' : 'Could not copy. The email address is selected.';
+    clearTimeout(back);
+    back = setTimeout(() => { copy.firstElementChild.textContent = 'Copy email'; said.textContent = ''; }, 2200);
+  });
 
   /* ---------- notes without a mouse: the card nearest the middle of the screen opens ---------- */
   if (matchMedia('(hover: none)').matches) {

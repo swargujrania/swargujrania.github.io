@@ -156,7 +156,82 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .soon::before{content:"";position:absolute;inset:0 4.38rem auto;border-top:1.5px dashed #51483f}
 .soon .fig{flex:none;width:auto;height:9rem}
 .soon p{margin-top:.5rem;font:500 1.75rem/1.2 var(--hand);color:#e6cfa9}
-#contact{min-height:calc(100svh - var(--head))}
+
+/* ---------- contact ---------- */
+/* the same 1em = 16 pixels of the key image; .stage is the image below the header */
+.contact{position:relative;overflow-y:clip;min-height:calc(100svh - var(--head));display:flex;align-items:center}
+.contact h2{font:5.85rem/1 var(--serif);text-shadow:0 2px 14px #0006}
+.hello{color:#e6cfa9;font:500 2.12rem/1.2 var(--hand)}
+.way{position:relative;color:var(--ink);border-radius:.6rem;background:url(../img/site/grain.png) 0 0/160px,var(--card);background-blend-mode:soft-light;box-shadow:0 .4rem 1rem #0007;transition:rotate .45s var(--ease),box-shadow .45s}
+/* ruled like a drawing sheet: a double line, and marks along the edges */
+.way::before{content:"";position:absolute;inset:.62rem;border:1.5px solid #b79d83;outline:1px solid #b79d8355;outline-offset:-4px;pointer-events:none}
+.way::after{content:"";position:absolute;inset:.1rem .62rem;pointer-events:none;background:repeating-linear-gradient(90deg,#0000 0 6rem,#b79d83 6rem 6.09rem) 0 0/100% .5rem no-repeat,repeating-linear-gradient(90deg,#0000 0 6rem,#b79d83 6rem 6.09rem) 0 100%/100% .5rem no-repeat}
+.way h3{position:relative;margin:0;font:2rem/1.2 var(--serif);letter-spacing:0}
+.way h3 a::after{content:none}
+.addr{position:relative;z-index:1;font-size:1.16rem;font-weight:500;letter-spacing:-.01em;line-height:1.5}
+.addr a{text-decoration:none}
+.addr a:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+.way .tape{width:4rem;height:1.6rem;background:#cdbda5b8}
+.way .tl{left:-1.4rem;top:.1rem}.way .tr{right:-1.4rem;top:.1rem}.way .bl{left:-1.4rem;bottom:.1rem}.way .br{right:-1.4rem;bottom:.1rem}
+.marks{position:absolute;color:#cdb79c}
+.acts{position:relative;z-index:1;display:flex;align-items:center;gap:.65rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.25rem;padding:0 .8rem;border:1.5px solid #c9ad90;border-radius:.5rem;background:#fdf9ef;color:var(--ink);font:500 1.02rem/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 .12rem .3rem #6d5a4b55;transition:translate .3s var(--ease),background-color .25s,rotate .3s var(--ease)}
+.btn:hover{translate:0 -2px;background:var(--gold)}
+.btn i{font-style:normal;transition:translate .3s var(--ease)}
+.btn:hover i{translate:.25rem 0}
+.copy span{min-width:5rem}
+.torn{padding:0 1rem;border:0;border-radius:0;box-shadow:none;background:url(../img/site/grain.png) 0 0/160px,#dcc19b;background-blend-mode:soft-light;rotate:-.8deg;clip-path:polygon(0 0,1.5% 12%,0 25%,2% 38%,.5% 52%,2% 66%,0 80%,1.5% 100%,100% 100%,98.5% 86%,100% 72%,98% 58%,99.5% 44%,98% 30%,100% 14%,98.5% 0)}
+.torn:hover{background-color:var(--gold);rotate:.6deg}
+.torn:focus-visible{outline-offset:-3px;outline-color:var(--ink)}
+.or{color:var(--brown)}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.way .art{inset:auto}
+.shade{fill:#cdb49766}
+.dim{font:500 17px var(--sans);fill:#a08a74}
+.pin{overflow:visible}
+.sticky .cup{overflow:visible}
+.sticky.place{--c:var(--coral)}
+.sticky.reply{--c:var(--note)}
+.steam{animation:steam 2.4s ease-in-out infinite}
+@keyframes steam{50%{translate:0 -2px;opacity:.35}}
+.bob{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -3px}}
+.wires text{font:400 13px var(--sans);letter-spacing:.3px;fill:#bf9f79}
+.sockets{fill:#6d5a4b;stroke:#bf9f79;stroke-width:1.2}
+.flow{stroke-dasharray:7 5;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.pulse{stroke:var(--gold);stroke-width:3.4;stroke-dasharray:5 115;stroke-dashoffset:6;animation:pulse 4.5s linear infinite}
+.p2{animation-delay:-1.6s}.p3{animation-direction:reverse;animation-delay:-3s}
+@keyframes pulse{to{stroke-dashoffset:-114}}
+.needle{transform-box:fill-box;transform-origin:center;animation:needle 5s ease-in-out infinite}
+@keyframes needle{20%{rotate:28deg}35%{rotate:12deg}50%{rotate:20deg}75%{rotate:-22deg}}
+/* on this page the runner makes way for someone on a rope, hung from the tab */
+.dangler{position:absolute;right:2.7rem;top:100%;width:5rem;margin-top:.1rem;transform-origin:58% 0;opacity:0;scale:1 0;transition:scale .35s,opacity .35s}
+@media(min-width:1024px){
+  .runner{transition:translate .9s cubic-bezier(.5,0,.3,1),scale .5s,opacity .25s}
+  [data-at=contact] .runner{opacity:0;transition-delay:0s,0s,.8s}
+  [data-at=contact] .dangler{opacity:1;scale:1;transition:scale .7s .95s var(--ease),opacity .2s .95s}
+  .stage{position:relative;flex:none;width:84em;height:41.25em;margin-inline:calc(50% - 42em)}
+  .stage>*{position:absolute}
+  .wires{inset:0;width:100%;height:100%;overflow:visible}
+  .contact h2{left:4.3rem;top:3.75rem}
+  .hello{left:4.4rem;top:10.45rem}
+  .plane{left:30.6rem;top:2.75rem;width:12.5rem}
+  .way{top:18.94rem;height:15.5rem;padding:2.05rem 2.15rem}
+  .email{left:4.38rem;width:36.56rem}
+  .linkedin{left:43.06rem;width:36.56rem}
+  .way:hover{box-shadow:0 .5rem 1.6rem #000a,0 .6rem 3rem #a5683855}
+  .marks{left:0;top:0;width:18.75rem;height:15.5rem}
+  .way .art{right:0;top:0;height:15.5rem;width:19.06rem}
+  .linkedin .art{width:18.69rem}
+  .acts{position:absolute;left:2.15rem;bottom:2.05rem}
+  .sticky.place{z-index:3;left:48.1rem;top:9.5rem;width:11.1rem;height:10rem;padding-top:2.75rem;rotate:-5.5deg}
+  .sticky.reply{z-index:3;left:52.35rem;top:33.6rem;rotate:-1.2deg;padding-top:2.6rem}
+}
+.place .pin{left:4.6em;top:-1.1em;width:2.1em}
+.place .spot{left:1.3em;bottom:.7em;width:1.5em}
+.place .cup{right:1em;bottom:.95em;width:1.9em}
+.reply .cup{position:static;display:inline-block;width:1em;height:1em;vertical-align:-.1em}
 
 @media(min-width:1024px){
   .card:is(:hover,:focus,:focus-within,.open){rotate:-1.3deg;box-shadow:0 .5rem 1.6rem #000a,0 .6rem 3rem #a5683866}
@@ -193,6 +268,22 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .filters::before{display:none}
   .filters button,.filters [aria-pressed=true]{height:2.75rem;margin:0}
   .cards{gap:2.6rem;margin-top:2.4rem}
+}
+@media(max-width:1023px){
+  .contact{display:block;overflow:clip;padding:3.5rem max(1.25rem,5vw) 0}
+  .stage{display:grid;gap:2.2rem;max-width:40rem;margin:auto}
+  .wires,.marks,.dangler{display:none}
+  .contact h2{font-size:clamp(3.6rem,17vw,6.25rem)}
+  .hello{margin-top:-1.6rem;font-size:1.7rem}
+  .plane{width:11rem;justify-self:end;margin-top:-1.6rem}
+  .way{padding:1.9rem 1.6rem 1.7rem}
+  .way .art{position:relative;display:block;width:100%;max-width:26rem;height:auto;margin:.4rem auto 1rem;overflow:hidden}
+  .btn{height:2.75rem}
+  .acts{flex-wrap:wrap}
+  .contact .sticky{position:relative}
+  .sticky.place{order:1;justify-self:center;margin:-.4rem 0;rotate:-4deg}
+  .email{order:0}.linkedin{order:2}
+  .sticky.reply{order:3;justify-self:center;margin-bottom:-2rem;rotate:2deg}
 }
 @media(max-width:1023px) and (min-width:700px){
   .shot{width:42%}
