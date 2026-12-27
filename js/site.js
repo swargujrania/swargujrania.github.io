@@ -10,14 +10,13 @@
      Each one is a function of time that returns its strokes: [colour, width, points] for a line, with
      true after the points when it is a curve, and [colour, width, x, y, r] for a head. They are redrawn a dozen times a second with a slight
      tremble, like animation on paper, and only while they can be seen. */
-  const CREAM = '#e6cfa9', GOLD = '#ecb873', RED = '#cf5f41', TAN = '#c5a27b', DARK = '#26221d', BG = '#1b1a17', CARD = '#fbf5e8', SKETCH = '#a08a74', WIRE = '#5d4e41';
+  const CREAM = '#e6cfa9', GOLD = '#ecb873', RED = '#cf5f41', TAN = '#c5a27b', DARK = '#26221d', CARD = '#fbf5e8', SKETCH = '#a08a74', WIRE = '#5d4e41';
   const { sin, cos, PI, max, abs, min } = Math;
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = t => t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
   const span = (t, a, b) => ease(min(1, max(0, (t - a) / (b - a))));
   const add = (p, x, y) => [p[0] + x, p[1] + y];
   const shift = (list, x, y) => list.map(s => s.length === 5 ? [s[0], s[1], s[2] + x, s[3] + y, s[4]] : [s[0], s[1], s[2].map(p => add(p, x, y)), s[3]]);
-  const zoom = (list, k) => list.map(s => s.length === 5 ? [s[0], s[1] * k, s[2] * k, s[3] * k, s[4] * k] : [s[0], s[1] * k, s[2].map(p => [p[0] * k, p[1] * k]), s[3]]);
   const turn = (list, a, cx, cy) => {
     const r = ([x, y]) => [cx + (x - cx) * cos(a) - (y - cy) * sin(a), cy + (x - cx) * sin(a) + (y - cy) * cos(a)];
     return list.map(s => s.length === 5 ? [s[0], s[1], ...r([s[2], s[3]]), s[4]] : [s[0], s[1], s[2].map(r), s[3]]);
@@ -80,8 +79,6 @@
     sprinter,
     hopper,
     climber: t => climb(t, RED, CREAM, '#a08c74', 15),
-    // on the card the same climber is smaller and in ink
-    poler: t => shift(zoom(climb(t + 2, DARK, DARK, '#a58b6e', 13), 0.47), 646, 362),
     // hanging from the string on the lower sheet of paper
     swinger(t) {
       const y = 952, a = 0.1 * sin(t * 2.1), k = 8 * sin(t * 2.1 + 1);
@@ -110,34 +107,7 @@
     },
     stroller,
     sitter,
-    pencil(t) {
-      const a = 9 * sin(t * 2.2), b = 9 * sin(t * 2.2 + 2);
-      return [[CREAM, 6, 178, 90, 30], [CREAM, 6, [[194, 120], [226, 172], [231, 218]]],
-        [CREAM, 6, [[224, 222], [188, 244], [170, 272]]], [CREAM, 6, [[231, 218], [230, 244], [212, 272]]],
-        [DARK, 6, [[170, 272], [166 + a, 344], [148 + a, 350]]], [DARK, 6, [[212, 272], [219 + b, 356], [200 + b, 364]]],
-        [BG, 30, [[124, 220], [272, 106]]], [CREAM, 5, [[84, 248], [102, 206], [262, 88], [282, 84], [294, 104], [284, 118], [128, 232], [84, 248]]],
-        [CREAM, 4, [[102, 206], [128, 232]]], [CREAM, 4, [[112, 214], [272, 96]]], [CREAM, 4, [[120, 224], [280, 108]]], [CREAM, 6, [[232, 166], [263, 150], [263, 172], [226, 172]]]];
-    },
-    lens: t => looker(t, DARK, 6),
     walker: t => looker(t, CREAM, 7),
-    edge(t) {
-      const a = 7 * sin(t * 2.4);
-      return [[TAN, 5, [[207, 182], [38, 450]]], [TAN, 5, 115, 98 + a * 0.3, 23], [TAN, 5, [[115, 142], [106, 206]]], [TAN, 5, [[118, 140], [163, 108 + a * 0.5], [191, 56 + a]]], [TAN, 5, [[118, 144], [166, 136 - a * 0.5], [198, 96 - a]]],
-        [TAN, 5, [[108, 206], [155, 188], [148, 236 + a * 0.5], [162, 246 + a * 0.5]]], [TAN, 5, [[106, 206], [112, 262], [92, 318], [108, 324]]]];
-    },
-    drawer(t) {
-      const a = 9 * sin(t * 6), spark = 1 + 0.25 * sin(t * 12);
-      return [[TAN, 4, 1350, 37, 15], [TAN, 4, [[1354, 52], [1368, 66], [1386, 84]]], [TAN, 4, [[1358, 56], [1330 + a * 0.4, 60], [1312 + a * 0.6, 78]]], [TAN, 4, [[1362, 56], [1388, 48], [1404, 76]]],
-        [DARK, 4, [[1385, 85], [1354, 91], [1358, 121], [1341, 125]]], [DARK, 4, [[1386, 85], [1399, 97], [1401, 122], [1420, 124]]],
-        ...[[[1308, 52], [1326, 58], [1308, 114], [1296, 128], [1292, 110], [1308, 52]], [[1292, 110], [1308, 114]], [[1317, 56], [1300, 112]]].map(l => [DARK, 4, l.map(q => add(q, a, 0))]),
-        [TAN, 3.4, [[1262, 131], [1284, 127], [1270, 135], [1306, 129], [1290, 137], [1318, 133]]],
-        ...[0, 1, 2, 3, 4, 5, 6].map(i => { const c = i * 0.9; return [TAN, 3, [[1246 + cos(c) * 7, 122 + sin(c) * 7], [1246 + cos(c) * 16 * spark, 122 + sin(c) * 16 * spark]]]; })];
-    },
-    pointer(t) {
-      const a = 5 * sin(t * 4);
-      return [[GOLD, 4.4, 478, 570, 16], [GOLD, 4.4, [[470, 588], [464, 612], [455, 640]]], [GOLD, 4.4, [[472, 592], [506, 592 + a * 0.4], [534 + a, 566]]], [GOLD, 4.4, [[468, 594], [436, 610], [418, 632 + a]]],
-        [GOLD, 4.4, [[455, 640], [442, 668], [430, 698], [444, 700]]], [GOLD, 4.4, [[455, 640], [482, 664], [484, 694], [498, 694]]]];
-    },
 
     /* the contact page, in the pixels of its key image */
     // a paper plane that loops the loop, and someone who nearly has it
@@ -258,7 +228,7 @@
     const sit = span(s, WALK + 0.2, WALK + 1) - span(s, 12.4, 13.2), lie = span(s, WALK + 1.4, WALK + 2.2) - span(s, 11.5, 12.3);
     const p = gone * 30, breath = lie * sin(t * 2.2), nap = span(s, 7.4, 7.8) - span(s, 11.2, 11.5), W = 3.6;
     const foot = q => [13 * cos(q) * (1 - 0.4 * u), -7 * max(0, -sin(q)) * (1 - 0.5 * tired)];
-    const pose = (hip, neck, head, legs, arms) => [...arms.map(a => [CREAM, W, a]), [CREAM, W, [neck, hip]], ...legs.map(l => [CREAM, W, l]), [CREAM, W * 0.85, ...head, 9.5]];
+    const pose = (hip, neck, head, legs, arms) => [...arms.map(a => [RED, W, a]), [RED, W, [neck, hip]], ...legs.map(l => [RED, W, l]), [RED, W * 0.85, ...head, 9.5]];
     const hip = [0, -37 - abs(sin(p))], neck = [2 + 9 * tired, -66 + 5 * tired], hang = q => [neck, [neck[0] + 6 * sin(q) - 2, -50 + 4 * tired], [neck[0] + 12 * sin(q) * (1 - tired) + 5, -35 + 6 * tired]];
     const step = q => { const f = foot(q); return [hip, knee(hip, f, 20, 20, 1), f, add(f, 7, 0)]; };
     const walk = pose(hip, neck, [neck[0] + 3 + 5 * tired, neck[1] - 13 + 5 * tired], [step(p + PI), step(p)], [hang(p), hang(p + PI)]);
@@ -301,7 +271,7 @@
     return limbs([-4, -136 + b * 0.5], [4, -222 + b], [14 + n, -267 + b], [[-36, -132 + b], [44, -130 + b]], [[-30, 0], [18, 0]]);
   };
   // `spot` gives the middle of a tab's top edge; what comes back is where the figure is and its strokes.
-  function perched(p, t, dt, spot, goal, colour, legs) {
+  function perched(p, t, dt, spot, goal) {
     if (still.matches) { p.at = goal; p.hop = null; p.sit = 1; }
     else if (p.hop === null && p.at !== goal) { p.way = goal > p.at ? 1 : -1; p.next = p.at + p.way; p.hop = 0; }
     else if (p.hop !== null && (p.hop += dt / 0.5) >= 1) { p.at = p.next; p.hop = null; }
@@ -318,14 +288,14 @@
     const a = 7 * sin(t * 2.6), b = 7 * sin(t * 2.6 + 2), n = 5 * sin(t * 0.9), k = ease(p.sit);
     const sit = limbs([0, -8], [-4, -94], [4 + n, -140], [[-46, -6], [42, -12]], [[0, 0], [0, 0]]);
     sit[1][2] = [[0, -8], [26, 3], [18 + a, 50], [36 + a, 54]]; sit[3][2] = [[4, -8], [52, 1], [48 + b, 46], [66 + b, 49]];
-    me = blend(me, sit, k).map((l, i) => [k > 0.5 && (i === 1 || i === 3) ? legs : l[0] === GOLD ? colour : l[0], ...l.slice(1)]);   // the legs hang in front of the tab
+    me = blend(me, sit, k);
     if (p.way < 0) me = me.map(l => l.length === 5 ? [l[0], l[1], -l[2], l[3], l[4]] : [l[0], l[1], l[2].map(q => [-q[0], q[1]])]);
     return [x, y, me];
   }
   function sitter(t, el) {
     const k = el.clientWidth / 330, all = $$('.filters button'), dt = min(0.2, max(0, t - seat.was));
     seat.was = t;
-    const [x, y, me] = perched(seat, t, dt, i => [(all[i].offsetLeft + all[i].offsetWidth * 0.5) / k, (all[i].offsetTop + all[i].offsetHeight * 0.07) / k], max(0, all.findIndex(b => b.getAttribute('aria-pressed') === 'true')), CREAM, CREAM);
+    const [x, y, me] = perched(seat, t, dt, i => [(all[i].offsetLeft + all[i].offsetWidth * 0.5) / k, (all[i].offsetTop + all[i].offsetHeight * 0.07) / k], max(0, all.findIndex(b => b.getAttribute('aria-pressed') === 'true')));
     el.style.translate = `${((x - 190) * k).toFixed(1)}px ${((y - 270) * k).toFixed(1)}px`;
     return me;
   }
@@ -337,7 +307,7 @@
     perch.s = perch.s === null ? 0 : perch.s + dt;
     const s = perch.s - WAIT;
     let x, y = -high, me;
-    if (still.matches || s >= UP + WALK) [x, y, me] = perched(perch, t, dt, spot, max(0, all.findIndex(a => a.hasAttribute('aria-current'))), GOLD, DARK);
+    if (still.matches || s >= UP + WALK) [x, y, me] = perched(perch, t, dt, spot, max(0, all.findIndex(a => a.hasAttribute('aria-current'))));
     else if (s < UP) { x = wall; y = 0; me = haul(max(0, s), high); }
     else {
       const q = s - UP;
@@ -345,7 +315,7 @@
       me = blend(blend(shift(haul(UP, high), -26, high), run(s, GOLD, GOLD, 13), span(q, 0, 0.2)), standing(t), span(q, WALK - 0.2, WALK));
     }
     el.style.translate = `${((x - 190) * k).toFixed(1)}px ${((y + 20) * k).toFixed(1)}px`;
-    return me.map(l => l[0] === GOLD ? [RED, ...l.slice(1)] : l);
+    return me;
   }
 
   // Runs the length of the rule and back.
@@ -430,10 +400,10 @@
       [body, 14, [[1266, 725], [1322, 699], [1362, 755 + w * 0.6], [1386, 740 + w * 0.6]]], [body, 14, [[1256, 731], [1312, 758], [1323, 825 - w * 0.6], [1350, 826 - w * 0.6]]], [head, 9, 1210, 608, 24]];
   }
 
-  // Figures on a card move only while it is pointed at, and each card keeps its own time, so they carry on
+  // Figures on a contact card move only while it is pointed at, and each card keeps its own time, so they carry on
   // from where they stopped.
-  const gates = new Map($$('.card,.way').map(el => [el, { el, time: 2.1, on: false }]));
-  const cast = $$('[data-fig],[data-prop]').map((el, i) => ({ el, draw: el.dataset.prop ? PROPS[el.dataset.prop] : FIGS[el.dataset.fig], nodes: [], seen: false, late: i * 0.37, gate: gates.get(el.dataset.fig === 'winch' ? $('.linkedin') : el.closest('.way') || el.closest('.extra') && el.closest('.card')) }));
+  const gates = new Map($$('.way').map(el => [el, { el, time: 2.1, on: false }]));
+  const cast = $$('[data-fig],[data-prop]').map((el, i) => ({ el, draw: el.dataset.prop ? PROPS[el.dataset.prop] : FIGS[el.dataset.fig], nodes: [], seen: false, late: i * 0.37, gate: gates.get(el.dataset.fig === 'winch' ? $('.linkedin') : el.closest('.way')) }));
   let beat = 0;
   const shake = (i, j) => (sin(i * 12.9898 + j * 78.233 + (beat % 3) * 37.7) * 43758.5453 % 1) - 0.5;
   function show(c, t) {
