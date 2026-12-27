@@ -153,6 +153,12 @@ h3 a{text-decoration:none}
 h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .what{margin:.25rem 0 .45rem;font-size:1.06rem;line-height:1.42}
 .what+.meta{font-size:.74rem;color:#7f6b5a}
+/* the tiles are dark, and turn to cream paper when pointed at */
+.card{--card:#302b26;--mat:#3f3831;--client:#b9a893;--skills:#ac9b86;color:var(--cream);box-shadow:0 0 0 1.5px #5b4e43,0 .5rem 1.1rem #000a}
+.card:is(:hover,:focus,:focus-within,.open){--card:#fbf5e8;--mat:#e9dcca;--client:var(--brown);--skills:#7f6b5a;color:var(--ink)}
+.card .meta{color:var(--client)}
+.card .what+.meta{color:var(--skills)}
+.card,.shot,.card .meta{transition:rotate .45s var(--ease),box-shadow .45s,background-color .3s,color .3s,opacity .3s,scale .3s}
 .tape{position:absolute;z-index:3;width:3rem;height:1.25rem;background:#cdbda5d9;box-shadow:0 1px 3px #0003;clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0)}
 .tl{left:-.95rem;top:0;rotate:-42deg}.tr{right:-.95rem;top:0;rotate:42deg}.bl{left:-.95rem;bottom:0;rotate:42deg}.br{right:-.95rem;bottom:0;rotate:-42deg}
 /* what turns up when a card is pointed at */
