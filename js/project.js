@@ -190,6 +190,46 @@
     for (const c of cast) if (c.seen && (!c.live || c.live.matches(':hover,:focus-within,.open'))) { c.time += dt; show(c); }
   });
 
+  /* ---------- the sliding row of cards ---------- */
+  $$('.reel').forEach(reel => {
+    const cards = $$('.tile', reel), [back, on] = $$('button', reel.parentNode), dots = $('.dots', reel.parentNode);
+    if (!cards.length) return;
+    cards.forEach(() => dots.append(document.createElement('i')));
+    const wide = () => cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : reel.clientWidth;
+    const check = () => {
+      const end = reel.scrollLeft + reel.clientWidth > reel.scrollWidth - 4, first = Math.round(reel.scrollLeft / wide()), n = max(1, Math.floor((reel.clientWidth + 8) / wide()));
+      back.disabled = reel.scrollLeft < 4;
+      on.disabled = end;
+      reel.classList.toggle('goes', !end);
+      // on a touch screen the front card is the lit one
+      cards.forEach((card, i) => card.classList.toggle('open', touch.matches && i === (end ? cards.length - 1 : first)));
+      // the dots of the cards that are wholly in view
+      [...dots.children].forEach((d, i) => d.classList.toggle('on', end ? i >= cards.length - n : i >= first && i < first + n));
+    };
+    const go = way => reel.scrollBy({ left: way * wide(), behavior: still.matches ? 'auto' : 'smooth' });
+    back.addEventListener('click', () => go(-1));
+    on.addEventListener('click', () => go(1));
+    reel.addEventListener('scroll', check, { passive: true });
+    new ResizeObserver(check).observe(reel);
+  });
+
+  // a video comes only when it is asked for
+  let playing;
+  addEventListener('click', e => {
+    const a = e.target.closest('[data-play]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const box = document.createElement('div'), film = document.createElement('iframe');
+    box.className = 'pic';
+    Object.assign(film, { src: a.dataset.play + '?autoplay=1', title: a.getAttribute('aria-label').replace(/^Play /, ''), allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' });
+    box.append(film);
+    // one at a time: the one before goes back to its picture
+    if (playing) playing.box.replaceWith(playing.a);
+    playing = { a, box };
+    a.replaceWith(box);
+    film.focus();
+  });
+
   /* ---------- contents ---------- */
   const links = $$('.toc a'), parts = links.map(a => $(a.hash)), list = $('.toc ol');
   let current = null, sliding = 0;
