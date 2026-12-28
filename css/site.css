@@ -9,7 +9,7 @@
 :root{
   --bg:#1b1a17;--dot:#302d29;--line:#5a473f;--cream:#f8eedc;--soft:#d9ccb6;--mute:#b2a08a;
   --card:#fbf5e8;--mat:#e9dcca;--ink:#191714;--brown:#6d5a4b;
-  --lit:#b34526;--gold:#eeb064;--note:#e9a441;--red:#c9502f;--coral:#cf5f41;--blue:#8cc4de;
+  --lit:#b34526;--gold:#eeb064;--note:#e9a441;--red:#c44a2b;--coral:#cf5f41;--blue:#8cc4de;
   --serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--hand:"Caveat","Segoe Print",cursive;
   --head:6rem;--view:calc(100svh - var(--head));--paper:#f3ead6;--ease:cubic-bezier(.2,.9,.25,1);
 }
@@ -103,6 +103,9 @@ h1{position:relative;font:6.44rem/1 var(--serif);letter-spacing:0;white-space:no
 .sticky.a{--c:var(--red);left:4.95em;top:5.5em;rotate:-7deg;padding-top:4em}
 .sticky.b{--c:var(--note);left:14.6em;top:12.7em;rotate:6.3deg;padding-top:3em}
 .sticky.a p{font-size:1.4em}
+/* white on every red note */
+.sticky:is(.a,.place),.leaf.n1,.note.n-red{color:#fff}
+.sticky:is(.a,.place) p,.leaf.n1 ul{font-weight:600}
 .sticky.b p{font-size:1.46em;line-height:1.12}
 .sticky:hover{animation:wiggle .5s ease-in-out}
 @keyframes wiggle{30%{transform:rotate(-2.5deg)}70%{transform:rotate(2deg)}}
@@ -169,7 +172,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .extra{position:absolute;inset:0;z-index:3;pointer-events:none}
 .note{--c:var(--note);position:absolute;padding:.7rem .4rem .5rem .6rem;color:#231a12;font:500 1.4rem/1.08 var(--hand);box-shadow:0 .1rem .2rem #0004,0 .6rem .9rem -.3rem #0009;opacity:0;scale:.6;translate:0 1rem;transition:opacity .2s,scale .45s var(--ease),translate .45s var(--ease)}
 .note b{display:block;margin-bottom:.2rem;font-weight:700;white-space:nowrap}
-.n-red{--c:#d9583b;left:15.6rem;top:calc(100% - .6rem);width:10.6rem;min-height:10.2rem;padding:1.2rem .7rem .7rem .95rem;rotate:-2.5deg}
+.n-red{--c:var(--red);font-weight:600;left:15.6rem;top:calc(100% - .6rem);width:10.6rem;min-height:10.2rem;padding:1.2rem .7rem .7rem .95rem;rotate:-2.5deg}
 .n-gold{right:-2.6rem;text-wrap:balance;bottom:calc(100% - .8rem);width:9rem;padding:1.1rem .5rem .8rem .8rem;rotate:4deg}
 .n-blue{--c:var(--blue);left:1.4rem;top:calc(100% - .8rem);width:12.2rem;padding:.8rem .6rem .9rem .8rem;rotate:2deg;clip-path:polygon(-20% -30%,120% -30%,100% 90%,92% 96%,84% 92%,73% 98%,62% 93%,50% 100%,38% 94%,26% 99%,14% 94%,0 98%)}
 .n-blue .tape{left:1.2rem;top:-.4rem;width:2.8rem;height:.9rem}
@@ -177,7 +180,6 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .card:is(:hover,:focus,:focus-within,.open) .note{opacity:1;scale:1;translate:0 0}
 .card:is(:hover,:focus,:focus-within,.open) .n-gold{transition-delay:.08s}
 .card:is(:hover,:focus,:focus-within,.open) .n-blue{transition-delay:.16s}
-.notes-off .n-red{--c:#c44a2b;font-weight:600;color:#fff}
 .pop{float:left;width:1.9rem;height:1.9rem;margin:.05rem .45rem 0 0}
 .edge{position:absolute;width:2rem}
 .e1{left:2rem;top:4.6rem}.e2{left:1.4rem;top:26.1rem}.e3{left:1rem;top:35.3rem}.e4{right:1.6rem;top:23.7rem;width:2.1rem}.e5{right:1.5rem;top:35.5rem}
@@ -261,7 +263,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .dim{font:500 17px var(--sans);fill:#a08a74}
 .pin{overflow:visible}
 .sticky .cup{overflow:visible}
-.sticky.place{--c:var(--coral)}
+.sticky.place{--c:var(--red)}
 .sticky.reply{--c:var(--note)}
 .steam{animation:steam 2.4s ease-in-out infinite}
 @keyframes steam{50%{translate:0 -2px;opacity:.35}}
