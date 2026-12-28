@@ -19,6 +19,8 @@
   const heart = (c, x, y, r) => closed([c, 2, [[x, y + r], [x - r, y], [x - r * 0.9, y - r * 0.7], [x - r * 0.3, y - r * 0.8], [x, y - r * 0.25], [x + r * 0.3, y - r * 0.8], [x + r * 0.9, y - r * 0.7], [x + r, y], [x, y + r]]], c);
   const smile = (c, x, y) => [c, 2.6, [[x - 7, y - 1], [x - 4, y + 4], [x, y + 5.5], [x + 4, y + 4], [x + 7, y - 1]], true];
 
+  const grin = c => [[c, 3.6, 24, 25, 15], line(c, 3, [18, 21.5], [18, 24]), line(c, 3, [30, 21.5], [30, 24]), curve(c, 2.6, [17.5, 31], [20.5, 34], [24, 35], [27.5, 34], [30.5, 31])];
+
   const FIGS = {
     // at a concert, the audience says what it thinks and someone writes it down
     listens(t) {
@@ -81,11 +83,6 @@
       const r = 15 + 1.6 * sin(t * 3), S = Array.from({ length: 11 }, (_, i) => { const a = -PI / 2 + i * PI / 5, q = i % 2 ? r * 0.45 : r; return [104 + cos(a) * q, 20 + sin(a) * q]; }), p = 1.5 * sin(t * 2.4);
       return [closed([GOLD, 3.4, S], '#8a6330'), ...[0, 1, 2, 3].map(i => { const a = 0.5 + i * 0.75; return line(GOLD, 2.2, [104 + cos(a) * 21, 20 + sin(a) * 21], [104 + cos(a) * (26 + p), 20 + sin(a) * (26 + p)]); }), ...who(RED, 36, 0, 4, [[24, 54], [36, 62]], [[56, 36], [70, 30 + p]], [27, 45]), curve(TAN, 3, [2, 106], [30, 105], [62, 107], [124, 105])];
     },
-    // what if
-    wonders(t) {
-      const y = 3 * sin(t * 2.4);
-      return [...who(RED, 44, 0, 3, [[28, 54], [42, 64]], [[62, 56], [53, 36]], [35, 53]), curve(GOLD, 3.6, [72, 6 + y], [75, -4 + y], [85, -5 + y], [88, 4 + y], [81, 11 + y], [80, 18 + y]), closed([GOLD, 2.4, 80, 26 + y, 1.8], GOLD)];
-    },
     // three ways to go about it
     stickies(t) {
       const n = floor(t * 1.4) % 5, C = [GOLD, ALERT, '#a78bd6', GOLD, '#6fb6a4'], w = 3 * sin(t * 5);
@@ -141,16 +138,13 @@
       return [...who(RED, 34, 0, 4, [[24, 56], [50, 66]], [[50, 54], [66 + w, 46 + n * 5]], [25, 43]), box(CREAM, 3.4, 58, 22, 42, 54), line(GOLD, 4, [72, 22], [86, 22]), ...[0, 1, 2].flatMap(i => [box(TAN, 2.2, 64, 32 + i * 13, 7, 7, 'none'), line(CREAM, 2.4, [77, 36 + i * 13], [93, 36 + i * 13]), ...when(n > i, [tick(ALERT, 2.8, 68, 36 + i * 13, 4.5)])])];
     },
 
-    // the team
+    // the faces of the team; they nod
     swar(t) {
-      const w = 5 * sin(t * 6), h = 1.2 * abs(sin(t * 3)), HAIR = '#b5773f', [legs, rest] = [who(RED, 40, h, 0, [[27, 52], [24, 66]], [[55, 44], [62 + w, 26]], [34, 47]).slice(0, 2), who(RED, 40, h, 0, [[27, 52], [24, 66]], [[55, 44], [62 + w, 26]], [34, 47]).slice(3)];
-      return [...legs, shape(RED, 3.6, RUST, [40, 33 - h], [53, 76 - h], [27, 76 - h]), ...rest, curve(HAIR, 5, [27, 38 - h], [28, 26 - h], [27, 14 - h], [33, 5 - h], [41, 3 - h], [49, 6 - h], [53, 15 - h], [52, 27 - h], [54, 38 - h]), curve(HAIR, 4, [30, 15 - h], [36, 13 - h], [43, 7 - h], [47, 11 - h], [51, 15 - h])];
+      const HAIR = '#b5773f', y = sin(t * 3);
+      return move([...grin(CREAM), curve(HAIR, 4.6, [8, 43], [8, 30], [7, 18], [13, 8], [24, 4], [35, 8], [41, 18], [40, 30], [40, 43]), curve(HAIR, 3.8, [11, 20], [19, 17], [27, 10], [31, 15], [37, 19])], 0, y);
     },
-    tae(t) {
-      const y = 0.8 * sin(t * 3), a = 2 * max(0, sin(t * 3));
-      return [...who(CREAM, 40, 0, 0, [[26, 54], [37, 66]], [[55, 46], [50, 24 - a]], [32, 48]), oval(GOLD, 2.6, 35, 17 + y - a, 4.6), oval(GOLD, 2.6, 46, 17 + y - a, 4.6), line(GOLD, 2.4, [39.6, 16.5 + y - a], [41.4, 16.5 + y - a])];
-    },
-    gurudutt: t => who(TAN, 40, 1.2 * abs(sin(t * 3)), 0, [[25, 46], [17 - 5 * sin(t * 6), 28]], [[54, 52], [48, 66]], [32, 48]),
+    tae: t => move([...grin(CREAM), oval(GOLD, 2.4, 18, 23, 5.4), oval(GOLD, 2.4, 30, 23, 5.4), line(GOLD, 2.2, [23.4, 22.5], [24.6, 22.5])], 0, sin(t * 3)),
+    gurudutt: t => move(grin(CREAM), 0, sin(t * 3)),
 
     // from afar
     remote(t) {

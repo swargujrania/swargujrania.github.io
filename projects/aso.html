@@ -26,8 +26,8 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
-  <link rel="stylesheet" href="../css/stories.css?v=5">
-  <link rel="stylesheet" href="../css/aso.css?v=5">
+  <link rel="stylesheet" href="../css/stories.css?v=6">
+  <link rel="stylesheet" href="../css/aso.css?v=6">
 </head>
 
 <body data-at="project">
@@ -364,16 +364,13 @@
 
       <section id="evaluation" class="part" aria-labelledby="h5">
         <h2 id="h5"><span>05 /</span> Evaluation</h2>
+        <div class="picks" style="--n:2" role="tablist" aria-label="Evaluation"><button type="button" role="tab" id="tab-usability" aria-controls="usability"><span>Remote Usability Testing</span></button><button type="button" role="tab" id="tab-stakeholder-feedback" aria-controls="stakeholder-feedback"><span>Remote Stakeholder Feedback</span></button></div>
+        <div role="tabpanel" id="usability" aria-labelledby="tab-usability">
         <div class="split live" style="--side:14rem">
           <div>
-            <h3 class="next">Remote Usability Testing</h3>
             <p>The audience mobile experience was tested through remote usability testing sessions to gather feedback and evaluate the design idea.</p>
           </div>
           <svg class="fig" data-fig="remote" viewBox="10 -2 148 110" aria-hidden="true"></svg>
-        </div>
-        <div class="two tested">
-          <div><h4>Participants</h4><p><b>6 Participants</b><br>4 Males, 2 Females<br>4 in their 20s, 1 in their 30s, 1 in their 60s</p><p>Experienced with classical music concert. One had given feedback to a concert before.</p></div>
-          <div><h4>Tasks</h4><p>We covered five touchpoint scenarios throughout a concert experience including:</p><ul class="plain"><li>Booking a ticket</li><li>Answering a pre-concert survey</li><li>Participating in a live interactive session</li><li>Answering a post-concert survey</li><li>Redeeming ASO Credits</li></ul></div>
         </div>
         <h3 class="next">Results</h3>
         <ul class="scores">
@@ -387,9 +384,10 @@
           <div><h4>Improvements</h4><div class="panel better"><ul class="plain"><li>Some thought the <b>tech-powered in-concert session was too disruptive</b> for a classical music concert that feels “analog” to some.</li><li>Some aspects <b>can be more streamlined</b> e.g. pre-filling/saving phone number.</li><li>Possible <b>survey fatigue</b>.</li><li>The <b>post-concert survey might get the least response</b>: people will be in a hurry to leave the hall and go back.</li><li>The actual <b>value of the ASO credits should be clear</b> for users to decide whether to take the time to fill the survey.</li><li><b>Buying more ASO Credits</b> should be an option.</li></ul></div></div>
         </div>
 
+        </div>
+        <div role="tabpanel" id="stakeholder-feedback" aria-labelledby="tab-stakeholder-feedback">
         <div class="split live" style="--side:9rem">
           <div>
-            <h3 class="next">Remote Stakeholder Feedback</h3>
             <p>We showed our designs to the ASO representative, the community programs manager, to gather feedback from the stakeholder’s side. The stakeholders seemed to be extremely enthusiastic about the outcome of this project. They expressed their excitement about:</p>
             <ul class="plain"><li>how the ASO Credits incentivizes the system</li><li>how ASO back-end system seems to be tightly integrated.</li><li>In-concert interactive sessions allows the patrons to connect with ASO at a deeper level.</li></ul>
           </div>
@@ -401,6 +399,7 @@
           <li>“The patron experience part is my favorite. It really allows them to connect with us beyond the concert, and beyond just an institution.”</li>
           <li>“This is way better than our existing system because it also has this credits system integrated.”</li>
         </ul>
+        </div>
       </section>
 
       <section id="processdetails" class="part" aria-labelledby="h6">
@@ -412,16 +411,16 @@
           <li class="panel live"><svg class="fig" data-fig="scans" viewBox="34 0 136 110" aria-hidden="true"></svg><h4><i>3</i>QR Code + In-App Survey</h4><p>Audience uses QR code to fill out a brief survey. ASO provides incentive through redeemable credits.</p><div><h5>Stakeholder’s feedback</h5><p>Minimal effort, very effective. It might need a back-up for audience members who are not technologically savvy.</p></div></li>
         </ol>
 
-        <h3 class="next">Process details</h3>
+        <h3 class="next">E2E process</h3>
         <figure class="clip night proto" style="--shape:1.66">
-          <div class="bar"><i></i><i></i><i></i><span>Process details</span><a target="_blank" rel="noopener" href="https://docs.google.com/presentation/d/e/2PACX-1vTi9uESZ_0fjEie_54--dP_h_31ohVOPfsiM5Ro174M6qIy1z1xxgnnb-wlV8V-q4waS9e9aMjKZhna/pub">Open the slides in a new tab <b aria-hidden="true">↗</b></a></div>
-          <iframe loading="lazy" src="https://docs.google.com/presentation/d/e/2PACX-1vTi9uESZ_0fjEie_54--dP_h_31ohVOPfsiM5Ro174M6qIy1z1xxgnnb-wlV8V-q4waS9e9aMjKZhna/embed?start=false&amp;loop=false&amp;delayms=10000" title="Process details" allowfullscreen></iframe>
+          <div class="bar"><i></i><i></i><i></i><span>E2E process</span><a target="_blank" rel="noopener" href="https://docs.google.com/presentation/d/e/2PACX-1vTi9uESZ_0fjEie_54--dP_h_31ohVOPfsiM5Ro174M6qIy1z1xxgnnb-wlV8V-q4waS9e9aMjKZhna/pub">Open the slides in a new tab <b aria-hidden="true">↗</b></a></div>
+          <iframe loading="lazy" src="https://docs.google.com/presentation/d/e/2PACX-1vTi9uESZ_0fjEie_54--dP_h_31ohVOPfsiM5Ro174M6qIy1z1xxgnnb-wlV8V-q4waS9e9aMjKZhna/embed?start=false&amp;loop=false&amp;delayms=10000" title="E2E process" allowfullscreen></iframe>
         </figure>
       </section>
 
       <div class="part crew-list">
         <h3 class="next">Team members</h3>
-        <ul class="names"><li class="live"><svg class="fig" data-fig="swar" viewBox="8 -4 64 112" aria-hidden="true"></svg>Swar Gujrania</li><li class="live"><svg class="fig" data-fig="tae" viewBox="8 -4 64 112" aria-hidden="true"></svg>Tae Prasongpongchai</li><li class="live"><svg class="fig" data-fig="gurudutt" viewBox="8 -4 64 112" aria-hidden="true"></svg>Gurudutt Perichetla</li></ul>
+        <ul class="names"><li class="live"><svg class="fig" data-fig="swar" viewBox="0 0 48 48" aria-hidden="true"></svg><span>Swar Gujrania</span></li><li class="live"><svg class="fig" data-fig="tae" viewBox="0 0 48 48" aria-hidden="true"></svg><span>Tae Prasongpongchai</span></li><li class="live"><svg class="fig" data-fig="gurudutt" viewBox="0 0 48 48" aria-hidden="true"></svg><span>Gurudutt Perichetla</span></li></ul>
       </div>
 
       <footer class="outro">
@@ -437,8 +436,8 @@
 
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
-  <script src="../js/stories.js?v=5"></script>
-  <script src="../js/aso.js?v=5"></script>
+  <script src="../js/stories.js?v=6"></script>
+  <script src="../js/aso.js?v=6"></script>
 </body>
 
 </html>
