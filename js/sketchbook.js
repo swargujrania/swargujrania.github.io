@@ -81,6 +81,19 @@ window.Sketchbook = (function () {
     });
   }
 
+  /* ---------- boxes for the tabs, as if drawn by hand: gone over twice, and never quite the same ---------- */
+  let seed = 7;
+  const off = k => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647 - 0.5) * 2 * k; };
+  const pen = p => p.map(v => v.toFixed(1)).join(' ');
+  // one side, a little bowed and a little too long
+  const side = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / l, y = (b[1] - a[1]) / l, p = 1.5 + off(1.5), q = 1.5 + off(1.5), m = off(1.6); return `M${pen([a[0] - x * p + off(0.8), a[1] - y * p + off(0.8)])}Q${pen([(a[0] + b[0]) / 2 - y * m, (a[1] + b[1]) / 2 + x * m, b[0] + x * q + off(0.8), b[1] + y * q + off(0.8)])}`; };
+  const outline = b => {
+    const w = b.offsetWidth || 160, h = b.offsetHeight || 40, c = [[2, 2], [w - 2, 2], [w - 2, h - 2], [2, h - 2]];
+    const frame = () => c.map((p, i) => side(p, c[(i + 1) % 4])).join('');
+    b.insertAdjacentHTML('afterbegin', `<svg class="drawn o" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path class="wash" d="M${c.map(p => pen(p.map(v => v + off(1)))).join('L')}Z"/><path class="ink" d="${frame()}"/><path class="ink thin" d="${frame()}"/></svg>`);
+  };
+  $$('.picks:not(.sub) [role=tab]').forEach(outline);           // while they can still be measured
+
   /* ---------- one of several boards at a time ---------- */
   $$('.picks').forEach(row => {
     const tabs = $$('[role=tab]', row);

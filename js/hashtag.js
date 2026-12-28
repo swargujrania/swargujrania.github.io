@@ -175,24 +175,6 @@
       return [box(CREAM, 3.2, 22, 34, 106, 71), ...[0, 1, 2, 3, 4].map(i => shape(i % 2 ? CREAM : RED, 2.8, i % 2 ? PANEL : RUST, [18 + i * 23, 12], [40 + i * 23, 12], [40 + i * 23, 34], [29 + i * 23, 40], [18 + i * 23, 34])), vase(GOLD, 46, 88, 0.7), vase(TAN, 68, 88, 0.55), line(TAN, 2.8, [32, 89], [80, 89]), box(GOLD, 3, 92, 52, 28, 53, INK), ...size(who(0, 0, 0, [[-14, 48], [-10, 66]], [[15, 46], [20 + w, 28]], [-8, 9]), 0.44, 106, 58)];
     },
     library: t => [...page(CREAM, 26, -8, 62, 84, 5, 3.2), disc(GOLD, 3.6, 92 + 6 * sin(t * 1.5), 56 + 9 * sin(t * 2.1), 19, '#ecb87322'), line(GOLD, 4.6, [106 + 6 * sin(t * 1.5), 70 + 9 * sin(t * 2.1)], [122 + 6 * sin(t * 1.5), 88 + 9 * sin(t * 2.1)])],
-    // looks through binoculars
-    lookout(t) {
-      const a = 0.12 * sin(t * 1.3);
-      return [...who(48, 0, 2, [[60, 46], [72, 24]], [[66, 42], [74, 20]], [39, 57]), ...spin([box(GOLD, 3, 62, 10, 22, 12, BROWN), box(GOLD, 3, 84, 7, 9, 18, BROWN)], a, 51, 16), ...dash(TAN, 2, [98, 16 + a * 90], [136, 10 + a * 190], 5, t), shape(TAN, 2.6, PANEL, [112, 105], [116, 84], [106, 88], [122, 66], [138, 88], [128, 84], [132, 105])];
-    },
-    chat(t) {
-      const k = floor(t * 0.7) % 2, w = 3 * sin(t * 4);
-      return [...who(34, 0, 3, [[48, 50], [58, 40 + (k ? 0 : w)]], [[24, 52], [32, 66]], [25, 43]), ...who(116, 0, -3, [[102, 50], [92, 40 + (k ? w : 0)]], [[126, 52], [118, 66]], [107, 125], undefined, CREAM), bubble(k ? CREAM : RED, 3, k ? 96 : 54, -10, 24, 12, k ? 1 : -1, k ? PANEL : RUST), ...[-9, 0, 9].map((a, i) => disc(CREAM, 2, (k ? 96 : 54) + a, -10 + 2 * sin(t * 6 + i), 1.6))];
-    },
-    // watches someone at work
-    bench(t) {
-      const w = 3 * sin(t * 6);
-      return [...who(94, 0, -8, [[78, 52], [62 + w, 58]], [[76, 60], [64 - w, 66]], [86, 105]), ...desk(26, 78), vase(RED, 52, 78, 0.7, RUST), ...who(134, 0, -3, [[120, 52], [114, 60]], [[124, 58], [116, 68]], [126, 142], undefined, CREAM), ...page(GOLD, 104, 58, 13, 17, 2, 2.2)];
-    },
-    asking(t) {
-      const w = 4 * sin(t * 6);
-      return [...who(36, -20, 2, [[24, 72], [38, 82]], [[50, 72], [56, 80]], [[52, 105], [58, 105]], undefined), ...who(114, -20, -4, [[100, 72], [88 + w * 0.4, 72]], [[104, 78], [92, 82]], [[98, 105], [104, 105]], undefined, CREAM), ...page(GOLD, 74, 62, 17, 22, 3, 2.2), line(TAN, 3, [26, 90], [46, 90]), line(TAN, 3, [104, 90], [124, 90]), line(TAN, 3, [28, 90], [27, 105]), line(TAN, 3, [122, 90], [123, 105]), bubble(CREAM, 2.8, 98, 6, 22, 12, 1), curve(RED, 3, [93, 3], [95, -2], [101, -1], [100, 4], [97, 7]), disc(RED, 1.6, 97, 12, 1)];
-    },
     // moves the notes until they belong together
     sorter(t) {
       const u = ease(0.5 + 0.5 * sin(t * 1.4)), x = mix(82, 112, u), y = mix(44, 28, u);
@@ -219,8 +201,8 @@
     },
     // finds the one question; on cream paper
     found(t) {
-      const y = 2 * sin(t * 3), c = '#cf5f41', d = '#26221d';
-      return [...who(42, 0, 2, [[28, 52], [34, 66]], [[60, 46], [76, 30 + y]], [33, 52], undefined, c, d), line(d, 4, [76, 30 + y], [86, 22 + y]), disc(d, 3.6, 102, 8 + y, 20, '#f2dcae'), ...hash('#b34526', 3.4, 102, 8 + y, 10), ...[-0.6, 0, 0.6].map(a => line('#b34526', 2.6, [102 + sin(a) * 26, 8 + y - cos(a) * 26], [102 + sin(a) * 32, 8 + y - cos(a) * 32]))];
+      const y = 2 * sin(t * 3);
+      return [...who(42, 0, 2, [[28, 52], [34, 66]], [[60, 46], [76, 30 + y]], [33, 52]), line(TAN, 4, [76, 30 + y], [86, 22 + y]), disc(GOLD, 3.6, 102, 8 + y, 20, BROWN), ...hash(CREAM, 3.4, 102, 8 + y, 10), ...[-0.6, 0, 0.6].map(a => line(GOLD, 2.6, [102 + sin(a) * 26, 8 + y - cos(a) * 26], [102 + sin(a) * 32, 8 + y - cos(a) * 32]))];
     },
     // the vase becomes a model of itself
     scanning(t) {
