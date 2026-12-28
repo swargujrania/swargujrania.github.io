@@ -1,0 +1,50 @@
+/* The LuminAI page only. Goes after stories.css. */
+.dancers{position:relative;display:grid;grid-template-columns:1fr 1fr}
+.dancers .fig{width:100%}
+.dancers .late{filter:blur(2.2px);opacity:.75;margin-left:-1.2rem}
+.solids{display:flex;gap:2.6rem}
+.solids figure{margin:0;text-align:center}.solids figcaption{margin-top:.5rem;color:var(--soft)}
+.pair .solids .fig{height:7rem}
+
+.case .cite footer{margin-top:.7rem;color:#5b4a3d;font-size:1.02rem}
+
+/* ---------- the four efforts ---------- */
+.efforts{display:grid;justify-items:center;margin-top:1.4rem}
+.graph{width:26rem;max-width:100%;overflow:visible;filter:url(#chalk)}
+.graph text{fill:var(--cream);font:500 16px var(--sans);text-anchor:middle;transition:fill .25s}
+.graph g{color:var(--gold);transition:color .25s,opacity .25s}
+.graph .ink{stroke-width:3.4}
+.graph circle{fill:#2b2521}
+.case .efforts>.aside{margin-top:.6rem}
+.four{width:100%}
+.four li{transition:translate .3s var(--ease)}
+.four .sign{display:block;height:3.4rem;margin:0 auto .5rem;overflow:visible;color:var(--gold);filter:url(#chalk)}
+.case .four h4{color:var(--gold);font-size:1.42rem}
+.case .four p{min-height:9.4rem}
+.case .four dl{margin:1rem 0 0;padding-top:1rem;border-top:2px dashed #7d6a56}
+.four dt{color:#e58a68;font-weight:650;letter-spacing:.06em}.four dd{margin:.3rem 0 0;color:var(--soft);line-height:1.45}
+/* pointing at one lights it in the drawing */
+.efforts:has(.q-space:hover) .graph g:not(.g-space),.efforts:has(.q-weight:hover) .graph g:not(.g-weight),.efforts:has(.q-time:hover) .graph g:not(.g-time),.efforts:has(.q-flow:hover) .graph g:not(.g-flow){opacity:.25}
+
+/* ---------- architecture ---------- */
+.parts{position:relative;height:33rem;margin-top:1rem}
+.parts>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:#bf9f79;stroke-width:2;stroke-dasharray:6 7;filter:url(#chalk)}
+.core{position:absolute;left:50%;top:49%;translate:-50% -50%;display:grid;place-content:center;justify-items:center;width:12.4rem;height:12.4rem;border:2px solid var(--lit);border-radius:50%;background:#43231a}
+.core .fig{height:6.4rem}.core b{font:1.32rem/1.2 var(--serif)}
+.parts ul{margin:0;padding:0;list-style:none}
+.parts li{position:absolute;display:grid;justify-items:center;gap:.5rem;width:9rem;translate:-50%;text-align:center;font-size:1.12rem;font-weight:500;line-height:1.3}
+.parts li i{display:grid;place-items:center;width:5.2rem;height:5.2rem;border:1.5px solid #a58a6d;border-radius:50%;background:#2b2521;color:var(--gold);transition:background-color .3s,border-color .3s}
+.parts li:hover i{background:#3b312a;border-color:var(--gold)}
+.parts .icon{width:3.1rem;height:3.1rem;margin:0;stroke-width:1.3}
+.a1{left:16%;top:15%}.a2{left:80%;top:4%}.a3{left:13%;top:62%}.a4{left:53%;top:77%}.a5{left:89%;top:56%}
+
+.case .film h3{color:var(--cream)}
+@media(max-width:1023px){.four{--n:2!important}.case .four p{min-height:0}}
+@media(max-width:699px){
+  .dancers{max-width:19rem;margin:1.6rem auto 0}
+  .parts{height:auto;display:grid;justify-items:center;gap:1.6rem}.parts>svg{display:none}
+  .core{position:static;translate:none}
+  .parts ul{display:grid;gap:1rem}
+  .parts li{position:static;translate:none;width:auto;grid-template-columns:5.2rem 1fr;align-items:center;justify-items:start;text-align:left;gap:1.1rem}
+}
+.watch{margin-top:1.6rem}.watch .film{padding-top:1.4rem}.watch .film .pic{margin:0}

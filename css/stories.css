@@ -1,0 +1,102 @@
+/* What the pages of four projects (aso, hyperloop, wheelchair, luminai) share. Goes after site.css and project.css. */
+.case .next{scroll-margin-top:3rem}
+.part>h2+.next{margin-top:1.8rem}
+.part .fig{display:block}
+.part h2+p{margin-top:.95rem}
+.part a:not([class]){color:#e58a68;text-underline-offset:.25em;text-decoration-thickness:1px}
+.part a:not([class]):hover{color:#f6b399}
+.case .source{color:var(--mute);font-size:.98rem;text-align:right}
+.case .source a{overflow-wrap:anywhere}
+.more-of-it{margin-top:0}
+.plain{margin:.7rem 0 0;padding:0;list-style:none;color:var(--paper);font-size:1.06rem;line-height:1.5}
+.plain li{position:relative;padding-left:1.15rem}.plain li+li{margin-top:.3rem}
+.plain li::before{content:"";position:absolute;left:.1rem;top:.6em;width:.35rem;height:.35rem;border-radius:50%;background:var(--coral)}
+
+/* words beside a drawing */
+.split{display:grid;grid-template-columns:minmax(0,1fr) var(--side,20rem);gap:2.4rem 3.2rem;align-items:center}
+.split>.fig,.split>.live>.fig{width:100%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem 4rem;margin-top:2.2rem}
+.case .pair p{margin-top:0}
+.pair>div{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:1.2rem}
+.pair .fig{height:9rem}
+
+/* a drawing on top, a few words below */
+.cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:2.4rem 2.2rem;margin:1.9rem 0 0;padding:0;list-style:none}
+.cards .fig{height:7rem;margin:0 0 .9rem}
+.case .cards h4{color:#e58a68;font:1.32rem/1.25 var(--serif)}
+.case .cards p{margin-top:.4rem;font-size:1.06rem;line-height:1.5}
+.case .cards .fig+p{margin-top:0}
+.mid-cards{text-align:center}.mid-cards .fig{margin-inline:auto}
+
+/* what stands out is on cream paper */
+.case .slip{margin:1.8rem 0 0;padding:1.1rem 1.5rem 1.15rem;border-radius:.6rem;background:url(../img/site/grain.png) 0 0/160px,var(--card);background-blend-mode:soft-light;color:#3a3029;font-size:1.14rem;line-height:1.5;box-shadow:0 .2rem .4rem #0005,0 .8rem 1.6rem #0004}
+.case .slip b{color:var(--ink)}.case .slip p{margin:0;color:inherit}
+.panel{border:1.5px solid #55443c;border-radius:.8rem;background:#24201cb0}
+
+/* a print, held by tape */
+.photo{position:relative;margin:0;padding:.75rem .75rem .8rem;background:url(../img/site/grain.png) 0 0/160px,var(--card);background-blend-mode:soft-light;color:#3a3029;box-shadow:0 .2rem .4rem #0005,0 .8rem 1.6rem #0005;rotate:-1.2deg;transition:rotate .4s var(--ease),translate .4s var(--ease)}
+.photo:nth-child(2n){rotate:1deg}
+.photo:hover{rotate:0deg;translate:0 -.3rem}
+.photo img{width:100%;height:auto}
+.photo figcaption{margin-top:.7rem;font-size:1rem;line-height:1.4;text-align:center}
+.photo .tape{left:calc(50% - 2.4rem);top:-.7rem;width:4.8rem;height:1.4rem}
+/* pictures on black: the black becomes the page */
+.melt{mix-blend-mode:lighten}
+
+/* a row of stops, with someone who hops along; down the page on a phone */
+.stops{position:relative;margin-top:6.4rem}
+.stops ol{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0;padding:0;list-style:none}
+.stops>ol>li{position:relative;padding:1.75rem .35rem 0;text-align:center;font-size:.98rem;line-height:1.35;color:var(--soft)}
+.halt{position:absolute;z-index:1;left:calc(50% - .5rem);top:0;width:1rem;height:1rem;border:2px solid var(--gold);border-radius:50%;background:var(--bg)}
+.stops>ol>li::before{content:"";position:absolute;top:.42rem;left:calc(50% + .7rem);width:calc(100% - 1.4rem);border-top:2px solid #a58a6d;filter:url(#chalk)}
+.stops>ol>li:last-child::before{content:none}
+.stops .fig{position:absolute;left:0;top:0;width:100%;height:100%}
+
+/* what is measured, in rows */
+.rows{width:100%;margin-top:1.6rem;border-collapse:collapse;font-size:1.02rem;line-height:1.4}
+.rows caption{padding-bottom:.7rem;color:var(--gold);font:1.42rem/1.25 var(--serif);text-align:left}
+.rows :is(th,td){padding:.62rem 1rem .62rem 0;border-top:1.5px solid #463a33;text-align:left;vertical-align:middle;font-weight:400;font-variant-numeric:tabular-nums}
+.rows thead th{border:0;padding-block:.2rem .55rem;color:var(--mute);font-size:.94rem;line-height:1.3;vertical-align:bottom}
+.rows tbody th{color:var(--cream);font-weight:600}
+.rows tbody tr{transition:background-color .2s}.rows tbody tr:hover{background:#2b2521}
+
+/* things to try out, in a window */
+.proto{margin-top:1.1rem}
+.case .proto .bar a span{flex:none;display:inline;margin:0;padding:0;background:none}
+.proto iframe{display:block;width:100%;aspect-ratio:var(--shape,1.6);border:0;background:#26211d}
+.case .click{display:flex;align-items:center;gap:.6rem;margin-top:1.6rem;text-align:left}
+.down{flex:none;width:1.2rem;overflow:visible;color:var(--gold);filter:url(#chalk)}
+
+/* ---------- tablets and phones ---------- */
+@media(max-width:1023px){
+  .case .next{scroll-margin-top:7rem}
+  .split{--side:17rem!important;column-gap:2.2rem}
+  .pair{column-gap:2.4rem}
+  .split>.fig{max-height:13rem}
+}
+@media(max-width:899px){
+  /* a card for every row */
+  .rows,.rows tbody,.rows tr,.rows :is(th,td),.rows caption{display:block}
+  .rows thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .rows tbody tr{display:grid;grid-template-columns:1fr auto;gap:.3rem 1.2rem;margin-top:.8rem;padding:.8rem 1.1rem .9rem;border:1.5px solid #55443c;border-radius:.7rem;background:#24201c}
+  .rows tbody :is(th,td){padding:0;border:0}
+  .rows tbody th{grid-column:1/-1;font-size:1.12rem}
+  .rows td{display:contents}
+  .rows td::before{content:attr(data-label);color:var(--mute);font-size:.96rem}
+  .rows td>*{justify-self:end;text-align:right}
+}
+@media(max-width:699px){
+  .split{display:block}
+  .split>:is(.fig,.live,.photo){max-width:21rem;margin:1.8rem auto .4rem}
+  .split>.fig{max-height:11rem}
+  .pair{grid-template-columns:1fr}.pair .fig{height:8rem}
+  .cards{grid-template-columns:repeat(var(--m,1),minmax(0,1fr));gap:2rem 1.4rem}
+  .cards .fig{height:6.2rem}
+  .case .proto .bar a span{display:none}
+  .proto iframe{min-height:24rem}
+  .stops{margin-top:4.6rem}
+  .stops ol{grid-template-columns:1fr}
+  .stops>ol>li{min-height:5.4rem;padding:0 0 1.2rem 4.6rem;text-align:left;font-size:1.04rem}
+  .halt{left:1.3rem;top:.2rem}
+  .stops>ol>li::before{left:1.72rem;top:1.5rem;width:0;height:calc(100% - 1.6rem);border-top:0;border-left:2px solid #a58a6d}
+}
