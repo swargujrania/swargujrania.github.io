@@ -6,45 +6,57 @@
 @font-face{font-family:Lato;font-weight:900;font-display:swap;src:url(../fonts/site/lato-latin-900-normal.woff2) format("woff2")}
 
 .first>.leads{width:100%;align-self:center}
-.orchestra{width:100%;height:auto}
-.credits{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:0 2.6rem}
+.stage-shot{position:relative;padding-top:4.2rem}
+.stage-shot .melt{display:block;width:100%;height:auto;aspect-ratio:1.78;object-fit:cover;object-position:50% 100%}
+.stage-shot .logo{position:absolute;left:50%;top:0;width:12.5rem;height:auto;translate:-50%}
 .case .names{margin:.8rem 0 0;padding:0;list-style:none;color:var(--paper);line-height:1.75}
 .did{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:2rem;margin-top:.9rem}
 .case :is(.did,.sides,.two,.stops) h4{color:#e58a68;font:1.22rem/1.3 var(--serif)}
 .case .ahead{margin-top:2.4rem;color:var(--cream);font-size:1.14rem;font-weight:600}
 
+/* why it matters is in yellow, what is wrong in coral */
+#problem .cards .fig{height:5.2rem}
+.case .why h4{color:var(--gold)}
+
 /* what we ask ourselves */
-.ask{display:grid;gap:1rem}
-.case .ask p{display:grid;grid-template-columns:9.4rem minmax(0,1fr);gap:1rem;align-items:baseline}
-.ask em{color:#a5401f;font:600 1.75rem/1 var(--hand)}
+.ask{margin-top:1.4rem}
+.case .ask p{margin:0;color:var(--paper);font-size:1.16rem;line-height:1.5}.ask b{color:var(--cream)}
+.ask em{display:block;color:var(--gold);font:600 1.9rem/1 var(--hand)}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) 3.4rem minmax(0,1fr);gap:1.1rem;align-items:center}
+.pairs .panel{align-self:stretch;padding:1.4rem 1.6rem 1.6rem}.pairs em{margin-bottom:.9rem}
+.pairs .to{position:static;width:3.4rem;margin:0}
 
 /* ---------- who it is about ---------- */
-.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.5rem}
-.sides>div{padding:0 2rem .4rem}.sides>div:first-child{padding-left:0}.sides>div+div{border-left:2px dashed #6b5548}
-.sides .fig{height:7rem;margin:1rem 0 .7rem}
-.case .named{margin:0;padding:0;list-style:none;color:var(--cream);font-weight:600;line-height:1.6}
-.case .sides h5{margin:1.4rem 0 0;color:var(--mute);font:500 .98rem/1.3 var(--sans)}
-.bit{display:flex;gap:.9rem;margin-top:.5rem;align-items:flex-start}.bit .icon{flex:none;width:2.1rem;height:2.1rem;color:var(--gold)}
-.case .bit :is(p,.plain){margin:.15rem 0 0;font-size:1.06rem;line-height:1.5}
-.case .people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin:1.3rem 0 0;padding:0;list-style:none}
-.people>li{padding:1.2rem 1.4rem 1.5rem;transition:border-color .25s}.people>li:hover{border-color:var(--gold)}
-.case .people h4{color:var(--gold);font:1.42rem/1.2 var(--serif)}
-.id{display:flex;align-items:center;gap:1.1rem;margin-top:.9rem}.id img{width:5rem;height:5rem;border:2px solid var(--cream);border-radius:50%;object-fit:cover}
+/* tabs with outlines drawn by hand, see sketch in aso.js */
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,15rem));gap:.9rem;margin-top:1.6rem}
+.picks button{position:relative;isolation:isolate;padding:.78rem .4rem .84rem;border:0;background:none;color:var(--soft);font:500 1.1rem/1.25 var(--sans);cursor:pointer;transition:color .25s}
+.picks button:hover,.picks [aria-selected=true]{color:var(--cream)}.picks [aria-selected=true]{font-weight:600}
+.sketch{position:absolute;z-index:-1;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;color:#8d745d;stroke-width:2;transition:color .25s}
+.chalky{filter:url(#chalk)}
+.sketch path{vector-effect:non-scaling-stroke}.sketch .thin{stroke-width:1.2;opacity:.75}
+.wash{fill:#2b2521;transition:fill .25s}
+:is(button:hover,[aria-selected=true])>.sketch{color:var(--gold)}[aria-selected=true] .wash{fill:#eeb0643d}
+
+.sides{margin-top:1.3rem}
+.sides>div{display:grid;grid-template-columns:10rem 12rem minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:1.6rem;align-items:start;padding:1.6rem 0 1.7rem}
+.sides>div+div{border-top:2px dashed #6b5548}
+.sides .fig{width:100%;height:6rem}
+.case .named{margin:.35rem 0 0;padding:0;list-style:none;color:var(--cream);font-weight:600;line-height:1.6}
+.case .sides h5{margin:.2rem 0 0;color:var(--mute);font:500 .98rem/1.3 var(--sans)}
+.bit{display:flex;gap:.8rem;margin-top:.6rem;align-items:flex-start}.bit .icon{flex:none;margin:0;width:1.9rem;height:1.9rem;color:var(--gold)}
+.case .bit li{padding:0}.bit li::before{content:none}
+.case .bit :is(p,.plain){margin:.1rem 0 0;font-size:1.04rem;line-height:1.45}
+.case .people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin:1.6rem 0 0;padding:0;list-style:none}
+.people>li{padding:1.2rem 1.4rem 1.6rem;transition:border-color .25s,background-color .25s}.people>li:hover{border-color:var(--gold);background:#332a24}
+.case .people .kind{margin:0;color:var(--mute);font-size:.96rem;line-height:1.3}
+.case .people h4{margin-top:.15rem;color:var(--gold);font:1.42rem/1.2 var(--serif)}
+.id{display:flex;align-items:center;gap:1.1rem;margin-top:.9rem}.id img{flex:none;width:5rem;height:5rem;border:2px solid var(--cream);border-radius:50%;object-fit:cover;object-position:50% 0}.id img[src*=troy]{object-position:50% 85%}
 .case .id p{margin:0;font-size:1rem;line-height:1.4}.id b{display:block;font-size:1.16rem}
 .people blockquote{margin:1.1rem 0 1.2rem;padding-bottom:1.2rem;border-bottom:1.5px solid #55443c;color:var(--soft);font-style:italic;font-size:1.04rem;line-height:1.5}
 .people .plain{font-size:1rem}
+.case .people h5{margin:1.1rem 0 0;color:#e58a68;font:650 1.02rem/1.3 var(--sans)}.people h5+.plain{margin-top:.3rem}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem}
-.two .ahead{margin-top:1.3rem}
 .two>div{display:flex;flex-direction:column}
-.case .persona{display:grid;grid-template-columns:10.5rem minmax(0,1fr);flex:1;margin-top:.9rem;padding:0;overflow:hidden}
-.persona figure{position:relative;margin:0;overflow:hidden}
-.persona img{position:absolute;inset:0;width:100%;height:calc(100% + 2.4rem);object-fit:cover;object-position:50% 100%}
-.persona figcaption{position:absolute;inset:auto 0 0;padding:1.6rem .5rem .4rem;background:linear-gradient(#0000,#000b);color:#fff;font-size:.86rem;line-height:1.3;text-align:center}
-.persona>div{padding:1.3rem 1.4rem 1.5rem}
-.case .persona h4{color:var(--ink);font:1.42rem/1.2 var(--serif)}.persona small{display:block;color:#7a4a35;font:.94rem/1.5 var(--sans)}
-.case .persona h5{margin:.95rem 0 0;color:#a5401f;font:650 1rem/1.3 var(--sans)}
-.case .persona :is(p,.plain){margin-top:.2rem;color:#3a3029;font-size:1rem;line-height:1.5}.persona .plain li+li{margin-top:.1rem}
-.case .troy{grid-template-columns:14rem minmax(0,1fr);width:42rem;max-width:100%}
 
 /* ---------- who wants what of whom ---------- */
 .ecosystem{position:relative;height:54rem;margin-top:1.6rem}
@@ -70,19 +82,12 @@
 .future{margin-top:5.6rem}
 
 .case .nums{display:grid;gap:1.6rem 1.8rem;margin:1.7rem 0 0;padding:0;list-style:none}
+.case .goals+p{margin-top:2.6rem}
 .goals{grid-template-columns:repeat(6,minmax(0,1fr))}
 .nums li{display:flex;gap:.8rem;align-items:flex-start;color:var(--cream);line-height:1.4}
 .goals li{flex-direction:column;font-weight:600}
 .nums i,.no,.ways h4 i{flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:#a83f22;color:#fff6e8;font:650 1rem/1 var(--sans)}
 .themes{grid-template-columns:repeat(3,minmax(0,1fr))}
-.case .diamonds{margin-top:10rem}
-.gems{position:absolute;left:0;top:calc(.5rem - 6.500rem);width:100%;height:13rem;overflow:visible}
-.gems path:first-child{fill:#5a2415;opacity:.75}.gems .ink{color:#c9ab8b;filter:url(#chalk)}
-.diamonds>ol>li{padding-top:1.7rem}.diamonds .fig{z-index:1}
-.diamonds>ol>li::before{border-top-style:dashed}
-.diamonds em{position:absolute;left:0;right:0;top:-9.400rem;color:var(--gold);font:600 1.6rem/1 var(--hand)}
-.case .did-it{margin:2.600rem 0 0;padding:0;list-style:none;font-size:.98rem;line-height:1.5}
-.diamonds>ol>li:is(:nth-child(2),:nth-child(4)) .did-it{margin-top:3.900rem}
 
 /* ---------- ideas ---------- */
 .case .was{display:flex;flex-wrap:wrap;gap:1rem 3.4rem;margin:1.3rem 0 0;padding:0;list-style:none;color:var(--cream);font-weight:600}
@@ -147,10 +152,9 @@
 @media(max-width:1023px){
   .looks{--side:20rem!important}.beside{--side:14rem!important;column-gap:2rem}
   .goals{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .did{gap:1.4rem}.credits{grid-template-columns:11rem minmax(0,1fr);gap:0 1.4rem}
-  .sides>div{padding-inline:1.2rem}
-  .people>li{padding-inline:1.1rem}
-  .two:has(.persona){grid-template-columns:minmax(0,1fr)}
+  .did{gap:1.4rem}
+  .sides>div{grid-template-columns:8.5rem repeat(3,minmax(0,1fr));gap:1.2rem}.sides>div>:nth-child(5){grid-column:2/-1}
+  .case .people{grid-template-columns:repeat(2,minmax(0,1fr))}
   .case .frames{column-gap:1.7rem}.frames .to{width:1.5rem;top:3.4rem}
   .case .node p{width:9.4rem;font-size:.94rem}.aud p:nth-of-type(3){top:calc(100% + 10.400rem)!important}.ecosystem{height:57rem}.per :is(.want,.pain){width:12rem!important}
   .mid-cards{--n:3!important}
@@ -159,12 +163,13 @@
 @media(min-width:700px) and (max-width:1023px){.now>ol>li{padding-inline:.1rem;font-size:.86rem}}
 @media(max-width:699px){
   .first>.leads{max-width:19rem;margin:1.4rem auto 0}
-  .orchestra{margin-top:1rem}
-  .credits,.did,.sides,.two,.case .people,.case .ways,.case .scores,.themes{grid-template-columns:minmax(0,1fr)}
-  .case .ask p{grid-template-columns:1fr;gap:.4rem}
-  .sides{gap:2rem}.sides>div,.sides>div:first-child{padding:0}.sides>div+div{padding-top:1.8rem;border:0;border-top:2px dashed #6b5548}
+  .stage-shot{max-width:22rem;margin:2.4rem auto 0}
+  .did,.two,.case .people,.case .ways,.case .scores,.themes{grid-template-columns:minmax(0,1fr)}
+  .pairs{grid-template-columns:minmax(0,1fr);gap:.8rem;justify-items:center}.pairs .to{rotate:90deg}.pairs .panel{width:100%}
+  #problem .cards .fig{height:5rem}
+  .sides>div{grid-template-columns:9rem minmax(0,1fr)!important;gap:1.2rem 1.4rem}.sides>div>.fig~div+div{grid-column:1/-1}
+  .picks{grid-template-columns:1fr 1fr;gap:.6rem}.picks button{font-size:1rem}
   .ways>li{grid-row:auto;grid-template-rows:none}
-  .case .persona,.case .troy{grid-template-columns:7.4rem minmax(0,1fr)}.persona>div{padding-inline:1rem}
   .ecosystem{display:grid;gap:2.2rem;height:auto}.flows{display:none}
   .node,.case .flow,.case .node p{position:static;translate:none;width:auto!important}
   .node{grid-template-columns:7.6rem minmax(0,1fr);gap:.7rem 1rem;align-items:center;justify-items:start}.node .fig{width:100%;height:6rem;grid-row:span 1}.node p{grid-column:1/-1}
@@ -172,9 +177,8 @@
   .f1,.f2{order:0;margin:-1rem 0!important}
   .goals{grid-template-columns:1fr 1fr}
   .cards.mid-cards{--n:2!important}.mid-cards li:last-child:nth-child(odd){grid-column:1/-1}
-  .now,.future,.case .diamonds{margin-top:4.8rem}.case .hand-note+.now{margin-top:5rem}
-  .spans,.gems{display:none}.case .stops .early{display:block;color:var(--gold);font:1.22rem/1.5 var(--serif)}
-  .diamonds>ol>li{padding-top:.1rem!important}.diamonds em{position:static;display:block;margin-bottom:.2rem}.case .did-it{margin-top:.4rem!important}
+  .now,.future{margin-top:4.8rem}.case .hand-note+.now{margin-top:5rem}
+  .spans{display:none}.case .stops .early{display:block;color:var(--gold);font:1.22rem/1.5 var(--serif)}
   .case .frames,.case .frames.forks,.case .frames.by2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem 1.4rem}
   .frames .to{display:none}.forks li{grid-area:auto!important}.forks .g1{grid-column:1/-1!important;width:60%;margin:auto}
   .forks .g2::before,.forks .g4::before{content:none}

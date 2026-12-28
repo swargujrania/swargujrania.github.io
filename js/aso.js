@@ -15,12 +15,20 @@
   const face = (c, x, y, r, sad) => [closed([c, 3, x, y, r], PANEL), line(c, 2.6, [x - r * 0.35, y - r * 0.25], [x - r * 0.35, y - r * 0.05]), line(c, 2.6, [x + r * 0.35, y - r * 0.25], [x + r * 0.35, y - r * 0.05]), arc(c, 2.4, x, sad ? y + r * 0.6 : y + r * 0.1, r * 0.45, sad ? PI * 1.15 : PI * 0.15, sad ? PI * 1.85 : PI * 0.85)];
   const code = (c, x, y, k = 1) => [box(c, 2.4 * k, x, y, 8 * k, 8 * k, 'none'), box(c, 2.4 * k, x + 14 * k, y, 8 * k, 8 * k, 'none'), box(c, 2.4 * k, x, y + 14 * k, 8 * k, 8 * k, 'none'), line(c, 2.4 * k, [x + 14 * k, y + 14 * k], [x + 22 * k, y + 14 * k], [x + 22 * k, y + 22 * k]), line(c, 2.4 * k, [x + 15 * k, y + 21 * k], [x + 17 * k, y + 21 * k])];
 
+  const star = (c, x, y, r) => closed([c, 2, Array.from({ length: 11 }, (_, i) => { const a = -PI / 2 + i * PI / 5, q = i % 2 ? r * 0.45 : r; return [x + cos(a) * q, y + sin(a) * q]; })], c);
+  const heart = (c, x, y, r) => closed([c, 2, [[x, y + r], [x - r, y], [x - r * 0.9, y - r * 0.7], [x - r * 0.3, y - r * 0.8], [x, y - r * 0.25], [x + r * 0.3, y - r * 0.8], [x + r * 0.9, y - r * 0.7], [x + r, y], [x, y + r]]], c);
+  const smile = (c, x, y) => [c, 2.6, [[x - 7, y - 1], [x - 4, y + 4], [x, y + 5.5], [x + 4, y + 4], [x + 7, y - 1]], true];
+
   const FIGS = {
-    // leads the orchestra, and the notes come out
-    conductor(t) {
-      const a = sin(t * 3.2), b = sin(t * 3.2 + 1.1), h = 1.6 * abs(a);
-      const n = [0, 1, 2, 3].flatMap(i => { const u = ((t * 0.22 + i / 4) % 1), x = 112 + 92 * u, y = 62 - 34 * u + 8 * sin(u * 9 + i); return u < 0.06 || u > 0.94 ? gone(note(GOLD, x, y, 1)) : note(i % 2 ? CREAM : GOLD, x, y, 1.05, 0.2 * sin(t * 3 + i)); });
-      return [shape(TAN, 3.6, BROWN, [22, 106], [84, 106], [80, 118], [26, 118]), ...who(RED, 52, h, 3, [[34, 34 - 7 * b], [20, 18 - 13 * b]], [[74, 32 + 6 * a], [88, 18 + 14 * a]], [43, 61]), line(CREAM, 3, [88, 18 + 14 * a], [108, 8 + 24 * a]), line(TAN, 3.2, [120, 112], [120, 74]), shape(TAN, 3.2, PANEL, [106, 62], [136, 66], [134, 80], [104, 76]), line(TAN, 3.2, [111, 118], [120, 110], [129, 118]), ...n];
+    // at a concert, the audience says what it thinks and someone writes it down
+    listens(t) {
+      const q = (t * 0.55) % 4, n = floor(q), u = q - n, w = 2 * sin(t * 11), X = [92, 136, 180];
+      const says_ = i => { const x = X[i], y = 68 - 3 * sin(min(1, u * 3) * PI / 2), what = [heart(ALERT, x, y - 17, 6), star(GOLD, x, y - 16.5, 7.5), smile(CREAM, x, y - 16.5)]; return when(n === i || n === 3, [shape(CREAM, 3, PANEL, [x - 17, y - 28], [x + 17, y - 28], [x + 17, y - 7], [x + 4, y - 7], [x, y], [x - 4, y - 7], [x - 17, y - 7]), what[i]]); };
+      const player = move(size(violin(TAN, 0, t), 0.56, 0.72), 132, -34);
+      return [shape(TAN, 3.2, BROWN, [84, 25], [194, 25], [202, 35], [76, 35]), ...player, ...note(GOLD, 164, -8 + 3 * sin(t * 3), 0.8, 0.15 * sin(t * 3)), ...note(CREAM, 180, -20 + 3 * sin(t * 3 + 2), 0.7, 0.15 * sin(t * 3 + 2)),
+        ...X.flatMap((x, i) => [...seated(i === 1 ? TAN : CREAM, x, 116, n === i ? max(0, sin(u * PI)) : 0), arc(WIRE, 3.4, x, 120, 17, PI, 2 * PI, 14)]), line(WIRE, 3.4, [68, 120], [204, 120]),
+        ...X.flatMap((_, i) => says_(i)),
+        ...move([...who(RED, 34, 0, 4, [[22, 52], [42, 64]], [[52, 54], [58 + w * 0.6, 50 + 4 * min(n, 2)]], [25, 43]), box(CREAM, 3, 42, 40, 21, 27), line(GOLD, 3, [48, 40], [57, 40]), ...[0, 1, 2].flatMap(i => [line(CREAM, 2, [47, 47 + i * 6], [i < n ? 58 : 50, 47 + i * 6])])], 0, 15)];
     },
     // a way with a stop that is missing
     astray(t) {
@@ -72,6 +80,11 @@
     north(t) {
       const r = 15 + 1.6 * sin(t * 3), S = Array.from({ length: 11 }, (_, i) => { const a = -PI / 2 + i * PI / 5, q = i % 2 ? r * 0.45 : r; return [104 + cos(a) * q, 20 + sin(a) * q]; }), p = 1.5 * sin(t * 2.4);
       return [closed([GOLD, 3.4, S], '#8a6330'), ...[0, 1, 2, 3].map(i => { const a = 0.5 + i * 0.75; return line(GOLD, 2.2, [104 + cos(a) * 21, 20 + sin(a) * 21], [104 + cos(a) * (26 + p), 20 + sin(a) * (26 + p)]); }), ...who(RED, 36, 0, 4, [[24, 54], [36, 62]], [[56, 36], [70, 30 + p]], [27, 45]), curve(TAN, 3, [2, 106], [30, 105], [62, 107], [124, 105])];
+    },
+    // what if
+    wonders(t) {
+      const y = 3 * sin(t * 2.4);
+      return [...who(RED, 44, 0, 3, [[28, 54], [42, 64]], [[62, 56], [53, 36]], [35, 53]), curve(GOLD, 3.6, [72, 6 + y], [75, -4 + y], [85, -5 + y], [88, 4 + y], [81, 11 + y], [80, 18 + y]), closed([GOLD, 2.4, 80, 26 + y, 1.8], GOLD)];
     },
     // ideas come
     muses(t) {
@@ -146,4 +159,32 @@
     },
   };
   play(FIGS);
+
+  /* ---------- tabs, in boxes as if drawn by hand: gone over twice, and never quite the same ---------- */
+  let n = 7;
+  const off = k => { n = (n * 16807) % 2147483647; return (n / 2147483647 - 0.5) * 2 * k; };
+  const side = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / l, y = (b[1] - a[1]) / l, p = 1.5 + off(1.5), q = 1.5 + off(1.5), m = off(1.6); return `M${a[0] - x * p + off(0.8)} ${a[1] - y * p + off(0.8)}Q${(a[0] + b[0]) / 2 - y * m} ${(a[1] + b[1]) / 2 + x * m} ${b[0] + x * q + off(0.8)} ${b[1] + y * q + off(0.8)}`; };
+  const sketch = el => {
+    const h = 40, w = max(60, h * el.offsetWidth / max(1, el.offsetHeight)), c = [[2, 2], [w - 2, 2], [w - 2, h - 2], [2, h - 2]], frame = () => c.map((p, i) => side(p, c[(i + 1) % 4])).join('');
+    const svg = (name, inside) => `<svg class="sketch ${name}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${inside}</svg>`;
+    el.insertAdjacentHTML('afterbegin', svg('', `<path class="wash" d="M${c.map(p => p.join(' ')).join('L')}Z"/>`) + svg('chalky', `<path class="ink" d="${frame()}"/><path class="ink thin" d="${frame()}"/>`));
+  };
+  document.querySelectorAll('[role=tablist]').forEach(row => {
+    const tabs = [...row.querySelectorAll('[role=tab]')], panels = tabs.map(b => document.getElementById(b.getAttribute('aria-controls')));
+    const open = (i, focus) => tabs.forEach((b, j) => {
+      b.setAttribute('aria-selected', i === j);
+      b.tabIndex = i === j ? 0 : -1;
+      panels[j].hidden = i !== j;
+      if (focus && i === j) b.focus();
+    });
+    tabs.forEach((b, i) => {
+      sketch(b);
+      b.addEventListener('click', () => open(i));
+      b.addEventListener('keydown', e => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to !== undefined) { e.preventDefault(); open((to + tabs.length) % tabs.length, true); }
+      });
+    });
+    open(max(0, panels.findIndex(p => '#' + p.id === location.hash)));
+  });
 })();
