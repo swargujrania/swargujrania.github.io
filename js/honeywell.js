@@ -151,7 +151,7 @@
     // the one the design is for; on a cream page
     manager(t) {
       const n = 2 * sin(t * 2), y = 3 * sin(t * 5), g = (t * 1.2) % 1;
-      return [...who(RED, 44, 0, 2, [[28, 48], [40, 62]], [[62, 48], [64, 26 + n]], [32, 57], undefined), ...cap(47, 18), box(GOLD, 3, 60, 12 + n, 9, 17, BROWN), line(GOLD, 2.6, [67, 12 + n], [67, 2 + n]),
+      return [...who('#f08763', 44, 0, 2, [[28, 48], [40, 62]], [[62, 48], [64, 26 + n]], [32, 57], undefined), ...cap(47, 18), box(GOLD, 3, 60, 12 + n, 9, 17, BROWN), line(GOLD, 2.6, [67, 12 + n], [67, 2 + n]),
         ...[0, 1, 2].map(i => arc(GOLD, 2.8 * (1 - g * 0.5), 66, 12 + n, 13 + i * 9 + 5 * g, -0.75, 0.35)), ...[0, 1].flatMap(i => size(person(TAN, 0, 0, 0, [[-15, 50], [-8, 66]], [[15, 50], [18, 34 + y * (i ? 1 : -1)]], [-9, 9]), 0.42).map(s => shift([s], 96 + i * 24, 61)[0]))];
     },
     // keeps an eye on the screen
