@@ -1,0 +1,281 @@
+/* The Hashtag Guru, Are you in Flow?, Emoi and DIY drone kit pages. Goes after site.css and project.css. */
+.case .next{scroll-margin-top:3rem}
+.part>h2+.next{margin-top:1.8rem}
+.case h4{color:#e58a68;font:1.4rem/1.25 var(--serif)}
+.part .fig{display:block}
+.part .fig text,.map text{fill:var(--cream);font:500 13px var(--sans);text-anchor:middle}
+.part .fig .spoken,.map .spoken{fill:#e6cfa9;font:600 19px var(--hand)}
+.first>.live .fig{width:100%}
+.case .opening{font-size:1.3rem;line-height:1.5;color:var(--cream)}
+.case .byline{margin-top:.9rem;color:var(--mute);font-size:1rem;line-height:1.5}
+.byline b{color:var(--soft);font-weight:600}
+.case .aside.left{text-align:left}
+
+/* text with a drawing beside it */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:1.6rem 3rem;align-items:center;margin-top:1.4rem}
+.duo.flip{grid-template-columns:17rem minmax(0,1fr)}
+.duo .fig{width:100%}
+.duo p:first-child{margin-top:0}
+.duo.small{grid-template-columns:minmax(0,1fr) 11rem}.duo.small.flip{grid-template-columns:11rem minmax(0,1fr)}
+
+h2+.duo{margin-top:.9rem}
+
+/* what stands out is on cream paper */
+.case .slip{margin:1.8rem 0 0;padding:1.3rem 1.7rem 1.4rem;border-radius:.7rem;background:url(../img/site/grain.png) 0 0/160px,var(--card);background-blend-mode:soft-light;color:#3a3029;font-size:1.14rem;line-height:1.55;box-shadow:0 .2rem .4rem #0005,0 .8rem 1.6rem #0004}
+.case .slip p{margin:0;color:inherit}.case .slip p+p{margin-top:.6rem}
+.case .slip b{color:var(--ink)}
+.case .slip .big{color:var(--ink);font:1.65rem/1.3 var(--serif)}
+.case .slip .aside{color:#8a3a20;text-align:left}
+.slip.with{display:flex;align-items:center;gap:2rem}.slip.with>div{flex:1}.slip.with .fig{flex:none;width:8.5rem}
+
+/* a row of small drawings, each close to its words */
+.cells{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:2rem 1.8rem;margin:1.8rem 0 0;padding:0;list-style:none}
+.cells>*{min-width:0}
+.cells .fig{height:7rem;margin-bottom:.8rem}
+.case .cells h4{font-size:1.3rem}
+.case .cells p,.cells ul{margin-top:.4rem;font-size:1.04rem;line-height:1.52}
+.cells ul{padding:0;list-style:none;color:var(--paper)}
+.dotted li{position:relative;padding-left:1.1rem}.dotted li+li{margin-top:.2rem}
+.dotted li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.35rem;height:.35rem;border-radius:50%;background:var(--coral)}
+.cells.centre{text-align:center;font-weight:500}.cells.centre .fig{margin-inline:auto}
+.cells.wide{gap:2.4rem 4rem}
+.cells .icon,.tiles .icon,.traits .icon{display:block;width:3rem;height:3rem;margin:0 0 .7rem;stroke-width:1.3;color:var(--gold);transition:rotate .4s var(--ease),scale .4s var(--ease)}
+.cells.centre .icon{margin-inline:auto}
+.cells>:hover>.icon,.tiles>:hover>.icon,.traits li:hover .icon{rotate:-6deg;scale:1.12}
+/* one after the other */
+.cells.after>*{position:relative}
+.cells.after>*+*::before{content:"";position:absolute;left:-1.75rem;top:3.2rem;width:1.7rem;height:1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 20' fill='none' stroke='%23eeb064' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 11C10 8 20 12 30 10M22 3L31 10L23 17'/%3E%3C/svg%3E") 50%/contain no-repeat;filter:url(#chalk)}
+
+/* dark cards that turn to cream paper when pointed at, like the tiles on the main page */
+.tiles{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:1.3rem;margin:1.7rem 0 0;padding:0;list-style:none}
+.tiles>*{padding:1.2rem 1.4rem 1.35rem;border-radius:.7rem;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43;color:var(--paper);font-size:1.06rem;line-height:1.5;transition:background-color .3s,color .3s,translate .35s var(--ease)}
+.case .tiles :is(p,ul){margin:.45rem 0 0;color:inherit;font-size:1.04rem;line-height:1.52}
+.tiles ul{padding:0;list-style:none}
+.case .tiles h4{color:var(--gold);font-size:1.3rem;transition:color .3s}
+.tiles .step{color:var(--mute);font-size:.94rem;transition:color .3s}
+@media(hover:hover){.tiles>:hover{background:var(--card);color:#3a3029;translate:0 -3px}.case .tiles>:hover h4{color:#9c3a1e}.tiles>:hover .step{color:var(--brown)}}
+
+/* ---------- pictures ---------- */
+/* a sheet of white paper takes the colour of the cream one below it */
+.whitesheet,.board{margin:1.7rem 0 0}
+.whitesheet a{display:block;padding:1rem;border-radius:.6rem;background:var(--card);isolation:isolate;box-shadow:0 .2rem .4rem #0005,0 .8rem 1.6rem #0004}
+.whitesheet img{width:100%;height:auto;mix-blend-mode:multiply}
+/* a board with a black ground lets the page's own dark through */
+.board a,.board>div{display:block;padding:1.2rem;border:1.5px solid #55443c;border-radius:.8rem;background:#24201c;isolation:isolate;transition:border-color .25s}
+.board a:hover{border-color:var(--gold)}
+.board img{width:100%;height:auto;mix-blend-mode:lighten}
+.board .plain{mix-blend-mode:normal;border-radius:.3rem}
+:is(.whitesheet,.board,.map) figcaption{margin-top:.8rem;color:var(--soft);font-size:1rem;line-height:1.45;text-align:center}
+.pair{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:1.5rem}
+.pair>*{margin-top:1.6rem}
+
+/* a drawn diagram; on a phone it slides sideways */
+.map{margin:1.8rem 0 0}
+.map>div{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#6b5b4d #0000;position:relative}
+.map .plate{position:relative}
+.map svg{display:block;width:100%;overflow:visible}
+.map .plate .fig{position:absolute;inset:0;height:100%}
+.map .lines{filter:url(#chalk);color:#bf9f79;stroke-width:2}
+.map .dash{stroke-dasharray:6 7}
+.map .box{fill:#2b2521;stroke:#a58a6d;stroke-width:1.8}
+.map .hot{fill:#4a3820;stroke:var(--gold)}
+.map .red{fill:#43231a;stroke:var(--coral)}
+.map .label{fill:var(--gold);font:19px var(--serif)}
+.map .quiet{fill:var(--soft)}
+.swipe{display:none}
+
+/* the screens of an app and what they do */
+.feat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4rem 3rem;align-items:center;margin-top:2.8rem}
+.feat .phones{display:flex;gap:1.2rem}
+.phones a{display:block;width:12.4rem;padding:.45rem;border-radius:1.7rem;background:#0f0e0c;box-shadow:0 0 0 1.5px #6d5c4e,0 .8rem 1.6rem #0007;transition:translate .35s var(--ease)}
+.phones a:hover{translate:0 -4px}
+.phones img{width:100%;height:auto;border-radius:1.3rem}
+.phones.three a{width:10.8rem}
+.case .feat h4{margin-bottom:1rem;font-size:1.55rem}
+.notes{display:grid;gap:1.05rem;margin:0}
+.notes dt{color:var(--gold);font-weight:650;font-size:1.08rem}
+.notes dd{margin:.15rem 0 0;color:var(--paper);font-size:1.04rem;line-height:1.5}
+@media(min-width:1024px){.feat{min-height:26.2rem}.feat.flip{grid-template-columns:minmax(0,1fr) auto}.feat.flip .phones{order:1}}
+
+/* a storyboard */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 1.3rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.strip img{width:100%;height:auto;mix-blend-mode:lighten}
+.strip div{isolation:isolate;padding:.5rem;border-radius:.5rem;background:#24201c;box-shadow:0 0 0 1.5px #55443c}
+.case .strip p{margin-top:.8rem;font-size:.98rem;line-height:1.5}
+.sketch{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:2rem 2.6rem;align-items:center;margin-top:1.4rem}
+.sketch .board{margin:0}
+.traits{display:grid;gap:1.1rem;margin:0;padding:0;list-style:none;font-size:1.06rem;font-weight:500;line-height:1.35}
+.traits li{display:flex;align-items:center;gap:1rem}
+.traits .icon{flex:none;width:2.8rem;height:2.8rem;margin:0}
+
+/* one of several boards at a time */
+/* their outlines are drawn by hand, see sketchbook.js */
+.picks{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.picks button{position:relative;isolation:isolate;padding:.72rem 1.05rem .78rem;border:0;background:none;color:var(--soft);font:500 1.06rem/1.25 var(--sans);cursor:pointer;transition:color .25s}
+.picks button:hover,.picks [aria-selected=true]{color:var(--cream)}
+@media(max-width:1023px){.picks:not(.sub,.ideas){gap:.55rem}.picks:not(.sub,.ideas) button{padding-inline:.7rem}}
+.persona{display:grid;grid-template-columns:minmax(0,1fr) 25rem;gap:2.4rem;align-items:center}
+[role=tabpanel][hidden]{display:none!important}
+.persona .whitesheet{margin-top:1.4rem}
+
+/* a page elsewhere, in the dark window */
+.case .proto{margin-top:1.5rem}
+.proto iframe{display:block;width:100%;border:0;background:#1b1a17}
+.case .night .bar a{color:#f0a183}
+
+/* a table; on a phone, a card for every row */
+.grid{width:100%;margin-top:1.8rem;border-collapse:collapse;font-size:1.02rem;line-height:1.5}
+.grid :is(th,td){padding:.95rem 1.4rem .95rem 0;border-top:1.5px solid #463a33;text-align:left;vertical-align:top;font-weight:400}
+.grid thead th{border:0;padding-block:0 .6rem;color:var(--mute);font-size:.94rem}
+.grid tbody th{width:13rem;color:var(--gold);font-weight:600}
+.grid td:nth-child(2){width:15rem;color:var(--cream)}
+.grid td{color:var(--soft)}
+.case .grid p{margin:0;font-size:inherit;line-height:inherit;color:inherit}.case .grid p+p{margin-top:.6rem}
+.case .numbered{margin:1.1rem 0 0;padding:0;list-style:none;counter-reset:n;font-size:1.14rem;line-height:1.55;color:var(--paper)}
+.numbered li{position:relative;padding-left:2rem;counter-increment:n}.numbered li+li{margin-top:.6rem}
+.numbered li::before{content:counter(n);position:absolute;left:0;color:var(--coral);font:1.3rem/1.35 var(--serif)}
+
+@media(max-width:1023px){
+  .case .next{scroll-margin-top:7rem}
+  .duo,.duo.flip{column-gap:2rem;grid-template-columns:minmax(0,1fr) 14rem}.duo.flip{grid-template-columns:14rem minmax(0,1fr)}
+  .feat{column-gap:2rem}
+  .feat:has(.three){grid-template-columns:1fr}
+  .persona{grid-template-columns:minmax(0,1fr) 20rem;gap:1.8rem}
+  .cells{grid-template-columns:repeat(var(--t,var(--n,3)),minmax(0,1fr))}
+}
+@media(max-width:699px){
+  .first>.live{max-width:21rem;margin:1.8rem auto 1rem}
+  .case .opening{font-size:1.2rem}
+  .duo,.duo.flip,.duo.small,.duo.small.flip,.sketch,.persona{display:block}
+  .duo>.live,.duo>.fig{max-width:16rem;margin:1.5rem auto}
+  .duo.flip>.live{margin-top:0}
+  .sketch .traits{margin-top:1.4rem}
+  .slip.with{display:block}.slip.with .fig{margin:1rem auto 0}
+  .case .slip{padding:1.1rem 1.2rem 1.2rem}
+  .cells{grid-template-columns:repeat(var(--m,1),minmax(0,1fr));gap:1.8rem 1.2rem}
+  .cells .fig{height:6.4rem}
+  .cells.after>*+*::before{display:none}
+  .tiles,.pair{grid-template-columns:1fr}
+  .pair{gap:0}
+  .whitesheet a,.board a,.board>div{padding:.6rem}
+  .map .plate,.slide a{width:44rem}
+  .slide a{padding:.6rem}.slide{overflow-x:auto}
+  .swipe{display:block;margin-top:.4rem!important;color:var(--mute)!important;font-size:.95rem!important;text-align:center}
+  .feat{display:block}.feat .phones{justify-content:center;gap:.7rem;margin-bottom:1.4rem}
+  .phones a,.phones.three a{flex:0 1 11rem;width:auto;min-width:0;padding:.3rem;border-radius:1.2rem}.phones img{border-radius:.95rem}
+  .strip{grid-template-columns:1fr 1fr}
+  .grid,.grid tbody,.grid tr,.grid :is(th,td){display:block;width:auto!important}
+  .grid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .grid tbody tr{margin-top:1rem;padding:1rem 1.1rem 1.1rem;border:1.5px solid #55443c;border-radius:.7rem;background:#24201c}
+  .grid tbody :is(th,td){padding:0;border:0}
+  .grid td{margin-top:.6rem}
+  .grid td::before{content:attr(data-label);display:block;margin-bottom:.2rem;color:var(--mute);font-size:.92rem}
+}
+/* the rest of the summary, under its two columns */
+.whole{grid-column:1/-1;margin-top:-1rem}.whole>.slip:first-child{margin-top:0}.whole>.slip+p{margin-top:1.8rem}
+.measures .icon+.icon{display:inline-block}.measures li:has(.icon+.icon) .icon{display:inline-block;margin-right:.8rem}
+.map .cols{stroke:#6b5b4d;fill:#24201c}
+.whitesheet.narrow{width:min(100%,38rem);margin-inline:auto}
+/* a drawing in front of its words */
+.cells.beside{align-items:start}.beside>li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.4rem;align-items:center}.beside .fig{width:100%;margin:0}
+.case .beside .opening{margin:0;font-size:1.14rem;line-height:1.55}
+.case .aside.flaws{margin-top:1.8rem;color:var(--gold);font-size:1.7rem}
+.big3{font-size:1.14rem}
+.case .prose{gap:4rem}.case .prose p{margin-top:.95rem}
+/* the many ways a feeling shows */
+.duo.clouded{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.05rem .7rem;padding:1rem 0;font-family:var(--serif);line-height:1.2;text-align:center}
+.cloud i{color:#8f7d6a;font-size:.86rem;font-style:normal}.cloud b{font-weight:400!important}
+.cloud .k0{color:var(--gold)!important}.cloud .k1{color:var(--cream)!important}.cloud .k2{color:#e58a68!important}
+.loopy{width:12.5rem;max-width:100%;margin-inline:auto;overflow:hidden;border-radius:.7rem;box-shadow:0 0 0 1.5px #5b4e43;background:#24201c}.loopy iframe{display:block;width:100%;aspect-ratio:.7;border:0}
+@media(max-width:699px){
+  .beside>li{grid-template-columns:6.4rem minmax(0,1fr);gap:1rem;align-items:start}
+  .case .prose{gap:0}
+  .cloud{margin-top:.6rem}.loopy{max-width:17rem;margin:1.4rem auto 0}
+}
+/* leaves out the dark line round some of the pictures */
+.whitesheet .trim{clip-path:inset(1.6%)}
+.case .sub-h{margin-top:2.2rem;color:var(--gold);font-size:1.42rem}
+.case .next+.sub-h{margin-top:1rem}
+.sub-h+.cells,.sub-h+.tiles{margin-top:1.2rem}
+.sub-h+.duo,.sub-h+.strip{margin-top:.8rem}
+.duo.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.duo.even .board{margin:0}
+.proto .xd{height:min(46rem,calc(var(--view) - 6rem))}
+.toolbox dl{display:grid;grid-template-columns:1.5fr 1fr .8fr;gap:1.6rem;margin:0}
+.toolbox dt{color:#9c3a1e;font:1.3rem/1.3 var(--serif)}.toolbox dd{margin:.2rem 0 0;line-height:1.5}
+.asks5{grid-template-columns:repeat(6,minmax(0,1fr))}.asks5 li{grid-column:span 2}.asks5 li:nth-child(4){grid-column:2/4}
+.case .tiles.asks5 p{margin:0;font-size:1.08rem}
+.tasks .fig{width:11rem;margin-top:1.4rem}.persona.tasks{align-items:start}.tasks .whitesheet{margin-top:1rem}
+@media(max-width:699px){
+  .duo.even,.toolbox dl{display:block}.duo.even .board{margin-top:1.2rem}.toolbox dl div+div{margin-top:.8rem}
+  .asks5 li,.asks5 li:nth-child(4){grid-column:1/-1}
+  .proto .xd{height:min(44rem,calc(100svh - 9rem))}
+}
+/* a summary told in steps */
+.case .whole.overview,.case .overview h2{margin-top:0}.case .first:has(.overview){row-gap:0}.overview .opening{max-width:46rem}
+.cells.journey{margin-top:2.8rem}.journey .fig{height:8.4rem}.journey p{font-weight:500}
+/* a dark card: a title and a few lines beside a figure */
+.why{display:flex;align-items:center;gap:2rem;margin-top:2.2rem;padding:1.3rem 1.7rem 1.4rem;border-radius:.7rem;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43}
+.why>div{flex:1}.why .fig{flex:none;width:8.5rem}
+.case .why h4{margin:0 0 .3rem;color:var(--gold);font:400 1.3rem/1.3 var(--serif)}.case .why .big{margin:0;color:var(--cream);font:1.65rem/1.3 var(--serif)}.case .why p:not(.big){margin:0;font-size:1.14rem;line-height:1.55}
+
+/* a film of an app, and its scenes */
+.walk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3.6rem;align-items:start;margin:1.6rem 0 0}
+.walk .screen{box-sizing:content-box;height:clamp(24rem,calc(var(--view) - 8rem),41rem);aspect-ratio:640/1386;padding:.55rem;border-radius:2.3rem;background:#0f0e0c;box-shadow:0 0 0 1.5px #6d5c4e,0 .8rem 1.6rem #0007}
+.walk video{display:block;width:100%;height:100%;border-radius:1.8rem;object-fit:cover;background:#f5ac73;cursor:pointer}
+.scenes{margin:.55rem 0 0;padding:0;list-style:none;border-left:2px solid #5b4e43}
+.scenes button{position:relative;display:block;width:100%;padding:.75rem 0 .75rem 1.5rem;border:0;background:none;color:#b3a18c;font:500 1.14rem/1.4 var(--sans);text-align:left;cursor:pointer;transition:color .3s}
+.scenes button::before{content:"";position:absolute;left:-3px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--gold);scale:1 0;transform-origin:top;transition:scale .3s var(--ease)}
+.scenes button:hover{color:var(--cream)}
+.scenes [aria-current]{color:var(--cream)}.scenes [aria-current]::before{scale:1 1}
+.case .walk .ways{justify-content:flex-start;gap:.6rem 1.8rem;margin:1.6rem 0 0 1.5rem}
+
+/* the steps of a process, one open at a time; the outlines are drawn in hashtag.js */
+.stages{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:5.4rem;scroll-margin-top:calc(var(--head) + 5.4rem)}
+.stages .fig{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.stages button{position:relative;display:grid;justify-items:center;align-content:start;gap:.55rem;padding:0 .2rem;border:0;background:none;color:var(--soft);font:500 1.08rem/1.25 var(--sans);cursor:pointer}
+.case .stages b{position:relative;isolation:isolate;display:grid;place-items:center;width:3.3rem;height:3.3rem;color:var(--gold);font:600 1.3rem/1 var(--sans);transition:color .25s}
+.stages [aria-selected=true],.case .stages [aria-selected=true] b{color:var(--cream)}
+.drawn{position:absolute;overflow:visible;pointer-events:none;filter:url(#chalk)}.drawn path{vector-effect:non-scaling-stroke}
+.drawn.o{z-index:-1;inset:0;width:100%;height:100%;color:#b89a7a;stroke-width:2;transition:color .25s}
+.drawn .wash{stroke:none;fill:#2b2521;transition:fill .25s}
+.drawn .thin{stroke-width:1.2;opacity:.75}
+:is(.stages,.picks) :is(button:hover,[aria-selected=true]) .o{color:var(--gold)}:is(.stages,.picks) [aria-selected=true] .wash{fill:#4a3820}
+.drawn.joint{top:1.3rem;left:calc(-50% + 2.05rem);width:calc(100% - 4.1rem);height:.7rem;color:#b89a7a;stroke-width:2.2;stroke-dasharray:9 6}
+.phase{margin-top:2.4rem}.case .phase .sub-h{color:var(--cream)}
+.phase .dotted{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:.35rem 3rem;margin:.7rem 0 0;padding:0;list-style:none}.phase .dotted li{margin:0}
+.phase>:first-child{margin-top:0}
+.phase[hidden],[role=tabpanel][hidden]{display:none}
+.ways{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem;margin-top:2.6rem;font-size:1.06rem;font-weight:500}
+.ways :is(a,button){padding:.3rem 0;border:0;background:none;color:#e58a68;font:inherit;text-decoration:none;cursor:pointer;transition:color .25s}.ways .onward{margin-left:auto}
+.ways :is(a,button):hover{color:#f6b399}.ways i{display:inline-block;font-style:normal;transition:translate .3s var(--ease)}
+.ways .prev:hover i{translate:-.25em 0}.ways .onward:hover i{translate:.25em 0}
+.case .ways.see{justify-content:flex-start;gap:.6rem 2rem;margin-top:1.6rem}
+.brief{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:2.2rem;align-items:center}
+.brief .fig{width:100%}
+.brief dl{display:grid;gap:.8rem;margin:0}.brief dl>div{display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:1rem}
+.brief dt{color:var(--gold);font-weight:650;line-height:1.55}.brief dd{margin:0;color:var(--paper);font-size:1.08rem;line-height:1.55}
+.brief+p{margin-top:1.8rem}
+/* tabs inside of tabs */
+.picks.sub{gap:1.8rem;margin-top:1.4rem}
+.picks.sub button{padding:.3rem 0 .4rem;border:0;border-bottom:2.5px solid #0000;font-size:1.02rem}
+.picks.sub button:hover{border-color:#8a7059}
+.picks.sub [aria-selected=true]{border-color:var(--gold)}
+[role=tabpanel]>.feat{margin-top:2rem}
+[role=tabpanel]>.duo:first-child,[role=tabpanel]>.persona.tasks:first-child{margin-top:1.6rem}
+/* ideas to pick from, each with its figure */
+.picks.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}
+.picks.ideas button{display:grid;align-content:start;justify-items:start;padding:1.2rem 1.3rem 1.3rem;color:var(--paper);font-size:1.02rem;line-height:1.5;text-align:left}
+.picks.ideas .fig{display:block;height:6.4rem;margin-bottom:.7rem}
+.picks.ideas :is(strong,span){display:block}.picks.ideas strong{margin-bottom:.2rem;color:var(--cream);font:400 1.35rem/1.3 var(--serif)}
+@media(max-width:699px){
+  .why{display:block;padding:1.1rem 1.2rem 1.2rem}.why .fig{display:block;margin:1rem auto 0}
+  .walk{grid-template-columns:minmax(0,1fr);gap:1.6rem}.walk .screen{order:-1;height:auto;width:min(17rem,72%);margin:0 auto}.scenes button{padding-block:.6rem;font-size:1.06rem}
+  .stages{margin-top:5rem;scroll-margin-top:11rem}.stages button{padding:0;font-size:.84rem}.case .stages b{width:2.7rem;height:2.7rem}
+  .drawn.joint{top:1rem;left:calc(-50% + 1.6rem);width:calc(100% - 3.2rem)}
+  .brief{display:block}.brief .fig{width:8rem;margin-bottom:1rem}.brief dl>div{display:block}
+  .picks button{font-size:1rem}
+  .picks.ideas{grid-template-columns:1fr;gap:.8rem}.picks.ideas button{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1rem;padding:.9rem 1rem}
+  .picks.ideas .fig{grid-row:1/3;width:100%;height:auto;margin:0;align-self:center}.picks.ideas strong{align-self:end}
+  .picks.sub{gap:.4rem 1.2rem}.phase .dotted{grid-template-columns:auto}
+}
