@@ -169,6 +169,7 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .note{--c:var(--note);position:absolute;padding:.7rem .4rem .5rem .6rem;color:#231a12;font:500 1.02rem/1.03 var(--hand);box-shadow:0 .1rem .2rem #0004,0 .6rem .9rem -.3rem #0009;opacity:0;scale:.6;translate:0 1rem;transition:opacity .2s,scale .45s var(--ease),translate .45s var(--ease)}
 .note b{display:block;margin-bottom:.2rem;font-size:1.14em;font-weight:700;white-space:nowrap}
 .n-red{--c:#d9583b;left:6rem;top:-.9rem;width:6.9rem;min-height:5.6rem;rotate:-5deg}
+.notes-off .n-red{--c:#c44a2b;font-weight:600;color:#fff}
 .n-gold{right:-2.6rem;top:-3.3rem;width:6.7rem;min-height:5.9rem;rotate:5deg}
 .n-blue{--c:var(--blue);right:-1.4rem;top:10.2rem;width:5.9rem;padding:.75rem .5rem .8rem;line-height:1.1;rotate:-4deg;clip-path:polygon(-20% -30%,120% -30%,100% 90%,92% 96%,84% 92%,73% 98%,62% 93%,50% 100%,38% 94%,26% 99%,14% 94%,0 98%)}
 .n-blue .tape{left:1.2rem;top:-.4rem;width:2.8rem;height:.9rem}
