@@ -125,7 +125,7 @@
       const bot = [...store(CREAM, X, 105, 56, 44, 3.6), closed([GOLD, 3.8, [[X - 28, d], ...oval(GOLD, 3, X, d + 12, 28, 9.5, PI, 0)[2], [X + 28, d]]], '#4a3820'), closed(oval(GOLD, 3.8, X, d, 28, 9.5), '#4a3820'),
         closed(p([-24, 10], [24, 10], [25, 42], [-25, 42], [-24, 10]), DEEP), p([0, 10], [0, -1]), [VIOLET, 3.6, 0, -6 + b, 4], [CREAM, blink, -10, 25 + b, 2.6], [CREAM, blink, 10, 25 + b, 2.6], p([-7, 34], [7, 34]),
         closed(p([-20, 48], [20, 48], [16, 82], [-16, 82], [-20, 48]), DEEP), p([-20, 54], [-40, 62 - 8 * lift], [X + 29, d + 6 - b]), p([20, 54], [34, 66], [30, 78 + b]), [VIOLET, 4, [[-9, 82 + b], [-10, 104], [-17, 104]]], [VIOLET, 4, [[9, 82 + b], [10, 104], [17, 104]]]];
-      return [...small(look, 0.6, 240, 43), ...small(mirror(fix, 156), 0.51, 40, 140), ...small(bot, 0.5, 474, 233)];
+      return [...small(look, 0.7, 236, 40), ...small(mirror(fix, 156), 0.46, 106, 146), ...small(bot, 0.5, 416, 234)];
     },
     // plays: keeps kicking the ball
     player(t) {
