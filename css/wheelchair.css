@@ -1,0 +1,85 @@
+/* The Medline Wheelchair page only. Goes after stories.css. */
+.first .photo{justify-self:center;width:19rem}
+.case .riders{display:grid;gap:1.4rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.riders li{display:flex;align-items:flex-end;gap:1.6rem;font-size:1.14rem;font-weight:500;line-height:1.35}
+.riders li span{padding-bottom:1.6rem}
+.riders .fig{flex:none;width:9.4rem;height:8rem}
+
+/* one step after another */
+.case .steps{gap:2rem 3rem}
+.steps li{position:relative}
+.steps .to{right:calc(100% + .35rem);top:3.5rem;width:2.4rem;margin-top:-.7rem}
+.steps .fig{height:6.4rem}
+
+/* ---------- what there is to measure ---------- */
+.around{position:relative;height:49rem;margin-top:1rem}
+.around ul{margin:0;padding:0;list-style:none}
+.around li{position:absolute;display:grid;justify-items:center;gap:.7rem;width:10rem;translate:-50%;text-align:center;font-size:1.06rem;font-weight:500;line-height:1.25;transition:color .25s}
+.around li:hover{color:var(--gold)}
+.around li .fig{height:6.6rem}
+.hub{position:absolute;left:50%;top:48%;translate:-50% -50%;display:grid;place-content:center;justify-items:center;gap:.7rem;width:17rem;height:17rem;border:2px solid var(--lit);border-radius:50%;background:#43231a;text-align:center}
+.hub .fig{height:7.6rem}.hub b{font:1.32rem/1.2 var(--serif)}
+.p1{left:50%;top:0}.p2{left:73%;top:6%}.p3{left:87%;top:26%}.p4{left:91%;top:47%}.p5{left:82%;top:67%}.p6{left:61%;top:80%}.p7{left:39%;top:80%}.p8{left:18%;top:67%}.p9{left:9%;top:47%}.p10{left:13%;top:26%}.p11{left:27%;top:6%}
+
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start;margin-top:1.5rem}
+.set{padding:1.4rem 1.6rem 1.1rem}
+.set>div{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}
+.set .fig{height:6.6rem}
+.case .set h4{color:var(--gold);font:1.42rem/1.25 var(--serif)}.set small{display:block;color:var(--mute);font:.94rem/1.4 var(--sans)}
+.set .rows{margin-top:1rem}.set .rows td{width:7rem;padding-right:0;text-align:right}.set .rows thead th:last-child{padding-right:0;text-align:right}
+
+/* ---------- who it is for ---------- */
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.4rem;margin:1.2rem 0 0;font-size:1.14rem;line-height:1.5}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.ranges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin-top:1.7rem}
+.range{margin:0;padding:1.3rem 1.4rem 1.2rem}
+.range .fig{height:8.6rem;max-width:100%;margin:0 auto}
+.range div{display:flex;justify-content:space-between;gap:1rem;width:20rem;max-width:100%;margin:.6rem auto 0;text-align:center;line-height:1.35}
+.range div b{display:block;color:var(--gold);font:1.5rem/1.2 var(--serif)}
+.range figcaption{margin-top:1rem;padding-top:.8rem;border-top:2px solid var(--lit);color:var(--soft);text-align:center}
+.tight{font-size:.98rem}
+.tight thead th{max-width:9rem}
+.of{display:inline-block;min-width:5.4rem;padding-bottom:.28rem;background:linear-gradient(90deg,var(--gold) calc(var(--p)*1%),#4a3c32 0) 0 100%/100% .28rem no-repeat;font-weight:650;color:var(--cream)}
+.case .notes{margin-top:1rem;color:var(--mute);font-size:.98rem;line-height:1.5}.case .notes+.notes{margin-top:.4rem}
+.rows em{color:var(--mute)}
+
+/* ---------- what to change ---------- */
+.fit,.off{display:inline-flex;align-items:center;gap:.45rem;padding:.14rem .6rem .18rem;border-radius:.4rem}
+.fit{background:#4a3820;color:#f6dcae}.off{background:#5a2c1f;color:#ffc9b4;font-weight:650}
+.fit svg,.off svg{width:.9rem;height:.9rem;overflow:visible}
+.weigh{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 3rem;margin:1.6rem 0 2rem;padding:0;list-style:none}
+.weigh li{display:grid;grid-template-columns:8.4rem minmax(0,1fr);gap:1.4rem;align-items:center}
+.weigh .fig{width:100%}.case .weigh p{margin:0;font-size:1.06rem;line-height:1.5}
+.fixes{display:grid;gap:1.2rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.fixes li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:2rem;align-items:center;padding:1.4rem 1.9rem 1.5rem 1.6rem;transition:border-color .25s}
+.fixes li:hover{border-color:var(--gold)}
+.fixes .fig{height:8.4rem;margin:auto}
+.fixes div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1.4rem}
+.case .fixes h4{color:var(--gold);font:1.42rem/1.25 var(--serif)}
+.fixes div span{color:var(--soft);font:600 1.6rem/1.1 var(--hand)}.fixes div em{color:var(--gold);font-style:normal}
+.case .fixes p{margin-top:.5rem;font-size:1.06rem;line-height:1.55}
+
+@media(max-width:1023px){
+  .case .steps{--n:3!important}.steps li:nth-child(4) .to{display:none}
+  .around{height:44rem}.around li{width:8rem}.around li .fig{height:5.6rem}.hub{width:14rem;height:14rem}.hub .fig{height:6rem}
+  .sets{gap:1.2rem}.set{padding-inline:1.1rem}
+}
+@media(max-width:899px){
+  .set .rows tbody tr{margin-top:0;padding:.55rem 0;border-width:1.5px 0 0;border-radius:0;background:none;grid-template-columns:1fr auto}
+  .set .rows tbody th{grid-column:auto;font-size:1.02rem}.set .rows td::before{content:none}
+}
+@media(max-width:699px){
+  .first .photo{width:16rem;margin:1.8rem auto}
+  .riders .fig{height:7rem}.split .fig[data-fig=measured]{height:12rem}
+  .case .steps{grid-template-columns:1fr;gap:2.8rem}
+  .steps li{display:grid;grid-template-columns:8rem 1fr;gap:1.2rem;align-items:center}
+  .steps .fig{width:100%;height:auto;margin:0}
+  .steps .to,.steps li:nth-child(4) .to{display:block;right:auto;left:2.8rem;top:-1.6rem;rotate:90deg}
+  .around{height:auto}
+  .hub{position:static;translate:none;margin:0 auto 1.8rem}
+  .around ul{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem 1rem}
+  .around li{position:static;translate:none;width:auto;align-content:end}.around li:last-child{grid-column:1/-1}
+  .sets,.ranges,.weigh{grid-template-columns:minmax(0,1fr)}
+  .weigh li{grid-template-columns:7rem minmax(0,1fr)}
+  .fixes li{display:block;padding:1.2rem 1.2rem 1.3rem}.fixes .fig{height:7rem;margin:0 0 .9rem}
+}
