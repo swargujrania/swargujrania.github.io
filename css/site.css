@@ -175,6 +175,8 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 .card:is(:hover,:focus,:focus-within,.open) .note{opacity:1;scale:1;translate:0 0}
 .card:is(:hover,:focus,:focus-within,.open) .n-gold{transition-delay:.08s}
 .card:is(:hover,:focus,:focus-within,.open) .n-blue{transition-delay:.16s}
+/* a card whose notes keep off its picture */
+.notes-off .n-red{left:13.2rem;top:calc(100% - 1.5rem);width:10.4rem;min-height:0;rotate:-2.5deg}
 .edge{position:absolute;width:2rem}
 .e1{left:2rem;top:4.6rem}.e2{left:1.4rem;top:23.8rem}.e3{left:1rem;top:33rem}.e4{right:1.6rem;top:21.4rem;width:2.1rem}.e5{right:1.5rem;top:33.2rem}
 
@@ -366,6 +368,8 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
 }
 @media(max-width:1023px) and (min-width:700px){
   .shot{width:42%}
+  .notes-off .n-red{left:calc(42% + 2.4rem)}
+  .notes-off .n-gold{right:-1.2rem}
 }
 @media(max-width:1023px){.cards{grid-template-columns:1fr}}
 @media(max-width:699px){
@@ -384,7 +388,14 @@ h3 a::after{content:"";position:absolute;inset:0;z-index:4;border-radius:.6rem}
   .n2 .fig{right:2.2rem}.n3 .fig{left:.6rem}
   .n-red{left:auto;right:-.4rem;top:-1rem;font-size:1.1rem;width:7rem}
   .n-gold{right:auto;left:-.4rem;top:7.4rem;font-size:1.1rem;width:7rem;min-height:5.4rem}
+  /* the picture moves over, and the notes take the side it leaves */
+  .notes-off .shot :is(img,.print){transition:rotate .45s var(--ease),translate .45s var(--ease),scale .45s var(--ease);transform-origin:0 50%}
+  .notes-off:is(:hover,:focus,:focus-within,.open) .shot :is(img,.print){translate:max(-3.4rem,(14.1rem - 100vw + 2*max(1.25rem,5vw))/2 + .5rem)}
+  .notes-off .n-red{left:auto;right:-.6rem;top:-1rem;width:6.9rem;min-height:6rem;rotate:3deg}
+  .notes-off .n-gold{left:auto;right:-.6rem;top:7.6rem;width:6.9rem;min-height:5.4rem;rotate:-3deg}
 }
+@media(max-width:389px){.notes-off:is(:hover,:focus,:focus-within,.open) .shot :is(img,.print){scale:.88}}
+@media(max-width:350px){.notes-off:is(:hover,:focus,:focus-within,.open) .shot :is(img,.print){scale:.72}}
 @media(max-width:380px){.tabs a{padding:0 .3rem;font-size:.86rem}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
