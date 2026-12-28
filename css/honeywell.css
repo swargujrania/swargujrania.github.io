@@ -1,4 +1,5 @@
 /* The Hierarchical Alarms page only. Goes after site.css and project.css. */
+.case{--tint:#eeb0643d}
 .case .next{scroll-margin-top:3rem}
 .part>h2+.next{margin-top:1.8rem}
 .sub-part>.next:first-child{margin-top:3.4rem}
@@ -48,9 +49,8 @@
 .who ul{margin:.8rem 0 0;padding:0;list-style:none;font-size:1.02rem;line-height:1.45}
 .who li{position:relative;padding-left:1.15rem}.who li+li{margin-top:.35rem}
 .who li::before{content:"";position:absolute;left:.1rem;top:.6em;width:.35rem;height:.35rem;border-radius:50%;background:var(--coral)}
-.focus{border-color:var(--gold);background:url(../img/site/grain.png) 0 0/160px,var(--gold);background-blend-mode:soft-light;color:#2b221b;box-shadow:0 .2rem .4rem #0005,0 1.2rem 2.4rem #0006}
-.focus li::before{background:#a93a1c}
-.case .focus h4,.focus b{color:var(--ink)}.case .focus .does{color:#4a3520}
+.focus{border-color:var(--gold);background:var(--tint)}
+.case .focus .does{color:#e6d3b3}
 .badge{position:absolute;left:50%;top:0;translate:-50% -50%;padding:.26rem .7rem .3rem;border-radius:.4rem;background:var(--lit);color:#fff8ea;font:600 .9rem/1.2 var(--sans);white-space:nowrap}
 
 /* ---------- problem ---------- */
@@ -116,7 +116,7 @@
 .sketch .thin{stroke-width:1.2;opacity:.75}
 .wash{fill:#2b2521;transition:fill .25s}
 :hover>.sketch.o,button:hover>b .sketch{color:var(--gold)}
-[aria-selected=true] .sketch.o{color:#f6cd8e}[aria-selected=true] .wash{fill:var(--gold)}
+[aria-selected=true] .sketch.o{color:var(--gold)}[aria-selected=true] .wash{fill:var(--tint)}
 
 /* ---------- process ---------- */
 .stages{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:4.6rem;scroll-margin-top:calc(var(--head) + 4.6rem)}
@@ -125,7 +125,7 @@
 .stages .joint{top:1.3rem;left:calc(-50% + 2.05rem);width:calc(100% - 4.1rem);height:.7rem;color:#b89a7a;stroke-width:2.2;stroke-dasharray:9 6}
 .case .stages b{position:relative;isolation:isolate;display:grid;place-items:center;width:3.3rem;height:3.3rem;color:var(--gold);font:600 1.3rem/1 var(--sans);transition:color .25s}
 .stages [aria-selected=true]{color:var(--cream)}
-.case .stages [aria-selected=true] b{color:var(--ink)}
+.case .stages [aria-selected=true] b{color:var(--cream)}
 .phase{margin-top:2rem}.phase[hidden],.flow>[hidden]{display:none}
 .phase>:first-child{margin-top:0}
 .ways{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem;margin-top:2.2rem;font-size:1.06rem;font-weight:500}
@@ -153,7 +153,7 @@
 .picks>div{display:flex;gap:.6rem}
 .picks button{position:relative;isolation:isolate;width:2.8rem;height:2.8rem;border:0;background:none;color:var(--cream);font:600 1.15rem/1 var(--sans);cursor:pointer;transition:color .25s}
 .picks.wide{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}.picks.wide button{width:auto;height:auto;padding:.72rem .3rem .78rem;font:500 1.06rem/1.25 var(--sans)}
-.picks [aria-selected=true]{color:var(--ink)}.picks.wide [aria-selected=true]{font-weight:600}
+.picks [aria-selected=true]{color:var(--cream)}.picks.wide [aria-selected=true]{font-weight:600}
 .cases [role=tabpanel]{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:1.8rem;align-items:start;margin-top:1.4rem}
 .cases [role=tabpanel][hidden]{display:none}
 .cases .board{margin:0}
