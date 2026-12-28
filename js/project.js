@@ -114,7 +114,7 @@
     },
     // on the slabs: one goes over a database with a magnifying glass, one turns its gear with a wrench, the robot lifts a layer off and puts it back
     crew(t) {
-      const small = (list, k, x, y) => list.map(s => { const n = s.length === 5 ? [s[0], s[1] * k, x + s[2] * k, y + s[3] * k, s[4] * k] : [s[0], s[1] * k, s[2].map(p => [x + p[0] * k, y + p[1] * k]), s[3]]; return s.fill ? closed(n, s.fill) : n; });
+      const small = (list, k, x, y) => list.map(s => { const w = s[1] * Math.sqrt(k), n = s.length === 5 ? [s[0], w, x + s[2] * k, y + s[3] * k, s[4] * k] : [s[0], w, s[2].map(p => [x + p[0] * k, y + p[1] * k]), s[3]]; return s.fill ? closed(n, s.fill) : n; });
       const y = 66 + 22 * sin(t * 1.5), x = 14 + 5 * cos(t * 1.5), glow = d => oval(GOLD, 4.6, 0, y + d - 6, 33, 11, PI, 0);
       const look = [...store(CREAM, 0, 105, 66, 86, 3.6), glow(-5), glow(5), ...who(RED, 94, 0, -7, [[66, 40 + (y - 40) * 0.6], [x + 26, y + 14]], [[108, 54], [98, 68]], [84, 106]), [GOLD, 5, [[x + 28, y + 15], [x + 13, y + 9]]], closed([GOLD, 4.4, x, y, 17], '#ecb87333')];
       const n = Math.floor(t * 0.6), q = t * 0.6 - n, step = PI / 4, k = ease(min(1, q / 0.6)), a = -0.5 + step * (q < 0.6 ? k : 1 - ease((q - 0.6) / 0.4)), g = (n + k) * step, G = [52, 62], at = (r, b, o = 0) => [G[0] + cos(b) * r + sin(b) * o, G[1] + sin(b) * r - cos(b) * o];
@@ -125,7 +125,7 @@
       const bot = [...store(CREAM, X, 105, 56, 44, 3.6), closed([GOLD, 3.8, [[X - 28, d], ...oval(GOLD, 3, X, d + 12, 28, 9.5, PI, 0)[2], [X + 28, d]]], '#4a3820'), closed(oval(GOLD, 3.8, X, d, 28, 9.5), '#4a3820'),
         closed(p([-24, 10], [24, 10], [25, 42], [-25, 42], [-24, 10]), DEEP), p([0, 10], [0, -1]), [VIOLET, 3.6, 0, -6 + b, 4], [CREAM, blink, -10, 25 + b, 2.6], [CREAM, blink, 10, 25 + b, 2.6], p([-7, 34], [7, 34]),
         closed(p([-20, 48], [20, 48], [16, 82], [-16, 82], [-20, 48]), DEEP), p([-20, 54], [-40, 62 - 8 * lift], [X + 29, d + 6 - b]), p([20, 54], [34, 66], [30, 78 + b]), [VIOLET, 4, [[-9, 82 + b], [-10, 104], [-17, 104]]], [VIOLET, 4, [[9, 82 + b], [10, 104], [17, 104]]]];
-      return [...small(look, 1.2, 214, 38), ...small(fix, 0.86, 80, 241), ...small(bot, 1, 438, 417)];
+      return [...small(look, 0.7, 236, 40), ...small(mirror(fix, 156), 0.46, 106, 146), ...small(bot, 0.5, 416, 234)];
     },
     // plays: keeps kicking the ball
     player(t) {
