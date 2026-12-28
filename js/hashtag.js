@@ -14,6 +14,86 @@
   const picture = (c, x, y, a, b, t = 0) => [box(c, 3, x, y, a, b), line(TAN, 2.4, [x + a * 0.1, y + b * 0.85], [x + a * 0.38, y + b * 0.42], [x + a * 0.56, y + b * 0.66], [x + a * 0.68, y + b * 0.52], [x + a * 0.9, y + b * 0.85]), disc(GOLD, 2.4, x + a * 0.74, y + b * 0.27, min(a, b) * 0.09, BROWN)];
   const beret = (x, y) => [Object.assign(curve(RED, 3, [x - 13, y - 5], [x - 17, y - 14], [x - 2, y - 20], [x + 14, y - 14], [x + 12, y - 5], [x - 13, y - 5]), { fill: RUST }), line(RED, 3, [x - 1, y - 18], [x + 1, y - 23])];
 
+  /* ---------- the steps of the process: circles drawn by hand, and someone who sits on the open one ---------- */
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const row = $('.stages'), chair = $('[data-fig=sitting]'), rounds = $$('b', row), seat = { at: [[0, 0]], from: 0, to: 0, u: 1, was: 0 };
+  const off = (i, k) => k * sin(i * 12.9898 + 4.1);                 // the same small slips each time
+  const ink = (el, name, w, h, d, wash = '') => el.insertAdjacentHTML('afterbegin', `<svg class="drawn ${name}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${wash && `<path class="wash" d="${wash}"/>`}<path class="ink" d="${d}"/></svg>`);
+  const loop = (n, r) => Array.from({ length: 21 }, (_, i) => { const a = off(n, 3) + i * 0.33, k = r + off(n * 7 + i, 1.5) + (i > 18 ? 2 : 0); return `${i ? 'L' : 'M'}${(50 + cos(a) * k).toFixed(1)} ${(50 + sin(a) * k).toFixed(1)}`; }).join('');
+  rounds.forEach((b, i) => ink(b, 'o', 100, 100, loop(i + 1, 46), loop(i + 9, 44)));
+  $$('button+button', row).forEach((b, i) => ink(b, 'joint', 100, 10, `M0 ${5 + off(i, 2)}Q25 ${5 + off(i + 3, 5)} 50 5T100 ${5 + off(i + 5, 2)}`));
+  function measure() {
+    const o = chair.getBoundingClientRect(), k = parseFloat(getComputedStyle(document.documentElement).fontSize) * (innerWidth < 700 ? 4.4 : 5) / 105;
+    if (!o.width) return;
+    seat.at = rounds.map(b => { const r = b.getBoundingClientRect(); return [(r.left + r.width / 2 - o.left) / k, (r.top - o.top) / k - 105]; });
+    chair.setAttribute('viewBox', `0 0 ${(o.width / k).toFixed(1)} ${(o.height / k).toFixed(1)}`);
+  }
+  function sitting(t) {
+    seat.u = min(1, seat.u + min(0.2, max(0, t - seat.was)) / 0.7);
+    seat.was = t;
+    const u = seat.u, v = ease(u), A = seat.at[seat.from], B = seat.at[seat.to], a = 3 * sin(t * 2.4), b = 3 * sin(t * 2.4 + 2);
+    const man = u < 1 ? who(0, 0, B[0] < A[0] ? -5 : 5, [[-15, 30], [-27, 18]], [[23, 30], [33, 16]], [[-13, 90], [11, 86]]) : who(0, -33, -3 + 1.5 * sin(t * 1.3), [[-13, 84], [-17, 101]], [[12, 86], [21, 97]], [[31 + a, 125], [39 + b, 119]]);
+    return move(man, mix(A[0], B[0], v), mix(A[1], B[1], v) - 130 * v * (1 - v));
+  }
+  measure();
+  new ResizeObserver(measure).observe(row);
+  document.fonts.ready.then(measure);
+
+  const tabs = $$('[role=tab]', row), panels = tabs.map(b => document.getElementById(b.getAttribute('aria-controls')));
+  const open = (i, focus) => tabs.forEach((b, j) => {
+    b.setAttribute('aria-selected', i === j);
+    b.tabIndex = i === j ? 0 : -1;
+    panels[j].hidden = i !== j;
+    if (i !== j) return;
+    if (focus) b.focus({ preventScroll: true });
+    if (i !== seat.to) { seat.from = seat.to; seat.to = i; seat.u = still.matches ? 1 : 0; }
+  });
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => open(i));
+    b.addEventListener('keydown', e => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); open((to + tabs.length) % tabs.length, true); }
+    });
+    // a step can be long, so its end leads back to the one before and on to the next
+    const ways = document.createElement('nav');
+    ways.className = 'ways';
+    ways.setAttribute('aria-label', 'Previous and next step');
+    [[i - 1, 'prev', s => `<i>←</i> Previous: ${s}`], [i + 1, 'onward', s => `Next: ${s} <i>→</i>`]].forEach(([to, name, words]) => {
+      if (!tabs[to]) return;
+      const a = document.createElement('a');
+      a.href = '#' + panels[to].id;
+      a.className = name;
+      a.innerHTML = words($('span', tabs[to]).textContent);
+      a.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault(); open(to, true); row.scrollIntoView({ block: 'start' });
+      });
+      ways.append(a);
+    });
+    panels[i].append(ways);
+  });
+  open(max(0, panels.findIndex(p => '#' + p.id === location.hash)));
+
+  /* ---------- the film of the prototype: plays by itself while it is in sight, until someone pauses it ---------- */
+  const film = $('.walk video'), hold = $('.hold'), scenes = $$('.scenes button');
+  let held = still.matches;
+  const starts = scenes.map(b => +b.dataset.at);
+  const mark = () => { const n = starts.filter(s => film.currentTime >= s - 0.05).length - 1; scenes.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); };
+  const roll = () => { const p = film.play(); if (p) p.catch(() => {}); };
+  const say = () => { hold.textContent = held ? 'Play' : 'Pause'; };
+  const flick = () => { held = !held; say(); if (held) film.pause(); else roll(); };
+  film.addEventListener('timeupdate', mark);
+  film.addEventListener('seeking', mark);
+  [film, hold].forEach(el => el.addEventListener('click', flick));
+  scenes.forEach((b, i) => b.addEventListener('click', () => {
+    const go = () => { film.currentTime = starts[i]; };
+    if (film.readyState) go(); else { film.addEventListener('loadedmetadata', go, { once: true }); film.load(); }
+    held = false; say(); roll();
+  }));
+  new IntersectionObserver(([e]) => { if (held) return; if (e.isIntersecting) roll(); else film.pause(); }, { threshold: 0.35 }).observe(film);
+  mark(); say();
+
   play({
     // a photo of the vase
     snap(t) {
@@ -36,11 +116,12 @@
       const q = (t * 0.7) % 1, X = [22, 75, 128];
       return [...phone(GOLD, 3.4, 60, -28, 30, 46, BROWN), ...hash(CREAM, 3, 75, -7, 8), ...X.flatMap((x, i) => [curve(TAN, 2.4, [75, 21], [75, 32], [mix(75, x, 0.3), 36], [mix(75, x, 0.75), 36], [x, 40], [x, 52]), ...phone(CREAM, 3, x - 14, 57, 28, 44)]), line(RED, 3.6, [25, 70], [22, 70], [20.5, 73], [20.5, 88]), line(RED, 3, [16, 78], [25, 78]), box(GOLD, 2.6, 67, 71, 16, 15, BROWN), disc(GOLD, 2.4, 75, 78.5, 3.8, PANEL), line(RED, 3.2, [134, 70], [123, 70], [123, 87], [134, 87]), line(RED, 3, [123, 78], [131, 78]), ...X.map(x => { const p = q < 0.4 ? [mix(75, x, q / 0.4), 35] : [x, mix(35, 54, (q - 0.4) / 0.6)]; return disc(GOLD, 2.4, ...p, 3.6, BROWN); })];
     },
-    // which one of all these? on cream paper
+    // which one of all these?
     puzzled(t) {
-      const w = 3 * sin(t * 7), d = '#26221d', r = '#b34526', g = '#b9802f';
-      return [...who(66, 0, 0, [[50, 50], [56, 66]], [[86, 34], [77 + w, 12]], [57, 76], undefined, '#cf5f41', d), ...[[22, 14, 9, g], [118, -6, 10, r], [34, 62, 7, g], [120, 44, 8, d], [32, -14, 6, r]].flatMap(([x, y, s, c], i) => spin(hash(c, 3, x, y + 3 * sin(t * 2 + i), s), 0.25 * sin(t * 1.4 + i * 2), x, y)), curve(d, 3, [86, -12], [88, -20], [97, -19], [96, -11], [91, -7], [91, -3]), disc(d, 1.8, 91, 2, 1.4)];
+      const w = 3 * sin(t * 7);
+      return [...who(66, 0, 0, [[50, 50], [56, 66]], [[86, 34], [77 + w, 12]], [57, 76]), ...[[22, 14, 9, GOLD], [118, -6, 10, RED], [34, 62, 7, TAN], [120, 44, 8, CREAM], [32, -14, 6, RED]].flatMap(([x, y, s, c], i) => spin(hash(c, 3, x, y + 3 * sin(t * 2 + i), s), 0.25 * sin(t * 1.4 + i * 2), x, y)), curve(GOLD, 3, [86, -12], [88, -20], [97, -19], [96, -11], [91, -7], [91, -3]), disc(GOLD, 1.8, 91, 2, 1.4)];
     },
+    sitting,
     seek(t) {
       const x = 7 * sin(t * 1.5), y = 3 * sin(t * 2.3);
       return [...who(34, 0, 5, [[28, 52], [38, 66]], [[56, 50], [72 + x, 54 + y]], [24, 44]), line(GOLD, 4.4, [72 + x, 54 + y], [84 + x, 44 + y]), disc(GOLD, 3.6, 99 + x, 30 + y, 20, '#ecb87318'), ...page(CREAM, 90 + x * 0.6, 19 + y, 17, 22, 3, 2.2)];
