@@ -108,7 +108,7 @@
 .no,.ways h4 i{flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:#a83f22;color:#fff6e8;font:650 1rem/1 var(--sans)}
 
 /* ---------- ideas ---------- */
-.case .was{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.6rem 0 0;padding:0;list-style:none;color:var(--gold);font:600 1.6rem/1.1 var(--hand);text-align:center}
+.case .was{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.6rem 0 0;padding:0;list-style:none;color:var(--cream);font:500 1.2rem/1.3 var(--sans);text-align:center}
 .was li{display:grid;justify-items:center;gap:.6rem}.was .icon{width:5rem;height:5rem;margin:0;stroke-width:1.1;overflow:visible;filter:url(#chalk);transition:rotate .3s var(--ease),scale .3s var(--ease)}.was li:hover .icon{rotate:-6deg;scale:1.1}
 .case .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin:1.6rem 0 0;padding:0;list-style:none}
 .ways>li{display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:.8rem;padding:1.4rem 1.4rem 1.5rem;transition:border-color .25s}.ways>li:hover{border-color:var(--gold)}
