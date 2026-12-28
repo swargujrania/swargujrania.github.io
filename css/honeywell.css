@@ -1,13 +1,11 @@
 /* The Hierarchical Alarms page only. Goes after site.css and project.css. */
+.case{--tint:#eeb0643d}
 .case .next{scroll-margin-top:3rem}
 .part>h2+.next{margin-top:1.8rem}
 .sub-part>.next:first-child{margin-top:3.4rem}
 .sub-part p{margin-top:.95rem;font-size:1.14rem;line-height:1.62;color:var(--paper);text-wrap:pretty}
 .sub-part b,.part b{font-weight:650;color:var(--cream)}
 .part .fig{display:block}
-/* the picture on the cover of the first version */
-.cover{float:right;width:15.5rem;height:auto;margin:.3rem 1.5rem 0 2rem}
-.case .chips{clear:left}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:2.4rem 3.2rem;align-items:center}
 .split>:last-child{width:100%}
 .split:has(.map,[data-fig=versus]){align-items:start}
@@ -48,9 +46,8 @@
 .who ul{margin:.8rem 0 0;padding:0;list-style:none;font-size:1.02rem;line-height:1.45}
 .who li{position:relative;padding-left:1.15rem}.who li+li{margin-top:.35rem}
 .who li::before{content:"";position:absolute;left:.1rem;top:.6em;width:.35rem;height:.35rem;border-radius:50%;background:var(--coral)}
-.focus{border-color:var(--gold);background:url(../img/site/grain.png) 0 0/160px,var(--gold);background-blend-mode:soft-light;color:#2b221b;box-shadow:0 .2rem .4rem #0005,0 1.2rem 2.4rem #0006}
-.focus li::before{background:#a93a1c}
-.case .focus h4,.focus b{color:var(--ink)}.case .focus .does{color:#4a3520}
+.focus{border-color:var(--card);background:url(../img/site/grain.png) 0 0/160px,var(--card);background-blend-mode:soft-light;color:#3a3029;box-shadow:0 .2rem .4rem #0005,0 1.2rem 2.4rem #0006}
+.case .focus h4,.focus b{color:var(--ink)}.case .focus .does{color:#5b4a3d}
 .badge{position:absolute;left:50%;top:0;translate:-50% -50%;padding:.26rem .7rem .3rem;border-radius:.4rem;background:var(--lit);color:#fff8ea;font:600 .9rem/1.2 var(--sans);white-space:nowrap}
 
 /* ---------- problem ---------- */
@@ -99,7 +96,7 @@
 
 /* ---------- prototypes ---------- */
 .case .proto .bar a span{flex:none;display:inline;margin:0;padding:0;background:none}
-.proto{margin-top:1.4rem}
+.proto{margin-top:1.4rem}.try{grid-column:1/-1}.case .try .next{margin-top:.6rem}
 .proto iframe{display:block;width:100%;aspect-ratio:1.82;border:0;background:#1b1a17}
 .proto.tall iframe{aspect-ratio:1.245;max-height:max(34rem,calc(var(--view) - 5rem))}
 /* the shapes are those of the prototypes, so that no empty bands show around them */
@@ -116,7 +113,7 @@
 .sketch .thin{stroke-width:1.2;opacity:.75}
 .wash{fill:#2b2521;transition:fill .25s}
 :hover>.sketch.o,button:hover>b .sketch{color:var(--gold)}
-[aria-selected=true] .sketch.o{color:#f6cd8e}[aria-selected=true] .wash{fill:var(--gold)}
+[aria-selected=true] .sketch.o{color:var(--gold)}[aria-selected=true] .wash{fill:var(--tint)}
 
 /* ---------- process ---------- */
 .stages{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:4.6rem;scroll-margin-top:calc(var(--head) + 4.6rem)}
@@ -125,7 +122,7 @@
 .stages .joint{top:1.3rem;left:calc(-50% + 2.05rem);width:calc(100% - 4.1rem);height:.7rem;color:#b89a7a;stroke-width:2.2;stroke-dasharray:9 6}
 .case .stages b{position:relative;isolation:isolate;display:grid;place-items:center;width:3.3rem;height:3.3rem;color:var(--gold);font:600 1.3rem/1 var(--sans);transition:color .25s}
 .stages [aria-selected=true]{color:var(--cream)}
-.case .stages [aria-selected=true] b{color:var(--ink)}
+.case .stages [aria-selected=true] b{color:var(--cream)}
 .phase{margin-top:2rem}.phase[hidden],.flow>[hidden]{display:none}
 .phase>:first-child{margin-top:0}
 .ways{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem;margin-top:2.2rem;font-size:1.06rem;font-weight:500}
@@ -153,7 +150,7 @@
 .picks>div{display:flex;gap:.6rem}
 .picks button{position:relative;isolation:isolate;width:2.8rem;height:2.8rem;border:0;background:none;color:var(--cream);font:600 1.15rem/1 var(--sans);cursor:pointer;transition:color .25s}
 .picks.wide{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}.picks.wide button{width:auto;height:auto;padding:.72rem .3rem .78rem;font:500 1.06rem/1.25 var(--sans)}
-.picks [aria-selected=true]{color:var(--ink)}.picks.wide [aria-selected=true]{font-weight:600}
+.picks [aria-selected=true]{color:var(--cream)}.picks.wide [aria-selected=true]{font-weight:600}
 .cases [role=tabpanel]{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:1.8rem;align-items:start;margin-top:1.4rem}
 .cases [role=tabpanel][hidden]{display:none}
 .cases .board{margin:0}
@@ -199,7 +196,6 @@
 @media(max-width:1023px){
   .levels{--low:12rem}
   .case .next{scroll-margin-top:7rem}
-  .cover{margin-top:2.2rem}
   .split{grid-template-columns:minmax(0,1fr) 18rem;column-gap:2.2rem}
   .goals{grid-template-columns:12rem minmax(0,1fr) 12rem}
   .trail{grid-template-columns:10rem minmax(0,1fr) 10rem minmax(0,1fr) 10rem;gap:0 .9rem}.trail .goal{padding:0 .6rem}.case .trail .aside{font-size:1.25rem;white-space:nowrap}
@@ -221,13 +217,13 @@
 }
 @media(max-width:799px){.trail{grid-template-columns:8.2rem minmax(0,1fr) 8.2rem minmax(0,1fr) 8.2rem;gap:0 .6rem}.trail .goal{padding:0 .3rem}.case .trail h4{font-size:1rem}}
 @media(max-width:699px){
-  .cover{float:none;display:block;width:12rem;margin:1.8rem 0 0}.cover+h1{margin-top:1.4rem!important}
   .case .proto .bar a span{display:none}
   .split{display:block}
   .split>:last-child{max-width:23rem;margin:2rem auto 2.2rem}
   .split>p+:last-child{margin-bottom:.4rem}
   .firm{display:block}.firm .fig{max-width:23rem;margin:auto}.case .firm p{margin-top:1.1rem;font-size:1.2rem}
   .sub-part p{font-size:1.08rem}
+  .case .try .next{margin-top:2.6rem}
   .first>.live:not(.goals){max-width:21rem;margin:1.8rem auto 2.2rem}
   .goals{display:flex;flex-direction:column;align-items:center;gap:1rem}
   .goal{width:min(100%,17rem);height:8.4rem}
