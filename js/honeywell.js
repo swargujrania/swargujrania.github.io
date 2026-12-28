@@ -1,8 +1,8 @@
-/* The Hierarchical Alarms page only: its figures, the eight levels, and the use cases. Goes after figures.js and project.js.
+/* The Hierarchical Alarms page only: its figures, the eight levels, and the tabs. Goes after figures.js and project.js.
    Figures work as in project.js: they move while the .live around them is pointed at, or always when there is none. */
 (function () {
   'use strict';
-  const { CREAM, GOLD, RED, TAN, DARK, WIRE, mix, ease, span, add, shift, turn, run, person, closed, blend, draw } = window.Figures;
+  const { CREAM, GOLD, RED, TAN, DARK, WIRE, mix, ease, span, shift, turn, run, person, closed, blend, draw } = window.Figures;
   const { sin, cos, PI, max, abs, min, floor } = Math;
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const $ = (s, el = document) => el.querySelector(s);
@@ -28,11 +28,12 @@
   const stride = (x, p, l = 9) => [[x - l * sin(p), 105 - 5 * max(0, cos(p))], [x + l * sin(p), 105 - 5 * max(0, -cos(p))]];
   const tick = (c, w, x, y, s) => line(c, w, [x - s, y], [x - s * 0.3, y + s * 0.7], [x + s, y - s * 0.8]);
 
-  /* ---------- the eight levels ---------- */
+  /* ---------- the eight levels, as steps ---------- */
   const rise = { el: $('[data-fig=levels]'), items: $$('.levels li'), at: [], from: 0, to: 0, u: 1, wait: 0, way: 1, chosen: false, was: 0 };
   function setRise() {
     const o = rise.el.getBoundingClientRect(), k = parseFloat(getComputedStyle(document.documentElement).fontSize) * (innerWidth < 700 ? 4.1 : 4.8) / 105;
-    rise.at = rise.items.map(li => { const r = $('.icon', li).getBoundingClientRect(); return [(r.left + r.width / 2 - o.left) / k, (r.top - o.top) / k - 103]; });
+    // on a phone the steps are wide and lie on top of each other: there is room to stand on the left of each
+    rise.at = rise.items.map(li => { const r = $('button', li).getBoundingClientRect(); return [((innerWidth < 700 ? r.left + r.height * 0.28 : r.left + r.width / 2) - o.left) / k, (r.top - o.top) / k - 106]; });
     rise.el.setAttribute('viewBox', `0 0 ${(o.width / k).toFixed(1)} ${(o.height / k).toFixed(1)}`);
   }
   function pick(i) {
@@ -84,26 +85,37 @@
         ...who(RED, 46, 0, 3, [[34, 54], [42, 68]], [[62, 56], [74, 51 + a * 3]], [34, 57]), ...cap(50.5, 18), closed([GOLD, 3, [[72, 47 + a * 3], [80, 46 + a * 4], [86, 43 + a * 4], [86, 57 + a * 4], [80, 54 + a * 4], [72, 55 + a * 3], [72, 47 + a * 3]]], BROWN), [TAN, 2.6, [[10, 106], [100, 105], [200, 106.5], [288, 105.5]]]];
     },
 
-    // a camera follows whoever walks by
-    watcher(t) {
-      const c = sin(t * 0.8), x = 92 + 32 * c, way = cos(t * 0.8) > 0, p = t * 5, a = Math.atan2(40, x - 26) - 0.12, on = sin(t * 6) > 0;
-      const man = who(RED, 0, abs(cos(p)), 2, [[-7, 52], [-2 - 6 * sin(p), 65]], [[9, 52], [6 + 6 * sin(p), 65]], ...stride(0, p));
-      return [line(TAN, 3.6, [8, 105], [8, 2], [24, 8]), closed([GOLD, 0, [[30, 14], [x - 20, 105], [x + 22, 105], [30, 14]]], '#ecb8731f'), ...spin([box(GOLD, 3.4, 12, 3, 32, 17, BROWN), box(GOLD, 3.2, 44, 6, 7, 11), [ALERT, on ? 3 : 1.4, 19, 11.500, 1.500]], a * 0.75, 26, 10), ...move(way ? man : flip(man, 0), x, 0)];
-    },
-    // holds a card to the reader, and the door opens
-    badger(t) {
-      const q = (t * 0.32) % 1, tap = span(q, 0.05, 0.2) - span(q, 0.32, 0.45), open = span(q, 0.28, 0.45) - span(q, 0.82, 0.96), ok = q > 0.2 && q < 0.85, hx = mix(56, 69, tap);
-      return [box(CREAM, 3.6, 92, 12, 44, 93, open > 0.3 ? '#8a633066' : PANEL), box(GOLD, 3.2, 95, 15, mix(38, 9, open), 87, BROWN), [GOLD, 2.6, mix(126, 101, open), 62, 1.8], box(ok ? GOLD : ALERT, 3, 74, 40, 10, 15, ok ? '#8a6330' : '#5a2c1f'),
-        ...who(RED, 34, 0, 2, [[22, 52], [26, 67]], [[49, 55], [hx - 4, 49]], [23, 45]), box(CREAM, 2.6, hx - 4, 43, 9, 7, BROWN)];
-    },
-    // on tiptoe, but not unnoticed
-    sneaker(t) {
-      const q = (t * 0.26) % 1, x = mix(16, 86, q < 0.62 ? q / 0.62 : max(0, 1 - (q - 0.62) / 0.3)), hit = q > 0.5 && q < 0.95, p = x * 0.22, flee = q > 0.62, on = hit && sin(t * 22) > -0.3;
-      const man = who(CREAM, 0, -5 + 2 * abs(sin(p)), 9, [[16, 50], [20, 36]], [[21, 56], [28, 42]], ...stride(0, p, 11));
-      const mask = line(DARK, 5, [6, 21], [23, 21]);
-      return [closed([ALERT, 0, [[128, 32], [40, 105], [118, 105], [128, 32]]], hit ? '#e0523a3a' : '#ecb87318'), line(TAN, 3.6, [134, 105], [134, 4]), box(on ? ALERT : GOLD, 3.2, 121, 20, 13, 16, on ? '#8f2f1f' : BROWN), ...[13, 21].map(r => arc(ALERT, on ? 2.8 : 0, 120, 26, r, PI - 0.6, PI + 0.6)), ...move(flee ? flip([...man, mask], 0) : [...man, mask], x, 0)];
+    // one organization all over the world: a signal goes from the globe to its buildings, and up their floors
+    enterprise(t) {
+      const C = [58, 54], R = 46, turned = (t * 0.25) % 1, q = (t * 0.45) % 3, at = floor(q), u = q - at;
+      const round = (c, w, rx, ry) => [c, w, Array.from({ length: 17 }, (_, i) => [C[0] + cos(i / 8 * PI) * rx, C[1] + sin(i / 8 * PI) * ry]), true];
+      const half = k => { const x = -cos((k + turned) / 3 * PI) * R; return [TAN, 2.2, Array.from({ length: 9 }, (_, i) => { const a = (i / 8 - 0.5) * PI; return [C[0] + x * cos(a), C[1] + sin(a) * R]; }), true]; };
+      const flat = d => { const w = Math.sqrt(R * R - d * d); return line(TAN, 2.2, [C[0] - w, C[1] + d], [C[0] + w, C[1] + d]); };
+      const B = [[160, 2, 36], [216, 4, 44], [280, 3, 36]].map(([x, n, w], b) => {
+        const h = n * 22 + 10, top = 105 - h, windows = [];
+        for (let r = 0; r < n; r++) for (let c = 0; c < 2; c++) { const lit = b === at && u > 0.4 + (n - 1 - r) * 0.13; windows.push(box(lit ? GOLD : TAN, 2.4, x + w / 2 - 13 + c * 16, top + 9 + r * 22, 10, 11, lit ? '#a87a3a' : PANEL)); }
+        const from = [C[0] + 40, C[1] - 24], to = [x + w / 2, top - 5], mid = [mix(from[0], to[0], 0.5), min(from[1], to[1]) - 12 - b * 5], v = min(1, u / 0.4), p = [0, 1].map(i => (1 - v) ** 2 * from[i] + 2 * v * (1 - v) * mid[i] + v * v * to[i]);
+        const way = [WIRE, 2.6, [0, 0.2, 0.4, 0.6, 0.8, 1].map(k => [0, 1].map(i => (1 - k) ** 2 * from[i] + 2 * k * (1 - k) * mid[i] + k * k * to[i])), true];
+        return [way, box(CREAM, 3.4, x, top, w, h), ...windows, closed([RED, b === at && v < 1 ? 3 : 0, ...p, 3.4], b === at && v < 1 ? RED : 'none')];
+      });
+      return [closed(round(CREAM, 3.6, R, R), PANEL), half(0), half(1), half(2), flat(-22), flat(0), flat(22), ...B.flat(), line(TAN, 2.8, [146, 106], [230, 105], [326, 106])];
     },
 
+    // a camera sweeps the ground
+    camera(t) {
+      const c = sin(t * 0.8), x = 66 + 18 * c, a = Math.atan2(74, x - 26) - 1.0, on = sin(t * 6) > 0;
+      return [line(TAN, 3.6, [8, 105], [8, 2], [24, 8]), closed([GOLD, 0, [[34, 18], [x - 22, 105], [x + 22, 105], [34, 18]]], '#ecb8732b'), ...spin([box(GOLD, 3.6, 12, 3, 34, 19, BROWN), box(GOLD, 3.4, 46, 6, 8, 13), [ALERT, on ? 3.4 : 1.8, 20, 12.5, 1.700]], a * 0.7 + 0.45, 26, 10)];
+    },
+    // a card is held to the reader, and the door opens
+    reader(t) {
+      const q = (t * 0.32) % 1, tap = span(q, 0.05, 0.2) - span(q, 0.32, 0.45), open = span(q, 0.28, 0.45) - span(q, 0.82, 0.96), ok = q > 0.2 && q < 0.85, x = mix(40, 52, tap);
+      return [box(CREAM, 3.6, 92, 2, 46, 103, open > 0.3 ? '#8a633066' : PANEL), box(GOLD, 3.2, 95, 5, mix(40, 10, open), 97, BROWN), [GOLD, 2.8, mix(128, 102, open), 56, 2], box(ok ? GOLD : ALERT, 3.4, 68, 34, 14, 22, ok ? '#8a6330' : '#5a2c1f'), box(CREAM, 3, x, 40, 17, 11, BROWN), line(CREAM, 2, [x + 4, 45.500], [x + 11, 45.500])];
+    },
+    // a sensor on a post, that goes off now and then
+    sensor(t) {
+      const hit = (t * 0.26) % 1 > 0.5, on = hit && sin(t * 22) > -0.3;
+      return [closed([ALERT, 0, [[124, 22], [42, 105], [112, 105], [124, 22]]], hit ? '#e0523a4a' : '#ecb87322'), line(TAN, 3.6, [134, 105], [134, -2]), box(on ? ALERT : GOLD, 3.4, 117, 8, 17, 21, on ? '#8f2f1f' : BROWN), ...[13, 22].map(r => arc(ALERT, on ? 3 : 0, 115, 18, r, PI - 0.6, PI + 0.6))];
+    },
     // looks at the trends
     trends(t) {
       const n = 2.5 * sin(t * 2.4), up = i => 58 - [2, 12, 8, 24, 20, 38][i] - (i === 5 ? n : 0);
@@ -125,9 +137,9 @@
 
     // a flat list is gone through one by one; a tree leads straight there
     versus(t) {
-      const q = (t * 0.55) % 6, dots = [0, 1, 2, 3, 4, 5].map(i => [20 + i * 44, 24]), T = [[130, 112], [88, 152], [172, 152], [46, 192], [130, 192], [214, 192]], hot = [0, 2, 5], s = floor(q % 3), on = i => floor(q) === i;
-      const dot = ([x, y], lit, c) => closed([lit ? c : TAN, 3.4, ...[x, y], lit ? 12 : 10], lit ? (c === RED ? '#8a3a26' : '#8a6330') : PANEL);
-      return [line(WIRE, 3, dots[0], dots[5]), line(WIRE, 3, T[3], T[1], T[0], T[2], T[5]), line(WIRE, 3, T[1], T[4], T[2]), line(GOLD, 3.6, T[0], T[2], T[5]), ...dots.map((p, i) => dot(p, on(i), RED)), ...T.map((p, i) => dot(p, hot.indexOf(i) === s, GOLD))];
+      const q = (t * 0.55) % 6, dots = [0, 1, 2, 3, 4, 5].map(i => [20 + i * 44, 44]), T = [[130, 156], [88, 196], [172, 196], [46, 236], [130, 236], [214, 236]], hot = [0, 2, 5], s = floor(q % 3), on = i => floor(q) === i;
+      const dot = ([x, y], lit, c, full) => closed([c, 3.4, x, y, lit ? 12 : 10], lit ? full : PANEL);
+      return [line('#8a6a3c', 3, dots[0], dots[5]), line('#7d4030', 3, T[3], T[1], T[0], T[2], T[5]), line('#7d4030', 3, T[1], T[4], T[2]), line(RED, 4, T[0], T[2], T[5]), ...dots.map((p, i) => dot(p, on(i), GOLD, '#a87a3a')), ...T.map((p, i) => dot(p, hot.indexOf(i) === s, RED, '#a5432b'))];
     },
     // down the stairs from the country to the city, and up again
     stairs(t) {
@@ -139,17 +151,6 @@
       return [line(CREAM, 3.6, [8, 110], [214, 110.500], [215, 199], [420, 200.500], [421, 289], [632, 290]), ...shift(man, x, y - 107)];
     },
 
-    // one asks, the other tells
-    talkers(t) {
-      const q = (t * 0.5) % 2, a = q < 1, n = 4 * sin(t * 6), say = (x, on, c) => { const b = [closed([c, 3, [[x - 19, -25], [x + 19, -25], [x + 19, -4], [x + 4, -4], [x - 2, 4], [x - 5, -4], [x - 19, -4], [x - 19, -25]]], BROWN), line(c, 2.6, [x - 11, -18], [x + 11, -18]), line(c, 2.6, [x - 11, -11], [x + 5, -11])]; return on ? b : gone(b); };
-      const card = (x, y, r) => spin([box(GOLD, 2.8, x - 7, y - 5, 14, 10, BROWN)], r, x, y)[0];
-      return [...who(RED, 36, 0, 2, [[24, 52], [32, 66]], [[52, 54], [66, 58 + (a ? n : 0)]], [27, 46]), ...flip(who(CREAM, 36, 0, 2, [[24, 52], [32, 66]], [[52, 54], [66, 58 + (a ? 0 : n)]], [27, 46]), 180), line(TAN, 3.4, [66, 78], [116, 78]), line(TAN, 3.2, [72, 78], [70, 105]), line(TAN, 3.2, [110, 78], [112, 105]), card(78, 71, -0.1), card(94, 72, 0.12), card(106, 66, -0.3), ...say(50, a, GOLD), ...say(130, !a, CREAM)];
-    },
-    // weighs one product against another
-    weigher(t) {
-      const a = 9 * sin(t * 1.7);
-      return [...who(RED, 78, 0, 0, [[56, 38 + a * 0.6], [36, 26 + a]], [[100, 38 - a * 0.6], [120, 26 - a]], [66, 90]), line(TAN, 3.2, [16, 24 + a], [54, 24 + a]), line(TAN, 3.2, [102, 24 - a], [140, 24 - a]), ...bell(GOLD, 35, -6 + a, 1, a * 0.02), box(CREAM, 3, 108, -8 - a, 27, 21), [ALERT, 2.8, 121, 2 - a, 5], line(CREAM, 2.8, [114, 17 - a], [129, 17 - a])];
-    },
     // keeps five things in the air
     juggler(t) {
       const w = 4 * sin(t * 6), balls = [0, 1, 2, 3, 4].map(i => { const q = (t * 0.55 + i / 5) % 1, up = q < 0.72, k = up ? q / 0.72 : (q - 0.72) / 0.28, x = up ? mix(92, 28, k) : mix(28, 92, k), y = up ? 34 - 4 * k * (1 - k) * 84 : 34 + 4 * k * (1 - k) * 7; return closed([i % 2 ? GOLD : CREAM, 3.2, x, y, 6.500], i % 2 ? '#8a6330' : BROWN); });
@@ -244,20 +245,31 @@
     for (const c of cast) if (c.seen && (!c.live || c.live.matches(':hover,:focus-within,.open'))) { c.time += dt; show(c); }
   });
 
-  /* ---------- the use cases, one at a time ---------- */
-  const tabs = $$('.picks [role=tab]');
-  const open = (i, focus) => tabs.forEach((b, j) => {
-    b.setAttribute('aria-selected', i === j);
-    b.tabIndex = i === j ? 0 : -1;
-    $('#' + b.getAttribute('aria-controls')).hidden = i !== j;
-    if (focus && i === j) b.focus();
-  });
-  tabs.forEach((b, i) => {
-    b.addEventListener('click', () => open(i));
-    b.addEventListener('keydown', e => {
-      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-      if (to !== undefined) { e.preventDefault(); open((to + tabs.length) % tabs.length, true); }
+  /* ---------- tabs: the scenarios, the steps of the process, and the use cases ---------- */
+  $$('[role=tablist]').forEach(row => {
+    const tabs = $$('[role=tab]', row), panels = tabs.map(b => document.getElementById(b.getAttribute('aria-controls')));
+    const open = (i, focus) => tabs.forEach((b, j) => {
+      b.setAttribute('aria-selected', i === j);
+      b.tabIndex = i === j ? 0 : -1;
+      panels[j].hidden = i !== j;
+      if (focus && i === j) b.focus();
     });
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => open(i));
+      b.addEventListener('keydown', e => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to !== undefined) { e.preventDefault(); open((to + tabs.length) % tabs.length, true); }
+      });
+      // a step can be long, so its end leads on to the next one
+      if (row.matches('.stages') && tabs[i + 1]) {
+        const on = document.createElement('button');
+        on.type = 'button';
+        on.className = 'onward';
+        on.textContent = `Next: ${$('span', tabs[i + 1]).textContent} →`;
+        on.addEventListener('click', () => { open(i + 1, true); row.scrollIntoView({ block: 'start' }); });
+        panels[i].append(on);
+      }
+    });
+    open(max(0, panels.findIndex(p => '#' + p.id === location.hash)));
   });
-  if (tabs.length) open(0);
 })();

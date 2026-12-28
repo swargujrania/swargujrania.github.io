@@ -26,7 +26,7 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=21">
-  <link rel="stylesheet" href="../css/honeywell.css?v=7">
+  <link rel="stylesheet" href="../css/honeywell.css?v=8">
 </head>
 
 <body data-at="project">
@@ -83,27 +83,26 @@
         <div>
           <h2 id="h1"><span>01 /</span> Summary</h2>
           <p>Honeywell’s <b>Integrated Security Console</b> brings a suite of security products into one system, where organizations monitor, action and report incidents.</p>
-          <p>This project designs its alarm management for <b>enterprises</b>: large, global organizations with multiple levels of operation and control.</p>
+          <p>This project designed a <b>hierarchical information architecture</b> for enterprises, one that matched the actual physical hierarchy of operations found in the customer environment. This hierarchy was then demonstrated in the design of the alarm management module for the Integrated Security Console.</p>
         </div>
         <div class="live"><svg class="fig" data-fig="guard" viewBox="8 -84 282 192" aria-hidden="true"></svg></div>
-        <div class="goals trail">
-          <div class="goal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21H21M5 21V8H11V21M11 21V3H19V21M14 7H16M14 11H16M14 15H16M7.500 12H8.500M7.500 16H8.500"/></svg><h4>The customer’s physical hierarchy</h4></div>
-          <div class="then"><svg class="lead" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M2 13C36 9 80 15 116 12"/></svg><svg class="tipr" viewBox="0 0 16 24" aria-hidden="true"><path class="ink" d="M3 3L13 12L3 21"/></svg><p class="aside">is matched by</p></div>
-          <div class="goal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tree"/></svg><h4>Hierarchical information architecture</h4></div>
-          <div class="then"><svg class="lead" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M2 13C36 9 80 15 116 12"/></svg><svg class="tipr" viewBox="0 0 16 24" aria-hidden="true"><path class="ink" d="M3 3L13 12L3 21"/></svg><p class="aside">applied to</p></div>
-          <div class="goal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg><h4>Alarm management module</h4></div>
+        <div class="firm live">
+          <svg class="fig" data-fig="enterprise" viewBox="0 -14 330 134" aria-hidden="true"></svg>
+          <p><b>Enterprise</b> = Large scale, global organizations with multiple levels of operation and control</p>
         </div>
       </section>
 
       <section id="users" class="part" aria-labelledby="h2">
         <h2 id="h2"><span>02 /</span> Users &amp; Problem Definition</h2>
         <h3 class="next">Users</h3>
-        <p>The users were the <b>security personnel at various levels</b> in the customer organization. They were responsible for physical security, including:</p>
-        <ul class="duties">
-          <li class="live"><svg class="fig" data-fig="watcher" viewBox="0 -6 140 116" aria-hidden="true"></svg>Camera surveillance</li>
-          <li class="live"><svg class="fig" data-fig="badger" viewBox="4 -6 140 116" aria-hidden="true"></svg>Access management</li>
-          <li class="live"><svg class="fig" data-fig="sneaker" viewBox="0 -6 140 116" aria-hidden="true"></svg>Intrusion detection</li>
-        </ul>
+        <div class="duty">
+          <p>The users were the <b>security personnel at various levels</b> in the customer organization. They were responsible for physical security, including:</p>
+          <ul>
+            <li class="live"><svg class="fig" data-fig="camera" viewBox="2 -8 104 116" aria-hidden="true"></svg>Camera surveillance</li>
+            <li class="live"><svg class="fig" data-fig="reader" viewBox="38 -8 104 116" aria-hidden="true"></svg>Access management</li>
+            <li class="live"><svg class="fig" data-fig="sensor" viewBox="36 -8 104 116" aria-hidden="true"></svg>Intrusion detection</li>
+          </ul>
+        </div>
         <p>The previous user research outlined 3 major personas:</p>
         <div class="people">
           <article class="who live"><svg class="fig" data-fig="trends" viewBox="4 -14 138 124" aria-hidden="true"></svg>
@@ -115,8 +114,8 @@
                 <li><b>Needs to be aware of any high impact incident</b>, related to both security as well as geo-political scenarios that can potentially impact the functioning of the organization as a whole.</li>
               </ul></div>
           </article>
-          <article class="who focus live"><svg class="fig" data-fig="manager" viewBox="-6 -14 138 124" aria-hidden="true"></svg>
-            <div><h4>Security Manager <span>Design focus</span></h4>
+          <article class="who focus live"><span class="badge">Design focus</span><svg class="fig" data-fig="manager" viewBox="-6 -14 138 124" aria-hidden="true"></svg>
+            <div><h4>Security Manager</h4>
               <p class="does">Responsible for the security at an intermediate level in the organization.</p>
               <ul>
                 <li><b>Needs to be aware of the security status</b> of his area of responsibility at all points in time.</li>
@@ -136,17 +135,16 @@
               </ul></div>
           </article>
         </div>
-        <p>The list of personas interacting with the system, in its entirety, is not limited to the ones mentioned here. However, in the current context, these three were the most active ones.</p>
 
         <h3 class="next">Problem</h3>
         <div class="split">
           <div>
-            <p>The current state of Honeywell’s security software suites is such that most of the information is presented to the user in a <b>flat structure</b>, which becomes exponentially harder to understand, consume and action as the size of the enterprise grows.</p>
-            <p>Moreover, this <b>flat information structure lacks coherence with the users’ mental model</b>. The users, security personnel of organizations in this case, think of operations in the form of same hierarchical structure that their organisation follows.</p>
+            <p>Honeywell’s security software presents most information in a <b>flat structure</b>, which gets harder to understand and act on as the enterprise grows.</p>
+            <p>It also <b>doesn’t match the users’ mental model</b>: security teams think in the same hierarchy that their organization follows.</p>
           </div>
-          <svg class="fig" data-fig="versus" viewBox="0 0 260 214" role="img" aria-label="A flat list of nodes versus a hierarchical tree of nodes"><text x="130" y="78">vs</text></svg>
+          <svg class="fig" data-fig="versus" viewBox="0 0 260 252" role="img" aria-label="Currently flat: a single line of nodes. Proposed: hierarchical, a tree of nodes."><text class="now" x="130" y="18">currently flat</text><text x="130" y="96">vs</text><text class="new" x="130" y="132">proposed: hierarchical</text></svg>
         </div>
-        <p>For example, if a company follows the hierarchy <span class="crumbs">Country <i>›</i> State <i>›</i> City</span>, the users tend to think of the operations at each level as follows:</p>
+        <p>For example, in a company organized by <span class="crumbs">Country <i>›</i> State <i>›</i> City</span>, each level has its own view of operations:</p>
         <svg class="fig stairs" data-fig="stairs" viewBox="0 0 640 380" role="img" aria-label="Country: Head of Security. State: Security Manager. City: Ground level operator.">
           <g><text class="place" x="24" y="138">Country</text><text x="24" y="166">Head of<tspan x="24" dy="1.15em">Security</tspan></text></g>
           <g><text class="place" x="230" y="228">State</text><text x="230" y="256">Security<tspan x="230" dy="1.15em">Manager</tspan></text></g>
@@ -156,15 +154,17 @@
 
       <section id="solution" class="part" aria-labelledby="h3">
         <h2 id="h3"><span>03 /</span> Design Solution</h2>
-        <p>There were 2 goals here:</p>
-        <div class="goals noted">
+        <p>There were 2 goals here: the information architecture, and the alarm management built on it.</p>
+        <div class="goals trail">
+          <div class="goal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21H21M5 21V8H11V21M11 21V3H19V21M14 7H16M14 11H16M14 15H16M7.500 12H8.500M7.500 16H8.500"/></svg><h4>The customer’s physical hierarchy</h4></div>
+          <div class="then"><svg class="lead" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M2 13C36 9 80 15 116 12"/></svg><svg class="tipr" viewBox="0 0 16 24" aria-hidden="true"><path class="ink" d="M3 3L13 12L3 21"/></svg><p class="aside">is matched by</p></div>
           <div class="goal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tree"/></svg><h4>Hierarchical information architecture</h4></div>
-          <div class="then"><svg class="lead" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M2 13C36 9 80 15 116 12"/></svg><svg class="tipr" viewBox="0 0 16 24" aria-hidden="true"><path class="ink" d="M3 3L13 12L3 21"/></svg><p class="aside">which is then applied to</p></div>
-          <div class="goal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg><h4>Alarm Management System</h4></div>
+          <div class="then"><svg class="lead" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M2 13C36 9 80 15 116 12"/></svg><svg class="tipr" viewBox="0 0 16 24" aria-hidden="true"><path class="ink" d="M3 3L13 12L3 21"/></svg><p class="aside">applied to</p></div>
+          <div class="goal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg><h4>Alarm management module</h4></div>
         </div>
         <div class="hows">
-          <div class="how live"><p>For understanding the underlying hierarchy, we conducted various <b>card sorting exercises</b>, coupled with <b>semi-structured interviews</b>.</p><svg class="fig" data-fig="talkers" viewBox="6 -30 170 140" aria-hidden="true"></svg></div>
-          <div class="how live"><p>For understanding alarm management, we consumed various <b>generative research</b> documents, as well as did a <b>comparative analysis</b> of existing Honeywell Security Products.</p><svg class="fig" data-fig="weigher" viewBox="-6 -30 170 140" aria-hidden="true"></svg></div>
+          <p>For understanding the underlying hierarchy, we conducted various <b>card sorting exercises</b>, coupled with <b>semi-structured interviews</b>.</p>
+          <p>For understanding alarm management, we consumed various <b>generative research</b> documents, as well as did a <b>comparative analysis</b> of existing Honeywell Security Products.</p>
         </div>
 
         <p>Based on the research, the following hierarchy was derived. For each level, we also defined the set of data required to carry out operations from our interface at each level.</p>
@@ -172,19 +172,19 @@
           <h4>Hierarchy <small>Order and definition</small></h4>
           <div class="rise">
           <ol>
-            <li><button type="button" aria-describedby="lv0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg><span>Alarm</span></button><span class="def" id="lv0">Individual alarm.</span></li>
-            <li><button type="button" aria-describedby="lv1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-device"/></svg><span>Device</span></button><span class="def" id="lv1">Individual device. Alarms are associated with a device.</span></li>
-            <li><button type="button" aria-describedby="lv2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-area"/></svg><span>Area</span></button><span class="def" id="lv2">Group of devices form an area. One device is associated with an area.</span></li>
-            <li><button type="button" aria-describedby="lv3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-floor"/></svg><span>Floor</span></button><span class="def" id="lv3">Group of areas form a floor. One area is associated with one floor.</span></li>
-            <li><button type="button" aria-describedby="lv4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-building"/></svg><span>Building</span></button><span class="def" id="lv4">Group of floors form a building. One floor is associated with one building.</span></li>
-            <li><button type="button" aria-describedby="lv5"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-site"/></svg><span>Site</span></button><span class="def" id="lv5">Group of buildings form a site. One building is associated with one site.</span></li>
-            <li><button type="button" aria-describedby="lv6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-region"/></svg><span>Region</span></button><span class="def" id="lv6">Group of sites form a region. One site is associated with one region.</span></li>
-            <li><button type="button" aria-describedby="lv7"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-world"/></svg><span>Global / World</span></button><span class="def" id="lv7">Group of regions form the world.</span></li>
+            <li style="--i:0"><button type="button" aria-describedby="lv0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg><span>Alarm</span></button><span class="def" id="lv0">Individual alarm.</span></li>
+            <li style="--i:1"><button type="button" aria-describedby="lv1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-device"/></svg><span>Device</span></button><span class="def" id="lv1">Individual device. Alarms are associated with a device.</span></li>
+            <li style="--i:2"><button type="button" aria-describedby="lv2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-area"/></svg><span>Area</span></button><span class="def" id="lv2">Group of devices form an area. One device is associated with an area.</span></li>
+            <li style="--i:3"><button type="button" aria-describedby="lv3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-floor"/></svg><span>Floor</span></button><span class="def" id="lv3">Group of areas form a floor. One area is associated with one floor.</span></li>
+            <li style="--i:4"><button type="button" aria-describedby="lv4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-building"/></svg><span>Building</span></button><span class="def" id="lv4">Group of floors form a building. One floor is associated with one building.</span></li>
+            <li style="--i:5"><button type="button" aria-describedby="lv5"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-site"/></svg><span>Site</span></button><span class="def" id="lv5">Group of buildings form a site. One building is associated with one site.</span></li>
+            <li style="--i:6"><button type="button" aria-describedby="lv6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-region"/></svg><span>Region</span></button><span class="def" id="lv6">Group of sites form a region. One site is associated with one region.</span></li>
+            <li style="--i:7"><button type="button" aria-describedby="lv7"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-world"/></svg><span>Global / World</span></button><span class="def" id="lv7">Group of regions form the world.</span></li>
           </ol>
           <svg class="fig" data-fig="levels" viewBox="0 0 10 10" aria-hidden="true"></svg>
           </div>
           <p class="slip meaning"><b></b> <span></span></p>
-          <p class="aside">Hover or tap a level to read its definition</p>
+          <p class="aside">Hover or tap a step to read its definition</p>
         </div>
 
         <p>Using this hierarchy, we designed the alarm management system. The design was governed by the following objectives:</p>
@@ -193,7 +193,6 @@
           <div class="mid"><svg class="fig" data-fig="juggler" viewBox="0 -62 120 170" aria-hidden="true"></svg><b>Design Objectives</b></div>
           <ul><li class="o1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><span>High level information at a glance</span></li><li class="o2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-floor"/></svg><span>Quick access to all data &amp; actions at each level</span></li><li class="o3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signs"/></svg><span>Quick navigation between the levels</span></li><li class="o4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-details"/></svg><span>Details on demand</span></li><li class="o5"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-priority"/></svg><span>Highlighting priority data / actions</span></li></ul>
         </div>
-        <p>Along these objectives, I designed the system focusing on the <b>Security Manager.</b> In terms of information access and actions, the security manager persona presents a cross between the Head of Security and the Ground Level operator. Since this persona had multiple use cases similar to the other two, I decided to focus on the Security Manager for the current scope.</p>
       </section>
 
       <section id="prototype" class="part" aria-labelledby="h4">
@@ -206,9 +205,11 @@
 
       <section id="flows" class="part" aria-labelledby="h5">
         <h2 id="h5"><span>05 /</span> Design Features &amp; User Flows</h2>
+        <div class="flow">
+          <div class="picks wide" role="tablist" aria-label="Scenarios"><button type="button" role="tab" id="sc-tab-1" aria-controls="sc-1">Scenario 1</button><button type="button" role="tab" id="sc-tab-2" aria-controls="sc-2">Scenario 2</button><button type="button" role="tab" id="sc-tab-3" aria-controls="sc-3">Scenario 3</button><button type="button" role="tab" id="sc-tab-4" aria-controls="sc-4">Scenario 4</button><button type="button" role="tab" id="sc-tab-5" aria-controls="sc-5">Scenario 5</button></div>
+        <div role="tabpanel" id="sc-1" aria-labelledby="sc-tab-1">
         <div class="scenario live">
           <div>
-            <h3 class="next">Scenario 1</h3>
             <p>Security Manager is looking for an overview of regional view of alarms, particularly in North-East Region of USA.</p>
           </div>
           <svg class="fig" data-fig="scout" viewBox="0 -20 170 130" aria-hidden="true"></svg>
@@ -218,10 +219,10 @@
             <div class="bar"><i></i><i></i><i></i><span>Scenario 1 prototype</span><a target="_blank" rel="noopener" href="https://xd.adobe.com/embed/3e974090-66ab-4152-4b0a-42b7aa561e14-48a6/">Open <span>prototype</span> in a new tab <b aria-hidden="true">↗</b></a></div>
             <iframe loading="lazy" src="https://xd.adobe.com/embed/3e974090-66ab-4152-4b0a-42b7aa561e14-48a6/" title="Scenario 1 prototype" allowfullscreen></iframe>
           </figure>
-
+        </div>
+        <div role="tabpanel" id="sc-2" aria-labelledby="sc-tab-2">
         <div class="scenario live">
           <div>
-            <h3 class="next">Scenario 2</h3>
             <p>Security Manager wants to analyze the alarm details for the West Building so that he can prioritize the alarms that need to be actioned first.</p>
           </div>
           <svg class="fig" data-fig="ranker" viewBox="0 -20 170 130" aria-hidden="true"></svg>
@@ -231,10 +232,10 @@
             <div class="bar"><i></i><i></i><i></i><span>Scenario 2 prototype</span><a target="_blank" rel="noopener" href="https://xd.adobe.com/embed/3e974090-66ab-4152-4b0a-42b7aa561e14-48a6/screen/4b260001-e82d-4532-b25e-79b061fee0b6/Web-1920-7/">Open <span>prototype</span> in a new tab <b aria-hidden="true">↗</b></a></div>
             <iframe loading="lazy" src="https://xd.adobe.com/embed/3e974090-66ab-4152-4b0a-42b7aa561e14-48a6/screen/4b260001-e82d-4532-b25e-79b061fee0b6/Web-1920-7/" title="Scenario 2 prototype" allowfullscreen></iframe>
           </figure>
-
+        </div>
+        <div role="tabpanel" id="sc-3" aria-labelledby="sc-tab-3">
         <div class="scenario live">
           <div>
-            <h3 class="next">Scenario 3</h3>
             <p>There is some construction going on Floors 1, 3 and 4 in West Building, because of which there are a lot of false alarms from those floors. He wants to <b>Mute</b> all the alarms coming from these floors.</p>
           </div>
           <svg class="fig" data-fig="muter" viewBox="0 -20 170 130" aria-hidden="true"></svg>
@@ -244,10 +245,10 @@
             <div class="bar"><i></i><i></i><i></i><span>Scenario 3 prototype</span><a target="_blank" rel="noopener" href="https://xd.adobe.com/embed/3e974090-66ab-4152-4b0a-42b7aa561e14-48a6/screen/9a07d815-8294-4615-8da4-8dfc08a3830e/Web-1920-15">Open <span>prototype</span> in a new tab <b aria-hidden="true">↗</b></a></div>
             <iframe loading="lazy" src="https://xd.adobe.com/embed/3e974090-66ab-4152-4b0a-42b7aa561e14-48a6/screen/9a07d815-8294-4615-8da4-8dfc08a3830e/Web-1920-15" title="Scenario 3 prototype" allowfullscreen></iframe>
           </figure>
-
+        </div>
+        <div role="tabpanel" id="sc-4" aria-labelledby="sc-tab-4">
         <div class="scenario live">
           <div>
-            <h3 class="next">Scenario 4</h3>
             <p>The Security Manager wants to resolve all the alarms on Floor 2.</p>
           </div>
           <svg class="fig" data-fig="sweeper" viewBox="0 -20 170 130" aria-hidden="true"></svg>
@@ -257,10 +258,10 @@
             <div class="bar"><i></i><i></i><i></i><span>Scenario 4 prototype</span><a target="_blank" rel="noopener" href="https://xd.adobe.com/embed/3e974090-66ab-4152-4b0a-42b7aa561e14-48a6/screen/85c89766-db56-4857-81c3-812916b1ee4d/Web-1920-27">Open <span>prototype</span> in a new tab <b aria-hidden="true">↗</b></a></div>
             <iframe loading="lazy" src="https://xd.adobe.com/embed/3e974090-66ab-4152-4b0a-42b7aa561e14-48a6/screen/85c89766-db56-4857-81c3-812916b1ee4d/Web-1920-27" title="Scenario 4 prototype" allowfullscreen></iframe>
           </figure>
-
+        </div>
+        <div role="tabpanel" id="sc-5" aria-labelledby="sc-tab-5">
         <div class="scenario live">
           <div>
-            <h3 class="next">Scenario 5</h3>
             <p>The Security Manager wants to view details of an alarm and take action on it: <b>Resolving, Dismissing, Taking Over</b></p>
           </div>
           <svg class="fig" data-fig="catcher" viewBox="0 -20 170 130" aria-hidden="true"></svg>
@@ -278,13 +279,15 @@
             <div class="bar"><i></i><i></i><i></i><span>Scenario 5, part 3</span><a target="_blank" rel="noopener" href="https://xd.adobe.com/embed/3e974090-66ab-4152-4b0a-42b7aa561e14-48a6/screen/d0141ec2-4f8f-4bf2-bf9e-58313213c5eb/Web-1920-58">Open <span>prototype</span> in a new tab <b aria-hidden="true">↗</b></a></div>
             <iframe loading="lazy" src="https://xd.adobe.com/embed/3e974090-66ab-4152-4b0a-42b7aa561e14-48a6/screen/d0141ec2-4f8f-4bf2-bf9e-58313213c5eb/Web-1920-58" title="Scenario 5, part 3" allowfullscreen></iframe>
           </figure>
+        </div>
+        </div>
       </section>
 
       <section id="process" class="part" aria-labelledby="h6">
         <h2 id="h6"><span>06 /</span> Process</h2>
-        <ol class="steps"><li><a href="#pr-understanding">Understanding</a></li><li><a href="#pr-personas">Personas</a></li><li><a href="#pr-usecases">Use cases</a></li><li><a href="#pr-gap">Research gap</a></li><li><a href="#pr-ia">Information architecture</a></li><li><a href="#pr-sketches">Sketches</a></li><li><a href="#pr-prototyping">Prototyping</a></li></ol>
+        <div class="stages" role="tablist" aria-label="Steps of the process"><button type="button" role="tab" id="pr-understanding-tab" aria-controls="pr-understanding"><b>1</b><span>Understanding</span></button><button type="button" role="tab" id="pr-personas-tab" aria-controls="pr-personas"><b>2</b><span>Personas</span></button><button type="button" role="tab" id="pr-usecases-tab" aria-controls="pr-usecases"><b>3</b><span>Use cases</span></button><button type="button" role="tab" id="pr-gap-tab" aria-controls="pr-gap"><b>4</b><span>Research gap</span></button><button type="button" role="tab" id="pr-ia-tab" aria-controls="pr-ia"><b>5</b><span>Information architecture</span></button><button type="button" role="tab" id="pr-sketches-tab" aria-controls="pr-sketches"><b>6</b><span>Sketches</span></button><button type="button" role="tab" id="pr-prototyping-tab" aria-controls="pr-prototyping"><b>7</b><span>Prototyping</span></button></div>
 
-        <h3 class="next" id="pr-understanding">Understanding</h3>
+        <div class="phase" role="tabpanel" id="pr-understanding" aria-labelledby="pr-understanding-tab">
         <div class="split">
           <div>
             <p>My process started with establishing an understanding of the domain, the users, and what the problem was. For users, I specifically focused on what tasks they did and what information they needed to be successful at each task.</p>
@@ -299,8 +302,9 @@
               <text class="hot" x="342" y="80">Task</text><text class="hot" x="342" y="140">Data</text>
             </svg></div>
         </div>
+        </div>
 
-        <h3 class="next" id="pr-personas">Personas</h3>
+        <div class="phase" role="tabpanel" id="pr-personas" aria-labelledby="pr-personas-tab">
         <div class="split">
           <p>We had 3 categories of users - C-Level Executives, Managers, and Security Operators. Given the time constraint, we decided to focus on <b>Managers,</b> who had an overlap in tasks with the other two personas. A manager was responsible for <b>overseeing a group</b> of operators, or managers under him, or <b>taking action on higher priority tasks</b> themselves.</p>
           <div class="map live"><svg class="fig" data-fig="trio" viewBox="0 -14 150 124" aria-hidden="true"></svg>
@@ -315,8 +319,9 @@
           <a href="../img/Honeywell/figures/persona-task-map.jpg" target="_blank" rel="noopener"><img loading="lazy" width="2250" height="2580" src="../img/Honeywell/figures/persona-task-map.jpg" alt="Miro board mapping the problem to the hierarchy and alarms, and the CSO, Security Manager and Security Operator personas to their tasks and data needs"></a>
           <figcaption>Miro board: system goals, hierarchy, alarm data &amp; actions, and persona tasks</figcaption>
         </figure>
+        </div>
 
-        <h3 class="next" id="pr-usecases">Use cases</h3>
+        <div class="phase" role="tabpanel" id="pr-usecases" aria-labelledby="pr-usecases-tab">
         <div class="split">
           <p>Next, based on this analysis, I extensively mapped out the use-cases for the persona. Each use case was broken down into the events that trigger it, the interface involved, the actions a user takes, and the open questions &amp; assumptions.</p>
           <div class="map live"><svg class="fig" data-fig="writer" viewBox="0 -14 150 124" aria-hidden="true"></svg>
@@ -370,8 +375,9 @@
               <figure class="board"><a href="../img/Honeywell/figures/usecase-5.jpg" target="_blank" rel="noopener"><img loading="lazy" width="920" height="1030" src="../img/Honeywell/figures/usecase-5.jpg" alt="Use case 5 flow: finding and contacting operators related to an alarm"></a></figure>
             </div>
         </div>
+        </div>
 
-        <h3 class="next" id="pr-gap">Research Gap</h3>
+        <div class="phase" role="tabpanel" id="pr-gap" aria-labelledby="pr-gap-tab">
         <div class="split">
           <div>
             <p>In the process, I discovered that there was a lack of coherence in the usage of terminologies. Some terms were used interchangeably (E.g., Alert, Alarm, Trigger, Event) in conversation - but meant quite different things to the user. When they were displayed information on the screen, this ambiguous terminology led to a little more delay in understanding the instructions.</p>
@@ -436,15 +442,17 @@
               </tr>
           </tbody>
         </table>
+        </div>
 
-        <h3 class="next" id="pr-ia">Information Architecture</h3>
+        <div class="phase" role="tabpanel" id="pr-ia" aria-labelledby="pr-ia-tab">
         <p>Bringing the hierarchy, personas and use cases together, I mapped out the information architecture of the two main parts of the system: the <b>Dashboard</b> (alarm overview, high impact alarms, report generation) and the <b>Alarm view</b> (drilling down the hierarchy from campus to building, floor, zone and individual alarms). Each page is broken into its components, the data &amp; features they hold, the actions available, and how they navigate to and associate with each other.</p>
         <figure class="board">
           <a href="../img/Honeywell/figures/information-architecture-light.jpg" target="_blank" rel="noopener"><img loading="lazy" width="2250" height="2100" src="../img/Honeywell/figures/information-architecture-light.jpg" alt="Information architecture board for the Dashboard and Alarm view, showing sections, pages, page components, data and features, actions, navigation and associations"></a>
           <figcaption>Information architecture (Miro). Legend: section · page · page component · data/feature · action · navigation · association</figcaption>
         </figure>
+        </div>
 
-        <h3 class="next" id="pr-sketches">Sketches</h3>
+        <div class="phase" role="tabpanel" id="pr-sketches" aria-labelledby="pr-sketches-tab">
         <div class="papers">
           <figure><i class="tape"></i><a href="../img/Honeywell/figures/sketch-card-view.jpg" target="_blank" rel="noopener"><img loading="lazy" width="716" height="942" src="../img/Honeywell/figures/sketch-card-view.jpg" alt="Sketch of a card view that opens horizontally for each level of hierarchy"></a><figcaption>Card view that opened horizontally for each level of hierarchy</figcaption></figure>
           <figure><i class="tape"></i><a href="../img/Honeywell/figures/sketch-bulk-action.jpg" target="_blank" rel="noopener"><img loading="lazy" width="717" height="942" src="../img/Honeywell/figures/sketch-bulk-action.jpg" alt="Sketch of a bulk action on a hierarchical level"></a><figcaption>Bulk action on a hierarchical level (eg: muting a floor)</figcaption></figure>
@@ -452,11 +460,13 @@
           <figure><i class="tape"></i><a href="../img/Honeywell/figures/sketch-alarm-list.jpg" target="_blank" rel="noopener"><img loading="lazy" width="723" height="942" src="../img/Honeywell/figures/sketch-alarm-list.jpg" alt="Sketch of the alarm list with a details panel on the side"></a><figcaption>List view with details on the side</figcaption></figure>
           <figure><i class="tape"></i><a href="../img/Honeywell/figures/sketch-data-viz.jpg" target="_blank" rel="noopener"><img loading="lazy" width="712" height="942" src="../img/Honeywell/figures/sketch-data-viz.jpg" alt="Sketch of alarm trend bar charts by site and building"></a><figcaption>Supporting data visualization</figcaption></figure>
         </div>
+        </div>
 
-        <h3 class="next" id="pr-prototyping">Prototyping process</h3>
+        <div class="phase" role="tabpanel" id="pr-prototyping" aria-labelledby="pr-prototyping-tab">
         <svg class="fig wheel" data-fig="wheel" viewBox="0 0 690 320" role="img" aria-label="Design patterns feed into mockup and prototyping, which loops with feedback in continuous iteration">
           <text x="120" y="32">Design Patterns</text><text x="120" y="244">Mockup &amp;<tspan x="120" dy="1.15em">Prototyping</tspan></text><text class="hot" x="410" y="112">Iteration</text><text class="end" x="560" y="170">Feedback</text>
         </svg>
+        </div>
       </section>
 
       <footer class="outro">
@@ -472,7 +482,7 @@
 
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=17"></script>
-  <script src="../js/honeywell.js?v=3"></script>
+  <script src="../js/honeywell.js?v=4"></script>
 </body>
 
 </html>
