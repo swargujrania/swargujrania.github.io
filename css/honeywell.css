@@ -99,7 +99,7 @@
 
 /* ---------- prototypes ---------- */
 .case .proto .bar a span{flex:none;display:inline;margin:0;padding:0;background:none}
-.proto{margin-top:1.4rem}.first>.proto{margin-top:0}
+.proto{margin-top:1.4rem}.try{grid-column:1/-1}.case .try .next{margin-top:.6rem}
 .proto iframe{display:block;width:100%;aspect-ratio:1.82;border:0;background:#1b1a17}
 .proto.tall iframe{aspect-ratio:1.245;max-height:max(34rem,calc(var(--view) - 5rem))}
 /* the shapes are those of the prototypes, so that no empty bands show around them */
@@ -228,7 +228,7 @@
   .split>p+:last-child{margin-bottom:.4rem}
   .firm{display:block}.firm .fig{max-width:23rem;margin:auto}.case .firm p{margin-top:1.1rem;font-size:1.2rem}
   .sub-part p{font-size:1.08rem}
-  .first>.proto{margin-top:2.2rem}
+  .case .try .next{margin-top:2.6rem}
   .first>.live:not(.goals){max-width:21rem;margin:1.8rem auto 2.2rem}
   .goals{display:flex;flex-direction:column;align-items:center;gap:1rem}
   .goal{width:min(100%,17rem);height:8.4rem}
