@@ -180,6 +180,12 @@
       b.setAttribute('aria-selected', i === j);
       b.tabIndex = i === j ? 0 : -1;
       panels[j].hidden = i !== j;
+      // a prototype loads when its tab is first opened, so that it knows its size
+      panels[j].querySelectorAll('iframe').forEach(f => {
+        if (i === j && f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; f.dataset.seen = ''; }
+        else if (i === j) f.dataset.seen = '';
+        else if (!('seen' in f.dataset) && !f.dataset.src) { f.dataset.src = f.src; f.removeAttribute('src'); }
+      });
       if (focus && i === j) b.focus();
     });
     tabs.forEach((b, i) => {
