@@ -35,6 +35,10 @@
     // on a phone the steps are wide and lie on top of each other: there is room to stand on the left of each
     rise.at = rise.items.map(li => { const r = $('button', li).getBoundingClientRect(); return [((innerWidth < 700 ? r.left + r.height * 0.28 : r.left + r.width / 2) - o.left) / k, (r.top - o.top) / k - 106]; });
     rise.el.setAttribute('viewBox', `0 0 ${(o.width / k).toFixed(1)} ${(o.height / k).toFixed(1)}`);
+    // a definition is read inside its step; when one of them has no room there, they are all read below the steps
+    const box = rise.el.closest('.levels');
+    box.classList.remove('below');
+    box.classList.toggle('below', innerWidth < 700 || rise.items.some(li => $('.def', li).getBoundingClientRect().bottom > li.getBoundingClientRect().bottom - 4));
   }
   function pick(i) {
     if (i === rise.to) return;
@@ -57,11 +61,15 @@
       if (rise.to === n) rise.way = -1; else if (rise.to === 0) rise.way = 1;
       pick(rise.to + rise.way);
     }
-    const A = rise.at[rise.from], B = rise.at[rise.to], u = rise.u, v = min(1, max(0, (u - 0.22) / 0.56)), w = 4 * sin(t * 4);
-    const stand = who(RED, 0, 0, 0, [[-15, 50], [-9, 66]], [[17, 42], [24 + w, 24]], [-8, 9]), low = who(RED, 0, -13, 10, [[-8, 64], [-20, 74]], [[4, 66], [-8, 80]], [-9, 9]), air = who(RED, 0, 4, 5, [[-15, 30], [-27, 18]], [[23, 30], [33, 16]], [[-13, 90], [11, 86]]);
+    const w = 4 * sin(t * 4);
+    return leap(who(RED, 0, 0, 0, [[-15, 50], [-9, 66]], [[17, 42], [24 + w, 24]], [-8, 9]), rise.at[rise.from], rise.at[rise.to], rise.u);
+  }
+  // from A to B in the time u, 0 to 1; `stand` is the pose before and after
+  function leap(stand, A, B, u) {
+    const v = min(1, max(0, (u - 0.22) / 0.56)), low = who(RED, 0, -13, 10, [[-8, 64], [-20, 74]], [[4, 66], [-8, 80]], [-9, 9]), air = who(RED, 0, 4, 5, [[-15, 30], [-27, 18]], [[23, 30], [33, 16]], [[-13, 90], [11, 86]]);
     let man = u >= 1 ? stand : u < 0.22 ? blend(stand, low, ease(u / 0.22)) : u < 0.5 ? blend(low, air, ease((u - 0.22) / 0.28)) : u < 0.8 ? blend(air, low, ease((u - 0.5) / 0.3)) : blend(low, stand, ease((u - 0.8) / 0.2));
-    if (B[0] < A[0] && u < 1) man = flip(man, 0);
-    return shift(man, mix(A[0], B[0], v), mix(A[1], B[1], v) - 4 * v * (1 - v) * (24 + 0.05 * abs(B[0] - A[0])));
+    if (B[0] < A[0] && u > 0.22 && u < 0.8) man = flip(man, 0);
+    return shift(man, mix(A[0], B[0], v), mix(A[1], B[1], v) - 4 * v * (1 - v) * min(50, 24 + 0.05 * abs(B[0] - A[0])));
   }
   if (rise.el) {
     setRise(); tell();
@@ -72,9 +80,27 @@
     });
   }
 
+  /* ---------- the one who sits on the open step of the process ---------- */
+  const seat = { el: $('[data-fig=sitting]'), items: $$('.stages b'), at: [], from: 0, to: 0, u: 1, was: 0 };
+  function setSeat() {
+    const o = seat.el.getBoundingClientRect(), k = parseFloat(getComputedStyle(document.documentElement).fontSize) * (innerWidth < 700 ? 4.4 : 5) / 105;
+    seat.at = seat.items.map(b => { const r = b.getBoundingClientRect(); return [(r.left + r.width / 2 - o.left) / k, (r.top - o.top) / k - 105]; });
+    seat.el.setAttribute('viewBox', `0 0 ${(o.width / k).toFixed(1)} ${(o.height / k).toFixed(1)}`);
+  }
+  function sit(i) {
+    if (i === seat.to) return;
+    seat.from = seat.to; seat.to = i; seat.u = still.matches ? 1 : 0;
+  }
+  function sitting(t) {
+    seat.u = min(1, seat.u + min(0.2, max(0, t - seat.was)) / 0.9);
+    seat.was = t;
+    const a = 3 * sin(t * 2.4), b = 3 * sin(t * 2.4 + 2), n = 1.5 * sin(t * 1.3);
+    return leap(who(RED, 0, -33, -3 + n, [[-13, 84], [-17, 101]], [[12, 86], [21, 97]], [[31 + a, 125], [39 + b, 119]]), seat.at[seat.from], seat.at[seat.to], seat.u);
+  }
+
   /* ---------- the figures; the ground is y = 105 ---------- */
   const FIGS = {
-    levels,
+    levels, sitting,
     // shines a light on a building at night: something is wrong on one of the floors
     guard(t) {
       const a = sin(t * 0.9), y = 18 + 50 * a, X = 176, on = sin(t * 7) > -0.2, ring = 0.32 * sin(t * 9), windows = [];
@@ -125,7 +151,7 @@
     // the one the design is for; on a cream page
     manager(t) {
       const n = 2 * sin(t * 2), y = 3 * sin(t * 5), g = (t * 1.2) % 1;
-      return [...who(RED, 44, 0, 2, [[28, 48], [40, 62]], [[62, 48], [64, 26 + n]], [32, 57], undefined, DARK), ...cap(47, 18, DARK, '#e9a441'), box(DARK, 3, 60, 12 + n, 9, 17, '#e9a441'), line(DARK, 2.6, [67, 12 + n], [67, 2 + n]),
+      return [...who('#a93a1c', 44, 0, 2, [[28, 48], [40, 62]], [[62, 48], [64, 26 + n]], [32, 57], undefined, DARK), ...cap(47, 18, DARK, '#fbf5e8'), box(DARK, 3, 60, 12 + n, 9, 17, '#fbf5e8'), line(DARK, 2.6, [67, 12 + n], [67, 2 + n]),
         ...[0, 1, 2].map(i => arc(DARK, 2.8 * (1 - g * 0.5), 66, 12 + n, 13 + i * 9 + 5 * g, -0.75, 0.35)), ...[0, 1].flatMap(i => size(person('#6d5a4b', 0, 0, 0, [[-15, 50], [-8, 66]], [[15, 50], [18, 34 + y * (i ? 1 : -1)]], [-9, 9]), 0.42).map(s => shift([s], 96 + i * 24, 61)[0]))];
     },
     // keeps an eye on the screen
@@ -230,8 +256,9 @@
   };
 
   /* ---------- drawing them ---------- */
-  const cast = $$('[data-fig]').filter(el => FIGS[el.dataset.fig]).map((el, i) => ({ el, fig: FIGS[el.dataset.fig], nodes: [], seen: false, live: el.closest('.live'), time: el === rise.el ? 0 : 1.3 + i * 0.37 }));
+  const cast = $$('[data-fig]').filter(el => FIGS[el.dataset.fig]).map((el, i) => ({ el, fig: FIGS[el.dataset.fig], nodes: [], seen: false, live: el.closest('.live'), time: el === rise.el || el === seat.el ? 0 : 1.3 + i * 0.37 }));
   const show = c => draw(c.el, c.nodes, c.fig(c.time));
+  if (seat.el) { setSeat(); new ResizeObserver(() => { setSeat(); cast.filter(c => c.el === seat.el).forEach(show); }).observe(seat.el); }
   cast.forEach(show);
   const eye = new IntersectionObserver(es => { for (const e of es) cast.find(c => c.el === e.target).seen = e.isIntersecting; });
   cast.forEach(c => eye.observe(c.el));
@@ -241,9 +268,32 @@
     if (ms - last < 80) return;
     const dt = min(200, ms - last) / 1000;
     last = ms;
-    if (still.matches) { if (rise.el && rise.drawn !== rise.to) { rise.drawn = rise.to; cast.filter(c => c.el === rise.el).forEach(show); } return; }
+    if (still.matches) { if (seat.el && seat.drawn !== seat.to) { seat.drawn = seat.to; cast.filter(c => c.el === seat.el).forEach(show); } if (rise.el && rise.drawn !== rise.to) { rise.drawn = rise.to; cast.filter(c => c.el === rise.el).forEach(show); } return; }
     for (const c of cast) if (c.seen && (!c.live || c.live.matches(':hover,:focus-within,.open'))) { c.time += dt; show(c); }
   });
+
+  /* ---------- circles, boxes and lines as if drawn by hand: gone over twice, and never quite the same ---------- */
+  const sketch = (() => {
+    let n = 7;
+    const off = k => { n = (n * 16807) % 2147483647; return (n / 2147483647 - 0.5) * 2 * k; };
+    const smooth = p => p.slice(1, -1).reduce((d, q, i) => d + `Q${q.map(v => v.toFixed(1)).join(' ')} ${[0, 1].map(k => ((q[k] + p[i + 2][k]) / 2).toFixed(1)).join(' ')}`, `M${p[0].map(v => v.toFixed(1)).join(' ')}`);
+    const ring = r => { const a = off(3), x = 50 + off(1.5), y = 50 + off(1.5), e = r + off(1.5); return smooth(Array.from({ length: 19 }, (_, i) => { const q = a + i * 0.4, s = i > 15 ? 1 + (i - 15) * 0.02 : 1; return [x + cos(q) * (r + off(1.6)) * s, y + sin(q) * (e + off(1.6)) * s]; })); };
+    // the sides of a box w by h, each a little bowed and a little too long
+    const side = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / l, y = (b[1] - a[1]) / l, p = 1.5 + off(1.5), q = 1.5 + off(1.5), m = off(1.6); return `M${(a[0] - x * p + off(0.8)).toFixed(1)} ${(a[1] - y * p + off(0.8)).toFixed(1)}Q${((a[0] + b[0]) / 2 - y * m).toFixed(1)} ${((a[1] + b[1]) / 2 + x * m).toFixed(1)} ${(b[0] + x * q + off(0.8)).toFixed(1)} ${(b[1] + y * q + off(0.8)).toFixed(1)}`; };
+    const frame = (w, h) => { const c = [[2, 2], [w - 2, 2], [w - 2, h - 2], [2, h - 2]]; return c.map((p, i) => side(p, c[(i + 1) % 4])).join(''); };
+    const wave = () => smooth([0, 12, 25, 38, 50, 63, 75, 88, 100].map(x => [x, 5 + off(2.6)]));
+    const put = (el, name, w, h, paths, wash) => {
+      const svg = (c, inside) => `<svg class="sketch ${c}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${inside}</svg>`;
+      el.insertAdjacentHTML('afterbegin', (wash ? svg('o', `<path class="wash" d="${wash}"/>`) : '') + svg(name + ' chalky', paths.map(([c, d]) => `<path class="${c}" d="${d}"/>`).join('')));
+    };
+    return {
+      circle: el => put(el, 'o', 100, 100, [['ink', ring(46)], ['ink thin', ring(46.5)]], ring(45)),
+      box: el => { const w = 100 * el.offsetWidth / max(1, el.offsetHeight) * 0.4 || 40, h = 40; put(el, 'o', w, h, [['ink', frame(w, h)], ['ink thin', frame(w, h)]], `M${2 + off(1)} ${2 + off(1)}L${w - 2 + off(1)} ${2 + off(1)}L${w - 2 + off(1)} ${h - 2 + off(1)}L${2 + off(1)} ${h - 2 + off(1)}Z`); },
+      line: el => put(el, 'joint', 100, 10, [['ink', wave()], ['ink thin', wave()]]),
+    };
+  })();
+  $$('.stages b').forEach(sketch.circle);
+  $$('.stages button+button').forEach(sketch.line);
 
   /* ---------- tabs: the scenarios, the steps of the process, and the use cases ---------- */
   $$('[role=tablist]').forEach(row => {
@@ -253,6 +303,7 @@
       b.tabIndex = i === j ? 0 : -1;
       panels[j].hidden = i !== j;
       if (focus && i === j) b.focus();
+      if (i === j && row.matches('.stages')) sit(i);
     });
     tabs.forEach((b, i) => {
       b.addEventListener('click', () => open(i));
@@ -270,6 +321,7 @@
         panels[i].append(on);
       }
     });
+    if (row.closest('.picks')) tabs.forEach(sketch.box);           // while they can still be measured
     open(max(0, panels.findIndex(p => '#' + p.id === location.hash)));
   });
 })();
