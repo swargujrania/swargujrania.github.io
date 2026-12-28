@@ -77,21 +77,24 @@
 
   /* ---------- the film of the prototype: plays by itself while it is in sight, until someone pauses it ---------- */
   const film = $('.walk video'), hold = $('.hold'), scenes = $$('.scenes button');
-  let held = still.matches;
+  let held = still.matches, seen = false, loading;
+  // fetched whole as it comes near, since a simple server can't send the part of a film that someone jumps to
+  const load = () => loading ??= fetch(film.dataset.src).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(URL.createObjectURL).catch(() => film.dataset.src)
+    .then(src => new Promise(done => { film.addEventListener('loadedmetadata', done, { once: true }); film.src = src; film.load(); }));
   const starts = scenes.map(b => +b.dataset.at);
   const mark = () => { const n = starts.filter(s => film.currentTime >= s - 0.05).length - 1; scenes.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); };
-  const roll = () => { const p = film.play(); if (p) p.catch(() => {}); };
+  const roll = () => load().then(() => { if (!held && seen) film.play().catch(() => {}); });
   const say = () => { hold.textContent = held ? 'Play' : 'Pause'; };
   const flick = () => { held = !held; say(); if (held) film.pause(); else roll(); };
   film.addEventListener('timeupdate', mark);
   film.addEventListener('seeking', mark);
   [film, hold].forEach(el => el.addEventListener('click', flick));
   scenes.forEach((b, i) => b.addEventListener('click', () => {
-    const go = () => { film.currentTime = starts[i]; };
-    if (film.readyState) go(); else { film.addEventListener('loadedmetadata', go, { once: true }); film.load(); }
-    held = false; say(); roll();
+    held = false; say();
+    load().then(() => { film.currentTime = starts[i]; roll(); });
   }));
-  new IntersectionObserver(([e]) => { if (held) return; if (e.isIntersecting) roll(); else film.pause(); }, { threshold: 0.35 }).observe(film);
+  new IntersectionObserver(([e], self) => { if (e.isIntersecting) { load(); self.disconnect(); } }, { rootMargin: '100%' }).observe(film);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (held) return; if (seen) roll(); else film.pause(); }, { threshold: 0.35 }).observe(film);
   mark(); say();
 
   play({
