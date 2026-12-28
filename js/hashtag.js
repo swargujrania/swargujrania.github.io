@@ -142,23 +142,6 @@
       const k = floor(t * 0.8) % 2;
       return [...phone(CREAM, 3.2, 14, 6, 40, 66), ...phone(k ? GOLD : CREAM, 3.2, 66, 6, 40, 66, k ? BROWN : PANEL), ...cross(RED, 3.6, 34, 36, 8), tick(GOLD, 3.8, 86, 36, 10), ...size(who(0, 0, 0, [[-14, 48], [-8, 64]], [[14, 44], [-10 - 4 * k, 26]], [-9, 9]), 0.66, 128, 36)];
     },
-    thought(t) {
-      const r = [0, 1, 2].map(i => 5 + 7 * i + ((t * 5) % 7));
-      return [...who(54, 0, 0, [[40, 52], [48, 66]], [[72, 48], [62, 32]], [45, 63]), ...r.map((q, i) => oval(i % 2 ? RED : GOLD, 2.8 * min(1, (26 - q) / 6), 104, 6, q, q)), ...[0, 1].map(i => disc(TAN, 2.2, 74 + 7 * i, 6 - 2 * i, 2 + i, PANEL))];
-    },
-    quality(t) {
-      const k = 1 + 0.06 * sin(t * 3);
-      return [vase(GOLD, 56, 92, 1.6), oval(CREAM, 3, 102, 30, 24 * k, 24 * k, PANEL), tick(RED, 4.6, 102, 30, 11), ...[0, 1, 2].map(i => star(GOLD, 2.2 * max(0, sin(t * 3 + i * 2)), 22 + 12 * i, 10 - 9 * i % 14, 5, t))];
-    },
-    // throws clay on the wheel
-    effort(t) {
-      const w = 2.5 * sin(t * 6);
-      return [...who(38, -8, 9, [[52, 60], [82 + w, 58]], [[56, 66], [84 - w, 70]], [28, 46]), vase(RED, 98, 78, 0.95 + 0.05 * sin(t * 3), RUST), oval(TAN, 3, 98, 80, 24, 4, PANEL), line(TAN, 3.4, [98, 84], [98, 105]), line(TAN, 3, [84, 105], [112, 105]), ...[0, 1].map(i => { const q = (t * 0.9 + i / 2) % 1; return line(CREAM, 2.2 * (1 - q), [28 - 8 * q, 14 + 10 * i], [23 - 8 * q, 16 + 10 * i]); })];
-    },
-    sand(t) {
-      const u = (t * 0.14) % 1, turn = u > 0.92 ? ease((u - 0.92) / 0.08) * PI : 0, q = min(1, u / 0.92), h = 26 * (1 - q), l = 26 * q;
-      return spin([line(GOLD, 3.8, [46, -10], [104, -10]), line(GOLD, 3.8, [46, 90], [104, 90]), Object.assign(line(CREAM, 3, [52, -8], [52, 14], [72, 40], [52, 66], [52, 88]), {}), line(CREAM, 3, [98, -8], [98, 14], [78, 40], [98, 66], [98, 88]), shape(RED, 1.6, RED, [75 - h * 0.8, 36 - h], [75 + h * 0.8, 36 - h], [75, 38]), shape(RED, 1.6, RED, [75 - 20 * min(1, l / 14), 86], [75 + 20 * min(1, l / 14), 86], [75, 86 - l]), line(RED, turn ? 0 : 2.4, [75, 38], [75, 86 - l])], turn, 75, 40);
-    },
     // sets up the lights
     lights(t) {
       const b = sin(t * 2.4) > -0.4;
@@ -176,11 +159,6 @@
     upload(t) {
       const u = (t * 0.5) % 1;
       return [Object.assign(curve(GOLD, 3.2, [60, 28], [46, 25], [46, 6], [62, 4], [66, -16], [92, -20], [102, -6], [122, -10], [130, 8], [128, 28], [112, 30], [60, 28]), { fill: BROWN }), ...fade(picture(CREAM, 80, 74 - 48 * u, 22, 17), min(1, 6 * (1 - u))), ...who(34, 0, 3, [[24, 52], [34, 66]], [[54, 48], [70, 60]], [25, 43]), ...[0, 1].map(i => line(RED, 3, [87 - 4, 60 - 48 * u * 0 + 12 * i - 8], [91, 52 + 12 * i - 8 - 4], [99, 60 + 12 * i - 8]).slice()).map(s => fade([s], max(0, sin(t * 5)))[0])];
-    },
-    // the pile only grows
-    pile(t) {
-      const n = 5 + floor(t * 1.2) % 4, w = 2 * sin(t * 9);
-      return [...Array.from({ length: n }, (_, i) => box(i % 2 ? TAN : GOLD, 2.8, 14 + 3 * sin(i * 2.3), 92 - 14 * i, 34, 13, i % 2 ? PANEL : BROWN)), ...who(96, -22, 4, [[108, 74], [124 + w, 74]], [[112, 68], [128 - w, 74]], [[108, 105], [114, 105]], undefined), line(TAN, 3, [84, 92], [104, 92]), line(TAN, 3, [86, 92], [85, 105]), ...desk(114, 180), box(CREAM, 3, 136, 46, 34, 24), line(CREAM, 3, [153, 70], [153, 77]), ...[0, 1].map(i => { const q = (t * 0.8 + i / 2) % 1; return line(CREAM, 2.4 * (1 - q), [84 - 9 * q, 26 + 14 * q + 6 * i], [80 - 9 * q, 32 + 14 * q + 6 * i]); })];
     },
     // on cream paper
     yay(t) {
