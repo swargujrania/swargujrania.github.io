@@ -15,22 +15,31 @@
   const beret = (x, y) => [Object.assign(curve(RED, 3, [x - 13, y - 5], [x - 17, y - 14], [x - 2, y - 20], [x + 14, y - 14], [x + 12, y - 5], [x - 13, y - 5]), { fill: RUST }), line(RED, 3, [x - 1, y - 18], [x + 1, y - 23])];
 
   play({
-    // the photo goes in, the tags come out
-    tagger(t) {
-      const y = 3 * sin(t * 2.2);
-      return [...who(48, 0, 2, [[34, 52], [40, 68]], [[66, 46], [82, 30 + y]], [38, 59]), ...phone(GOLD, 3.4, 74, -6 + y, 26, 42, BROWN), ...hash(CREAM, 3, 87, 13 + y, 8), ...dash(GOLD, 2.4, [96, -12 + y], [106, -34], 2, t * 2), ...dash(GOLD, 2.4, [106, 4 + y], [146, -24], 3, t * 2), ...dash(GOLD, 2.4, [107, 16 + y], [176, 5], 5, t * 2), vase(RED, 150, 80, 0.95, RUST), ...desk(122, 180, 82), ...[0, 0.5].map(o => { const q = (t * 0.45 + o) % 1; return heart(RED, 2.6 * min(1, 5 * q, 4 * (1 - q)), 190 + 12 * o + 3 * sin(q * 8), 60 - 46 * q, 6, RUST); }), line(TAN, 2.4, [8, 106], [214, 105.5])];
+    // a photo of the vase
+    snap(t) {
+      const k = max(0, 1 - (t * 0.6 % 1) * 5);
+      return [...who(30, 0, 3, [[42, 48], [54, 38]], [[46, 52], [56, 46]], [21, 40]), ...phone(GOLD, 3.2, 54, 24, 18, 30, BROWN), ...flash(74, 32, k), vase(RED, 118, 78, 0.95, RUST), ...desk(94, 142, 80)];
     },
-    // which one of all these?
-    puzzled(t) {
-      const w = 3 * sin(t * 7);
-      return [...who(66, 0, 0, [[50, 50], [56, 66]], [[86, 34], [77 + w, 12]], [57, 76]), ...[[22, 14, 9, GOLD], [118, -6, 10, RED], [34, 62, 7, TAN], [120, 44, 8, CREAM], [32, -14, 6, RED]].flatMap(([x, y, s, c], i) => spin(hash(c, 3, x, y + 3 * sin(t * 2 + i), s), 0.25 * sin(t * 1.4 + i * 2), x, y)), curve(GOLD, 3, [86, -12], [88, -20], [97, -19], [96, -11], [91, -7], [91, -3]), disc(GOLD, 1.8, 91, 2, 1.4)];
+    // the phone finds the vase, the tags come out
+    spot(t) {
+      const y = mix(4, 62, 0.5 + 0.5 * sin(t * 1.8)), a = 0.5 + 0.5 * sin(t * 1.8);
+      return [...phone(GOLD, 3.6, 28, -22, 62, 112, BROWN), vase(RED, 59, 64, 1.25, RUST), line(CREAM, 3, [38, 8], [38, -2], [48, -2]), line(CREAM, 3, [70, -2], [80, -2], [80, 8]), line(CREAM, 3, [38, 62], [38, 72], [48, 72]), line(CREAM, 3, [70, 72], [80, 72], [80, 62]), line(GOLD, 2.6, [36, y], [82, y]), ...[0, 1, 2].flatMap(i => { const x = 112 + 5 * sin(t * 1.6 + i), q = 4 + 30 * i; return [line(TAN, 2.2, [94, 34], [x - 10, q]), ...hash([CREAM, GOLD, RED][i], 3, x, q, 8)]; })];
+    },
+    // ticks the tags that fit
+    choose(t) {
+      const n = floor(t * 0.9) % 3, Y = [-16, 18, 52], u = ease(min(1, (t * 0.9 % 1) * 2.5)), y = mix(Y[(n + 2) % 3], Y[n], u) + 12;
+      const tag = (x, y, on) => [shape(on ? GOLD : TAN, 3, on ? BROWN : PANEL, [x, y + 12], [x + 11, y], [x + 62, y], [x + 62, y + 24], [x + 11, y + 24]), ...hash(on ? CREAM : TAN, 2.6, x + 26, y + 12, 6)];
+      return [...Y.flatMap((q, i) => [...tag(76, q, i !== 1 || n === 1), ...(i !== 1 || n === 1 ? [tick(RED, 3.6, 122, q + 12, 7)] : [])]), ...who(34, 0, 4, [[24, 52], [30, 66]], [[52, 46], [70, y]], [25, 43])];
     },
     // one post to three places
-    spread(t) {
-      const X = [30, 95, 160], q = (t * 0.7) % 1;
-      return [...phone(GOLD, 3.4, 80, -26, 30, 46, BROWN), ...hash(CREAM, 3, 95, -5, 8), ...X.flatMap((x, i) => [curve(TAN, 2.4, [95, 23], [95, 34], [mix(95, x, 0.3), 38], [mix(95, x, 0.75), 38], [x, 42], [x, 53]), ...phone(CREAM, 3, x - 14, 57, 28, 44), heart(RED, 2.4 * max(0, sin(t * 2.5 + i)), x + 20, 60 - 4 * sin(t * 2.5 + i), 5, RUST)]),
-        line(RED, 3.6, [33, 70], [30, 70], [28.5, 73], [28.5, 88]), line(RED, 3, [24, 78], [33, 78]), box(GOLD, 2.6, 87, 71, 16, 15, BROWN), disc(GOLD, 2.4, 95, 78.5, 3.8, PANEL), line(RED, 3.2, [166, 70], [155, 70], [155, 87], [166, 87]), line(RED, 3, [155, 78], [163, 78]),
-        ...X.map(x => { const u = q, p = u < 0.4 ? [mix(95, x, u / 0.4), 37] : [x, mix(37, 54, (u - 0.4) / 0.6)]; return disc(GOLD, 2.4, ...p, 3.6, BROWN); })];
+    post(t) {
+      const q = (t * 0.7) % 1, X = [22, 75, 128];
+      return [...phone(GOLD, 3.4, 60, -28, 30, 46, BROWN), ...hash(CREAM, 3, 75, -7, 8), ...X.flatMap((x, i) => [curve(TAN, 2.4, [75, 21], [75, 32], [mix(75, x, 0.3), 36], [mix(75, x, 0.75), 36], [x, 40], [x, 52]), ...phone(CREAM, 3, x - 14, 57, 28, 44)]), line(RED, 3.6, [25, 70], [22, 70], [20.5, 73], [20.5, 88]), line(RED, 3, [16, 78], [25, 78]), box(GOLD, 2.6, 67, 71, 16, 15, BROWN), disc(GOLD, 2.4, 75, 78.5, 3.8, PANEL), line(RED, 3.2, [134, 70], [123, 70], [123, 87], [134, 87]), line(RED, 3, [123, 78], [131, 78]), ...X.map(x => { const p = q < 0.4 ? [mix(75, x, q / 0.4), 35] : [x, mix(35, 54, (q - 0.4) / 0.6)]; return disc(GOLD, 2.4, ...p, 3.6, BROWN); })];
+    },
+    // which one of all these? on cream paper
+    puzzled(t) {
+      const w = 3 * sin(t * 7), d = '#26221d', r = '#b34526', g = '#b9802f';
+      return [...who(66, 0, 0, [[50, 50], [56, 66]], [[86, 34], [77 + w, 12]], [57, 76], undefined, '#cf5f41', d), ...[[22, 14, 9, g], [118, -6, 10, r], [34, 62, 7, g], [120, 44, 8, d], [32, -14, 6, r]].flatMap(([x, y, s, c], i) => spin(hash(c, 3, x, y + 3 * sin(t * 2 + i), s), 0.25 * sin(t * 1.4 + i * 2), x, y)), curve(d, 3, [86, -12], [88, -20], [97, -19], [96, -11], [91, -7], [91, -3]), disc(d, 1.8, 91, 2, 1.4)];
     },
     seek(t) {
       const x = 7 * sin(t * 1.5), y = 3 * sin(t * 2.3);
