@@ -168,6 +168,7 @@
     const svg = (name, inside) => `<svg class="sketch ${name}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${inside}</svg>`;
     el.insertAdjacentHTML('afterbegin', svg('', `<path class="wash" d="M${c.map(p => p.join(' ')).join('L')}Z"/>`) + svg('chalky', `<path class="ink" d="${frame()}"/><path class="ink thin" d="${frame()}"/>`));
   };
+  document.querySelectorAll('.node p').forEach(sketch);           // what each of them wants
   document.querySelectorAll('[role=tablist]').forEach(row => {
     const tabs = [...row.querySelectorAll('[role=tab]')], panels = tabs.map(b => document.getElementById(b.getAttribute('aria-controls')));
     const open = (i, focus) => tabs.forEach((b, j) => {
