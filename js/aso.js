@@ -86,12 +86,6 @@
       const y = 3 * sin(t * 2.4);
       return [...who(RED, 44, 0, 3, [[28, 54], [42, 64]], [[62, 56], [53, 36]], [35, 53]), curve(GOLD, 3.6, [72, 6 + y], [75, -4 + y], [85, -5 + y], [88, 4 + y], [81, 11 + y], [80, 18 + y]), closed([GOLD, 2.4, 80, 26 + y, 1.8], GOLD)];
     },
-    // ideas come
-    muses(t) {
-      const n = floor(t * 1.2) % 4;
-      return [...who(RED, 38, 0, 0, [[22, 54], [34, 62]], [[54, 54], [46, 34]], [29, 47]), closed([GOLD, 3, [[74, 32], [66, 20], [70, 6], [84, 2], [96, 10], [96, 22], [89, 32], [74, 32]], true], n ? '#8a6330' : PANEL), line(GOLD, 3, [75, 38], [89, 38]), line(GOLD, 3, [78, 43], [86, 43]), ...when(n > 1, [line(GOLD, 2.6, [60, 6], [54, 2]), line(GOLD, 2.6, [103, 8], [109, 4]), line(GOLD, 2.6, [104, 24], [110, 27])]), ...when(n > 2, [line(GOLD, 2.6, [58, 22], [51, 24]), line(GOLD, 2.6, [83, -4], [83, -10])])];
-    },
-
     // three ways to go about it
     stickies(t) {
       const n = floor(t * 1.4) % 5, C = [GOLD, ALERT, '#a78bd6', GOLD, '#6fb6a4'], w = 3 * sin(t * 5);
@@ -186,5 +180,17 @@
       });
     });
     open(max(0, panels.findIndex(p => '#' + p.id === location.hash)));
+  });
+
+  /* ---------- goals and themes: point at one to see what it is tied to ---------- */
+  document.querySelectorAll('.mapped').forEach(map => {
+    const threads = [...map.querySelectorAll('path')];
+    const light = li => {
+      const { goal, theme } = li.dataset, mine = threads.filter(p => goal ? p.dataset.from === goal : p.dataset.to === theme);
+      const on = new Set([li, ...mine, ...mine.map(p => map.querySelector(goal ? `[data-theme="${p.dataset.to}"]` : `[data-goal="${p.dataset.from}"]`))]);
+      map.classList.add('lit');
+      map.querySelectorAll('li,path').forEach(el => el.classList.toggle('on', on.has(el)));
+    };
+    map.querySelectorAll('li').forEach(li => { li.addEventListener('pointerenter', () => light(li)); li.addEventListener('pointerleave', () => map.classList.remove('lit')); });
   });
 })();
