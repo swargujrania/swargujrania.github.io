@@ -1,559 +1,152 @@
 <!doctype html>
-<!--
-Website By Miradontsoa / MiVFX
-http://twitter.com/miradontsoa
-http://miradontsoa.com
--->
-
-<html class="no-js" lang="en">
+<html lang="en" prefix="og: http://ogp.me/ns#">
 
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <title>DIY drone kit | Swar Gujrania</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A quick DIY toolkit that lets people fly an AR Parrot Drone 2.0 from their phone over cellular data. A project by Swar Gujrania.">
+  <meta name="theme-color" content="#1b1a17">
 
-  <!-- Page Title Here -->
-  <title>Swar Gujrania's story</title>
-
-  <!-- Meta -->
-  <!-- Page Description Here -->
-  <meta name="description" content="Story of my works, art and passion">
-
-  <!-- Disable screen scaling-->
-  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1, user-scalable=0">
-
-  <!-- Twitter Meta -->
   <meta name="twitter:site" content="@thevoidview">
   <meta name="twitter:creator" content="@thevoidview">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Swar Gujrania">
-  <meta name="twitter:description" content="Swar Gujrania's Portfolio">
+  <meta name="twitter:title" content="DIY drone kit | Swar Gujrania">
+  <meta name="twitter:description" content="Interfacing drones with mobile phones">
+  <meta name="twitter:image" content="https://swargujrania.com/img/title3-2.png">
+  <meta property="og:url" content="https://swargujrania.com/projects/drone.html">
+  <meta property="og:title" content="DIY drone kit | Swar Gujrania">
+  <meta property="og:description" content="Interfacing drones with mobile phones">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://swargujrania.com/img/title3-2.png">
 
-  <!--TODO: CHANGE-->
-  <!-- Facebook Meta -->
-  <meta property="og:url" content="swargujrania.com">
-  <meta property="og:title" content="Swar Gujrania">
-  <meta property="og:description" content="Swar Gujrania's Portfolio">
-  <meta property="og:type" content="website">
-  <meta property="og:image:type" content="image/jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-
-  <!-- Place favicon.ico and apple-touch-icon(s) in the root directory -->
-  <!-- Web fonts and Web Icons -->
-  <link rel="stylesheet" href="../fonts/opensans/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/bebas/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/ionicons.min.css">
-  <link rel="stylesheet" href="../fonts/font-awesome.min.css">
-
-  <!-- Vendor CSS style -->
-  <link rel="stylesheet" href="../css/pageloader.css">
-
-  <!-- Uncomment below to load individualy vendor CSS -->
-  <link rel="stylesheet" href="../css/bootstrap.min.css">
-  <link rel="stylesheet" href="../js/vendor/swiper.min.css">
-  <link rel="stylesheet" href="../js/vendor/jquery.fullpage.min.css">
-  <link rel="stylesheet" href="../js/vegas/vegas.min.css">
-
-  <!-- Main CSS files -->
-  <link rel="stylesheet" href="../css/main.css">
-
-  <!-- add alt layout here -->
-  <link rel="stylesheet" href="../css/style-default.css">
-  <link rel="stylesheet" href="../css/case-study.css?v=25">
-  <link rel="stylesheet" href="../css/m/drone.css?v=1">
-
-  <script src="../js/vendor/modernizr-2.7.1.min.js"></script>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/site.css?v=68">
+  <link rel="stylesheet" href="../css/project.css?v=26">
+  <link rel="stylesheet" href="../css/sketchbook.css?v=7">
 </head>
 
-<body id="menu" class="body-item">
+<body data-at="project">
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <!-- gives drawn lines the dry, broken edge of chalk -->
+    <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" result="d"/>
+      <feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.75" result="g"/>
+      <feComposite in="d" in2="g" operator="in"/>
+    </filter>
+  </defs></svg>
+  <a class="skip" href="#summary">Skip to the project</a>
 
-
-  <!-- Page Loader : just comment these lines to remove it -->
-  <div class="page-loader" id="page-loader">
-    <div>
-      <div class="icon ion-spin"></div>
-      <p>loading</p>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="../index.html#home">Swar Gujrania
+        <svg class="doodle star" viewBox="0 0 60 60" aria-hidden="true"><path class="ink c-tan" stroke-width="2.6" d="M14 54L31 5L43 52L4 23L56 21L13 55"/></svg></a>
+      <nav class="tabs" aria-label="Main">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#work" aria-current="true">Works<svg class="fig sit" data-fig="sitter" viewBox="-110 -180 220 245" aria-hidden="true"></svg></a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <svg class="fig rope" data-fig="climber" viewBox="1130 90 80 200" aria-hidden="true"></svg>
+      </nav>
     </div>
-  </div>
-
-  <!-- BEGIN OF site header Menu -->
-  <header class="page-header navbar page-header-alpha scrolled-white menu-right topmenu-right">
-
-    <!-- Begin of menu icon toggler -->
-    <button class="navbar-toggler site-menu-icon" id="navMenuIcon">
-      <!-- Available class : menu-icon-dot / menu-icon-thick /menu-icon-random -->
-      <span class="menu-icon menu-icon-random">
-        <span class="bars">
-          <span class="bar1"></span>
-          <span class="bar2"></span>
-          <span class="bar3"></span>
-        </span>
-      </span>
-    </button>
-    <!-- End of menu icon toggler -->
-
-    <!-- Begin of logo/brand -->
-    <a class="navbar-brand" href="../index.html#projects">
-      <span class="logo">
-        <img class="light-logo" style="height: 20px;" src="../img/back.png" alt="Back">
-      </span>
-      <span class="text">
-        <span class="line">Back</span>
-
-      </span>
-    </a>
-    <!-- End of logo/brand -->
-
-    <!-- begin of menu wrapper -->
-    <div class="all-menu-wrapper" id="navbarMenu">
-      <!-- Begin of top menu -->
-      <nav class="navbar-topmenu">
-        <!-- Begin of CTA Actions, & Icons menu -->
-
-        <!-- End of CTA & Icons menu -->
-      </nav>
-      <!-- End of top menu -->
-
-      <!-- Begin of hamburger mainmenu menu -->
-      <nav class="navbar-mainmenu">
-
-        <ul class="navbar-nav mr-auto">
-          <li class="nav-item active">
-            <a class="nav-link" href="../index.html#home">Home
-              <span class="sr-only">(current)</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#projects">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#art-intro">Arts</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#contact">Contact</a>
-          </li>
-        </ul>
-      </nav>
-      <!-- End of hamburger mainmenu menu -->
-
-      <!-- Begin of sidebar nav menu params class: text-only / icon-only-->
-      <nav class="navbar-sidebar icon-only">
-        <ul class="navbar-nav" id="qmenu">
-          <li class="nav-item">
-            <a href="#summary">
-              <i class="icon ion-ios-information-outline"></i>
-              Summary
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#ps">
-              <i class="icon ion-ios-information-outline"></i>
-              Problem Space
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#btc">
-              <i class="icon ion-ios-information-outline"></i>
-              Behind The Curtains
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#chal">
-              <i class="icon ion-ios-information-outline"></i>
-              Challenges
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <!-- End of sidebar nav menu -->
-    </div>
-    <!-- end of menu wrapper -->
-
   </header>
-  <!-- END OF site header Menu-->
 
-  <!-- BEGIN OF page main content -->
-  <main class="page-main page-fullpage main-anim" id="itempage">
-
-    <!-- Begin of list two side 1 section -->
-    <div class="section section-twoside fp-auto-height-responsive section-item" data-section="item-alpha">
-      <div class="section-cover-tier mask-black" style="background-image:url('https://thevoidview.nyc3.digitaloceanspaces.com/Projects/Drone/action-air-aircraft-442587-min.png')">
-        <div class="cover-content">
-          <div class="title-desc">
-            <h2 class="display-4 display-title">DIY Drone kit</h2>
-            <p>Interacting with AR Parrot 2.0 through mobile interface</p>
-          </div>
-        </div>
-      </div>
-      <!-- Begin of section wrapper -->
-      <div class="section-wrapper largewidth"  style="max-width:100%;">
-
-        <!-- text or illustration order are manipulated via Bootstrap order-md-1, order-md-2 class -->
-
-
-        <!-- begin of item -->
-        <div class="item row">
-          <!-- margi reservation -->
-          <div class="col-12 col-md-4">
-          </div>
-
-          <!-- begin of text content -->
-          <div class="col-12 col-md-8 center-vh">
-            <!-- content -->
-            <div class="section-content anim scrollable fullwidth">
-
-              <article class="article article-light">
-
-                <div class="article-content">
-                  <div class="wrapper partialwidth cs cs-dr">
-                    <h1 id="summary">Summary</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/648;">
-                      <svg class="cs-v" viewBox="0 49 1500 648" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;"><rect x="1284.0" y="621.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1282.0" y="625.0" width="1.0" height="1.0" fill="#f8f8f8"/><rect x="1278.0" y="626.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1275.0" y="629.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1271.0" y="630.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1264.0" y="635.0" width="1.0" height="1.0" fill="#f8f8f8"/><rect x="1262.0" y="638.0" width="1.0" height="1.0" fill="#f8f8f8"/><rect x="1243.0" y="646.0" width="1.0" height="1.0" fill="#f8f8f8"/><rect x="1240.0" y="648.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1236.0" y="649.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1228.0" y="651.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1221.0" y="654.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1225.0" y="654.0" width="1.0" height="1.0" fill="#f8f8f8"/><rect x="1213.0" y="656.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1209.0" y="657.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1125.0" y="659.0" width="1.0" height="1.0" fill="#f8f8f8"/><rect x="1197.0" y="659.0" width="2.0" height="2.0" fill="#f8f8f8"/><rect x="1133.0" y="660.0" width="1.0" height="1.0" fill="#f8f8f8"/><rect x="1141.0" y="660.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1189.0" y="660.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1149.0" y="661.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1153.0" y="661.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1157.0" y="661.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1165.0" y="661.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1173.0" y="661.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1181.0" y="661.0" width="1.0" height="2.0" fill="#f8f8f8"/><rect x="1286.0" y="619.0" width="2.0" height="1.0" fill="#f8f8f8"/><rect x="1280.0" y="624.0" width="2.0" height="1.0" fill="#f8f8f8"/><rect x="1287.0" y="624.0" width="1.0" height="1.0" fill="#f8f8f8"/><rect x="1274.0" y="628.0" width="1.0" height="1.0" fill="#f8f8f8"/><rect x="1272.0" y="632.0" width="2.0" height="1.0" fill="#f8f8f8"/><rect x="1267.0" y="633.0" width="2.0" height="1.0" fill="#f8f8f8"/><rect x="1265.0" y="636.0" width="2.0" height="1.0" fill="#f8f8f8"/><rect x="1260.0" y="637.0" width="2.0" height="1.0" fill="#f8f8f8"/><rect x="1246.0" y="644.0" width="2.0" height="1.0" fill="#f8f8f8"/><rect x="1251.0" y="644.0" width="2.0" height="1.0" fill="#f8f8f8"/><rect x="1239.0" y="647.0" width="1.0" height="1.0" fill="#f8f8f8"/><rect x="1231.0" y="650.0" width="2.0" height="1.0" fill="#f8f8f8"/><rect x="1229.0" y="653.0" width="2.0" height="1.0" fill="#f8f8f8"/><rect x="1190.0" y="662.0" width="1.0" height="1.0" fill="#f8f8f8"/><rect x="1285.0" y="620.0" width="4.0" height="4.0" fill="#f8f8f8"/><rect x="1279.0" y="625.0" width="3.0" height="3.0" fill="#f8f8f8"/><rect x="1272.0" y="629.0" width="3.0" height="3.0" fill="#f8f8f8"/><rect x="1265.0" y="634.0" width="4.0" height="2.0" fill="#f8f8f8"/><rect x="1258.0" y="638.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1251.0" y="641.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1244.0" y="645.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1237.0" y="648.0" width="3.0" height="3.0" fill="#f8f8f8"/><rect x="1229.0" y="651.0" width="4.0" height="2.0" fill="#f8f8f8"/><rect x="1222.0" y="653.0" width="3.0" height="3.0" fill="#f8f8f8"/><rect x="1214.0" y="655.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1205.0" y="657.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1126.0" y="658.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1199.0" y="658.0" width="3.0" height="3.0" fill="#f8f8f8"/><rect x="1134.0" y="659.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1190.0" y="659.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1142.0" y="660.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1150.0" y="660.0" width="3.0" height="3.0" fill="#f8f8f8"/><rect x="1182.0" y="660.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1158.0" y="661.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1166.0" y="661.0" width="4.0" height="3.0" fill="#f8f8f8"/><rect x="1174.0" y="661.0" width="4.0" height="3.0" fill="#f8f8f8"/></svg>
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s1-g1.png" alt="" style="position:absolute;left:76.400%;top:33.796%;width:20.267%;height:52.932%;--d:0.20s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s1-g2.png" alt="" style="position:absolute;left:72.000%;top:54.938%;width:6.133%;height:18.673%;--d:0.33s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s1-g3.png" alt="" style="position:absolute;left:68.267%;top:76.698%;width:5.067%;height:20.525%;--d:0.46s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:2.141%;font-size:1.784cqw;line-height:2.550cqw;font-weight:400;color:#ffffff;left:16.600%;width:67.000%;text-align:justify;--d:0.02s;"><span style="display:block;text-align-last:justify;">You got a new drone! A shiny quad-copter, complete with a remote. You put the</span><span style="display:block;text-align-last:justify;">batteries in the remote controller and start flying. As you fly, you realize that the</span><span style="display:block;text-align-last:justify;">drone can go only a little distance, unless you are following it. That’s a little</span>annoying! Your quad-copter has very limited range!</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:55.575%;font-size:1.740cqw;line-height:2.517cqw;font-weight:400;color:#ffffff;left:1.600%;width:61.000%;text-align:justify;--d:0.34s;"><span style="display:block;text-align-last:justify;">This drone kit was designed as quick DIY toolkit to get one’s AR Parrot</span><span style="display:block;text-align-last:justify;">Drone 2.0 to interface with, and be controlled by, their mobile devices.</span><span style="display:block;text-align-last:justify;">The communication happened over cellular data, thereby removing the</span><span style="display:block;text-align-last:justify;">need for expensive WiFi beacons required to facilitate, and communicate</span>with, the drone</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:86.507%;font-size:1.906cqw;line-height:2.592cqw;font-weight:400;color:#ffffff;left:86.267%;--d:0.52s;">4g</p>
-                      </div>
-                    </div>
-                    <h1 id="ps">Problem Space</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/445;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s2-g1.png" alt="" style="position:absolute;left:63.067%;top:4.045%;width:35.733%;height:44.944%;--d:0.02s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:16.517%;font-size:1.782cqw;line-height:2.467cqw;font-weight:400;color:#ffffff;left:1.667%;width:52.533%;text-align:justify;--d:0.10s;"><span style="display:block;text-align-last:justify;">A number of commercial drones, meant for non-business</span><span style="display:block;text-align-last:justify;">usage, have very limited range of communication. They often</span>talk to the remote controller over WiFi channels.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:67.233%;font-size:1.754cqw;line-height:2.575cqw;font-weight:400;color:#ffffff;left:53.267%;width:45.600%;text-align:justify;--d:0.41s;"><span style="display:block;text-align-last:justify;">For this, drones need to have an in-built WiFi module</span><span style="display:block;text-align-last:justify;">that can connect with other WiFi enabled devices to</span>receive commands for control.</p>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/248;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s2-g2.png" alt="" style="position:absolute;left:80.333%;top:26.210%;width:17.000%;height:44.355%;--d:0.16s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s2-g3.png" alt="" style="position:absolute;left:12.067%;top:35.081%;width:3.867%;height:22.581%;--d:0.21s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s2-g4.png" alt="" style="position:absolute;left:8.267%;top:55.242%;width:3.333%;height:21.774%;--d:0.33s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:13.881%;font-size:1.429cqw;line-height:1.943cqw;font-weight:700;color:#9b9b9b;left:78.667%;--d:0.09s;">Hello!??</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:22.376%;font-size:1.422cqw;line-height:1.934cqw;font-weight:700;color:#9b9b9b;left:7.467%;--d:0.14s;">Can’t hear you..</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:47.631%;font-size:1.819cqw;line-height:2.517cqw;font-weight:400;color:#ffffff;left:21.533%;width:50.667%;text-align:justify;--d:0.29s;"><span style="display:block;text-align-last:justify;">Given the battery constraints, however, the drone’s WiFi</span><span style="display:block;text-align-last:justify;">module lacks significant range. As a result, you have two</span>options if you want your drone to go afar:</p>
-                      </div>
-                    </div>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/501;">
-                      <div class="cs-s" style="position:absolute;left:0.000%;top:3.992%;width:26.133%;height:19.960%;background:#383838;--d:0.02s;"></div>
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s3-g1.png" alt="" style="position:absolute;left:11.733%;top:46.307%;width:13.867%;height:22.754%;--d:0.28s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s3-g2.png" alt="" style="position:absolute;left:1.333%;top:70.659%;width:22.467%;height:14.970%;--d:0.42s;">
-                      <p class="cs-t" role="heading" aria-level="3" style="position:absolute;margin:0;white-space:nowrap;top:10.142%;font-size:1.979cqw;line-height:2.692cqw;font-weight:400;color:#f5f5f5;left:2.933%;--d:0.07s;">Walk with the drone</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:54.217%;font-size:1.773cqw;line-height:2.517cqw;font-weight:400;color:#ffffff;left:31.800%;width:67.067%;text-align:justify;--d:0.33s;"><span style="display:block;text-align-last:justify;">This simple solution becomes challenging since it’s difficult to keep up with the</span><span style="display:block;text-align-last:justify;">speed of the drone, while managing the controls like pitch and yaw of the drone.</span><span style="display:block;text-align-last:justify;">As a result, your attention gets distributed and you focus more on controlling</span>and keeping up with the drone, instead of having fun with it.</p>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/470;">
-                      <div class="cs-s" style="position:absolute;left:0.000%;top:15.532%;width:26.133%;height:21.277%;background:#383838;--d:0.09s;"></div>
-                      <svg class="cs-v" viewBox="0 575 1500 470" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;"><rect x="314.0" y="922.0" width="12.0" height="14.0" fill="#4a4a4a"/><rect x="66.0" y="924.0" width="12.0" height="14.0" fill="#4a4a4a"/><rect x="112.0" y="950.0" width="12.0" height="14.0" fill="#4a4a4a"/><rect x="270.0" y="950.0" width="12.0" height="14.0" fill="#4a4a4a"/><rect x="164.0" y="962.0" width="12.0" height="14.0" fill="#4a4a4a"/><rect x="218.0" y="962.0" width="12.0" height="14.0" fill="#4a4a4a"/></svg>
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s3-g3.png" alt="" style="position:absolute;left:8.333%;top:53.617%;width:10.600%;height:14.468%;--d:0.32s;">
-                      <p class="cs-t" role="heading" aria-level="3" style="position:absolute;margin:0;white-space:nowrap;top:22.432%;font-size:2.017cqw;line-height:2.743cqw;font-weight:400;color:#f5f5f5;left:2.400%;--d:0.14s;">Setup WiFi beacons</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:60.492%;font-size:1.757cqw;line-height:2.492cqw;font-weight:400;color:#ffffff;left:31.800%;width:67.067%;text-align:justify;--d:0.37s;"><span style="display:block;text-align-last:justify;">You plan the drone path ahead of time, and setup WiFi beacons so that they can</span><span style="display:block;text-align-last:justify;">act as communication relay for your drone. This method is extremely expensive,</span>not to mention tedious and highly constrained.</p>
-                      </div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/468;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s3-g4.png" alt="" style="position:absolute;left:14.733%;top:62.607%;width:10.933%;height:28.846%;--d:0.38s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s3-g5.png" alt="" style="position:absolute;left:75.800%;top:63.248%;width:10.267%;height:28.419%;--d:0.38s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s3-g6.png" alt="" style="position:absolute;left:45.200%;top:66.880%;width:11.067%;height:23.077%;--d:0.40s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:13.568%;font-size:1.394cqw;line-height:2.133cqw;font-weight:400;color:#ffffff;left:65.067%;width:30.067%;text-align:justify;--d:0.09s;"><span style="display:block;text-align-last:justify;">Imagine setting up beacons everytime</span><span style="display:block;text-align-last:justify;">you want to fly the drone! It kinda takes</span><span style="display:block;text-align-last:justify;">the fun out of it. And unless you’re adept</span><span style="display:block;text-align-last:justify;">at dealing with wifi beacons and other</span><span style="display:block;text-align-last:justify;">similar devices, it may be really difficult</span>for you</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;left:1.747%;top:16.453%;height:39.316%;font-size:1.756cqw;line-height:1;font-weight:400;color:#ffffff;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;--d:0.10s;">CONSTRAINED</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:17.067%;font-size:1.516cqw;line-height:2.083cqw;font-weight:400;color:#ffffff;left:5.800%;width:29.933%;text-align:justify;--d:0.11s;"><span style="display:block;text-align-last:justify;">Every time you want to fly the drone to</span><span style="display:block;text-align-last:justify;">larger distances, you have to know the</span><span style="display:block;text-align-last:justify;">area at least, if not the path. Further, not</span><span style="display:block;text-align-last:justify;">all terrains will be suitable to setup the</span>WiFi beacons</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;left:96.727%;top:17.949%;height:23.291%;font-size:1.678cqw;line-height:1;font-weight:400;color:#ffffff;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;--d:0.11s;">TEDIOUS</p>
-                      </div>
-                      <div class="cs-mcustom dr-m dr-m5">
-                        <div class="dr-pair"><p class="dr-vlab">CONSTRAINED</p><p>Every time you want to fly the drone to larger distances, you have to know the area at least, if not the path. Further, not all terrains will be suitable to setup the WiFi beacons</p></div>
-                        <img class="dr-icon" src="../img/drone/s/s3-g4.png" alt="">
-                        <div class="dr-pair is-right"><p>Imagine setting up beacons everytime you want to fly the drone! It kinda takes the fun out of it. And unless you’re adept at dealing with wifi beacons and other similar devices, it may be really difficult for you</p><p class="dr-vlab">TEDIOUS</p></div>
-                        <img class="dr-icon" src="../img/drone/s/s3-g5.png" alt="">
-                        <img class="dr-icon is-cost" src="../img/drone/s/s3-g6.png" alt="">
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/276;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:12.908%;font-size:1.519cqw;line-height:2.117cqw;font-weight:400;color:#ffffff;left:28.533%;width:43.600%;text-align:justify;--d:0.08s;"><span style="display:block;text-align-last:justify;">Even if you don’t mind the constraints and tediousness, the</span><span style="display:block;text-align-last:justify;">price of the beacons will not be exactly cheap, not to</span><span style="display:block;margin-top:0.133cqw;text-align-last:justify;">mention the additional setup cost. And sensors and small</span><span style="display:block;text-align-last:justify;">communication devices often have high failure rate in the</span>wild (uncontrolled) environments</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:82.491%;font-size:1.698cqw;line-height:2.310cqw;font-weight:400;color:#ffffff;left:44.933%;--d:0.51s;">EXPENSIVE</p>
-                      </div>
-                      </div>
-                    <h3>So what if..</h3>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/556;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g1.png" alt="" style="position:absolute;left:31.600%;top:57.194%;width:6.467%;height:12.950%;--d:0.34s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g2.png" alt="" style="position:absolute;left:60.467%;top:61.331%;width:9.533%;height:14.209%;--d:0.37s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g3.png" alt="" style="position:absolute;left:80.400%;top:64.209%;width:4.267%;height:22.662%;--d:0.39s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g4.png" alt="" style="position:absolute;left:18.133%;top:67.986%;width:16.200%;height:17.446%;--d:0.41s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g5.png" alt="" style="position:absolute;left:71.800%;top:75.000%;width:3.733%;height:8.453%;--d:0.45s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g6.png" alt="" style="position:absolute;left:63.600%;top:78.237%;width:3.333%;height:9.712%;--d:0.47s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:2.736%;font-size:1.744cqw;line-height:2.372cqw;font-weight:400;color:#ffffff;left:1.800%;--d:0.02s;">In this problem, there are two areas where we could intervene:</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:26.203%;font-size:1.768cqw;line-height:2.508cqw;font-weight:400;color:#ffffff;left:9.800%;width:36.400%;text-align:justify;--d:0.16s;"><span style="display:block;text-align-last:justify;">Enhancing the WiFi reception of the drone.</span><span style="display:block;margin-top:0.125cqw;text-align-last:justify;">This is difficult given the proprietary nature</span>of the device we were working with.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:30.486%;font-size:1.740cqw;line-height:2.600cqw;font-weight:400;color:#ffffff;left:56.133%;width:33.000%;text-align:justify;--d:0.19s;"><span style="display:block;text-align-last:justify;">Replace the need of WiFi beacon with</span>something more ubiquitous.</p>
-                      </div>
-                      <div class="cs-mcustom dr-m dr-m7">
-                        <p>In this problem, there are two areas where we could intervene:</p>
-                        <p class="dr-area">Enhancing the WiFi reception of the drone. This is difficult given the proprietary nature of the device we were working with.</p>
-                        <div class="dr-crop dr-c7a" style="aspect-ratio:316/180;--u:316;" aria-hidden="true">
-                          <div class="cs-slide cs-minner is-visible dr-in" style="left:-82.911%;top:-173.333%;width:474.684%;height:308.889%;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g1.png" alt="" style="position:absolute;left:31.600%;top:57.194%;width:6.467%;height:12.950%;--d:0.34s;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g4.png" alt="" style="position:absolute;left:18.133%;top:67.986%;width:16.200%;height:17.446%;--d:0.41s;">
-                          </div>
-                        </div>
-                        <p class="dr-area">Replace the need of WiFi beacon with something more ubiquitous.</p>
-                        <div class="dr-crop dr-c7b" style="aspect-ratio:388/162;--u:388;" aria-hidden="true">
-                          <div class="cs-slide cs-minner is-visible dr-in" style="left:-231.443%;top:-204.938%;width:386.598%;height:343.210%;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g2.png" alt="" style="position:absolute;left:60.467%;top:61.331%;width:9.533%;height:14.209%;--d:0.37s;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g6.png" alt="" style="position:absolute;left:63.600%;top:78.237%;width:3.333%;height:9.712%;--d:0.47s;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g5.png" alt="" style="position:absolute;left:71.800%;top:75.000%;width:3.733%;height:8.453%;--d:0.45s;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s4-g3.png" alt="" style="position:absolute;left:80.400%;top:64.209%;width:4.267%;height:22.662%;--d:0.39s;">
-                          </div>
-                        </div>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/192;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:31.803%;font-size:1.762cqw;line-height:2.525cqw;font-weight:400;color:#ffffff;left:9.800%;width:80.867%;text-align:justify;--d:0.20s;"><span style="display:block;text-align-last:justify;">While people don’t carry wifi beacons around with them, there is one communication device</span><span style="display:block;text-align-last:justify;">which almost everyone in an urbane scenario has - a mobile phone. We decided to figure a way</span>out for using mobile devices as remote controllers.</p>
-                      </div>
-                    </div>
-                    <h1 id="btc">Behind The Curtains</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/641;">
-                      <div class="cs-s" style="position:absolute;left:3.400%;top:63.027%;width:4.533%;height:10.608%;background:#d8d8d8;border-radius:50%;--d:0.38s;"></div>
-                      <div class="cs-s" style="position:absolute;left:92.733%;top:67.083%;width:4.533%;height:10.608%;background:#d8d8d8;border-radius:50%;--d:0.40s;"></div>
-                      <svg class="cs-v" viewBox="0 77 1500 641" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;"><circle cx="1059.0" cy="389.0" r="14.7" fill="none" stroke="#979797" stroke-width="2.6"/><circle cx="1059.0" cy="467.0" r="34.7" fill="none" stroke="#979797" stroke-width="2.7"/></svg>
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g1.png" alt="" style="position:absolute;left:3.133%;top:53.822%;width:62.667%;height:30.577%;--d:0.32s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g2.png" alt="" style="position:absolute;left:75.400%;top:54.914%;width:22.133%;height:23.401%;--d:0.33s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g3.png" alt="" style="position:absolute;left:9.000%;top:62.090%;width:11.800%;height:8.580%;--d:0.37s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:2.106%;font-size:1.787cqw;line-height:2.533cqw;font-weight:400;color:#ffffff;left:2.000%;width:96.267%;text-align:justify;--d:0.02s;"><span style="display:block;text-align-last:justify;">Our team created a small controller, that could be mounted on the drone itself. People could use their mobile</span><span style="display:block;text-align-last:justify;">internet to talk to and give commands to this auxiliary controller, which then translated and passed them to the</span>drone. This is a highly simplified way of explaining the whole architecture we developed.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:39.282%;font-size:1.490cqw;line-height:2.027cqw;font-weight:400;color:#ffffff;left:69.200%;--d:0.24s;">GPS</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:39.782%;font-size:1.716cqw;line-height:2.533cqw;font-weight:400;color:#ffffff;left:42.600%;transform:translateX(-50%);text-align:center;--d:0.25s;">Microsoft Azure<br>IoT Hub</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:50.628%;font-size:1.468cqw;line-height:1.997cqw;font-weight:400;color:#ffffff;left:63.067%;--d:0.31s;">GSM</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:50.381%;font-size:1.574cqw;line-height:2.141cqw;font-weight:400;color:#ffffff;left:75.200%;--d:0.31s;">WiFi</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:52.113%;font-size:1.711cqw;line-height:2.327cqw;font-weight:400;color:#ffffff;left:92.667%;--d:0.32s;">WiFi</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:73.128%;font-size:1.682cqw;line-height:2.567cqw;font-weight:400;color:#ffffff;left:70.433%;transform:translateX(-50%);text-align:center;--d:0.45s;">Mounted<br>controller</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:77.496%;font-size:1.712cqw;line-height:2.567cqw;font-weight:400;color:#ffffff;left:5.617%;transform:translateX(-50%);text-align:center;--d:0.47s;">Mobile<br>phone</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:85.098%;font-size:1.718cqw;line-height:2.336cqw;font-weight:400;color:#ffffff;left:20.933%;--d:0.51s;">Server</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:85.140%;font-size:1.692cqw;line-height:2.301cqw;font-weight:400;color:#ffffff;left:92.533%;--d:0.51s;">Drone</p>
-                      </div>
-                      <div class="cs-mcustom dr-m dr-m9">
-                        <p>Our team created a small controller, that could be mounted on the drone itself. People could use their mobile internet to talk to and give commands to this auxiliary controller, which then translated and passed them to the drone. This is a highly simplified way of explaining the whole architecture we developed.</p>
-                        <div class="dr-arch" role="img" aria-label="Architecture: mobile phone, server, Microsoft Azure IoT Hub, mounted controller with GSM, GPS and WiFi, and the drone">
-                          <div class="dr-crop dr-c9a" style="aspect-ratio:800/358;--u:800;" aria-hidden="true">
-                            <div class="cs-slide cs-minner is-visible dr-in" style="left:0.000%;top:-65.922%;width:187.500%;height:179.050%;">
-                              <div class="cs-s" style="position:absolute;left:3.400%;top:63.027%;width:4.533%;height:10.608%;background:#d8d8d8;border-radius:50%;--d:0.38s;"></div>
-                              <div class="cs-s" style="position:absolute;left:92.733%;top:67.083%;width:4.533%;height:10.608%;background:#d8d8d8;border-radius:50%;--d:0.40s;"></div>
-                              <img class="cs-g" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 77 1500 641%22%3E%3Ccircle cx=%221059.0%22 cy=%22389.0%22 r=%2214.7%22 fill=%22none%22 stroke=%22%23979797%22 stroke-width=%222.6%22/%3E%3Ccircle cx=%221059.0%22 cy=%22467.0%22 r=%2234.7%22 fill=%22none%22 stroke=%22%23979797%22 stroke-width=%222.7%22/%3E%3C/svg%3E" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;">
-                              <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g1.png" alt="" style="position:absolute;left:3.133%;top:53.822%;width:62.667%;height:30.577%;--d:0.32s;">
-                              <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g2.png" alt="" style="position:absolute;left:75.400%;top:54.914%;width:22.133%;height:23.401%;--d:0.33s;">
-                              <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g3.png" alt="" style="position:absolute;left:9.000%;top:62.090%;width:11.800%;height:8.580%;--d:0.37s;">
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:39.282%;font-size:max(13px,1.490cqw);line-height:max(18.2px,2.027cqw);font-weight:400;color:#ffffff;left:69.200%;--d:0.24s;">GPS</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:39.782%;font-size:max(13px,1.716cqw);line-height:max(18.2px,2.533cqw);font-weight:400;color:#ffffff;left:42.600%;transform:translateX(-50%);text-align:center;--d:0.25s;">Microsoft Azure<br>IoT Hub</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:50.628%;font-size:max(13px,1.468cqw);line-height:max(18.2px,1.997cqw);font-weight:400;color:#ffffff;left:63.067%;--d:0.31s;">GSM</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:50.381%;font-size:max(13px,1.574cqw);line-height:max(18.2px,2.141cqw);font-weight:400;color:#ffffff;left:75.200%;--d:0.31s;">WiFi</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:52.113%;font-size:max(13px,1.711cqw);line-height:max(18.2px,2.327cqw);font-weight:400;color:#ffffff;left:92.667%;--d:0.32s;">WiFi</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:73.128%;font-size:max(13px,1.682cqw);line-height:max(18.2px,2.567cqw);font-weight:400;color:#ffffff;left:70.433%;transform:translateX(-50%);text-align:center;--d:0.45s;">Mounted<br>controller</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:77.496%;font-size:max(13px,1.712cqw);line-height:max(18.2px,2.567cqw);font-weight:400;color:#ffffff;left:5.617%;transform:translateX(-50%);text-align:center;--d:0.47s;">Mobile<br>phone</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:85.098%;font-size:max(13px,1.718cqw);line-height:max(18.2px,2.336cqw);font-weight:400;color:#ffffff;left:20.933%;--d:0.51s;">Server</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:85.140%;font-size:max(13px,1.692cqw);line-height:max(18.2px,2.301cqw);font-weight:400;color:#ffffff;left:92.533%;--d:0.51s;">Drone</p>
-                            </div>
-                          </div>
-                          <div class="dr-crop dr-c9b" style="aspect-ratio:730/358;--u:730;" aria-hidden="true">
-                            <div class="cs-slide cs-minner is-visible dr-in" style="left:-105.479%;top:-65.922%;width:205.479%;height:179.050%;">
-                              <div class="cs-s" style="position:absolute;left:3.400%;top:63.027%;width:4.533%;height:10.608%;background:#d8d8d8;border-radius:50%;--d:0.38s;"></div>
-                              <div class="cs-s" style="position:absolute;left:92.733%;top:67.083%;width:4.533%;height:10.608%;background:#d8d8d8;border-radius:50%;--d:0.40s;"></div>
-                              <img class="cs-g" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 77 1500 641%22%3E%3Ccircle cx=%221059.0%22 cy=%22389.0%22 r=%2214.7%22 fill=%22none%22 stroke=%22%23979797%22 stroke-width=%222.6%22/%3E%3Ccircle cx=%221059.0%22 cy=%22467.0%22 r=%2234.7%22 fill=%22none%22 stroke=%22%23979797%22 stroke-width=%222.7%22/%3E%3C/svg%3E" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;">
-                              <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g1.png" alt="" style="position:absolute;left:3.133%;top:53.822%;width:62.667%;height:30.577%;--d:0.32s;">
-                              <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g2.png" alt="" style="position:absolute;left:75.400%;top:54.914%;width:22.133%;height:23.401%;--d:0.33s;">
-                              <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g3.png" alt="" style="position:absolute;left:9.000%;top:62.090%;width:11.800%;height:8.580%;--d:0.37s;">
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:39.282%;font-size:max(13px,1.490cqw);line-height:max(18.2px,2.027cqw);font-weight:400;color:#ffffff;left:69.200%;--d:0.24s;">GPS</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:39.782%;font-size:max(13px,1.716cqw);line-height:max(18.2px,2.533cqw);font-weight:400;color:#ffffff;left:42.600%;transform:translateX(-50%);text-align:center;--d:0.25s;">Microsoft Azure<br>IoT Hub</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:50.628%;font-size:max(13px,1.468cqw);line-height:max(18.2px,1.997cqw);font-weight:400;color:#ffffff;left:63.067%;--d:0.31s;">GSM</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:50.381%;font-size:max(13px,1.574cqw);line-height:max(18.2px,2.141cqw);font-weight:400;color:#ffffff;left:75.200%;--d:0.31s;">WiFi</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:52.113%;font-size:max(13px,1.711cqw);line-height:max(18.2px,2.327cqw);font-weight:400;color:#ffffff;left:92.667%;--d:0.32s;">WiFi</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:73.128%;font-size:max(13px,1.682cqw);line-height:max(18.2px,2.567cqw);font-weight:400;color:#ffffff;left:70.433%;transform:translateX(-50%);text-align:center;--d:0.45s;">Mounted<br>controller</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:77.496%;font-size:max(13px,1.712cqw);line-height:max(18.2px,2.567cqw);font-weight:400;color:#ffffff;left:5.617%;transform:translateX(-50%);text-align:center;--d:0.47s;">Mobile<br>phone</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:85.098%;font-size:max(13px,1.718cqw);line-height:max(18.2px,2.336cqw);font-weight:400;color:#ffffff;left:20.933%;--d:0.51s;">Server</p>
-                              <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:85.140%;font-size:max(13px,1.692cqw);line-height:max(18.2px,2.301cqw);font-weight:400;color:#ffffff;left:92.533%;--d:0.51s;">Drone</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/812;">
-                      <div class="cs-s" style="position:absolute;left:62.467%;top:51.847%;width:0.867%;height:10.099%;background:#808080;--d:0.31s;"></div>
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g4.png" alt="" style="position:absolute;left:8.267%;top:50.493%;width:5.333%;height:12.808%;--d:0.30s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g5.png" alt="" style="position:absolute;left:84.400%;top:50.493%;width:6.933%;height:16.010%;--d:0.30s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g6.png" alt="" style="position:absolute;left:56.733%;top:51.478%;width:6.800%;height:10.837%;--d:0.31s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g7.png" alt="" style="position:absolute;left:31.467%;top:51.724%;width:6.933%;height:10.345%;--d:0.31s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:7.689%;font-size:1.756cqw;line-height:2.542cqw;font-weight:400;color:#ffffff;left:1.400%;width:97.867%;text-align:justify;--d:0.05s;"><span style="display:block;text-align-last:justify;">We used AR Parrot Drone 2.0 for our design, development and testing. Due to the proprietary nature of the drone, it</span><span style="display:block;text-align-last:justify;">was difficult to directly interface with the drone. So we designed an auxiliary controller that could be mounted on the</span>drone. Our mobile interface communicated with the auxiliary controller, which in turn communicated with the drone.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:36.951%;font-size:1.760cqw;line-height:2.394cqw;font-weight:400;color:#ffffff;left:27.467%;--d:0.22s;">The auxiliary controller had the following components:</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:66.193%;font-size:1.717cqw;line-height:2.335cqw;font-weight:400;color:#ffffff;left:5.533%;--d:0.40s;">A GPS sensor</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:67.866%;font-size:1.758cqw;line-height:2.391cqw;font-weight:400;color:#ffffff;left:28.667%;--d:0.41s;">A WiFi module</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:68.114%;font-size:1.757cqw;line-height:2.389cqw;font-weight:400;color:#ffffff;left:53.467%;--d:0.41s;">A GSM module</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:69.951%;font-size:1.505cqw;line-height:2.133cqw;font-weight:400;color:#ffffff;left:87.183%;transform:translateX(-50%);text-align:center;--d:0.42s;">Raspberry Pi 2<span style="display:block;margin-top:1.533cqw;">(Running Windows 10 IoT):</span>For providing a framework to<br>run all the other modules.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:73.276%;font-size:1.470cqw;line-height:2.133cqw;font-weight:400;color:#ffffff;left:10.967%;transform:translateX(-50%);text-align:center;--d:0.44s;">To get the location of the<br>drone for control</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:75.062%;font-size:1.467cqw;line-height:2.067cqw;font-weight:400;color:#ffffff;left:34.933%;transform:translateX(-50%);text-align:center;--d:0.45s;">To communicate with<br>the drone</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:75.862%;font-size:1.476cqw;line-height:2.133cqw;font-weight:400;color:#ffffff;left:49.933%;width:20.467%;text-align:justify;--d:0.46s;"><span style="display:block;text-align-last:justify;">To provide the ‘mobile-data’</span><span style="display:block;text-align-last:justify;">communication channel, for</span><span style="display:block;text-align-last:justify;">mobile interface to talk to</span>auxiliary controller</p>
-                      </div>
-                      <div class="cs-mcustom dr-m dr-m10">
-                        <p>We used AR Parrot Drone 2.0 for our design, development and testing. Due to the proprietary nature of the drone, it was difficult to directly interface with the drone. So we designed an auxiliary controller that could be mounted on the drone. Our mobile interface communicated with the auxiliary controller, which in turn communicated with the drone.</p>
-                        <p class="dr-lead">The auxiliary controller had the following components:</p>
-                        <ul class="dr-comps">
-                          <li>
-                            <div class="dr-crop dr-ico" style="aspect-ratio:92/116;--u:92;" aria-hidden="true">
-                              <div class="cs-slide cs-minner is-visible dr-in" style="left:-128.261%;top:-348.276%;width:1630.435%;height:700.000%;">
-                                <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g4.png" alt="" style="position:absolute;left:8.267%;top:50.493%;width:5.333%;height:12.808%;--d:0.30s;">
-                              </div>
-                            </div>
-                            <p class="dr-ct">A GPS sensor</p>
-                            <p class="dr-cd">To get the location of the drone for control</p>
-                          </li>
-                          <li>
-                            <div class="dr-crop dr-ico" style="aspect-ratio:116/116;--u:116;" aria-hidden="true">
-                              <div class="cs-slide cs-minner is-visible dr-in" style="left:-401.724%;top:-348.276%;width:1293.103%;height:700.000%;">
-                                <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g7.png" alt="" style="position:absolute;left:31.467%;top:51.724%;width:6.933%;height:10.345%;--d:0.31s;">
-                              </div>
-                            </div>
-                            <p class="dr-ct">A WiFi module</p>
-                            <p class="dr-cd">To communicate with the drone</p>
-                          </li>
-                          <li>
-                            <div class="dr-crop dr-ico" style="aspect-ratio:114/116;--u:114;" aria-hidden="true">
-                              <div class="cs-slide cs-minner is-visible dr-in" style="left:-741.228%;top:-348.276%;width:1315.789%;height:700.000%;">
-                                <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g6.png" alt="" style="position:absolute;left:56.733%;top:51.478%;width:6.800%;height:10.837%;--d:0.31s;">
-                                <div class="cs-s" style="position:absolute;left:62.467%;top:51.847%;width:0.867%;height:10.099%;background:#808080;--d:0.31s;"></div>
-                              </div>
-                            </div>
-                            <p class="dr-ct">A GSM module</p>
-                            <p class="dr-cd">To provide the ‘mobile-data’ communication channel, for mobile interface to talk to auxiliary controller</p>
-                          </li>
-                          <li>
-                            <div class="dr-crop dr-ico" style="aspect-ratio:116/142;--u:116;" aria-hidden="true">
-                              <div class="cs-slide cs-minner is-visible dr-in" style="left:-1086.207%;top:-284.507%;width:1293.103%;height:571.831%;">
-                                <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g5.png" alt="" style="position:absolute;left:84.400%;top:50.493%;width:6.933%;height:16.010%;--d:0.30s;">
-                              </div>
-                            </div>
-                            <p class="dr-ct">Raspberry Pi 2</p>
-                            <p class="dr-cd">(Running Windows 10 IoT): For providing a framework to run all the other modules.</p>
-                          </li>
-                        </ul>
-                      </div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/617;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g8.png" alt="" style="position:absolute;left:69.067%;top:11.021%;width:4.267%;height:20.421%;--d:0.07s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g9.png" alt="" style="position:absolute;left:75.267%;top:16.694%;width:11.800%;height:8.752%;--d:0.10s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g10.png" alt="" style="position:absolute;left:74.800%;top:18.639%;width:23.000%;height:17.504%;--d:0.11s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g11.png" alt="" style="position:absolute;left:23.600%;top:61.264%;width:3.333%;height:13.452%;--d:0.37s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g12.png" alt="" style="position:absolute;left:6.733%;top:67.585%;width:15.733%;height:19.125%;--d:0.41s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g13.png" alt="" style="position:absolute;left:28.067%;top:67.909%;width:1.667%;height:3.890%;--d:0.41s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:17.686%;font-size:1.704cqw;line-height:2.517cqw;font-weight:400;color:#ffffff;left:1.867%;width:60.733%;text-align:justify;--d:0.11s;"><span style="display:block;text-align-last:justify;">We also developed a mobile application to demonstrate the end-to-end</span><span style="display:block;text-align-last:justify;">flow of controlling the drone through mobile interface as well. This was a</span><span style="display:block;text-align-last:justify;">UWP (Universal Windows Platform) application, that we customised for</span>mobile interface.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:33.995%;font-size:1.667cqw;line-height:2.700cqw;font-weight:400;color:#ffffff;left:71.183%;transform:translateX(-50%);text-align:center;--d:0.21s;">Mobile<br>phone</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:40.714%;font-size:1.695cqw;line-height:2.306cqw;font-weight:400;color:#ffffff;left:87.200%;--d:0.25s;">Server</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:57.325%;font-size:1.206cqw;line-height:1.641cqw;font-weight:400;color:#fdfdfd;left:24.133%;--d:0.35s;">GPS</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:64.033%;font-size:1.266cqw;line-height:1.722cqw;font-weight:400;color:#ffffff;left:27.800%;--d:0.39s;">WiFi</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:64.154%;font-size:1.193cqw;line-height:1.622cqw;font-weight:400;color:#f8f8f8;left:20.467%;--d:0.39s;">GSM</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:65.326%;font-size:1.742cqw;line-height:2.525cqw;font-weight:400;color:#ffffff;left:34.867%;width:63.867%;text-align:justify;--d:0.40s;"><span style="display:block;text-align-last:justify;">Our mobile application communicated the controls and directions to the</span><span style="display:block;text-align-last:justify;">auxiliary controller (mounted on the drone) through Microsoft Azure IoT Hub</span><span style="display:block;text-align-last:justify;">(?) over mobile data. For speed and performance, we used LTE (or 4G mobile</span><span style="display:block;text-align-last:justify;">data) to communicate to the mounted controller, which interfaced with and</span>controlled the drone.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:75.729%;font-size:1.205cqw;line-height:1.900cqw;font-weight:400;color:#f9f9f9;left:25.417%;transform:translateX(-50%);text-align:center;--d:0.46s;">Mounted<br>controller</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:88.736%;font-size:1.231cqw;line-height:1.867cqw;font-weight:400;color:#fafafa;left:9.383%;transform:translateX(-50%);text-align:center;--d:0.54s;">Microsoft Azure<br>IoT Hub</p>
-                      </div>
-                      <div class="cs-mcustom dr-m dr-m11">
-                        <p>We also developed a mobile application to demonstrate the end-to-end flow of controlling the drone through mobile interface as well. This was a UWP (Universal Windows Platform) application, that we customised for mobile interface.</p>
-                        <div class="dr-crop dr-c11a" style="aspect-ratio:490/244;--u:490;" aria-hidden="true">
-                          <div class="cs-slide cs-minner is-visible dr-in" style="left:-204.082%;top:-21.311%;width:306.122%;height:252.869%;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g8.png" alt="" style="position:absolute;left:69.067%;top:11.021%;width:4.267%;height:20.421%;--d:0.07s;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g9.png" alt="" style="position:absolute;left:75.267%;top:16.694%;width:11.800%;height:8.752%;--d:0.10s;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g10.png" alt="" style="position:absolute;left:74.800%;top:18.639%;width:23.000%;height:17.504%;--d:0.11s;">
-                            <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:33.995%;font-size:max(13px,1.667cqw);line-height:max(18.2px,2.700cqw);font-weight:400;color:#ffffff;left:71.183%;transform:translateX(-50%);text-align:center;--d:0.21s;">Mobile<br>phone</p>
-                            <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:40.714%;font-size:max(13px,1.695cqw);line-height:max(18.2px,2.306cqw);font-weight:400;color:#ffffff;left:87.200%;--d:0.25s;">Server</p>
-                          </div>
-                        </div>
-                        <div class="dr-crop dr-c11b" style="aspect-ratio:420/290;--u:420;" aria-hidden="true">
-                          <div class="cs-slide cs-minner is-visible dr-in" style="left:-11.905%;top:-111.724%;width:357.143%;height:212.759%;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g11.png" alt="" style="position:absolute;left:23.600%;top:61.264%;width:3.333%;height:13.452%;--d:0.37s;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g12.png" alt="" style="position:absolute;left:6.733%;top:67.585%;width:15.733%;height:19.125%;--d:0.41s;">
-                            <img loading="lazy" class="cs-g" src="../img/drone/s/s5-g13.png" alt="" style="position:absolute;left:28.067%;top:67.909%;width:1.667%;height:3.890%;--d:0.41s;">
-                            <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:57.325%;font-size:max(13px,1.206cqw);line-height:max(18.2px,1.641cqw);font-weight:400;color:#fdfdfd;left:24.133%;--d:0.35s;">GPS</p>
-                            <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:64.033%;font-size:max(13px,1.266cqw);line-height:max(18.2px,1.722cqw);font-weight:400;color:#ffffff;left:27.800%;--d:0.39s;">WiFi</p>
-                            <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:64.154%;font-size:max(13px,1.193cqw);line-height:max(18.2px,1.622cqw);font-weight:400;color:#f8f8f8;left:20.467%;--d:0.39s;">GSM</p>
-                            <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:75.729%;font-size:max(13px,1.205cqw);line-height:max(18.2px,1.900cqw);font-weight:400;color:#f9f9f9;left:25.417%;transform:translateX(-50%);text-align:center;--d:0.46s;">Mounted<br>controller</p>
-                            <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:88.736%;font-size:max(13px,1.231cqw);line-height:max(18.2px,1.867cqw);font-weight:400;color:#fafafa;left:9.383%;transform:translateX(-50%);text-align:center;--d:0.54s;">Microsoft Azure<br>IoT Hub</p>
-                          </div>
-                        </div>
-                        <p>Our mobile application communicated the controls and directions to the auxiliary controller (mounted on the drone) through Microsoft Azure IoT Hub (?) over mobile data. For speed and performance, we used LTE (or 4G mobile data) to communicate to the mounted controller, which interfaced with and controlled the drone.</p>
-                      </div>
-                    </div>
-                    <h1 id="chal">Challenges</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/505;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s6-g1.png" alt="" style="position:absolute;left:74.200%;top:60.990%;width:22.000%;height:20.990%;--d:0.37s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:3.069%;font-size:1.765cqw;line-height:2.467cqw;font-weight:400;color:#ffffff;left:1.800%;width:96.667%;text-align:justify;--d:0.02s;"><span style="display:block;text-align-last:justify;">This project was envisioned particularly around providing people the ability to live-stream events at their</span><span style="display:block;text-align-last:justify;">convenience. Given the numerous technical challenges and high-level nature of the problem, it had to be broken</span><span style="display:block;margin-top:0.133cqw;text-align-last:justify;">down into simpler, more low-level problems, out of which, we chose the problem of restriction on communication</span>range to work on.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:55.309%;font-size:1.756cqw;line-height:2.492cqw;font-weight:400;color:#ffffff;left:1.800%;width:67.067%;text-align:justify;--d:0.34s;"><span style="display:block;text-align-last:justify;">We also faced some issues around the lag in communication with the drone. For</span><span style="display:block;margin-top:0.108cqw;text-align-last:justify;">instance, in the starting, it took the drone ~ 5 sec to receive a command and</span><span style="display:block;text-align-last:justify;">execute it. For this, we had to redesign our architecture and re-structure the</span><span style="display:block;text-align-last:justify;">components that we were using. We were able to bring the performance down</span>to < 1 second.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:68.985%;font-size:1.238cqw;line-height:1.684cqw;font-weight:400;color:#fafafa;left:75.667%;--d:0.42s;">> 5 sec</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:69.126%;font-size:1.217cqw;line-height:1.655cqw;font-weight:400;color:#fcfcfc;left:90.667%;--d:0.42s;">< 1 sec</p>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/314;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s6-g2.png" alt="" style="position:absolute;left:5.933%;top:13.694%;width:14.000%;height:62.420%;--d:0.08s;">
-                      <img loading="lazy" class="cs-g" src="../img/drone/s/s6-g3.png" alt="" style="position:absolute;left:21.333%;top:77.070%;width:3.333%;height:17.197%;--d:0.46s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:26.035%;font-size:1.748cqw;line-height:2.500cqw;font-weight:400;color:#ffffff;left:31.400%;width:67.067%;text-align:justify;--d:0.16s;"><span style="display:block;text-align-last:justify;">We also aimed to provide more ‘intelligence’ to the drone, by building the</span><span style="display:block;text-align-last:justify;">capabilities of obstacle detection and avoidance. We designed the system in</span><span style="display:block;text-align-last:justify;">theory, however, due to some constraints on time and resources, it couldn’t be</span>materialized completely.</p>
-                      </div>
-                    </div>
-
-                    <!-- begin of illustation -->
-
-                    <!-- end of illustation -->
-
-                  </div>
-                </div>
-                <footer class="article-footer">
-                  <div class="article-details">
-
-                      <div class="footer-right btns-action mt-4 ml-4 mr-4">
-                        <a class="btn btn-transp-arrow btn-outline btn-primary btn-round btn-faint" style="float:right" href="infoviz.html">
-                          <span class="icon arrow-right"></span>
-                          <span class="text">Next</span>
-                        </a>
-                      </div>
-
-                      <div class="footer-left btns-action mt-4 ml-4 mr-4">
-                        <a class="btn btn-transp-arrow btn-outline btn-primary btn-round icon-left btn-faint" style="float:left" href="luminai.html">
-                          <span class="icon arrow-left"></span>
-                          <span class="text">Prev</span>
-                        </a>
-                      </div>
-                  </div>
-                </footer>
-              </article>
-            </div>
-          </div>
-          <!-- end of text content -->
-        </div>
-        <!-- end of item -->
-
-      </div>
-      <!-- End of section wrapper -->
+  <main class="case wrap">
+    <div class="side">
+      <a class="back" href="../index.html#work"><i aria-hidden="true">←</i> Back to Works</a>
+      <nav class="toc" aria-labelledby="toc-h">
+        <p id="toc-h">Contents</p>
+        <ol>
+            <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#problem">02 / Problem Space<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#btc">03 / Behind The Curtains<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#challenges">04 / Challenges<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+        </ol>
+      </nav>
+      <a class="up" href="#top">scroll <b>↑</b> for top,<br>you’ve reached the end</a>
     </div>
-    <!-- End of list two side 1 section -->
+
+    <article>
+      <h1>DIY drone kit</h1>
+      <p class="sub">Interacting with AR Parrot 2.0 through mobile interface</p>
+      <ul class="chips"><li>HCI</li><li>IoT</li><li>Prototyping</li></ul>
+
+      <section id="summary" class="part first" aria-labelledby="h1">
+        <div>
+          <h2 id="h1"><span>01 /</span> Summary</h2>
+          <p class="opening">This drone kit was designed as <b>quick DIY toolkit</b> to get one’s AR Parrot Drone 2.0 to interface with, and be controlled by, their mobile devices.</p>
+          <p>The communication happened over <b>cellular data</b>, thereby removing the need for expensive WiFi beacons required to facilitate, and communicate with, the drone.</p>
+        </div>
+        <div class="live"><svg class="fig" data-fig="remote" viewBox="0 -70 260 180" role="img" aria-label="Someone steers a drone with a phone, over 4g"><text x="166" y="74" class="spoken">4g</text></svg></div>
+      </section>
+
+      <section id="problem" class="part" aria-labelledby="h2">
+        <h2 id="h2"><span>02 /</span> Problem Space</h2>
+<div class="duo "><div><p><b>You got a new drone!</b> A shiny quad-copter, complete with a remote. You put the batteries in the remote controller and start flying. As you fly, you realize that the drone can go only a little distance, unless you are following it. That’s a little annoying! Your quad-copter has very limited range!</p></div><div class="live"><svg class="fig" data-fig="gift" viewBox="0 -24 150 132" aria-hidden="true"></svg></div></div>
+<div class="duo flip"><div class="live"><svg class="fig" data-fig="range" viewBox="0 -40 220 150" aria-hidden="true"></svg></div><div><p>A number of commercial drones, meant for non-business usage, have <b>very limited range of communication</b>. They often talk to the remote controller over WiFi channels.</p>
+<p>For this, drones need to have an in-built WiFi module that can connect with other WiFi enabled devices to receive commands for control.</p></div></div>
+<div class="duo "><div><p>Given the battery constraints, however, the drone’s WiFi module lacks significant range. As a result, you have <b>two options</b> if you want your drone to go afar:</p></div><div class="live"><svg class="fig" data-fig="hello" viewBox="0 -46 220 156" role="img" aria-label="A drone far away calls hello, and a beacon answers that it can’t hear it"><text x="152" y="-30" class="spoken">Hello!??</text><text x="58" y="34" class="spoken">Can’t hear you..</text></svg></div></div>
+<ul class="cells wide" style="--n:2">
+<li class="live"><svg class="fig" data-fig="chase" viewBox="0 -52 240 160" aria-hidden="true"></svg><h4>Walk with the drone</h4><p>This simple solution becomes challenging since it’s difficult to keep up with the speed of the drone, while managing the controls like pitch and yaw of the drone. As a result, your attention gets distributed and you focus more on controlling and keeping up with the drone, instead of having fun with it.</p></li>
+<li class="live"><svg class="fig" data-fig="relay" viewBox="0 -52 240 160" aria-hidden="true"></svg><h4>Setup WiFi beacons</h4><p>You plan the drone path ahead of time, and setup WiFi beacons so that they can act as communication relay for your drone. This method is extremely expensive, not to mention tedious and highly constrained.</p></li>
+</ul>
+<h3 class="next">WiFi beacons are…</h3>
+<ul class="cells " style="--n:3">
+<li class="live"><svg class="fig" data-fig="tied" viewBox="0 -24 150 132" aria-hidden="true"></svg><h4>Constrained</h4><p>Every time you want to fly the drone to larger distances, you have to know the area at least, if not the path. Further, not all terrains will be suitable to setup the WiFi beacons.</p></li>
+<li class="live"><svg class="fig" data-fig="stairs" viewBox="0 -24 150 132" aria-hidden="true"></svg><h4>Tedious</h4><p>Imagine setting up beacons everytime you want to fly the drone! It kinda takes the fun out of it. And unless you’re adept at dealing with wifi beacons and other similar devices, it may be really difficult for you.</p></li>
+<li class="live"><svg class="fig" data-fig="costly" viewBox="0 -24 150 132" aria-hidden="true"></svg><h4>Expensive</h4><p>Even if you don’t mind the constraints and tediousness, the price of the beacons will not be exactly cheap, not to mention the additional setup cost. And sensors and small communication devices often have high failure rate in the wild (uncontrolled) environments.</p></li>
+</ul>
+<h3 class="next">So what if..</h3>
+<p>In this problem, there are two areas where we could intervene:</p>
+<ul class="cells wide" style="--n:2">
+<li class="live"><svg class="fig" data-fig="boost" viewBox="0 -40 220 128" aria-hidden="true"></svg><p>Enhancing the WiFi reception of the drone. This is difficult given the proprietary nature of the device we were working with.</p></li>
+<li class="live"><svg class="fig" data-fig="swap" viewBox="0 -40 220 128" aria-hidden="true"></svg><p>Replace the need of WiFi beacon with <b>something more ubiquitous</b>.</p></li>
+</ul>
+<div class="slip with live"><div><p>While people don’t carry wifi beacons around with them, there is one communication device which almost everyone in an urbane scenario has - <b>a mobile phone</b>. We decided to figure a way out for using mobile devices as remote controllers.</p></div><svg class="fig" data-fig="idea" viewBox="0 -24 150 132" aria-hidden="true"></svg></div>
+      </section>
+
+      <section id="btc" class="part" aria-labelledby="h3">
+        <h2 id="h3"><span>03 /</span> Behind The Curtains</h2>
+<p>Our team created a <b>small controller, that could be mounted on the drone</b> itself. People could use their mobile internet to talk to and give commands to this auxiliary controller, which then translated and passed them to the drone.</p>
+<figure class="map archi live"><div><div class="plate"><svg viewBox="0 0 940 275" role="img" aria-label="Commands go from the mobile phone to a server, on to Microsoft Azure IoT Hub and to the GSM module of the controller mounted on the drone, which also has GPS and WiFi. The controller talks to the drone over WiFi, and answers go back through the server to the phone."><g class="lines"><path class="ink dash" d="M100 140Q150 95 205 150"/><path class="ink " d="M194.8 147.5L205.0 150.0L202.5 139.8"/><path class="ink dash" d="M200 195Q150 235 98 180"/><path class="ink " d="M108.1 182.8L98.0 180.0L100.3 190.2"/><path class="ink dash" d="M268 140Q300 85 362 92"/><path class="ink " d="M352.5 96.4L362.0 92.0L353.7 85.6"/><path class="ink dash" d="M424 82Q500 52 566 92"/><path class="ink " d="M555.5 92.0L566.0 92.0L561.1 82.7"/><path class="ink dash" d="M590 130Q450 290 274 190"/><path class="ink " d="M284.5 189.8L274.0 190.0L279.2 199.1"/><path class="ink dash" d="M724 92Q780 62 842 100"/><path class="ink " d="M831.5 99.9L842.0 100.0L837.1 90.7"/><path class="ink dash" d="M836 124Q780 150 726 116"/><path class="ink " d="M736.5 116.2L726.0 116.0L730.7 125.4"/></g><g class="lines"><rect class="ink box red" x="48" y="112" width="42" height="76" rx="7"/><path class="ink" d="M62 179H76"/><circle class="ink box" cx="238" cy="170" r="32"/><path class="ink" d="M224 160H252V168H224ZM224 173H252V181H224ZM230 164H231M230 177H231"/><circle class="ink box" cx="392" cy="96" r="30"/><path class="ink" d="M380 106C371 105 371 94 380 94C381 84 396 82 399 91C409 89 412 105 402 106Z"/><circle class="ink box hot" cx="650" cy="116" r="36"/><path class="ink" d="M636 102H664V130H636ZM636 110H629M636 122H629M664 110H671M664 122H671M644 102V95M656 102V95M644 130V137M656 130V137"/><circle class="ink box" cx="586" cy="106" r="15"/><circle class="ink box" cx="650" cy="50" r="15"/><circle class="ink box" cx="708" cy="106" r="15"/><circle class="ink box" cx="860" cy="108" r="15"/></g><text x="69" y="216">Mobile</text><text x="69" y="237">phone</text><text x="238" y="228">Server</text><text x="392" y="36">Microsoft Azure</text><text x="392" y="57">IoT Hub</text><text x="576" y="74" class="quiet">GSM</text><text x="650" y="24" class="quiet">GPS</text><text x="722" y="74" class="quiet">WiFi</text><text x="876" y="82" class="quiet">WiFi</text><text x="650" y="180">Mounted</text><text x="650" y="201">controller</text><text x="860" y="214">Drone</text></svg><svg class="fig" data-fig="parcels" viewBox="0 0 940 275" aria-hidden="true"></svg></div></div><p class="swipe">Swipe sideways to see it all</p></figure>
+<p class="aside">This is a highly simplified way of explaining the whole architecture we developed.</p>
+<h3 class="next">The auxiliary controller</h3>
+<div class="duo small"><div><p>We used AR Parrot Drone 2.0 for our design, development and testing. Due to the proprietary nature of the drone, it was difficult to directly interface with the drone. So we designed an <b>auxiliary controller</b> that could be mounted on the drone. Our mobile interface communicated with the auxiliary controller, which in turn communicated with the drone.</p></div><div class="live"><svg class="fig" data-fig="mount" viewBox="0 -40 180 150" aria-hidden="true"></svg></div></div>
+<p>The auxiliary controller had the following components:</p>
+<ul class="tiles" style="--n:4"><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.400C8.200 16.600 5.400 13 5.500 9.400C5.700 5.600 8.400 3 12 3C15.600 3 18.400 5.600 18.500 9.400C18.600 13 15.800 16.600 12 21.400ZM12 6.900C13.600 6.900 14.600 8 14.500 9.500C14.500 11 13.400 12 12 12C10.500 12 9.500 11 9.500 9.500C9.500 8 10.500 6.900 12 6.900"/></svg><h4>A GPS sensor</h4><p>To get the location of the drone for control</p></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.600 9.600C8 4.400 16 4.400 21.400 9.600M5.600 13C9.200 9.600 14.800 9.600 18.400 13M8.700 16.300C10.600 14.600 13.400 14.600 15.300 16.300M12 19.600V19.800"/></svg><h4>A WiFi module</h4><p>To communicate with the drone</p></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V16.500M8.200 20V13.500M12.400 20V10.500M16.600 20V7.500M20.800 20V4"/></svg><h4>A GSM module</h4><p>To provide the ‘mobile-data’ communication channel, for mobile interface to talk to auxiliary controller</p></li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.600C9.800 7.600 8.600 9 8.700 10.600C8.700 12.300 10 13.500 12 13.500C14 13.500 15.300 12.300 15.300 10.600C15.400 9 14.200 7.600 12 7.600ZM8.500 11C6.400 11.200 5.200 12.600 5.300 14.400C5.500 16 6.800 17 8.400 16.800C10 16.600 10.600 15.200 10.400 13.600M15.500 11C17.600 11.200 18.800 12.600 18.700 14.400C18.500 16 17.200 17 15.600 16.800C14 16.600 13.400 15.200 13.600 13.600M8.600 17C9 19.600 10.600 21.200 12 21.200C13.400 21.200 15 19.600 15.400 17M12 7.400C11.800 5 9 2.800 6 3C6.400 5.600 9 7.200 12 7.400C12.200 5 15 2.800 18 3C17.600 5.600 15 7.200 12 7.400"/></svg><h4>Raspberry Pi 2</h4><p>(Running Windows 10 IoT): For providing a framework to run all the other modules.</p></li></ul>
+<h3 class="next">The mobile application</h3>
+<div class="duo "><div><p>We also developed a mobile application to demonstrate the <b>end-to-end flow of controlling the drone</b> through mobile interface as well. This was a UWP (Universal Windows Platform) application, that we customised for mobile interface.</p>
+<p>Our mobile application communicated the controls and directions to the auxiliary controller (mounted on the drone) through Microsoft Azure IoT Hub over mobile data. For speed and performance, we used <b>LTE (or 4G mobile data)</b> to communicate to the mounted controller, which interfaced with and controlled the drone.</p></div><div class="live"><svg class="fig" data-fig="steer" viewBox="0 -40 180 150" aria-hidden="true"></svg></div></div>
+      </section>
+
+      <section id="challenges" class="part" aria-labelledby="h4">
+        <h2 id="h4"><span>04 /</span> Challenges</h2>
+<div class="duo "><div><p>This project was envisioned particularly around providing people the ability to <b>live-stream events at their convenience</b>. Given the numerous technical challenges and high-level nature of the problem, it had to be broken down into simpler, more low-level problems, out of which, we chose the problem of restriction on communication range to work on.</p></div><div class="live"><svg class="fig" data-fig="stream" viewBox="0 -50 200 160" aria-hidden="true"></svg></div></div>
+<h3 class="next">Less lag</h3>
+<div class="duo flip"><div class="live"><svg class="fig" data-fig="lag" viewBox="0 -6 230 112" role="img" aria-label="From more than 5 seconds to less than 1 second"><text x="50" y="103">&gt; 5 sec</text><text x="180" y="103">&lt; 1 sec</text></svg></div><div><p>We also faced some issues around the lag in communication with the drone. For instance, in the starting, it took the drone ~ 5 sec to receive a command and execute it. For this, we had to redesign our architecture and re-structure the components that we were using. We were able to bring the performance down to <b>&lt; 1 second</b>.</p></div></div>
+<h3 class="next">More ‘intelligence’</h3>
+<div class="duo "><div><p>We also aimed to provide more ‘intelligence’ to the drone, by building the capabilities of <b>obstacle detection and avoidance</b>. We designed the system in theory, however, due to some constraints on time and resources, it couldn’t be materialized completely.</p></div><div class="live"><svg class="fig" data-fig="dodge" viewBox="0 -50 220 160" aria-hidden="true"></svg></div></div>
+      </section>
+
+      <footer class="outro">
+        <p>To learn more, please reach out to <a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
+        <svg class="doodle" viewBox="0 0 66 48" aria-hidden="true"><path class="ink c-cream" stroke-width="2.4" d="M4 14L46 11L49 41L6 44ZM4 14.500L27 30L46 11.500M6 43.500L21 26.500M49 40.500L33 25.500"/><path class="ink c-gold" stroke-width="2.200" d="M52 9L56 2M56 13L63 8M57 18L64 19"/></svg>
+      </footer>
+      <nav class="turn" aria-label="More projects">
+        <a href="luminai.html"><i aria-hidden="true">←</i><span><small>Prev</small>LuminAI</span></a>
+        <a href="infoviz.html"><span><small>Next</small>Abled_D</span><i aria-hidden="true">→</i></a>
+      </nav>
+    </article>
   </main>
-  <!-- END OF page main content -->
 
-
-
-  <!-- scripts -->
-  <!-- All Javascript plugins goes here -->
-  <script src="../js/vendor/jquery-1.12.4.min.js"></script>
-
-  <!-- All vendor scripts -->
-  <script src="../js/vendor/scrolloverflow.min.js"></script>
-  <script src="../js/vendor/all.js"></script>
-  <script src="../js/particlejs/particles.min.js"></script>
-
-  <!-- Countdown script -->
-  <script src="../js/jquery.downCount.js"></script>
-
-  <!-- Form script -->
-  <script src="../js/form_script.js"></script>
-
-  <!-- Javascript main files -->
-  <script src="../js/main.js"></script>
-  <script src="../js/case-study.js?v=26"></script>
-
-
+  <script src="../js/figures.js?v=1"></script>
+  <script src="../js/project.js?v=21"></script>
+  <script src="../js/sketchbook.js?v=2"></script>
+  <script src="../js/drone.js?v=1"></script>
 </body>
 
 </html>

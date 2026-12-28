@@ -1,544 +1,158 @@
 <!doctype html>
-<!--
-Website By Miradontsoa / MiVFX
-http://twitter.com/miradontsoa
-http://miradontsoa.com
--->
-
-<html class="no-js" lang="en">
+<html lang="en" prefix="og: http://ogp.me/ns#">
 
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <title>Emoi | Swar Gujrania</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Emoi reads people’s natural reactions, through facial expressions and skin conductance, so that nobody has to fill in a feedback form. A project by Swar Gujrania.">
+  <meta name="theme-color" content="#1b1a17">
 
-  <!-- Page Title Here -->
-  <title>Swar Gujrania's story</title>
-
-  <!-- Meta -->
-  <!-- Page Description Here -->
-  <meta name="description" content="Story of my works, art and passion">
-
-  <!-- Disable screen scaling-->
-  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1, user-scalable=0">
-
-  <!-- Twitter Meta -->
   <meta name="twitter:site" content="@thevoidview">
   <meta name="twitter:creator" content="@thevoidview">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Swar Gujrania">
-  <meta name="twitter:description" content="Swar Gujrania's Portfolio">
+  <meta name="twitter:title" content="Emoi | Swar Gujrania">
+  <meta name="twitter:description" content="Visualizing user’s emotions in realtime">
+  <meta name="twitter:image" content="https://swargujrania.com/img/title3-2.png">
+  <meta property="og:url" content="https://swargujrania.com/projects/emoi.html">
+  <meta property="og:title" content="Emoi | Swar Gujrania">
+  <meta property="og:description" content="Visualizing user’s emotions in realtime">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://swargujrania.com/img/title3-2.png">
 
-  <!--TODO: CHANGE-->
-  <!-- Facebook Meta -->
-  <meta property="og:url" content="swargujrania.com">
-  <meta property="og:title" content="Swar Gujrania">
-  <meta property="og:description" content="Swar Gujrania's Portfolio">
-  <meta property="og:type" content="website">
-  <meta property="og:image:type" content="image/jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-
-  <!-- Place favicon.ico and apple-touch-icon(s) in the root directory -->
-  <!-- Web fonts and Web Icons -->
-  <link rel="stylesheet" href="../fonts/opensans/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/bebas/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/ionicons.min.css">
-  <link rel="stylesheet" href="../fonts/font-awesome.min.css">
-
-  <!-- Vendor CSS style -->
-  <link rel="stylesheet" href="../css/pageloader.css">
-
-  <!-- Uncomment below to load individualy vendor CSS -->
-  <link rel="stylesheet" href="../css/bootstrap.min.css">
-  <link rel="stylesheet" href="../js/vendor/swiper.min.css">
-  <link rel="stylesheet" href="../js/vendor/jquery.fullpage.min.css">
-  <link rel="stylesheet" href="../js/vegas/vegas.min.css">
-
-  <!-- Main CSS files -->
-  <link rel="stylesheet" href="../css/main.css">
-
-  <!-- add alt layout here -->
-  <link rel="stylesheet" href="../css/style-default.css">
-  <link rel="stylesheet" href="../css/case-study.css?v=25">
-  <link rel="stylesheet" href="../css/m/emoi.css?v=1">
-
-  <script src="../js/vendor/modernizr-2.7.1.min.js"></script>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/site.css?v=68">
+  <link rel="stylesheet" href="../css/project.css?v=26">
+  <link rel="stylesheet" href="../css/sketchbook.css?v=7">
 </head>
 
-<body id="menu" class="body-item">
+<body data-at="project">
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <!-- gives drawn lines the dry, broken edge of chalk -->
+    <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" result="d"/>
+      <feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.75" result="g"/>
+      <feComposite in="d" in2="g" operator="in"/>
+    </filter>
+  </defs></svg>
+  <a class="skip" href="#summary">Skip to the project</a>
 
-
-  <!-- Page Loader : just comment these lines to remove it -->
-  <div class="page-loader" id="page-loader">
-    <div>
-      <div class="icon ion-spin"></div>
-      <p>loading</p>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="../index.html#home">Swar Gujrania
+        <svg class="doodle star" viewBox="0 0 60 60" aria-hidden="true"><path class="ink c-tan" stroke-width="2.6" d="M14 54L31 5L43 52L4 23L56 21L13 55"/></svg></a>
+      <nav class="tabs" aria-label="Main">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#work" aria-current="true">Works<svg class="fig sit" data-fig="sitter" viewBox="-110 -180 220 245" aria-hidden="true"></svg></a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <svg class="fig rope" data-fig="climber" viewBox="1130 90 80 200" aria-hidden="true"></svg>
+      </nav>
     </div>
-  </div>
-
-  <!-- BEGIN OF site header Menu -->
-  <header class="page-header navbar page-header-alpha scrolled-white menu-right topmenu-right">
-
-    <!-- Begin of menu icon toggler -->
-    <button class="navbar-toggler site-menu-icon" id="navMenuIcon">
-      <!-- Available class : menu-icon-dot / menu-icon-thick /menu-icon-random -->
-      <span class="menu-icon menu-icon-random">
-        <span class="bars">
-          <span class="bar1"></span>
-          <span class="bar2"></span>
-          <span class="bar3"></span>
-        </span>
-      </span>
-    </button>
-    <!-- End of menu icon toggler -->
-
-    <!-- Begin of logo/brand -->
-    <a class="navbar-brand" href="../index.html#projects">
-      <span class="logo">
-        <img class="light-logo" style="height: 20px;" src="../img/back.png" alt="Back">
-      </span>
-      <span class="text">
-        <span class="line">Back</span>
-
-      </span>
-    </a>
-    <!-- End of logo/brand -->
-
-    <!-- begin of menu wrapper -->
-    <div class="all-menu-wrapper" id="navbarMenu">
-      <!-- Begin of top menu -->
-      <nav class="navbar-topmenu">
-        <!-- Begin of CTA Actions, & Icons menu -->
-
-        <!-- End of CTA & Icons menu -->
-      </nav>
-      <!-- End of top menu -->
-
-      <!-- Begin of hamburger mainmenu menu -->
-      <nav class="navbar-mainmenu">
-
-        <ul class="navbar-nav mr-auto">
-          <li class="nav-item active">
-            <a class="nav-link" href="../index.html#home">Home
-              <span class="sr-only">(current)</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#projects">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#art-intro">Arts</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#contact">Contact</a>
-          </li>
-        </ul>
-      </nav>
-      <!-- End of hamburger mainmenu menu -->
-
-      <!-- Begin of sidebar nav menu params class: text-only / icon-only-->
-      <nav class="navbar-sidebar icon-only">
-        <ul class="navbar-nav" id="qmenu">
-          <li class="nav-item">
-            <a href="#summary">
-              <i class="icon ion-ios-information-outline"></i>
-              Summary
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#ps">
-              <i class="icon ion-ios-information-outline"></i>
-              Problem Space
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#btc">
-              <i class="icon ion-ios-information-outline"></i>
-              Behind The Curtains
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#applications">
-              <i class="icon ion-ios-information-outline"></i>
-              Applications
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <!-- End of sidebar nav menu -->
-    </div>
-    <!-- end of menu wrapper -->
-
   </header>
-  <!-- END OF site header Menu-->
 
-  <!-- BEGIN OF page main content -->
-  <main class="page-main page-fullpage main-anim" id="itempage">
-
-    <!-- Begin of list two side 1 section -->
-    <div class="section section-twoside fp-auto-height-responsive section-item" data-section="item-alpha">
-      <div class="section-cover-tier mask-black" style="background-image:url('../img/Emoi/e9-1.png')">
-        <div class="cover-content">
-          <div class="title-desc">
-            <h2 class="display-4 display-title">Emoi</h2>
-            <p>Intelligent Feedback Solicitation</p>
-          </div>
-        </div>
-      </div>
-      <!-- Begin of section wrapper -->
-      <div class="section-wrapper largewidth" style="max-width:100%;">
-
-        <!-- text or illustration order are manipulated via Bootstrap order-md-1, order-md-2 class -->
-
-
-        <!-- begin of item -->
-        <div class="item row">
-          <!-- margi reservation -->
-          <div class="col-12 col-md-4">
-          </div>
-
-          <!-- begin of text content -->
-          <div class="col-12 col-md-8 center-vh">
-            <!-- content -->
-            <div class="section-content anim scrollable fullwidth">
-
-              <article class="article article-light">
-
-                <div class="article-content">
-                  <div class="wrapper partialwidth cs cs-em">
-                    <h1 id="summary">Summary</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/705;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s1-g1.png" alt="" style="position:absolute;left:4.000%;top:51.348%;width:6.667%;height:8.511%;--d:0.31s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s1-g2.png" alt="" style="position:absolute;left:89.200%;top:83.688%;width:6.533%;height:8.227%;--d:0.50s;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:0.000%;top:0.000%;width:41.467%;height:36.596%;--d:0.00s;"><img loading="lazy" src="../img/Emoi/s/s1-scores.jpg" alt="Facial expression analysis: a face mesh with emotion scores (neutral 54.044, happiness 17.244, sadness 3.621, anger 2.997, disgust 0.684, surprise 0.097, fear 0.030)" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:1.676%;font-size:1.711cqw;line-height:2.492cqw;font-weight:400;color:#ffffff;left:47.667%;width:50.467%;text-align:justify;--d:0.01s;"><span style="display:block;text-align-last:justify;">Emoi is an intelligent, non-intrusive way to solicit your user’s</span><span style="display:block;text-align-last:justify;">feedback. It helps one identify the details that you, as a</span><span style="display:block;margin-top:0.117cqw;text-align-last:justify;">company, product designer or user researcher, may be</span><span style="display:block;text-align-last:justify;">seeking, but without explicit questioning (through surveys or</span>questionnaires).</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:61.702%;font-size:1.756cqw;line-height:2.533cqw;font-weight:400;color:#ffffff;left:10.200%;width:80.533%;text-align:justify;--d:0.37s;"><span style="display:block;text-align-last:justify;">Emoi aims to quantify the qualitative aspects of customer and user research, allowing it to act as</span><span style="display:block;text-align-last:justify;">a proxy for observations that are considered vague and subjective otherwise. This quantification</span><span style="display:block;text-align-last:justify;">will not only facilitate objective decisions, but also prove to be the evidence when researchers</span>propose feature improvements to engineering and management teams.</p>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/593;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s1-g3.png" alt="" style="position:absolute;left:63.600%;top:14.334%;width:9.600%;height:31.366%;--d:0.09s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s1-g4.png" alt="" style="position:absolute;left:26.533%;top:15.008%;width:9.600%;height:31.366%;--d:0.09s;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:0.000%;top:10.287%;width:24.133%;height:40.809%;--d:0.06s;"><img loading="lazy" src="../img/Emoi/s/s1-mesh.jpg" alt="Face mesh overlaid on a face" style="width:100%;height:100%;display:block;"></figure>
-                      <figure class="cs-f " style="margin:0;position:absolute;left:75.600%;top:9.612%;width:24.400%;height:41.147%;--d:0.06s;"><img loading="lazy" src="../img/Emoi/s/s1-spider.jpg" alt="Emotion visualised as a spider graph" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:68.160%;font-size:1.757cqw;line-height:2.508cqw;font-weight:400;color:#ffffff;left:56.733%;width:42.000%;text-align:justify;--d:0.41s;"><span style="display:block;text-align-last:justify;">It then analyzes these reactions to infer user’s</span><span style="display:block;text-align-last:justify;">emotional state and visualizes it into a dynamic</span>interactive representation.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:69.056%;font-size:1.736cqw;line-height:2.467cqw;font-weight:400;color:#ffffff;left:1.800%;width:42.000%;text-align:justify;--d:0.42s;"><span style="display:block;text-align-last:justify;">The system observes the user’s physiology, while</span><span style="display:block;text-align-last:justify;">she is immersed in an experience, capturing fine</span>details of her natural reactions.</p>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/146;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:50.342%;font-size:1.761cqw;line-height:2.467cqw;font-weight:400;color:#ffffff;left:2.467%;width:95.333%;text-align:justify;--d:0.31s;"><span style="display:block;text-align-last:justify;">As much tiring it is for the researchers to get accurate feedback, it is more so is for the customers, since the current</span>practices warrants them to take time off of their actual priorities and go out of their way fulfill the feedback needs.</p>
-                      </div>
-                    </div>
-                    <br>
-                    <br>
-                    <div><iframe data-src='https://giphy.com/embed/l3q2vtrFjyZisKUwg' width=420 height=600 style='height: 100%; width: 100%; object-fit: contain'
-                        frameBorder='0' class='giphy-embed' allowFullScreen></iframe></div>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/182;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:7.692%;font-size:1.751cqw;line-height:2.533cqw;font-weight:400;color:#ffffff;left:23.267%;width:53.667%;text-align:justify;--d:0.06s;"><span style="display:block;text-align-last:justify;">Because honestly, those awe-filled eyes when you feel inspired,</span><span style="display:block;text-align-last:justify;">that nose twitch when you cringe, and that smirk when you’re</span><span style="display:block;text-align-last:justify;">trying hard not to laugh, has a lot more to say than any 10</span>question page can handle.</p>
-                      </div>
-                    </div>
-                    <br>
-                    <br>
-                    <h3>Have you ever..</h3>
-                    <br>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/578;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s3-g1.png" alt="" style="position:absolute;left:8.067%;top:0.000%;width:12.333%;height:29.758%;--d:0.00s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s3-g2.png" alt="" style="position:absolute;left:41.267%;top:0.000%;width:17.267%;height:29.066%;--d:0.00s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s3-g3.png" alt="" style="position:absolute;left:77.733%;top:12.803%;width:16.333%;height:16.609%;--d:0.08s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:40.885%;font-size:1.827cqw;line-height:2.625cqw;font-weight:400;color:#fdfdfd;left:0.067%;width:28.867%;text-align:justify;--d:0.25s;"><span style="display:block;text-align-last:justify;">walked out of an event,</span><span style="display:block;margin-top:0.175cqw;text-align-last:justify;">completely in awe, only to be</span><span style="display:block;text-align-last:justify;">forced out of your bubble by a</span><span style="display:block;text-align-last:justify;">volunteer, standing next to the</span><span style="display:block;margin-top:0.192cqw;text-align-last:justify;">door, holding a bunch of</span><span style="display:block;margin-top:0.108cqw;text-align-last:justify;">leaflets, requesting everyone for</span>feedback</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:41.003%;font-size:1.856cqw;line-height:2.667cqw;font-weight:400;color:#fcfcfc;left:35.733%;width:28.800%;text-align:justify;--d:0.25s;"><span style="display:block;text-align-last:justify;">Reluctantly, you take the leaflet,</span><span style="display:block;text-align-last:justify;">and start filling it out. You</span><span style="display:block;text-align-last:justify;">maybe still in the moment, but</span><span style="display:block;text-align-last:justify;">the need to express your awe,</span><span style="display:block;text-align-last:justify;">or excitement on that scale of 5,</span><span style="display:block;margin-top:0.167cqw;">dampens you a little.</span></p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:40.895%;font-size:1.852cqw;line-height:2.683cqw;font-weight:400;color:#fbfbfb;left:71.400%;width:28.800%;text-align:justify;--d:0.25s;"><span style="display:block;text-align-last:justify;">You spend first couple minutes</span><span style="display:block;text-align-last:justify;">understanding the questions,</span><span style="display:block;text-align-last:justify;">the next couple on deciding in</span><span style="display:block;text-align-last:justify;">between a 4 and a 5, while</span>hoping for a 4.5.</p>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/140;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:44.821%;font-size:1.865cqw;line-height:2.700cqw;font-weight:400;color:#fcfcfc;left:52.433%;transform:translateX(-50%);text-align:center;--d:0.28s;">And ultimately, frustrated, just filling in a vague number and walking out<br>hurriedly, because your daughter is waiting for you at home.</p>
-                      </div>
-                    </div>
-                    <br><br>
-                    <h1 id="ps">Problem Space</h1>
-                    <br><br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/1089;">
-                      <div class="cs-s" style="position:absolute;left:41.867%;top:58.586%;width:17.000%;height:23.416%;background:#5f5f5f;border-radius:50%;--d:0.35s;"></div>
-                      <div class="cs-s" style="position:absolute;left:34.200%;top:71.534%;width:2.733%;height:3.857%;background:#808080;border-radius:50%;--d:0.43s;"></div>
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s4-g1.png" alt="" style="position:absolute;left:32.333%;top:45.546%;width:9.133%;height:15.978%;--d:0.27s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s4-g2.png" alt="" style="position:absolute;left:64.133%;top:46.465%;width:4.133%;height:14.325%;--d:0.28s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s4-g3.png" alt="" style="position:absolute;left:41.667%;top:58.402%;width:17.333%;height:23.875%;--d:0.35s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s4-g4.png" alt="" style="position:absolute;left:62.133%;top:70.707%;width:6.400%;height:12.672%;--d:0.42s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s4-g5.png" alt="" style="position:absolute;left:31.933%;top:71.258%;width:7.067%;height:11.938%;--d:0.43s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:-0.304%;font-size:1.880cqw;line-height:2.642cqw;font-weight:400;color:#fcfcfc;left:0.067%;width:72.800%;text-align:justify;--d:0.00s;"><span style="display:block;text-align-last:justify;">Over the years, asking people how they felt during an experience has not changed</span><span style="display:block;text-align-last:justify;">much, if at all. You are required to fill out a form, earlier on paper, now on the</span>internet, asking you to put a number on your feelings, often between 1 to 5.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:26.616%;font-size:1.878cqw;line-height:2.554cqw;font-weight:400;color:#fafafa;left:0.267%;--d:0.16s;">NOT A PRIORITY</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:26.681%;font-size:1.858cqw;line-height:2.526cqw;font-weight:400;color:#fefefe;left:77.533%;--d:0.16s;">QUESTIONABLE SCALE</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:32.071%;font-size:1.854cqw;line-height:2.633cqw;font-weight:400;color:#fcfcfc;left:0.067%;width:35.733%;text-align:justify;--d:0.20s;"><span style="display:block;text-align-last:justify;">Your customers do not have much of an</span><span style="display:block;text-align-last:justify;">incentive to provide feedback. Besides,</span><span style="display:block;margin-top:0.233cqw;text-align-last:justify;">questionnaires forces people to take</span>valuable time out of their schedule</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:32.472%;font-size:1.900cqw;line-height:2.717cqw;font-weight:400;color:#fdfdfd;left:64.333%;width:35.800%;text-align:justify;--d:0.20s;"><span style="display:block;text-align-last:justify;">In current form, subtle human</span><span style="display:block;text-align-last:justify;">sentiments mostly get lost because we</span>try to map them on to an absolute scale</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:44.179%;font-size:1.852cqw;line-height:2.519cqw;font-weight:400;color:#fdfdfd;left:70.733%;--d:0.27s;">with no base line reference</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:65.111%;font-size:1.776cqw;line-height:2.592cqw;font-weight:400;color:#fdfdfd;left:50.267%;transform:translateX(-50%);text-align:center;--d:0.39s;">This system,<br>however, has<br>some flaws</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:73.113%;font-size:1.892cqw;line-height:2.573cqw;font-weight:400;color:#fbfbfb;left:0.267%;--d:0.44s;">WARRANTS RECALL</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:73.644%;font-size:1.864cqw;line-height:2.535cqw;font-weight:400;color:#fdfdfd;left:84.933%;--d:0.45s;">SOCIETAL BIAS</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:77.594%;font-size:1.904cqw;line-height:2.733cqw;font-weight:400;color:#fbfbfb;left:70.867%;width:29.333%;text-align:justify;--d:0.47s;"><span style="display:block;text-align-last:justify;">As people share opinions, biases</span>may creep in and one’s pristine</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:78.765%;font-size:1.915cqw;line-height:2.833cqw;font-weight:400;color:#fcfcfc;left:0.067%;width:30.533%;text-align:justify;--d:0.48s;"><span style="display:block;text-align-last:justify;">Since conducted after the</span>experience, it often requires users</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:85.686%;font-size:1.903cqw;line-height:2.583cqw;font-weight:400;color:#fcfcfc;left:64.333%;width:35.800%;text-align:justify;--d:0.52s;"><span style="display:block;text-align-last:justify;">impression may not remain so.</span><span style="display:block;text-align-last:justify;">Sometimes, it is the need to ‘fit in’, that</span><span style="display:block;margin-top:0.200cqw;text-align-last:justify;">causes people to produce an expected</span>reaction, as opposed to actual one.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:86.857%;font-size:1.918cqw;line-height:2.683cqw;font-weight:400;color:#fbfbfb;left:0.067%;width:37.667%;text-align:justify;--d:0.52s;"><span style="display:block;text-align-last:justify;">to rely on memory for answering the</span><span style="display:block;text-align-last:justify;">questions, &amp; literature shows how</span>memory is not often our strongest suite.</p>
-                      </div>
-                      <div class="cs-mcustom em-m">
-                        <p>Over the years, asking people how they felt during an experience has not changed much, if at all. You are required to fill out a form, earlier on paper, now on the internet, asking you to put a number on your feelings, often between 1 to 5.</p>
-                        <p class="em-hub">This system,<br>however, has<br>some flaws</p>
-                        <div class="em-item"><span class="em-ic"><img loading="lazy" src="../img/Emoi/s/s4-g1.png" alt=""></span><div><p class="em-h">NOT A PRIORITY</p><p>Your customers do not have much of an incentive to provide feedback. Besides, questionnaires forces people to take valuable time out of their schedule</p></div></div>
-                        <div class="em-item"><span class="em-ic em-think"><img loading="lazy" src="../img/Emoi/s/s4-g5.png" alt=""></span><div><p class="em-h">WARRANTS RECALL</p><p>Since conducted after the experience, it often requires users to rely on memory for answering the questions, &amp; literature shows how memory is not often our strongest suite.</p></div></div>
-                        <div class="em-item"><span class="em-ic"><img loading="lazy" src="../img/Emoi/s/s4-g2.png" alt=""></span><div><p class="em-h">QUESTIONABLE SCALE</p><p>In current form, subtle human sentiments mostly get lost because we try to map them on to an absolute scale with no base line reference</p></div></div>
-                        <div class="em-item"><span class="em-ic"><img loading="lazy" src="../img/Emoi/s/s4-g4.png" alt=""></span><div><p class="em-h">SOCIETAL BIAS</p><p>As people share opinions, biases may creep in and one’s pristine impression may not remain so. Sometimes, it is the need to ‘fit in’, that causes people to produce an expected reaction, as opposed to actual one.</p></div></div>
-                      </div>
-                    </div>
-                    <br><br> <br>
-                    <h3>So what if.. </h3>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/292;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s5-g1.png" alt="" style="position:absolute;left:89.533%;top:16.781%;width:9.200%;height:80.137%;--d:0.10s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s5-g2.png" alt="" style="position:absolute;left:0.000%;top:20.205%;width:8.333%;height:79.795%;--d:0.12s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:-0.650%;font-size:1.951cqw;line-height:2.653cqw;font-weight:400;color:#9c9c9c;left:89.600%;--d:0.00s;">80% happy</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:28.211%;font-size:1.885cqw;line-height:2.683cqw;font-weight:400;color:#fcfcfc;left:13.800%;width:30.133%;text-align:justify;--d:0.17s;"><span style="display:block;text-align-last:justify;">What if people don’t explicitly</span><span style="display:block;text-align-last:justify;">have to give feedback, but could</span><span style="display:block;text-align-last:justify;">let us know how they feel simply</span>through natural reactions?</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:29.495%;font-size:1.857cqw;line-height:2.650cqw;font-weight:400;color:#fcfcfc;left:52.200%;width:31.333%;text-align:justify;--d:0.18s;"><span style="display:block;text-align-last:justify;">What if we can capture the</span><span style="display:block;text-align-last:justify;">experience in terms more relatable</span><span style="display:block;text-align-last:justify;">like attention or affect or simply,</span><span style="display:block;margin-top:0.150cqw;">happiness quotient?</span></p>
-                      </div>
-                      <div class="cs-mcustom em-m">
-                        <div class="em-wi"><img loading="lazy" class="em-face" src="../img/Emoi/s/s5-g2.png" alt=""><p>What if people don’t explicitly have to give feedback, but could let us know how they feel simply through natural reactions?</p></div>
-                        <div class="em-wi"><p>What if we can capture the experience in terms more relatable like attention or affect or simply, happiness quotient?</p><figure class="em-happy"><figcaption>80% happy</figcaption><img loading="lazy" class="em-face" src="../img/Emoi/s/s5-g1.png" alt=""></figure></div>
-                      </div>
-                    </div>
-                    <br>
-                    <br>
-                    <h1 id="btc">Behind The Curtains</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/483;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:66.667%;top:0.828%;width:32.933%;height:62.112%;--d:0.00s;"><img loading="lazy" src="../img/Emoi/s/s6-wordcloud.jpg" alt="Word cloud: facial expressions, heart rate, brain wave, vocal expression, skin conductance, body posture, pupil response, breathing pattern" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:19.526%;font-size:1.865cqw;line-height:2.625cqw;font-weight:400;color:#fcfcfc;left:0.067%;width:59.600%;text-align:justify;--d:0.12s;"><span style="display:block;text-align-last:justify;">Most apparent way to judge how a person is feeling, is to observe</span><span style="display:block;text-align-last:justify;">their reaction (both voluntary and involuntary). Literature suggests</span>many ways in which a person’s affective state manifests itself</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:76.708%;font-size:1.876cqw;line-height:2.733cqw;font-weight:400;color:#fafafa;left:37.733%;--d:0.46s;">The processing can be seen<br>as simple 3 step approach</p>
-                      </div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/182;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s6-g1.png" alt="" style="position:absolute;left:30.000%;top:18.681%;width:5.267%;height:51.099%;--d:0.11s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s6-g2.png" alt="" style="position:absolute;left:64.533%;top:23.626%;width:6.067%;height:49.451%;--d:0.14s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s6-g3.png" alt="" style="position:absolute;left:46.333%;top:25.824%;width:6.800%;height:35.714%;--d:0.15s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:80.758%;font-size:1.767cqw;line-height:2.403cqw;font-weight:400;color:#fefefe;left:29.200%;--d:0.50s;">Capture</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:81.810%;font-size:1.775cqw;line-height:2.414cqw;font-weight:400;color:#fdfdfd;left:46.667%;--d:0.50s;">Process</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:82.109%;font-size:1.820cqw;line-height:2.475cqw;font-weight:400;color:#f3f3f3;left:63.600%;--d:0.51s;">Visualize</p>
-                      </div>
-                      <div class="cs-mcustom em-m">
-                        <ul class="em-steps">
-                          <li><img loading="lazy" src="../img/Emoi/s/s6-g1.png" alt="">Capture</li>
-                          <li><img loading="lazy" src="../img/Emoi/s/s6-g3.png" alt="">Process</li>
-                          <li><img loading="lazy" src="../img/Emoi/s/s6-g2.png" alt="">Visualize</li>
-                        </ul>
-                      </div>
-                    </div>
-
-                    <br><br> 
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/579;">
-                      <div class="cs-s" style="position:absolute;left:0.000%;top:0.000%;width:17.133%;height:13.472%;background:#3b3b3b;--d:0.00s;"></div>
-                      <svg class="cs-v" viewBox="0 0 1500 579" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;"><rect x="0.0" y="78.0" width="257.0" height="1.0" fill="#0f0f0f"/><rect x="257.0" y="0.0" width="1.0" height="78.0" fill="#0f0f0f"/></svg>
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s7-g1.png" alt="" style="position:absolute;left:60.400%;top:58.031%;width:13.067%;height:37.306%;--d:0.35s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s7-g2.png" alt="" style="position:absolute;left:27.733%;top:58.722%;width:10.467%;height:33.506%;--d:0.35s;">
-                      <p class="cs-t" role="heading" aria-level="3" style="position:absolute;margin:0;white-space:nowrap;top:2.472%;font-size:2.175cqw;line-height:2.958cqw;font-weight:400;color:#ffffff;left:3.867%;--d:0.02s;">CAPTURE</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:25.216%;font-size:1.818cqw;line-height:2.667cqw;font-weight:400;color:#fefefe;left:3.467%;width:96.333%;text-align:justify;--d:0.16s;"><span style="display:block;text-align-last:justify;">Given the constraints on accessibility of technology, we decided to capture a person’s emotional state through</span>Facial Expressions and levels of arousal through Skin Conductance. We created two prototypes:</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:64.983%;font-size:2.257cqw;line-height:3.367cqw;font-weight:400;color:#fefefe;right:0.267%;text-align:right;--d:0.40s;">Skin Conductance<br>To Arousal</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:67.444%;font-size:2.247cqw;line-height:3.267cqw;font-weight:400;color:#fefefe;left:3.600%;--d:0.41s;">Facial Expression<br>to Emotion</p>
-                      </div>
-                      <div class="cs-mcustom em-m">
-                        <p class="em-tag" role="heading" aria-level="3">CAPTURE</p>
-                        <p>Given the constraints on accessibility of technology, we decided to capture a person’s emotional state through Facial Expressions and levels of arousal through Skin Conductance. We created two prototypes:</p>
-                        <div class="em-proto"><p>Facial Expression<br>to Emotion</p><img loading="lazy" src="../img/Emoi/s/s7-g2.png" alt=""></div>
-                        <div class="em-proto em-proto-r"><img loading="lazy" src="../img/Emoi/s/s7-g1.png" alt=""><p>Skin Conductance<br>To Arousal</p></div>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/580;">
-                      <div class="cs-s" style="position:absolute;left:0.133%;top:78.793%;width:17.133%;height:13.448%;background:#3b3b3b;--d:0.47s;"></div>
-                      <svg class="cs-v" viewBox="0 579 1500 580" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;"><rect x="2.0" y="1114.0" width="257.0" height="1.0" fill="#212121"/><rect x="259.0" y="1036.0" width="1.0" height="78.0" fill="#212121"/><rect x="259.0" y="1114.0" width="1.0" height="1.0" fill="#212121"/></svg>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:4.073%;font-size:1.837cqw;line-height:2.583cqw;font-weight:400;color:#fcfcfc;left:59.800%;width:40.400%;text-align:justify;--d:0.03s;"><span style="display:block;text-align-last:justify;">Skin conductance is the phenomenon that the</span><span style="display:block;text-align-last:justify;">skin momentarily becomes a better conductor</span><span style="display:block;text-align-last:justify;">of electricity when physiologically arousing</span><span style="display:block;margin-top:0.117cqw;text-align-last:justify;">stimuli is encountered. Since fingertips are</span><span style="display:block;text-align-last:justify;">considered to be most sensitive to this</span><span style="display:block;text-align-last:justify;">measure, we used small bands that uses wore</span><span style="display:block;margin-top:0.117cqw;text-align-last:justify;">on their fingers. The users were then engaged</span><span style="display:block;text-align-last:justify;">in a video, while we captured the skin</span>conductance values through the setup.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:4.343%;font-size:1.830cqw;line-height:2.508cqw;font-weight:400;color:#fbfbfb;left:3.400%;width:36.933%;text-align:justify;--d:0.03s;"><span style="display:block;text-align-last:justify;">In a user’s setting, we capture their facial</span><span style="display:block;text-align-last:justify;">expressions through video camera feed,</span><span style="display:block;margin-top:0.150cqw;text-align-last:justify;">which is then analysed to identify the</span><span style="display:block;margin-top:0.125cqw;text-align-last:justify;">affective state of the user using</span><span style="display:block;text-align-last:justify;">probabilistic values for 8 basic emotions -</span><span style="display:block;margin-top:0.317cqw;text-align-last:justify;">Happy, Sad, Anger, Disgust, Contempt,</span>Neutral, Surprise, Fear.</p>
-                      <p class="cs-t" role="heading" aria-level="3" style="position:absolute;margin:0;white-space:nowrap;top:81.772%;font-size:2.179cqw;line-height:2.963cqw;font-weight:400;color:#fefefe;left:4.000%;--d:0.50s;">PROCESS</p>
-                      </div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/713;">
-                      <svg class="cs-v" viewBox="0 1159 1500 713" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;"><line x1="670.4" y1="1472.3" x2="650.3" y2="1485.6" stroke="#959595" stroke-width="2.9"/><line x1="884.4" y1="1483.7" x2="866.2" y2="1472.4" stroke="#989898" stroke-width="2.8"/><line x1="914.5" y1="1511.7" x2="928.8" y2="1529.1" stroke="#989898" stroke-width="2.8"/><line x1="620.0" y1="1513.2" x2="605.2" y2="1534.6" stroke="#929292" stroke-width="3.3"/><line x1="949.9" y1="1715.2" x2="940.9" y2="1735.1" stroke="#8d8d8d" stroke-width="3.2"/><line x1="687.9" y1="1822.4" x2="640.8" y2="1791.5" stroke="#959595" stroke-width="3.2"/><line x1="874.8" y1="1806.0" x2="851.2" y2="1820.6" stroke="#929292" stroke-width="3.1"/></svg>
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s7-g3.png" alt="" style="position:absolute;left:37.933%;top:39.832%;width:26.600%;height:55.961%;--d:0.24s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s7-g4.png" alt="" style="position:absolute;left:62.800%;top:55.540%;width:1.000%;height:3.506%;--d:0.33s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s7-g5.png" alt="" style="position:absolute;left:38.467%;top:55.961%;width:1.133%;height:3.787%;--d:0.34s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s7-g6.png" alt="" style="position:absolute;left:38.800%;top:77.419%;width:2.200%;height:7.153%;--d:0.46s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:5.154%;font-size:1.801cqw;line-height:2.567cqw;font-weight:400;color:#fcfcfc;left:3.467%;width:28.000%;text-align:justify;--d:0.03s;"><span style="display:block;text-align-last:justify;">The data captured from the</span><span style="display:block;text-align-last:justify;">input, either video or skin</span><span style="display:block;text-align-last:justify;">conductance feed, is analyzed in</span><span style="display:block;margin-top:0.167cqw;text-align-last:justify;">the backend using Microsoft</span><span style="display:block;text-align-last:justify;">Cognitive Services APIs and</span>Affectiva SDK.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:5.189%;font-size:1.846cqw;line-height:2.533cqw;font-weight:400;color:#fcfcfc;left:71.933%;width:28.267%;text-align:justify;--d:0.03s;"><span style="display:block;text-align-last:justify;">The results received after</span><span style="display:block;text-align-last:justify;">analysis are further filtered and</span><span style="display:block;margin-top:0.267cqw;text-align-last:justify;">aggregated, so as to be</span><span style="display:block;text-align-last:justify;">adapted according to the</span><span style="display:block;text-align-last:justify;">circumplex representation of</span>affect</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:28.963%;font-size:1.421cqw;line-height:1.933cqw;font-weight:400;color:#f0f0f0;left:47.200%;--d:0.18s;">High Arousal</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:40.608%;font-size:1.026cqw;line-height:1.395cqw;font-weight:400;color:#ededed;left:45.067%;--d:0.24s;">Tensed</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:40.434%;font-size:1.147cqw;line-height:1.560cqw;font-weight:400;color:#dedede;left:54.467%;--d:0.24s;">Alert</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:45.973%;font-size:1.099cqw;line-height:1.495cqw;font-weight:400;color:#e5e5e5;left:57.800%;--d:0.28s;">Excited</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:46.314%;font-size:1.106cqw;line-height:1.504cqw;font-weight:400;color:#f5f5f5;left:40.867%;--d:0.28s;">Nervous</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:52.274%;font-size:1.106cqw;line-height:1.505cqw;font-weight:400;color:#f3f3f3;left:60.400%;--d:0.32s;">Elated</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:52.938%;font-size:1.084cqw;line-height:1.474cqw;font-weight:400;color:#eeeeee;left:38.667%;--d:0.32s;">Stressed</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:59.057%;font-size:1.169cqw;line-height:1.589cqw;font-weight:400;color:#e5e5e5;left:62.200%;--d:0.35s;">Happy</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:59.684%;font-size:1.123cqw;line-height:1.527cqw;font-weight:400;color:#e7e7e7;left:36.800%;--d:0.36s;">Upset</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:63.990%;font-size:1.389cqw;line-height:2.100cqw;font-weight:400;color:#f0f0f0;left:23.733%;--d:0.39s;">Negative Affect<br>(Unpleasant)</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:63.955%;font-size:1.375cqw;line-height:2.067cqw;font-weight:400;color:#f4f4f4;left:69.200%;--d:0.39s;">Positive Affect<br>(Pleasant)</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:74.267%;font-size:1.125cqw;line-height:1.531cqw;font-weight:400;color:#e7e7e7;left:37.000%;--d:0.45s;">Sad</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:74.469%;font-size:1.180cqw;line-height:1.604cqw;font-weight:400;color:#ececec;left:62.000%;--d:0.45s;">Content</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:81.277%;font-size:1.127cqw;line-height:1.532cqw;font-weight:400;color:#eeeeee;left:59.933%;--d:0.49s;">Serene</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:84.863%;font-size:1.120cqw;line-height:1.523cqw;font-weight:400;color:#eaeaea;left:39.333%;--d:0.51s;">Depressed</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:87.342%;font-size:1.103cqw;line-height:1.500cqw;font-weight:400;color:#e9e9e9;left:57.667%;--d:0.53s;">Relaxed</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:92.931%;font-size:1.069cqw;line-height:1.454cqw;font-weight:400;color:#ececec;left:54.000%;--d:0.56s;">Calm</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:93.092%;font-size:1.153cqw;line-height:1.568cqw;font-weight:400;color:#e6e6e6;left:45.933%;--d:0.56s;">Bored</p>
-                      </div>
-                      <div class="cs-mcustom em-m">
-                        <p>The data captured from the input, either video or skin conductance feed, is analyzed in the backend using Microsoft Cognitive Services APIs and Affectiva SDK.</p>
-                        <p>The results received after analysis are further filtered and aggregated, so as to be adapted according to the circumplex representation of affect</p>
-                        <figure class="em-cm">
-                          <p class="em-ax">High Arousal</p>
-                          <div class="em-cm-row">
-                            <p class="em-ax em-ax-l">Negative Affect (Unpleasant)</p>
-                            <div class="em-circ"><div class="em-circ-in" aria-hidden="true">
-                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 1159 1500 713'%3E%3Cline x1='670.4' y1='1472.3' x2='650.3' y2='1485.6' stroke='%23959595' stroke-width='2.9'/%3E%3Cline x1='884.4' y1='1483.7' x2='866.2' y2='1472.4' stroke='%23989898' stroke-width='2.8'/%3E%3Cline x1='914.5' y1='1511.7' x2='928.8' y2='1529.1' stroke='%23989898' stroke-width='2.8'/%3E%3Cline x1='620.0' y1='1513.2' x2='605.2' y2='1534.6' stroke='%23929292' stroke-width='3.3'/%3E%3Cline x1='949.9' y1='1715.2' x2='940.9' y2='1735.1' stroke='%238d8d8d' stroke-width='3.2'/%3E%3Cline x1='687.9' y1='1822.4' x2='640.8' y2='1791.5' stroke='%23959595' stroke-width='3.2'/%3E%3Cline x1='874.8' y1='1806.0' x2='851.2' y2='1820.6' stroke='%23929292' stroke-width='3.1'/%3E%3C/svg%3E" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;">
-                            <img loading="lazy" src="../img/Emoi/s/s7-g3.png" alt="" style="position:absolute;left:37.933%;top:39.832%;width:26.600%;height:55.961%;">
-                            <img loading="lazy" src="../img/Emoi/s/s7-g4.png" alt="" style="position:absolute;left:62.800%;top:55.540%;width:1.000%;height:3.506%;">
-                            <img loading="lazy" src="../img/Emoi/s/s7-g5.png" alt="" style="position:absolute;left:38.467%;top:55.961%;width:1.133%;height:3.787%;">
-                            <img loading="lazy" src="../img/Emoi/s/s7-g6.png" alt="" style="position:absolute;left:38.800%;top:77.419%;width:2.200%;height:7.153%;">
-                            <span class="em-cl" style="left:45.067%;top:40.608%;font-size:1.026cqw;line-height:1.395cqw;color:#ededed;">Tensed</span>
-                            <span class="em-cl" style="left:54.467%;top:40.434%;font-size:1.147cqw;line-height:1.560cqw;color:#dedede;">Alert</span>
-                            <span class="em-cl" style="left:57.800%;top:45.973%;font-size:1.099cqw;line-height:1.495cqw;color:#e5e5e5;">Excited</span>
-                            <span class="em-cl" style="left:40.867%;top:46.314%;font-size:1.106cqw;line-height:1.504cqw;color:#f5f5f5;">Nervous</span>
-                            <span class="em-cl" style="left:60.400%;top:52.274%;font-size:1.106cqw;line-height:1.505cqw;color:#f3f3f3;">Elated</span>
-                            <span class="em-cl" style="left:38.667%;top:52.938%;font-size:1.084cqw;line-height:1.474cqw;color:#eeeeee;">Stressed</span>
-                            <span class="em-cl" style="left:62.200%;top:59.057%;font-size:1.169cqw;line-height:1.589cqw;color:#e5e5e5;">Happy</span>
-                            <span class="em-cl" style="left:36.800%;top:59.684%;font-size:1.123cqw;line-height:1.527cqw;color:#e7e7e7;">Upset</span>
-                            <span class="em-cl" style="left:37.000%;top:74.267%;font-size:1.125cqw;line-height:1.531cqw;color:#e7e7e7;">Sad</span>
-                            <span class="em-cl" style="left:62.000%;top:74.469%;font-size:1.180cqw;line-height:1.604cqw;color:#ececec;">Content</span>
-                            <span class="em-cl" style="left:59.933%;top:81.277%;font-size:1.127cqw;line-height:1.532cqw;color:#eeeeee;">Serene</span>
-                            <span class="em-cl" style="left:39.333%;top:84.863%;font-size:1.120cqw;line-height:1.523cqw;color:#eaeaea;">Depressed</span>
-                            <span class="em-cl" style="left:57.667%;top:87.342%;font-size:1.103cqw;line-height:1.500cqw;color:#e9e9e9;">Relaxed</span>
-                            <span class="em-cl" style="left:54.000%;top:92.931%;font-size:1.069cqw;line-height:1.454cqw;color:#ececec;">Calm</span>
-                            <span class="em-cl" style="left:45.933%;top:93.092%;font-size:1.153cqw;line-height:1.568cqw;color:#e6e6e6;">Bored</span>
-                            </div></div>
-                            <p class="em-ax em-ax-r">Positive Affect (Pleasant)</p>
-                          </div>
-                          <p class="em-ax">Low Arousal</p>
-                          <figcaption>Circumplex Model of Affect</figcaption>
-                        </figure>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/527;">
-                      <div class="cs-s" style="position:absolute;left:0.000%;top:37.761%;width:17.133%;height:14.801%;background:#3b3b3b;--d:0.23s;"></div>
-                      <svg class="cs-v" viewBox="0 1872 1500 527" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;"><rect x="0.0" y="2070.0" width="257.0" height="1.0" fill="#1f1f1f"/><rect x="257.0" y="2071.0" width="1.0" height="78.0" fill="#1f1f1f"/><rect x="257.0" y="2070.0" width="1.0" height="1.0" fill="#1f1f1f"/></svg>
-                      <p class="cs-t" data-m="drop" style="position:absolute;margin:0;white-space:nowrap;top:5.157%;font-size:1.355cqw;line-height:1.843cqw;font-weight:400;color:#fafafa;left:47.733%;--d:0.04s;">Low Arousal</p>
-                      <p class="cs-t" data-m="drop" style="position:absolute;margin:0;white-space:nowrap;top:20.579%;font-size:1.426cqw;line-height:1.940cqw;font-weight:400;color:#989898;left:43.333%;--d:0.13s;">Circumplex Model of Affect</p>
-                      <p class="cs-t" role="heading" aria-level="3" style="position:absolute;margin:0;white-space:nowrap;top:40.412%;font-size:2.209cqw;line-height:3.004cqw;font-weight:400;color:#fdfdfd;left:3.600%;--d:0.26s;">VISUALIZE</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:69.296%;font-size:1.807cqw;line-height:2.642cqw;font-weight:400;color:#fcfcfc;left:3.133%;width:96.400%;text-align:justify;--d:0.42s;"><span style="display:block;text-align-last:justify;">The results are exposed through an Angular JS based web portal, showcasing real time affective responses of the</span><span style="display:block;text-align-last:justify;">captured input using various data visualization techniques. This enables the user to understand and approximate</span>the underlying human sentiments and make informed decisions based on this feedback.</p>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/374;">
-                      <svg class="cs-v" viewBox="0 2399 1500 374" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;"><rect x="177.0" y="2455.0" width="1.0" height="2.0" fill="#c2c2c2"/><rect x="187.0" y="2455.0" width="1.0" height="2.0" fill="#c2c2c2"/><rect x="181.0" y="2457.0" width="1.0" height="2.0" fill="#c2c2c2"/><rect x="183.0" y="2457.0" width="1.0" height="2.0" fill="#c2c2c2"/><rect x="181.0" y="2461.0" width="1.0" height="2.0" fill="#c2c2c2"/><rect x="183.0" y="2461.0" width="1.0" height="2.0" fill="#c2c2c2"/><rect x="177.0" y="2463.0" width="1.0" height="2.0" fill="#c2c2c2"/><rect x="187.0" y="2463.0" width="1.0" height="2.0" fill="#c2c2c2"/><rect x="180.0" y="2460.0" width="1.0" height="1.0" fill="#c2c2c2"/><rect x="178.0" y="2455.0" width="3.0" height="4.0" fill="#c2c2c2"/><rect x="184.0" y="2455.0" width="3.0" height="4.0" fill="#c2c2c2"/><rect x="178.0" y="2461.0" width="3.0" height="4.0" fill="#c2c2c2"/><rect x="184.0" y="2461.0" width="3.0" height="4.0" fill="#c2c2c2"/></svg>
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s7-g7.png" alt="" style="position:absolute;left:46.467%;top:12.032%;width:10.333%;height:41.444%;--d:0.07s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s7-g8.png" alt="" style="position:absolute;left:11.533%;top:13.369%;width:10.200%;height:39.840%;--d:0.08s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s7-g9.png" alt="" style="position:absolute;left:82.533%;top:13.369%;width:8.267%;height:33.155%;--d:0.08s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s7-g10.png" alt="" style="position:absolute;left:14.533%;top:14.439%;width:0.867%;height:3.743%;--d:0.09s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:61.564%;font-size:1.808cqw;line-height:2.433cqw;font-weight:400;color:#fafafa;left:73.267%;width:26.933%;text-align:justify;--d:0.37s;"><span style="display:block;text-align-last:justify;">Arousal vs Time graph,</span><span style="display:block;text-align-last:justify;">capturing how user’s level of</span><span style="display:block;margin-top:0.300cqw;text-align-last:justify;">excitement and engagement</span>varied over time.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:61.631%;font-size:1.823cqw;line-height:2.600cqw;font-weight:400;color:#fbfbfb;left:3.133%;width:27.000%;text-align:justify;--d:0.38s;"><span style="display:block;text-align-last:justify;">On a time axis to understand</span><span style="display:block;text-align-last:justify;">how the emotion distribution</span>varied over time</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:62.617%;font-size:1.784cqw;line-height:2.508cqw;font-weight:400;color:#fafafa;left:38.133%;width:27.133%;text-align:justify;--d:0.38s;"><span style="display:block;text-align-last:justify;">In a spider graph, capturing the</span><span style="display:block;text-align-last:justify;">relative difference in the</span>individual emotions</p>
-                      </div>
-                    </div>
-                    <br>
-                    <br>
-
-                    <h1 id="applications">Applications</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/513;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s8-g1.png" alt="" style="position:absolute;left:0.533%;top:20.078%;width:5.200%;height:15.010%;--d:0.12s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s8-g2.png" alt="" style="position:absolute;left:0.533%;top:76.998%;width:6.733%;height:9.552%;--d:0.46s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:-0.707%;font-size:1.799cqw;line-height:2.550cqw;font-weight:400;color:#f9f9f9;left:22.067%;width:77.867%;text-align:justify;--d:0.00s;"><span style="display:block;text-align-last:justify;">Professionals in UX industry can quantitatively evaluate the cognitive aspects of an</span><span style="display:block;text-align-last:justify;">experience, which may often get lost in transcription. This enables them to back their</span><span style="display:block;text-align-last:justify;">insights with real-time data when proposing a feature improvement to engineering and</span><span style="display:block;margin-top:0.150cqw;">management teams.</span></p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:0.877%;font-size:1.716cqw;line-height:2.600cqw;font-weight:400;color:#f8f8f8;left:0.267%;--d:0.01s;">UX Research<br>&amp; User Testing</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:55.750%;font-size:1.836cqw;line-height:2.600cqw;font-weight:400;color:#fafafa;left:21.933%;width:77.733%;text-align:justify;--d:0.34s;"><span style="display:block;text-align-last:justify;">Video games warrant user engagement - which can be measured in terms of attention</span><span style="display:block;text-align-last:justify;">span, excitement levels and emotions. Emoi can not only be used during User and Play</span><span style="display:block;text-align-last:justify;">Testing, but it can also be used to customise the game experience for players on the fly,</span>while they are engaged in the game.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:63.212%;font-size:1.738cqw;line-height:2.363cqw;font-weight:400;color:#fafafa;left:0.333%;--d:0.39s;">Video Games</p>
-                      </div>
-                      <div class="cs-mcustom em-m">
-                        <div class="em-app"><p class="em-app-h"><img loading="lazy" src="../img/Emoi/s/s8-g1.png" alt="">UX Research<br>&amp; User Testing</p><p>Professionals in UX industry can quantitatively evaluate the cognitive aspects of an experience, which may often get lost in transcription. This enables them to back their insights with real-time data when proposing a feature improvement to engineering and management teams.</p></div>
-                        <div class="em-app"><p class="em-app-h"><img loading="lazy" src="../img/Emoi/s/s8-g2.png" alt="">Video Games</p><p>Video games warrant user engagement - which can be measured in terms of attention span, excitement levels and emotions. Emoi can not only be used during User and Play Testing, but it can also be used to customise the game experience for players on the fly, while they are engaged in the game.</p></div>
-                      </div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/598;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s8-g3.png" alt="" style="position:absolute;left:0.733%;top:26.087%;width:5.400%;height:10.201%;--d:0.16s;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s8-g4.png" alt="" style="position:absolute;left:1.533%;top:75.753%;width:4.400%;height:9.866%;--d:0.45s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:10.640%;font-size:1.736cqw;line-height:2.583cqw;font-weight:400;color:#fdfdfd;left:22.067%;width:78.000%;text-align:justify;--d:0.07s;"><span style="display:block;text-align-last:justify;">Emoi can also be used to analyse the experience of various movie goers, particularly during</span><span style="display:block;text-align-last:justify;">pre-screening phase, to understand how they were feeling while watching the movie. This</span><span style="display:block;text-align-last:justify;">can provide interesting insights which can be fruitful in editing the movie further, before</span>actual release.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:15.096%;font-size:1.738cqw;line-height:2.364cqw;font-weight:400;color:#f6f6f6;left:0.267%;--d:0.10s;">Movies</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:59.281%;font-size:1.810cqw;line-height:2.600cqw;font-weight:400;color:#fcfcfc;left:22.533%;width:77.533%;text-align:justify;--d:0.36s;"><span style="display:block;text-align-last:justify;">Emoi can be used to understand the engagement levels of participants in an event/</span>workshop, which in turn can inform the organisers about the the effectiveness of speakers.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:58.863%;font-size:1.720cqw;line-height:2.667cqw;font-weight:400;color:#fbfbfb;left:0.200%;--d:0.36s;">Events<br>&amp; Workshops</p>
-                      </div>
-                      <div class="cs-mcustom em-m">
-                        <div class="em-app"><p class="em-app-h"><img loading="lazy" src="../img/Emoi/s/s8-g3.png" alt="">Movies</p><p>Emoi can also be used to analyse the experience of various movie goers, particularly during pre-screening phase, to understand how they were feeling while watching the movie. This can provide interesting insights which can be fruitful in editing the movie further, before actual release.</p></div>
-                        <div class="em-app"><p class="em-app-h"><img loading="lazy" src="../img/Emoi/s/s8-g4.png" alt="">Events<br>&amp; Workshops</p><p>Emoi can be used to understand the engagement levels of participants in an event/ workshop, which in turn can inform the organisers about the the effectiveness of speakers.</p></div>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/368;">
-                      <img loading="lazy" class="cs-g" src="../img/Emoi/s/s8-g5.png" alt="" style="position:absolute;left:48.933%;top:77.174%;width:6.333%;height:22.826%;--d:0.46s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:22.860%;font-size:1.819cqw;line-height:2.517cqw;font-weight:400;color:#fafafa;left:26.867%;width:50.667%;text-align:justify;--d:0.14s;"><span style="display:block;text-align-last:justify;">Emoi turn the table on feedback gathering process by</span><span style="display:block;text-align-last:justify;">taking the onus of giving and collecting the correct input</span><span style="display:block;text-align-last:justify;">off the users and researchers, respectively, allowing them</span><span style="display:block;margin-top:0.117cqw;">to be more natural and relaxed throughout the process.</span></p>
-                      </div>
-                    </div>
-
-                    <!-- begin of illustation -->
-
-                    <!-- end of illustation -->
-
-                    </di>
-                  </div>
-                  <footer class="article-footer">
-                    <div class="article-details">
-
-                      <div class="footer-right btns-action mt-4 ml-4 mr-4">
-                        <a class="btn btn-transp-arrow btn-outline btn-primary btn-round btn-faint" style="float:right" href="wheelchair.html">
-                          <span class="icon arrow-right"></span>
-                          <span class="text">Next</span>
-                        </a>
-                      </div>
-
-                      <div class="footer-left btns-action mt-4 ml-4 mr-4">
-                        <a class="btn btn-transp-arrow btn-outline btn-primary btn-round icon-left btn-faint" style="float:left" href="poison.html">
-                          <span class="icon arrow-left"></span>
-                          <span class="text">Prev</span>
-                        </a>
-                      </div>
-
-                    </div>
-                  </footer>
-              </article>
-            </div>
-          </div>
-          <!-- end of text content -->
-        </div>
-        <!-- end of item -->
-
-      </div>
-      <!-- End of section wrapper -->
+  <main class="case wrap">
+    <div class="side">
+      <a class="back" href="../index.html#work"><i aria-hidden="true">←</i> Back to Works</a>
+      <nav class="toc" aria-labelledby="toc-h">
+        <p id="toc-h">Contents</p>
+        <ol>
+            <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#problem">02 / Problem Space<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#btc">03 / Behind The Curtains<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#applications">04 / Applications<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+        </ol>
+      </nav>
+      <a class="up" href="#top">scroll <b>↑</b> for top,<br>you’ve reached the end</a>
     </div>
-    <!-- End of list two side 1 section -->
+
+    <article>
+      <h1>Emoi</h1>
+      <p class="sub">Intelligent Feedback Solicitation</p>
+      <ul class="chips"><li>HCI</li><li>UX Research</li><li>Affective Computing</li></ul>
+
+      <section id="summary" class="part first" aria-labelledby="h1">
+        <div>
+          <h2 id="h1"><span>01 /</span> Summary</h2>
+          <p class="opening"><b>Emoi</b> is an intelligent, non-intrusive way to solicit your user’s feedback.</p>
+          <p>It helps one identify the details that you, as a company, product designer or user researcher, may be seeking, but <b>without explicit questioning</b> (through surveys or questionnaires).</p>
+        </div>
+        <div class="live"><svg class="fig" data-fig="scores" viewBox="0 -14 250 150" role="img" aria-label="A face with emotion scores: neutral 54.044, happiness 17.244, sadness 3.621, anger 2.997, disgust 0.684, surprise 0.097, fear 0.030"><text x="46" y="8" style="font-size:14px;">neutral</text><text x="46" y="24" style="font-size:14px;">54.044</text><text x="110" y="14" class="quiet" style="font-size:11px;">anger</text><text x="110" y="27" class="quiet" style="font-size:11px;">2.997</text><text x="14" y="48" class="quiet" style="font-size:11px;">fear</text><text x="14" y="61" class="quiet" style="font-size:11px;">0.030</text><text x="68" y="54" class="quiet" style="font-size:11px;">happiness</text><text x="68" y="67" class="quiet" style="font-size:11px;">17.244</text><text x="122" y="58" class="quiet" style="font-size:11px;">disgust</text><text x="122" y="71" class="quiet" style="font-size:11px;">0.684</text><text x="24" y="90" class="quiet" style="font-size:11px;">sadness</text><text x="24" y="103" class="quiet" style="font-size:11px;">3.621</text><text x="92" y="98" class="quiet" style="font-size:11px;">surprise</text><text x="92" y="111" class="quiet" style="font-size:11px;">0.097</text></svg></div>
+        <div class="whole">
+<ul class="cells wide after" style="--n:2"><li class="live"><svg class="fig" data-fig="observe" viewBox="0 -24 190 132" aria-hidden="true"></svg><p>The system <b>observes the user’s physiology</b>, while she is immersed in an experience, capturing fine details of her natural reactions.</p></li><li class="live"><svg class="fig" data-fig="spider" viewBox="0 -24 190 132" aria-hidden="true"></svg><p>It then <b>analyzes these reactions</b> to infer user’s emotional state and visualizes it into a dynamic interactive representation.</p></li></ul>
+<div class="slip"><p>Emoi aims to <b>quantify the qualitative aspects</b> of customer and user research, allowing it to act as a proxy for observations that are considered vague and subjective otherwise. This quantification will not only facilitate objective decisions, but also prove to be the evidence when researchers propose feature improvements to engineering and management teams.</p></div>
+        </div>
+      </section>
+
+      <section id="problem" class="part" aria-labelledby="h2">
+        <h2 id="h2"><span>02 /</span> Problem Space</h2>
+<div class="duo"><div><p>As much tiring it is for the researchers to get accurate feedback, it is more so is for the customers, since the current practices warrants them to take time off of their actual priorities and go out of their way fulfill the feedback needs.</p>
+<p>Because honestly, <b>those awe-filled eyes when you feel inspired, that nose twitch when you cringe, and that smirk when you’re trying hard not to laugh</b>, has a lot more to say than any 10 question page can handle.</p></div><div class="loopy"><iframe src="https://giphy.com/embed/l3q2vtrFjyZisKUwg" title="Hand-drawn animation of a face changing its expression" loading="lazy" allowfullscreen></iframe></div></div>
+<h3 class="next">Have you ever..</h3>
+<ul class="cells after" style="--n:4;--t:2">
+<li class="live"><svg class="fig" data-fig="door" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>walked out of an event, completely in awe, only to be forced out of your bubble by a volunteer, standing next to the door, holding a bunch of leaflets, requesting everyone for feedback</p></li>
+<li class="live"><svg class="fig" data-fig="writer" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>Reluctantly, you take the leaflet, and start filling it out. You maybe still in the moment, but the need to express your awe, or excitement on that scale of 5, dampens you a little.</p></li>
+<li class="live"><svg class="fig" data-fig="between" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>You spend first couple minutes understanding the questions, the next couple on deciding in between a 4 and a 5, while hoping for a 4.5.</p></li>
+<li class="live"><svg class="fig" data-fig="home" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>And ultimately, frustrated, just filling in a vague number and walking out hurriedly, because your daughter is waiting for you at home.</p></li>
+</ul>
+<h3 class="next">Asking people how they felt</h3>
+<p>Over the years, asking people how they felt during an experience has not changed much, if at all. You are required to fill out a form, earlier on paper, now on the internet, asking you to put a number on your feelings, often between 1 to 5.</p>
+<p class="aside flaws">This system, however, has some flaws</p>
+<ul class="cells wide beside" style="--n:2"><li class="live"><svg class="fig" data-fig="later" viewBox="0 -24 150 132" aria-hidden="true"></svg><div><h4>Not a priority</h4><p>Your customers do not have much of an incentive to provide feedback. Besides, questionnaires forces people to take valuable time out of their schedule.</p></div></li><li class="live"><svg class="fig" data-fig="ruler" viewBox="0 -24 150 132" aria-hidden="true"></svg><div><h4>Questionable scale</h4><p>In current form, subtle human sentiments mostly get lost because we try to map them on to an absolute scale with no base line reference.</p></div></li><li class="live"><svg class="fig" data-fig="forgot" viewBox="0 -24 150 132" aria-hidden="true"></svg><div><h4>Warrants recall</h4><p>Since conducted after the experience, it often requires users to rely on memory for answering the questions, &amp; literature shows how memory is not often our strongest suite.</p></div></li><li class="live"><svg class="fig" data-fig="fitin" viewBox="0 -24 150 132" aria-hidden="true"></svg><div><h4>Societal bias</h4><p>As people share opinions, biases may creep in and one’s pristine impression may not remain so. Sometimes, it is the need to ‘fit in’, that causes people to produce an expected reaction, as opposed to actual one.</p></div></li></ul>
+<h3 class="next">So what if..</h3>
+<ul class="cells wide beside" style="--n:2"><li class="live"><svg class="fig" data-fig="natural" viewBox="0 -24 150 132" aria-hidden="true"></svg><div><p class="opening">What if people don’t explicitly have to give feedback, but could let us know how they feel simply through <b>natural reactions</b>?</p></div></li><li class="live"><svg class="fig" data-fig="happy" viewBox="0 -24 150 132" role="img" aria-label="A face in a camera frame, 80% happy"><text x="75" y="-9" class="spoken">80% happy</text></svg><div><p class="opening">What if we can capture the experience in terms more relatable like attention or affect or simply, <b>happiness quotient</b>?</p></div></li></ul>
+      </section>
+
+      <section id="btc" class="part" aria-labelledby="h3">
+        <h2 id="h3"><span>03 /</span> Behind The Curtains</h2>
+<div class="duo clouded"><div><p>Most apparent way to judge how a person is feeling, is to <b>observe their reaction</b> (both voluntary and involuntary). Literature suggests many ways in which a person’s affective state manifests itself.</p></div><div class="cloud" role="img" aria-label="Facial expressions, heart rate, brain wave, vocal expression, skin conductance, body posture, pupil response, breathing pattern"><i>Facial expressions</i> <i>Body posture</i> <b class="k0" style="font-size:1.2rem">Pupil response</b> <i>Vocal expression</i> <i>Skin conductance</i> <b class="k1" style="font-size:1.4rem">Vocal expression</b> <i>Brain wave</i> <i>Body posture</i> <b class="k2" style="font-size:1.52rem">Brain wave</b> <i>Pupil response</i> <i>Brain wave</i> <b class="k0" style="font-size:1.84rem">Facial expressions</b> <i>Pupil response</i> <i>Body posture</i> <b class="k1" style="font-size:1.68rem">Heart rate</b> <i>Pupil response</i> <i>Brain wave</i> <b class="k2" style="font-size:1.44rem">Skin conductance</b> <i>Skin conductance</i> <i>Body posture</i> <b class="k0" style="font-size:1.28rem">Body posture</b> <i>Heart rate</i> <i>Vocal expression</i> <b class="k1" style="font-size:1.08rem">Breathing pattern</b> <i>Facial expressions</i> <i>Breathing pattern</i> <i>Heart rate</i></div></div>
+<p>The processing can be seen as simple 3 step approach:</p>
+<ul class="cells centre after big3" style="--n:3;--m:3">
+<li class="live"><svg class="fig" data-fig="capture" viewBox="0 -24 150 132" aria-hidden="true"></svg>Capture</li>
+<li class="live"><svg class="fig" data-fig="process" viewBox="0 -24 150 132" aria-hidden="true"></svg>Process</li>
+<li class="live"><svg class="fig" data-fig="visualize" viewBox="0 -24 150 132" aria-hidden="true"></svg>Visualize</li>
+</ul>
+<h3 class="next">Capture</h3>
+<p>Given the constraints on accessibility of technology, we decided to capture a person’s emotional state through <b>Facial Expressions</b> and levels of arousal through <b>Skin Conductance</b>. We created two prototypes:</p>
+<ul class="cells wide" style="--n:2"><li class="live"><svg class="fig" data-fig="camera" viewBox="0 -24 190 132" aria-hidden="true"></svg><h4>Facial Expression to Emotion</h4><p>In a user’s setting, we capture their facial expressions through video camera feed, which is then analysed to identify the affective state of the user using probabilistic values for 8 basic emotions - Happy, Sad, Anger, Disgust, Contempt, Neutral, Surprise, Fear.</p></li><li class="live"><svg class="fig" data-fig="hand" viewBox="0 -24 190 132" aria-hidden="true"></svg><h4>Skin Conductance to Arousal</h4><p>Skin conductance is the phenomenon that the skin momentarily becomes a better conductor of electricity when physiologically arousing stimuli is encountered. Since fingertips are considered to be most sensitive to this measure, we used small bands that users wore on their fingers. The users were then engaged in a video, while we captured the skin conductance values through the setup.</p></li></ul>
+<h3 class="next">Process</h3>
+<div class="pair prose"><p>The data captured from the input, either video or skin conductance feed, is analyzed in the backend using <b>Microsoft Cognitive Services APIs and Affectiva SDK</b>.</p>
+<p>The results received after analysis are further filtered and aggregated, so as to be adapted according to the <b>circumplex representation of affect</b>.</p></div>
+<figure class="map live"><div><div class="plate"><svg viewBox="0 0 920 470" role="img" aria-label="Circumplex model of affect. Up is high arousal, down is low arousal, left is negative affect, unpleasant, and right is positive affect, pleasant. Around the circle from the top: alert, excited, elated, happy, content, serene, relaxed, calm, bored, depressed, sad, upset, stressed, nervous and tensed."><g class="lines"><circle class="ink box" cx="460" cy="232" r="172"/><path class="ink " d="M460 64V400M292 232H628"/><path class="ink dash" d="M341 113L579 351M579 113L341 351"/><path class="ink " d="M465.4 71.0L460.0 62.0L454.6 71.0M621.0 237.4L630.0 232.0L621.0 226.6M454.6 393.0L460.0 402.0L465.4 393.0M299.0 226.6L290.0 232.0L299.0 237.4"/></g><text x="460" y="20" class="label">High Arousal</text><text x="460" y="456" class="label">Low Arousal</text><text x="108" y="226" class="label">Negative Affect</text><text x="108" y="250" class="label">(Unpleasant)</text><text x="812" y="226" class="label">Positive Affect</text><text x="812" y="250" class="label">(Pleasant)</text><text x="508.14" y="55.4059" class="quiet" style="font-size:17px;text-anchor:middle">Alert</text><text x="572.05" y="88.854" class="quiet" style="font-size:17px;text-anchor:start">Excited</text><text x="614.345" y="137.375" class="quiet" style="font-size:17px;text-anchor:start">Elated</text><text x="637.335" y="194.709" class="quiet" style="font-size:17px;text-anchor:start">Happy</text><text x="637.335" y="279.291" class="quiet" style="font-size:17px;text-anchor:start">Content</text><text x="614.345" y="336.625" class="quiet" style="font-size:17px;text-anchor:start">Serene</text><text x="572.05" y="385.146" class="quiet" style="font-size:17px;text-anchor:start">Relaxed</text><text x="508.14" y="418.594" class="quiet" style="font-size:17px;text-anchor:middle">Calm</text><text x="411.86" y="418.594" class="quiet" style="font-size:17px;text-anchor:middle">Bored</text><text x="347.95" y="385.146" class="quiet" style="font-size:17px;text-anchor:end">Depressed</text><text x="288.976" y="301.3" class="quiet" style="font-size:17px;text-anchor:end">Sad</text><text x="282.665" y="194.709" class="quiet" style="font-size:17px;text-anchor:end">Upset</text><text x="305.655" y="137.375" class="quiet" style="font-size:17px;text-anchor:end">Stressed</text><text x="347.95" y="88.854" class="quiet" style="font-size:17px;text-anchor:end">Nervous</text><text x="411.86" y="55.4059" class="quiet" style="font-size:17px;text-anchor:middle">Tensed</text></svg><svg class="fig" data-fig="feeling" viewBox="0 0 920 470" aria-hidden="true"></svg></div></div><p class="swipe">Swipe sideways to see it all</p><figcaption>Circumplex Model of Affect</figcaption></figure>
+<h3 class="next">Visualize</h3>
+<p>The results are exposed through an <b>Angular JS based web portal</b>, showcasing real time affective responses of the captured input using various data visualization techniques. This enables the user to understand and approximate the underlying human sentiments and make informed decisions based on this feedback.</p>
+<ul class="cells " style="--n:3">
+<li class="live"><svg class="fig" data-fig="bars" viewBox="0 -24 150 132" aria-hidden="true"></svg><p><b>On a time axis</b> to understand how the emotion distribution varied over time</p></li>
+<li class="live"><svg class="fig" data-fig="web" viewBox="0 -24 150 132" aria-hidden="true"></svg><p><b>In a spider graph</b>, capturing the relative difference in the individual emotions</p></li>
+<li class="live"><svg class="fig" data-fig="wave" viewBox="0 -24 150 132" aria-hidden="true"></svg><p><b>Arousal vs Time graph</b>, capturing how user’s level of excitement and engagement varied over time.</p></li>
+</ul>
+      </section>
+
+      <section id="applications" class="part" aria-labelledby="h4">
+        <h2 id="h4"><span>04 /</span> Applications</h2>
+<ul class="cells wide" style="--n:2"><li class="live"><svg class="fig" data-fig="tester" viewBox="0 -24 190 132" aria-hidden="true"></svg><h4>UX Research &amp; User Testing</h4><p>Professionals in UX industry can quantitatively evaluate the cognitive aspects of an experience, which may often get lost in transcription. This enables them to back their insights with real-time data when proposing a feature improvement to engineering and management teams.</p></li><li class="live"><svg class="fig" data-fig="gaming" viewBox="0 -24 190 132" aria-hidden="true"></svg><h4>Video Games</h4><p>Video games warrant user engagement - which can be measured in terms of attention span, excitement levels and emotions. Emoi can not only be used during User and Play Testing, but it can also be used to customise the game experience for players on the fly, while they are engaged in the game.</p></li><li class="live"><svg class="fig" data-fig="movie" viewBox="0 -24 190 132" aria-hidden="true"></svg><h4>Movies</h4><p>Emoi can also be used to analyse the experience of various movie goers, particularly during pre-screening phase, to understand how they were feeling while watching the movie. This can provide interesting insights which can be fruitful in editing the movie further, before actual release.</p></li><li class="live"><svg class="fig" data-fig="talk" viewBox="0 -24 190 132" aria-hidden="true"></svg><h4>Events &amp; Workshops</h4><p>Emoi can be used to understand the engagement levels of participants in an event/workshop, which in turn can inform the organisers about the effectiveness of speakers.</p></li></ul>
+<div class="slip with live"><div><p>Emoi turns the table on feedback gathering process by <b>taking the onus of giving and collecting the correct input off the users and researchers</b>, respectively, allowing them to be more natural and relaxed throughout the process.</p></div><svg class="fig" data-fig="table" viewBox="0 -24 150 132" aria-hidden="true"></svg></div>
+      </section>
+
+      <footer class="outro">
+        <p>To learn more, please reach out to <a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
+        <svg class="doodle" viewBox="0 0 66 48" aria-hidden="true"><path class="ink c-cream" stroke-width="2.4" d="M4 14L46 11L49 41L6 44ZM4 14.500L27 30L46 11.500M6 43.500L21 26.500M49 40.500L33 25.500"/><path class="ink c-gold" stroke-width="2.200" d="M52 9L56 2M56 13L63 8M57 18L64 19"/></svg>
+      </footer>
+      <nav class="turn" aria-label="More projects">
+        <a href="poison.html"><i aria-hidden="true">←</i><span><small>Prev</small>Poison</span></a>
+        <a href="wheelchair.html"><span><small>Next</small>Medline Wheelchair</span><i aria-hidden="true">→</i></a>
+      </nav>
+    </article>
   </main>
-  <!-- END OF page main content -->
 
-
-
-  <!-- scripts -->
-  <!-- All Javascript plugins goes here -->
-  <script src="../js/vendor/jquery-1.12.4.min.js"></script>
-
-  <!-- All vendor scripts -->
-  <script src="../js/vendor/scrolloverflow.min.js"></script>
-  <script src="../js/vendor/all.js"></script>
-  <script src="../js/particlejs/particles.min.js"></script>
-
-  <!-- Countdown script -->
-  <script src="../js/jquery.downCount.js"></script>
-
-  <!-- Form script -->
-  <script src="../js/form_script.js"></script>
-
-  <!-- Javascript main files -->
-  <script src="../js/main.js"></script>
-  <script src="../js/case-study.js?v=26"></script>
-
-
+  <script src="../js/figures.js?v=1"></script>
+  <script src="../js/project.js?v=21"></script>
+  <script src="../js/sketchbook.js?v=2"></script>
+  <script src="../js/emoi.js?v=1"></script>
 </body>
 
 </html>
