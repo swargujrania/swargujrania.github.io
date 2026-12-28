@@ -311,14 +311,24 @@
         const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
         if (to !== undefined) { e.preventDefault(); open((to + tabs.length) % tabs.length, true); }
       });
-      // a step can be long, so its end leads on to the next one
-      if (row.matches('.stages') && tabs[i + 1]) {
-        const on = document.createElement('button');
-        on.type = 'button';
-        on.className = 'onward';
-        on.textContent = `Next: ${$('span', tabs[i + 1]).textContent} →`;
-        on.addEventListener('click', () => { open(i + 1, true); row.scrollIntoView({ block: 'start' }); });
-        panels[i].append(on);
+      // a step can be long, so its end leads back to the one before and on to the next
+      if (row.matches('.stages')) {
+        const ways = document.createElement('nav');
+        ways.className = 'ways';
+        ways.setAttribute('aria-label', 'Previous and next step');
+        [[i - 1, 'prev', s => `<i>←</i> Previous: ${s}`], [i + 1, 'onward', s => `Next: ${s} <i>→</i>`]].forEach(([to, name, words]) => {
+          if (!tabs[to]) return;
+          const a = document.createElement('a');
+          a.href = '#' + panels[to].id;
+          a.className = name;
+          a.innerHTML = words($('span', tabs[to]).textContent);
+          a.addEventListener('click', e => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault(); open(to, true); row.scrollIntoView({ block: 'start' });
+          });
+          ways.append(a);
+        });
+        panels[i].append(ways);
       }
     });
     if (row.closest('.picks')) tabs.forEach(sketch.box);           // while they can still be measured

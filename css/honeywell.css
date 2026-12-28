@@ -128,8 +128,10 @@
 .case .stages [aria-selected=true] b{color:var(--ink)}
 .phase{margin-top:2rem}.phase[hidden],.flow>[hidden]{display:none}
 .phase>:first-child{margin-top:0}
-.onward{display:block;margin:2rem 0 0 auto;padding:.5rem .95rem .56rem;border:1.5px solid #55443c;border-radius:.45rem;background:#2b2521;color:var(--cream);font:500 1.02rem/1.3 var(--sans);cursor:pointer;transition:background-color .25s,border-color .25s}
-.onward:hover{border-color:var(--coral);background:#43231a}
+.ways{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem;margin-top:2.2rem;font-size:1.06rem;font-weight:500}
+.ways a{padding:.3rem 0;color:#e58a68;text-decoration:none;transition:color .25s}.ways .onward{margin-left:auto}
+.ways a:hover{color:#f6b399}.ways i{display:inline-block;font-style:normal;transition:translate .3s var(--ease)}
+.ways .prev:hover i{translate:-.25em 0}.ways .onward:hover i{translate:.25em 0}
 .map{display:grid;justify-items:center;gap:1.1rem}
 .map .fig{height:6.8rem}
 .mind{width:100%;overflow:visible}
