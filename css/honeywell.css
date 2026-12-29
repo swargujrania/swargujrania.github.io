@@ -105,6 +105,9 @@
 .scenario>div{flex:1}.case .scenario p{margin:0}
 .scenario .fig{flex:none;height:6.6rem}
 .flow{margin-top:1.6rem}
+/* a line where tabbed content ends, as above .ruled in sketchbook.css; the steps of the process end at the line of .outro */
+.flow,.cases{padding-bottom:3.2rem;border-bottom:1.5px solid var(--line)}
+.part:has(>.flow)+.part{margin-top:2.8rem}
 
 /* tabs with outlines drawn by hand, see sketch in honeywell.js */
 .sketch{position:absolute;overflow:visible;pointer-events:none}.chalky{filter:url(#chalk)}
