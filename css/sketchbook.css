@@ -223,6 +223,16 @@ h2+.duo{margin-top:.9rem}
 .case .motto-line{margin:0 0 1.6rem;color:var(--mute);font:500 1.45rem/1.35 var(--hand)}.motto-line span{white-space:nowrap}.motto-line span::before{content:"— "}
 @media(max-width:699px){.case .motto-line{margin-top:1.4rem}}
 
+/* a line before a part that starts something new */
+.case .ruled{margin-top:3.2rem;padding-top:2.8rem;border-top:1.5px solid var(--line)}
+
+/* what was asked, and why */
+.why.factor{display:grid;align-content:center;gap:1.1rem;min-height:13rem;margin:1.4rem 0 0}
+.factor>div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:1rem;align-items:baseline}
+.factor dt{color:var(--gold);font-weight:650}.factor dd{margin:0;color:var(--paper);font-size:1.08rem;line-height:1.55}
+.case .why.factor dd p{color:var(--cream);font:1.4rem/1.35 var(--serif)}.case .why.factor dd p+p{margin-top:.45rem}
+@media(max-width:699px){.why.factor{min-height:0}.factor>div{display:block}.factor dt{margin-bottom:.2rem}}
+
 /* a film of an app, and its scenes */
 .walk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3.6rem;align-items:start;margin:1.6rem 0 0}
 .walk .screen{box-sizing:content-box;height:clamp(24rem,calc(var(--view) - 8rem),41rem);aspect-ratio:640/1386;padding:.55rem;border-radius:2.3rem;background:#0f0e0c;box-shadow:0 0 0 1.5px #6d5c4e,0 .8rem 1.6rem #0007}
