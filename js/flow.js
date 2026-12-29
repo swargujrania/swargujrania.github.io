@@ -66,12 +66,6 @@
       const a = -0.2 + 0.9 * sin(t * 2.1) * cos(t * 1.3);
       return [arc(GOLD, 3.4, 54, 78, 42, PI, 2 * PI), line(GOLD, 3.4, [12, 78], [96, 78]), ...[-1.1, -0.55, 0, 0.55, 1.1].map(q => line(CREAM, 2.4, [54 + sin(q) * 34, 78 - cos(q) * 34], [54 + sin(q) * 38, 78 - cos(q) * 38])), line(CREAM, 3.4, [54, 78], [54 + sin(a) * 28, 78 - cos(a) * 28]), ...cross(RED, 5, 112, 34, 13)];
     },
-    // two players whose traces rise and fall together
-    twins(t) {
-      const w = u => 9 * sin(u * 0.09 - t * 1.6) + 6 * sin(u * 0.17 - t * 1.1), m = w(76) / 15;
-      const row = (c, y) => [...face(c, 3.2, 30, y, 21, m, t % 3 > 2.85 ? 0.3 : 1), line(c, 3, ...Array.from({ length: 20 }, (_, i) => [66 + i * 5, y + w(i * 5)]))];
-      return [...row(GOLD, 6), ...row(RED, 74), ...[0, 1, 2].map(i => line(TAN, 2, [84 + i * 30, 34], [84 + i * 30, 46]))];
-    },
     noise(t) {
       const n = floor(t * 6), P = Array.from({ length: 23 }, (_, i) => [10 + i * 5.6, 44 + (say(i, n % 97) - 0.5) * (i % 2 ? 66 : 34)]);
       return [line(TAN, 2.6, [8, 4], [8, 92], [138, 92]), line(GOLD, 2.8, ...P), ...Array.from({ length: 9 }, (_, i) => disc(i % 3 ? CREAM : RED, 1.6, 16 + say(i, 3) * 116, 4 + say(i, 7 + n % 5) * 80, 1.7))];

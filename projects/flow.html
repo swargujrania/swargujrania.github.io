@@ -26,7 +26,7 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
-  <link rel="stylesheet" href="../css/sketchbook.css?v=11">
+  <link rel="stylesheet" href="../css/sketchbook.css?v=12">
 </head>
 
 <body data-at="project">
@@ -65,7 +65,7 @@
             <li><a href="#problem">02 / Problem<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#urd">03 / User Research Design<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#results">04 / Results<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#ac">05 / Analysis &amp; Conclusion<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#ac">05 / Analysis<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
         </ol>
       </nav>
       <a class="up" href="#top">scroll <b>↑</b> for top,<br>you’ve reached the end</a>
@@ -83,9 +83,8 @@
           <p>But how does one get to Flow? We tried to understand this for a really cool activity - <b>Video Games!</b></p>
           <p class="byline"><b>Role:</b> User Research, Experiment Design<br><b>Team members:</b> Swar Gujrania, Stefan Stojanov, Jeevitesh Juneja, Jatin Arora</p>
         </div>
-        <div class="live"><svg class="fig" data-fig="gamer" viewBox="0 -78 220 188" aria-hidden="true"></svg></div>
-<div class="whole"><p class="motto-line">“More than anything else, men and women seek happiness” <span>Aristotle</span></p>
-<p>Csikszentmihalyi describes that when in flow, people experience</p>
+        <figure class="live quoted"><svg class="fig" data-fig="gamer" viewBox="0 -78 220 188" aria-hidden="true"></svg><figcaption class="motto-line">“More than anything else, men and women seek happiness” <span>Aristotle</span></figcaption></figure>
+<div class="whole"><p>Csikszentmihalyi describes that when in flow, people experience</p>
 <ul class="cells centre" style="--n:5;--t:3;--m:2">
 <li class="live"><svg class="fig" data-fig="alert" viewBox="0 -24 150 132" aria-hidden="true"></svg>Alertness</li>
 <li class="live"><svg class="fig" data-fig="steady" viewBox="0 -24 150 132" aria-hidden="true"></svg>Control</li>
@@ -94,7 +93,14 @@
 <li class="live"><svg class="fig" data-fig="soaring" viewBox="0 -24 150 132" aria-hidden="true"></svg>Exhilarating feeling of transcendence</li>
 </ul>
 <p>Through a mixture of physiological and self-reporting measures, we tried to wrap our head around this phenomenon that leads us to satisfaction.. and yes, <b>Happiness!</b></p>
-<div class="why found"><div><h4>What we found</h4><p class="big">We could not find a strong relationship between our physiological measures and the calculated Flow score.</p><p>But two experienced gamers, whose Flow score increased with each session, followed identical trends in valence and engagement. We believe there is enough evidence to warrant further study.</p></div><svg class="fig" data-fig="twins" viewBox="0 -24 176 132" aria-hidden="true"></svg></div></div>
+<h3 class="next">Conclusion</h3>
+<p>There could be several explanation for these results:</p>
+<ul class="cells " style="--n:3">
+<li class="live"><svg class="fig" data-fig="wrong" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>Physiological measures are not an accurate indicator of Flow</p></li>
+<li class="live"><svg class="fig" data-fig="noise" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>The measures we chose were too noisy and ill-suited for the task.</p></li>
+<li class="live"><svg class="fig" data-fig="moods" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>People express emotions differently.</p></li>
+</ul>
+<div class="why"><p>While there are some observable correlations, a <b>strong relationship between our physiological measures and the calculated Flow score could not be found</b>. However, we believe there is enough evidence to warrant further study in the relationship between Flow and physiological measures.</p></div></div>
       </section>
 
       <section id="problem" class="part" aria-labelledby="h2">
@@ -136,7 +142,7 @@
       </section>
 
       <section id="ac" class="part" aria-labelledby="h5">
-        <h2 id="h5"><span>05 /</span> Analysis &amp; Conclusion</h2>
+        <h2 id="h5"><span>05 /</span> Analysis</h2>
 <p>We analyzed the gaze and position data using <b>K-Means clustering</b>. Both player position and gaze position significantly depends on the player’s style and skill level.</p>
 <div class="pair"><figure class="whitesheet "><a href="../img/flow/s/s8-cluster1.jpg" target="_blank" rel="noopener"><img src="../img/flow/s/s8-cluster1.jpg" width="396" height="348" alt="K-means clusters of player position and gaze for a subject not in flow according to questionnaires" loading="lazy" class="trim"></a></figure><figure class="whitesheet "><a href="../img/flow/s/s8-cluster2.jpg" target="_blank" rel="noopener"><img src="../img/flow/s/s8-cluster2.jpg" width="396" height="345" alt="K-means clusters of player position and gaze for a subject in flow according to questionnaires" loading="lazy" class="trim"></a></figure></div>
 <div class="duo small"><div><p>We observed that:</p><ol class="numbered"><li><b>More experienced</b> players had significantly <b>more movement</b> than less experienced ones.</li><li>Our chosen game <b>did not restrict gaze patterns</b> because of random nature on monster attacks.</li></ol></div><div class="live"><svg class="fig" data-fig="dash" viewBox="0 -24 190 132" aria-hidden="true"></svg></div></div>
@@ -144,14 +150,6 @@
 <figure class="whitesheet narrow"><a href="../img/flow/s/s8-flowscores.jpg" target="_blank" rel="noopener"><img src="../img/flow/s/s8-flowscores.jpg" width="687" height="414" alt="Flow scores by participant for sessions 1 to 3, with participants 4 and 11 highlighted" loading="lazy" class="trim"></a></figure>
 <div class="pair"><figure class="whitesheet "><a href="../img/flow/s/s8-chart1.jpg" target="_blank" rel="noopener"><img src="../img/flow/s/s8-chart1.jpg" width="477" height="303" alt="Engagement by participant, with participants 4 and 11 highlighted" loading="lazy" class="trim"></a></figure><figure class="whitesheet "><a href="../img/flow/s/s8-chart2.jpg" target="_blank" rel="noopener"><img src="../img/flow/s/s8-chart2.jpg" width="480" height="297" alt="Change in engagement by participant, with participants 4 and 11 highlighted" loading="lazy" class="trim"></a></figure><figure class="whitesheet "><a href="../img/flow/s/s8-chart3.jpg" target="_blank" rel="noopener"><img src="../img/flow/s/s8-chart3.jpg" width="477" height="300" alt="Change in valence by participant, with participants 4 and 11 highlighted" loading="lazy" class="trim"></a></figure><figure class="whitesheet "><a href="../img/flow/s/s8-chart4.jpg" target="_blank" rel="noopener"><img src="../img/flow/s/s8-chart4.jpg" width="477" height="297" alt="Valence by participant, with participants 4 and 11 highlighted" loading="lazy" class="trim"></a></figure></div>
 <p>However, while these two participants showed very strong similarities, this did not hold true for the rest of the less proficient participant pool making these results <b>statistically insignificant</b>.</p>
-<h3 class="next">Conclusion</h3>
-<p>There could be several explanation for these results:</p>
-<ul class="cells " style="--n:3">
-<li class="live"><svg class="fig" data-fig="wrong" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>Physiological measures are not an accurate indicator of Flow</p></li>
-<li class="live"><svg class="fig" data-fig="noise" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>The measures we chose were too noisy and ill-suited for the task.</p></li>
-<li class="live"><svg class="fig" data-fig="moods" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>People express emotions differently.</p></li>
-</ul>
-<div class="why"><p>While there are some observable correlations, a <b>strong relationship between our physiological measures and the calculated Flow score could not be found</b>. However, we believe there is enough evidence to warrant further study in the relationship between Flow and physiological measures.</p></div>
       </section>
 
       <footer class="outro">
@@ -168,7 +166,7 @@
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
   <script src="../js/sketchbook.js?v=2"></script>
-  <script src="../js/flow.js?v=2"></script>
+  <script src="../js/flow.js?v=3"></script>
 </body>
 
 </html>
