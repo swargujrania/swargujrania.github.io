@@ -317,3 +317,15 @@ h2+.duo{margin-top:.9rem}
   .picks.ideas .fig{grid-row:1/3;width:100%;height:auto;margin:0;align-self:center}.picks.ideas strong{align-self:end}
   .picks.sub{gap:.4rem 1.2rem}.phase .dotted{grid-template-columns:auto}
 }
+/* the flaws of a feedback form, noted around it */
+.marked{display:grid;grid-template-columns:minmax(0,1fr) 19rem minmax(0,1fr);gap:1.6rem .6rem;margin-top:1.8rem;align-items:start}
+.marked .fig{grid-area:1/2/3/3;width:100%}
+.marked>div{padding-top:3.4rem}.marked>div:nth-of-type(n+3){padding-top:1.6rem}
+.marked .l{grid-column:1;text-align:right}.marked .r{grid-column:3}
+.case .marked h4{color:var(--cream)}.case .marked p{margin-top:.3rem}
+@media(max-width:1023px){.marked{grid-template-columns:minmax(0,1fr) 16rem minmax(0,1fr)}.marked>div{padding-top:2.6rem}.marked>div:nth-of-type(n+3){padding-top:.1rem}}
+@media(max-width:699px){
+  .marked{grid-template-columns:1fr 1fr;gap:1.4rem 1.2rem}.marked .fig{grid-area:auto/1/auto/3;max-width:19rem;margin:auto}
+  .marked>:is(.l,.r),.marked>div:nth-of-type(n+3){grid-column:auto;padding:0;text-align:left}
+  .marked .ink:nth-last-of-type(-n+8){display:none!important}      /* the arrows: the notes are below, not beside */
+}

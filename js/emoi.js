@@ -16,6 +16,12 @@
   const seat = (x, c, m, t, s = 1) => [...who(x, -18 + m, 0, [[x - 14, 76 - m], [x - 6, 88 - m]], [[x + 14, 76 - m], [x + 6, 88 - m]], [[x - 9, 105], [x + 9, 105]], undefined, c)];
 
   play({
+    // a feedback form, with arrows from its questions to the notes around it
+    form(t) {
+      const n = 93 + 28 * (2.5 + 0.5 * sin(t * 1.8)), k = 1.6 * sin(t * 3);
+      const point = (x, y, to, q) => { const s = Math.sign(to - x); return [curve(GOLD, 2.6, [x, y], [mix(x, to, 0.4), y - 3], [mix(x, to, 0.7), mix(y, q, 0.6)], [to + k * s, q]), line(GOLD, 2.6, [to - 8 * s + k * s, q - 7], [to + k * s, q], [to - 9 * s + k * s, q + 5])]; };
+      return [box(CREAM, 3.4, 72, 6, 156, 250, '#0000'), line(TAN, 2, [84, 40], [216, 40]), ...[0, 1, 2, 3, 4].map(i => disc(GOLD, 2.4, 94 + 28 * i, 80, 10, '#0000')), shape(RED, 2.4, RED, [n, 92], [n + 4, 106], [n + 7, 101], [n + 13, 101]), ...[0, 1].map(i => line(TAN, 2, [92, 130 + 9 * i], [i ? 176 : 208, 130 + 9 * i])), ...[0, 1].map(i => line(TAN, 2, [92, 176 + 9 * i], [i ? 150 : 208, 176 + 9 * i])), ...[0, 1, 2].flatMap(i => face(i === 1 ? RED : CREAM, 2.4, 118 + 32 * i, 234, 10, i === 1 ? sin(t * 1.4) : 1)), ...point(234, 80, 288, 66), ...point(66, 118, 12, 70), ...point(66, 172, 12, 190), ...point(234, 222, 288, 196)];
+    },
     sitting: stages(document.querySelector('.stages')),      // someone sits on the open step
     scores: t => mesh(196, 58, 1.18, t, 0.4 + 0.6 * sin(t * 1.1)),
     observe(t) {
