@@ -227,11 +227,11 @@ h2+.duo{margin-top:.9rem}
 .case .ruled{margin-top:3.2rem;padding-top:2.8rem;border-top:1.5px solid var(--line)}
 
 /* what was asked, and why */
-.why.factor{display:grid;align-content:center;gap:1.1rem;min-height:13rem;margin:1.4rem 0 0}
+.why.factor{display:grid;gap:1.1rem;margin:1.4rem 0 0}
 .factor>div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:1rem;align-items:baseline}
 .factor dt{color:var(--gold);font-weight:650}.factor dd{margin:0;color:var(--paper);font-size:1.08rem;line-height:1.55}
 .case .why.factor dd p{color:var(--cream);font:1.4rem/1.35 var(--serif)}.case .why.factor dd p+p{margin-top:.45rem}
-@media(max-width:699px){.why.factor{min-height:0}.factor>div{display:block}.factor dt{margin-bottom:.2rem}}
+@media(max-width:699px){.factor>div{display:block}.factor dt{margin-bottom:.2rem}}
 
 /* a film of an app, and its scenes */
 .walk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3.6rem;align-items:start;margin:1.6rem 0 0}
