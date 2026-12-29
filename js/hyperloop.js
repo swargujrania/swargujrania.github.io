@@ -2,13 +2,12 @@
 (function () {
   'use strict';
   const { CREAM, GOLD, RED, TAN, WIRE, mix, span, closed } = window.Figures;
-  const { PANEL, BROWN, ALERT, who, keep, move, size, when, line, curve, shape, box, arc, oval, stride, phone, play } = window.Stories;
-  const { sin, cos, PI, abs, floor } = Math;
-  const BLUE = '#5b8bf0', INDIGO = '#6459ff', AQUA = '#4fd3ea';
+  const { PANEL, BROWN, who, keep, move, when, line, curve, shape, box, arc, play } = window.Stories;
+  const { sin, cos, PI, abs } = Math;
+  const BLUE = '#5b8bf0', INDIGO = '#6459ff', AQUA = '#4fd3ea', WHITE = '#fff';
 
   // a pod that goes to the right, its nose at x = 60
   const pod = (c, fill = PANEL) => [closed([c, 4, [[-52, 16], [-55, 0], [-46, -17], [-10, -21], [22, -18], [44, -6], [60, 12], [54, 17], [-52, 16]], true], fill)];
-  const pin = (c, x, y, k = 1) => [closed([c, 3, [[x, y], [x - 8 * k, y - 15 * k], [x - 5 * k, y - 23 * k], [x + 5 * k, y - 23 * k], [x + 8 * k, y - 15 * k], [x, y]], true], BROWN), [c, 2.4, x, y - 16 * k, 2.4 * k]];
 
   play({
     // through the tube
@@ -19,29 +18,22 @@
       const man = [line(RED, 4.4, [x - 22, y + 11], [x - 25, y - 7]), line(RED, 4.4, [x - 24, y - 3], [x - 12, y - 2 - w * 0.3], [x - 5, y - 13 - w]), line(RED, 4.4, [x - 22, y + 11], [x - 7, y + 10]), [CREAM, 4, x - 25, y - 21, 9.5]];
       return [line(TAN, 3.4, [-10, 18], [250, 18]), line(TAN, 3.4, [-10, 102], [250, 102]), ...rings, ...dash, ...move(pod(CREAM), x, y), ...man, curve(CREAM, 3, [x + 2, y - 20], [x + 14, y - 3], [x + 44, y - 5])];
     },
-    // a trip, booked in a moment
-    book(t) {
-      const n = floor(t * 1.1) % 4, p = 1.2 * sin(t * 6);
-      return [...who(RED, 26, 0, 3, [[14, 52], [30, 58]], [[40, 48], [50, 38 + p]], [17, 35]), ...phone(CREAM, 74, 44, 38, 66), ...when(n > 0, pin(GOLD, 65, 38, 0.6)), ...when(n > 1, [curve(AQUA, 2.8, [65, 40], [70, 52], [78, 46], [83, 58])]), ...when(n > 2, pin(GOLD, 83, 58, 0.6)), line(ALERT, 2.6, [55, 32 + p], [59, 28 + p])];
+    // the four ideas behind the look
+    dial(t) {
+      const a = PI * (1.12 + 0.7 * span((t * 0.5) % 1, 0.05, 0.6) - 0.7 * span((t * 0.5) % 1, 0.8, 1)) + 0.03 * sin(t * 22), at = (r, b) => [50 + r * cos(b), 62 + r * sin(b)];
+      return [arc(WHITE, 4, 50, 62, 40, PI * 0.94, PI * 2.06, 40), ...[1.12, 1.31, 1.5, 1.69, 1.88].map(k => line(WHITE, 3, at(27, PI * k), at(32, PI * k))), line(AQUA, 4.4, [50, 62], at(27, a)), closed([WHITE, 3.4, 50, 62, 5], PANEL)];
     },
-    // the pod from the front, on its rails
-    pods(t) {
-      const h = 1.6 * abs(sin(t * 5)), w = 5 * sin(t * 6), y = -h;
-      const k = (t * 1.6) % 1, rung = i => { const u = (i + k) / 3; return line(TAN, 3, [mix(40, 22, u), mix(82, 105, u)], [mix(80, 98, u), mix(82, 105, u)]); };
-      return [line(TAN, 3.6, [40, 80], [20, 108]), line(TAN, 3.6, [80, 80], [100, 108]), ...[0, 1, 2].map(rung), closed([CREAM, 4, [[18, 46 + y], [24, 20 + y], [44, 6 + y], [60, 4 + y], [76, 6 + y], [96, 20 + y], [102, 46 + y], [94, 66 + y], [80, 76 + y], [40, 76 + y], [26, 66 + y], [18, 46 + y]], true], PANEL), line(CREAM, 3.6, [19, 50 + y], [101, 50 + y]),
-        line(RED, 4.4, [60, 48 + y], [60, 36 + y]), line(RED, 4.4, [60, 39 + y], [48, 45 + y]), line(RED, 4.4, [60, 39 + y], [74, 35 + y], [78 + w, 22 + y]), [CREAM, 4, 60, 25 + y, 9], closed([GOLD, 3, 36, 62 + y, 5], GOLD), closed([GOLD, 3, 84, 62 + y, 5], GOLD)];
+    scope(t) {
+      const n = 2.5 * sin(t * 2), k = 1 + 0.16 * sin(t * 6), star = (x, y, r) => [line(AQUA, 3.2, [x - r, y], [x + r, y]), line(AQUA, 3.2, [x, y - r], [x, y + r])];
+      return [shape(WHITE, 4, PANEL, [20, 50 - n * .4], [62, 26 + n], [70, 40 + n], [27, 63 - n * .4]), shape(WHITE, 4, PANEL, [62, 22 + n], [70, 18 + n], [80, 35 + n], [71, 41 + n]), line(WHITE, 4, [46, 54], [30, 84]), line(WHITE, 4, [46, 54], [62, 84]), line(WHITE, 4, [46, 54], [46, 80]), ...star(90, 13, 7 * k), ...star(62, 8, 3.6 / k)];
     },
-    // the tube, and what comes out of it
-    tube(t) {
-      const k = (t * 0.5) % 1, z = 0.2 + 0.8 * k * k, r = i => { const u = ((i + t * 0.9) % 5) / 5; return oval(u > 0.75 ? CREAM : TAN, 1.6 + 2 * u, mix(74, 58, u), mix(50, 56, u), 6 + 46 * u); };
-      const x = mix(74, 50, k), y = mix(50, 66, k), m = z * 0.52;
-      return [...[0, 1, 2, 3, 4].map(r), ...move(size([line(RED, 7, [0, 4], [0, 44]), line(RED, 7, [-34, 6], [0, 12], [34, 6]), line(RED, 7, [-13, 78], [0, 44], [13, 78]), closed([CREAM, 7, 0, -12, 15], PANEL)], m, 0.4 + 0.45 * z), x, y - 12 * m)];
+    atom(t) {
+      const ring = (r, b) => [50 + 39 * cos(b) * cos(r) - 14 * sin(b) * sin(r), 45 + 39 * cos(b) * sin(r) + 14 * sin(b) * cos(r)], R3 = [0, PI / 3, -PI / 3];
+      return [...R3.map(r => [WHITE, 3.4, Array.from({ length: 21 }, (_, i) => ring(r, i * PI / 10)), true]), closed([AQUA, 3.4, 50, 45, 5], '#2a7d96'), ...R3.map((r, i) => { const [x, y] = ring(r, t * 2.4 + i * 2.1); return closed([WHITE, 3, x, y, 3.6], INDIGO); })];
     },
-    // from Los Angeles to San Francisco
-    route(t) {
-      const P = [[14, 92], [26, 74], [44, 62], [64, 62], [84, 62], [98, 48], [106, 28]], q = (t * 0.36) % 1, u = span(q, 0.08, 0.8), f = u * 6, i = Math.min(5, floor(f)), v = f - i, x = mix(P[i][0], P[i + 1][0], v), y = mix(P[i][1], P[i + 1][1], v);
-      const a = -PI / 2 + u * 2 * PI * 35 / 60;
-      return [curve(CREAM, 2.8, ...P), ...pin(GOLD, 14, 92), ...pin(GOLD, 106, 28), closed([CREAM, 3.6, 50, 24, 17], PANEL), line(TAN, 2.4, [50, 10], [50, 13]), line(ALERT, 3, [50, 24], [50 + 12 * cos(a), 24 + 12 * sin(a)]), closed([RED, 3.4, x, y, 6.5], '#8f2f1f'), ...when(u > 0 && u < 1, [line(AQUA, 2.4, [x - 12, y + 5], [x - 22, y + 10]), line(INDIGO, 2.4, [x - 10, y + 11], [x - 18, y + 17])])];
+    aim(t) {
+      const k = 1 - span((t * 0.55) % 1, 0.1, 0.45) + span((t * 0.55) % 1, 0.86, 1), x = 50 + 20 * k * cos(t * 3), y = 45 - 15 * k * sin(t * 4);
+      return [[WHITE, 4, 50, 45, 30], [WHITE, 3, 50, 45, 15], line(WHITE, 3.6, [50, 5], [50, 22]), line(WHITE, 3.6, [50, 68], [50, 85]), line(WHITE, 3.6, [10, 45], [27, 45]), line(WHITE, 3.6, [73, 45], [90, 45]), closed([AQUA, 3.4, x, y, 4.4], '#2a7d96')];
     },
     // the flame that the colours come from
     rocket(t) {
