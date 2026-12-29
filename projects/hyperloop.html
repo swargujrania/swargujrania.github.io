@@ -26,8 +26,8 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
-  <link rel="stylesheet" href="../css/stories.css?v=25">
-  <link rel="stylesheet" href="../css/hyperloop.css?v=25">
+  <link rel="stylesheet" href="../css/stories.css?v=27">
+  <link rel="stylesheet" href="../css/hyperloop.css?v=27">
 </head>
 
 <body data-at="project">
@@ -158,18 +158,29 @@
 
       <section id="asd" class="part" aria-labelledby="h3">
         <h2 id="h3"><span>03 /</span> App Screen Designs</h2>
-        <p>I tried to ensure that the app carried the same feel as my design system. Also, I integrated logos and marks within the app screens in different ways, which we’ll see as we go further.</p>
-        <ul class="screens">
-          <li><h3>Home</h3><img loading="lazy" src="../img/hyperloop/s/s4-app1.jpg" width="506" height="1056" alt="App screen: Home screen with the expanded logo"><p>The logo expands into a <b>path that stretches far back</b></p></li>
+        <div class="doorway">
+          <div>
+            <p>I made sure the app carries the <b>same feel as the identity system.</b> The logo and marks are worked into its screens in different ways.</p>
+            <h3>Home</h3>
+            <p>On the home screen, the logo expands into a <b>path that stretches far back.</b></p>
+          </div>
+          <img loading="lazy" src="../img/hyperloop/s/s4-app1.jpg" width="506" height="1056" alt="App screen: Home screen with the expanded logo">
+        </div>
+        <div class="picks" role="tablist" aria-label="App screens" style="--n:3"><button type="button" role="tab" id="tab-app-plan" aria-controls="app-plan"><span>Plan a route</span></button><button type="button" role="tab" id="tab-app-ride" aria-controls="app-ride"><span>Book a ride</span></button><button type="button" role="tab" id="tab-app-after" aria-controls="app-after"><span>After the ride</span></button></div>
+        <div id="app-plan" role="tabpanel" aria-labelledby="tab-app-plan"><ul class="screens">
           <li><h3>Route information</h3><img loading="lazy" src="../img/hyperloop/s/s4-app2.jpg" width="513" height="1068" alt="App screen: Route information screen showing the Blue Route"><p>Start and final stations, stops, <b>total trip time</b> and cost</p></li>
           <li><h3>Choose a route</h3><img loading="lazy" src="../img/hyperloop/s/s4-app3.jpg" width="512" height="1068" alt="App screen: Choose your route screen with a floating route button"><p>Other routes open from a <b>floating button</b></p></li>
           <li><h3>Route details</h3><img loading="lazy" src="../img/hyperloop/s/s4-app4.jpg" width="526" height="1094" alt="App screen: Route search from Mumbai to Uzuk"><p>Route color, time and fare <b>between two chosen stations</b></p></li>
+        </ul></div>
+        <div id="app-ride" role="tabpanel" aria-labelledby="tab-app-ride"><ul class="screens">
           <li><h3>Choose a pod</h3><img loading="lazy" src="../img/hyperloop/s/s4-app5.jpg" width="524" height="1093" alt="App screen: Choosing the type of pod: basic, lux or ruby"><p>The <b>type of pod:</b> Basic, Lux or Ruby</p></li>
-          <li><h3>Feedback</h3><img loading="lazy" src="../img/hyperloop/s/s5-app1.jpg" width="515" height="1091" alt="App screen: Feedback screen"><p><b>Rating a trip,</b> with room for a comment</p></li>
           <li><h3>Pod profile</h3><img loading="lazy" src="../img/hyperloop/s/s5-app2.jpg" width="514" height="1088" alt="App screen: Lux zone pod profile with amenities"><p>The <b>amenities</b> each pod has</p></li>
           <li><h3>Ride request</h3><img loading="lazy" src="../img/hyperloop/s/s5-app3.jpg" width="514" height="1090" alt="App screen: Ride request for me, another person or many people"><p>A ride for <b>yourself, someone else or many people</b></p></li>
+        </ul></div>
+        <div id="app-after" role="tabpanel" aria-labelledby="tab-app-after"><ul class="screens">
+          <li><h3>Feedback</h3><img loading="lazy" src="../img/hyperloop/s/s5-app1.jpg" width="515" height="1091" alt="App screen: Feedback screen"><p><b>Rating a trip,</b> with room for a comment</p></li>
           <li><h3>Rider profile</h3><img loading="lazy" src="../img/hyperloop/s/s5-app4.jpg" width="514" height="1090" alt="App screen: Rider profile with trips and favourite locations"><p><b>Trips and favorite places</b> of a rider</p></li>
-        </ul>
+        </ul></div>
 
         <h3 class="next">Website landing screen</h3>
         <figure class="clip night proto">
@@ -202,8 +213,8 @@
 
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
-  <script src="../js/stories.js?v=25"></script>
-  <script src="../js/hyperloop.js?v=25"></script>
+  <script src="../js/stories.js?v=27"></script>
+  <script src="../js/hyperloop.js?v=27"></script>
 </body>
 
 </html>

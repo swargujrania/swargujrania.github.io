@@ -63,10 +63,15 @@
 .duo{display:flex;justify-content:space-around;padding:1.8rem 1.6rem 0}.duo img{width:38%}
 
 /* ---------- screens ---------- */
-.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem 2.4rem;margin:2.2rem 0 0;padding:0;list-style:none}
+.doorway{display:grid;grid-template-columns:minmax(0,1fr) 18rem;gap:3.4rem;margin-top:1.4rem}
+.doorway>div{display:flex;flex-direction:column}.doorway h3{margin-top:auto!important}.doorway>div p:last-child{margin-bottom:3rem}
+.doorway p{margin-top:0}.case .doorway h3{margin:2rem 0 .5rem}
+.doorway img{width:100%;height:auto;border-radius:14%/6.7%;background:#000}
+.doorway+.picks{margin-top:3rem}
+.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem 2.4rem;margin:1.9rem 0 0;padding:0;list-style:none}
 .screens li{display:flex;flex-direction:column;gap:1rem;text-align:center}
 .case .screens h3{margin:0;font-size:1.3rem}
-.screens img{width:min(100%,15rem);border-radius:14%/6.7%;background:#000;height:auto;margin:0 auto;transition:translate .35s var(--ease)}
+.screens img{width:min(100%,18rem);border-radius:14%/6.7%;background:#000;height:auto;margin:0 auto;transition:translate .35s var(--ease)}
 .screens li:hover img{translate:0 -.5rem}
 .case .screens p{margin:0;font-size:1.06rem;line-height:1.5}
 .clip .landing{display:block;width:100%;height:auto}
@@ -76,7 +81,7 @@
 .ads .wide{grid-column:1/-1}
 .ads .photo figcaption{color:var(--ink);font:1.3rem/1.25 var(--serif)}
 
-@media(max-width:1023px){.tones th{width:3.2rem}.ads{gap:1.8rem 1.4rem}}
+@media(max-width:1023px){.doorway{grid-template-columns:minmax(0,1fr) 15rem;gap:2.4rem}.screens{gap:2rem 1.4rem}.tones th{width:3.2rem}.ads{gap:1.8rem 1.4rem}}
 @media(max-width:699px){
   .first>.zoom{margin:1.4rem auto 0}
   .mains{grid-template-columns:1fr 1fr}.mains li:nth-child(n+5){grid-column:auto}.mains li::before{height:6rem}
@@ -85,7 +90,8 @@
   .grew{grid-template-columns:1fr;gap:3.4rem}.grew li{grid-template-rows:auto auto}.grew li+li::before{left:calc(50% - .8rem);top:-2.6rem;rotate:90deg}
   .ideas{grid-template-columns:1fr 1fr;gap:1.6rem 1rem}
   .opener{padding:.7rem .7rem .8rem}.opener .wall{aspect-ratio:1000/560}.case .opener .wall p{font-size:1.15rem;letter-spacing:.13em}
-  .screens{grid-template-columns:1fr 1fr;gap:2.2rem 1rem}.screens li:first-child{grid-column:1/-1}.screens li:first-child img{width:12rem}
+  .doorway{grid-template-columns:1fr;gap:1.8rem}.doorway h3{margin-top:1.6rem!important}.doorway>div p:last-child{margin-bottom:0}.doorway img{width:min(100%,15rem);margin:auto}
+  .screens{grid-template-columns:1fr;gap:2.6rem}.screens img{width:min(100%,15rem)}
   .ads{grid-template-columns:1fr;gap:2.2rem}.ads .photo:not(.wide){width:min(100%,16rem);margin:auto}
 }
 .case .poster{height:9rem;margin:2.4rem auto -1.5rem}
