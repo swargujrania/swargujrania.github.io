@@ -247,6 +247,8 @@ h2+.duo{margin-top:.9rem}
 
 /* a line before a part that starts something new */
 .case .ruled{margin-top:3.2rem;padding-top:2.8rem;border-top:1.5px solid var(--line)}
+/* the end of a tabbed section */
+.case .off{margin:3.2rem 0 0;border:0;border-top:1.5px solid var(--line);opacity:1}.off+.ways{margin-top:1.4rem}
 
 /* what was asked, and why */
 .why.factor{display:grid;gap:1.1rem;margin:1.4rem 0 0}
