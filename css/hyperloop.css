@@ -27,6 +27,8 @@
 .mixes ul{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin:0;padding:0;list-style:none}
 .mixes li{height:3.6rem;border:1.5px solid #6d5a4f;border-radius:.35rem;background:var(--c);transition:translate .25s var(--ease)}.mixes li:hover{translate:0 -.3rem}
 
+.split>.rocket{height:8.5rem}
+
 /* ---------- how the logo came about ---------- */
 .grew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.6rem;margin:1.8rem 0 0;padding:0;list-style:none}
 .grew li{position:relative;display:grid;grid-template-rows:8.5rem auto;gap:1rem;align-items:center}

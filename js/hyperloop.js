@@ -4,7 +4,7 @@
   const { CREAM, GOLD, RED, TAN, WIRE, mix, span, closed } = window.Figures;
   const { PANEL, BROWN, who, keep, move, when, line, curve, shape, box, arc, play } = window.Stories;
   const { sin, cos, PI, abs } = Math;
-  const BLUE = '#5b8bf0', INDIGO = '#6459ff', AQUA = '#4fd3ea', WHITE = '#fff';
+  const BLUE = '#5b8bf0', INDIGO = '#6459ff', AQUA = '#4fd3ea', WHITE = '#fff', GREY = '#b8b8b8';
 
   // a pod that goes to the right, its nose at x = 60
   const pod = (c, fill = PANEL) => [closed([c, 4, [[-52, 16], [-55, 0], [-46, -17], [-10, -21], [22, -18], [44, -6], [60, 12], [54, 17], [-52, 16]], true], fill)];
@@ -37,20 +37,20 @@
     },
     // the flame that the colours come from
     rocket(t) {
-      const y = 3 * sin(t * 2.3), f = i => 9 * sin(t * 13 + i * 2), h = who(RED, 26, 0, 3, [[14, 40], [8, 26]], [[40, 40], [50, 28]], [17, 35]);
-      return [...h, ...keep([closed([INDIGO, 3, [[84, 68], [78, 86], [92, 108 + f(0)], [106, 86], [100, 68]], true], '#3a33a0'), closed([AQUA, 3, [[88, 70], [86, 80], [92, 92 + f(1)], [98, 80], [96, 70]], true], '#2a7d96'), closed([CREAM, 4, [[78, 66], [77, 34], [92, 4], [107, 34], [106, 66], [78, 66]]], PANEL), line(CREAM, 4, [78, 46], [66, 64], [78, 63]), line(CREAM, 4, [106, 46], [118, 64], [106, 63]), closed([GOLD, 3.4, 92, 36, 7], BROWN)], s => move([s], 0, y - 4)[0])];
+      const y = 3 * sin(t * 2.3), f = i => 9 * sin(t * 13 + i * 2);
+      return [...keep([closed([INDIGO, 3, [[84, 68], [78, 86], [92, 108 + f(0)], [106, 86], [100, 68]], true], '#3a33a0'), closed([AQUA, 3, [[88, 70], [86, 80], [92, 92 + f(1)], [98, 80], [96, 70]], true], '#2a7d96'), closed([CREAM, 4, [[78, 66], [77, 34], [92, 4], [107, 34], [106, 66], [78, 66]]], PANEL), line(CREAM, 4, [78, 46], [66, 64], [78, 63]), line(CREAM, 4, [106, 46], [118, 64], [106, 63]), closed([GOLD, 3.4, 92, 36, 7], BROWN)], s => move([s], 0, y - 4)[0])];
     },
     // the logo: a train from the side...
     train(t) {
       const x = 2.5 * sin(t * 2), y = -0.8 * abs(sin(t * 7)), g = (t * 60) % 24;
       const body = [[20, 28], [84, 28], [108, 33], [126, 46], [136, 64], [134, 72], [20, 72], [20, 28]];
-      return [line(TAN, 3.4, [6, 83], [146, 83]), ...[0, 1, 2, 3, 4, 5].map(i => line(WIRE, 3, [144 - ((i * 24 + g) % 138), 83], [138 - ((i * 24 + g) % 138), 91])), ...move([closed([CREAM, 4, body], PANEL), box(CREAM, 3, 30, 38, 16, 14, BROWN), box(CREAM, 3, 52, 38, 16, 14, BROWN), box(CREAM, 3, 74, 38, 16, 14, BROWN), curve(CREAM, 3, [100, 34], [102, 50], [128, 51]), line(RED, 4, [20, 62], [134, 62])], x, y)];
+      return [line(GREY, 3.4, [6, 83], [146, 83]), ...[0, 1, 2, 3, 4, 5].map(i => line('#7a7a7a', 3, [144 - ((i * 24 + g) % 138), 83], [138 - ((i * 24 + g) % 138), 91])), ...move([closed([WHITE, 4, body], '#000'), box(AQUA, 3, 30, 38, 16, 14, '#17505f'), box(AQUA, 3, 52, 38, 16, 14, '#17505f'), box(AQUA, 3, 74, 38, 16, 14, '#17505f'), curve(WHITE, 3, [100, 34], [102, 50], [128, 51]), line(INDIGO, 4.6, [20, 62], [134, 62])], x, y)];
     },
     // ...with its edges pulled thin
     taper(t) {
       const q = (t * 0.3) % 1, k = span(q, 0.1, 0.45) - span(q, 0.9, 1), m = 1 - k;
       const top = [[30, 18], [66, 25], [98, 39], [124, 57], [144, 76]], hole = [[30, 76], [66, 74], [80, 62], [70, 40], [30, 18]].map(([x, y], i) => [x - m * [0, 20, 32, 26, 0][i], y]);
-      return [closed([GOLD, 4, [...top, [30, 76], ...hole.slice(1)]], BROWN), ...[0, 1, 2].map(i => { const X = 22 - ((t * 40 + i * 9) % 16); return line(i % 2 ? AQUA : INDIGO, 3, [X - 10, 32 + i * 15], [X, 32 + i * 15]); })];
+      return [closed([INDIGO, 4.4, [...top, [30, 76], ...hole.slice(1)]], '#2a2570'), ...[0, 1, 2].map(i => { const X = 22 - ((t * 40 + i * 9) % 16); return line(i % 2 ? WHITE : AQUA, 3, [X - 10, 32 + i * 15], [X, 32 + i * 15]); })];
     },
     // the notice goes up
     poster(t) {
