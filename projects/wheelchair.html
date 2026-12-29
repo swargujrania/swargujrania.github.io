@@ -26,8 +26,8 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
-  <link rel="stylesheet" href="../css/stories.css?v=6">
-  <link rel="stylesheet" href="../css/wheelchair.css?v=6">
+  <link rel="stylesheet" href="../css/stories.css?v=9">
+  <link rel="stylesheet" href="../css/wheelchair.css?v=9">
 </head>
 
 <body data-at="project">
@@ -75,7 +75,7 @@
     <article>
       <h1>Medline Wheelchair</h1>
       <p class="sub">Anthropometric analysis &amp; design recommendations</p>
-      <ul class="chips"><li>UX research</li><li>Anthropometry</li><li>Ergonomics</li><li>Design recommendations</li></ul>
+      <ul class="chips"><li>UX research</li><li>Anthropometry</li><li>Design research</li></ul>
 
       <section id="summary" class="part first" aria-labelledby="h1">
         <div>
@@ -223,20 +223,24 @@
 
       <section id="recommendations" class="part" aria-labelledby="h5">
         <h2 id="h5"><span>05 /</span> Recommendations</h2>
-        <p>Our prioritization is based on two considerations:</p>
+        <p>We ranked the six mismatches by asking two questions about each:</p>
         <ul class="weigh">
-          <li class="live"><svg class="fig" data-fig="comfy" viewBox="-6 -22 110 124" aria-hidden="true"></svg><p>one is the <b>usability of the chair,</b> which includes whether the current dimension is accommodating majority of the users, and the</p></li>
-          <li class="live"><svg class="fig" data-fig="sore" viewBox="0 14 108 94" aria-hidden="true"></svg><p>other is the <b>risks of the parameter,</b> which includes whether the current dimension is causing any major pains to the users.</p></li>
+          <li class="live"><svg class="fig" data-fig="comfy" viewBox="-6 -22 110 124" aria-hidden="true"></svg><p><b>Usability:</b> does the current size work for most users?</p></li>
+          <li class="live"><svg class="fig" data-fig="sore" viewBox="0 14 108 94" aria-hidden="true"></svg><p><b>Risk:</b> does the current size cause users any major pain?</p></li>
         </ul>
-        <p>Following are our recommendations for parameters with mismatch:</p>
-          <ul class="fixes">
-            <li class="panel live"><svg class="fig" data-fig="chair" data-hot="seat-width" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Seat Width</h4><span>40.64 cm → <em>43.67 cm</em></span></div><p>We recommend the seat width to <b>accommodate 75th percentile of women</b> to include majority of people’s hip width. Without making such changes, people may not be able to sit on the wheelchair, which is why we have prioritized <b>seat width to be the top priority</b> to immediately implement our <b>recommendation of 43.67 cm.</b></p></div></li>
-            <li class="panel live"><svg class="fig" data-fig="chair" data-hot="push-height" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Push handle Height</h4><span>97.80 cm → <em>109.5 - 110.1 cm</em></span></div><p>We recommend push handle height to be <b>110 cm to cover the 75th percentile female and 25th percentile male.</b> The current dimension is too low for the male elbow standing height and, as mentioned, <b>can risk a low back pain</b> when pushing the wheelchair. Hence, like seat width, we assigned adjusting the push handle height to a high priority.</p></div></li>
-            <li class="panel live"><svg class="fig" data-fig="chair" data-hot="seat-height" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Seat Height</h4><span>48.26 cm → <em>42.5 cm</em></span></div><p>The current seat height is too high to sit easily for the 75th female percentile. By decreasing the seat height, <b>it may become too low for male with longer legs,</b> which can cause discomfort when sitting down on the seat surface. However, such discomfort <b>does not exist after the user puts his or her feet</b> on the footrest, and thus, the priority is the lowest. The best trade-off would be making <b>the seat height adjustable to 42.5 cm to 52.2 cm</b> as explained previously.</p></div></li>
-            <li class="panel live"><svg class="fig" data-fig="chair" data-hot="armrest" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Armrest Height</h4><span>25.4 cm → <em>21.5 cm</em></span></div><p>We recommend the armrest height to be <b>21.5 cm to accommodate majority</b> of target users and be higher than female’s 75th percentile elbow sitting height. The current measurement is high and can cause discomfort in the arms. This may apply to majority of the male population as seen from our calculation, and thus, we have placed it in 4th in the priority.</p></div></li>
-            <li class="panel live"><svg class="fig" data-fig="chair" data-hot="seat-angle" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Seat Angle</h4><span>6° → <em>3°, or 0-6°</em></span></div><p>We recommend the seat angle to be <b>around 3 degrees, with a possible adjustment between 0 and 6 degrees</b> as seen in published research. The current seat angle of 6 degree, which is in the range, but if possible, the seat angle should be around 3 degrees for the best comfort. The higher angle can increase the pressure on buttocks after sitting for a long period, which is a small concern compared to the rest.</p></div></li>
-            <li class="panel live"><svg class="fig" data-fig="chair" data-hot="handle-gap" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Distance between handles</h4><span>40.89 cm → <em>44 cm</em></span></div><p>We recommend distance to be <b>44 cm using shoulder breadth</b> and concluding that the parameter value should not be large so that users with small shoulder breadth won’t be obstructed. However, this relies on users’ preference and the <b>range is discovered to be between 40.56 cm to 51.95 cm,</b> which does include the current dimension. Hence, we assigned priority as the least.</p></div></li>
-          </ul>
+        <div class="picks" role="tablist" aria-label="Recommendations by priority" style="--n:6"><button type="button" role="tab" id="tab-fix-seat-width" aria-controls="fix-seat-width"><span>Seat width</span></button><button type="button" role="tab" id="tab-fix-push-height" aria-controls="fix-push-height"><span>Push handle height</span></button><button type="button" role="tab" id="tab-fix-seat-height" aria-controls="fix-seat-height"><span>Seat height</span></button><button type="button" role="tab" id="tab-fix-armrest" aria-controls="fix-armrest"><span>Armrest height</span></button><button type="button" role="tab" id="tab-fix-seat-angle" aria-controls="fix-seat-angle"><span>Seat angle</span></button><button type="button" role="tab" id="tab-fix-handle-gap" aria-controls="fix-handle-gap"><span>Distance between handles</span></button></div>
+        <div id="fix-seat-width" class="remake panel live" role="tabpanel" aria-labelledby="tab-fix-seat-width"><svg class="fig" data-fig="chair" data-hot="seat-width" viewBox="-14 -18 122 122" aria-hidden="true"></svg>
+          <div><p class="sizes"><span><small>Current</small>40.64 cm</span><i aria-hidden="true">→</i><span class="to-be"><small>Recommended</small>43.67 cm</span></p><p>Some people can’t fit in the seat today, so this comes first. <b>43.67 cm covers hip widths up to the 75th percentile woman.</b></p><p class="for">Affects the rider</p></div></div>
+        <div id="fix-push-height" class="remake panel live" role="tabpanel" aria-labelledby="tab-fix-push-height"><svg class="fig" data-fig="chair" data-hot="push-height" viewBox="-14 -18 122 122" aria-hidden="true"></svg>
+          <div><p class="sizes"><span><small>Current</small>97.80 cm</span><i aria-hidden="true">→</i><span class="to-be"><small>Recommended</small>109.5–110.1 cm</span></p><p>The handles are too low for men’s standing elbow height, and pushing from there <b>can cause low back pain.</b> Around 110 cm covers the 75th percentile woman and the 25th percentile man.</p><p class="for">Affects the caregiver</p></div></div>
+        <div id="fix-seat-height" class="remake panel live" role="tabpanel" aria-labelledby="tab-fix-seat-height"><svg class="fig" data-fig="chair" data-hot="seat-height" viewBox="-14 -18 122 122" aria-hidden="true"></svg>
+          <div><p class="sizes"><span><small>Current</small>48.26 cm</span><i aria-hidden="true">→</i><span class="to-be"><small>Recommended</small>42.5 cm</span></p><p>The seat is too high for many women to sit down easily, but a low one may not suit men with longer legs. The best trade-off is <b>a seat that adjusts from 42.5 to 52.2 cm.</b></p><p class="for">Affects the rider</p></div></div>
+        <div id="fix-armrest" class="remake panel live" role="tabpanel" aria-labelledby="tab-fix-armrest"><svg class="fig" data-fig="chair" data-hot="armrest" viewBox="-14 -18 122 122" aria-hidden="true"></svg>
+          <div><p class="sizes"><span><small>Current</small>25.4 cm</span><i aria-hidden="true">→</i><span class="to-be"><small>Recommended</small>21.5 cm</span></p><p>The armrests are high enough to make the arms uncomfortable. <b>21.5 cm would suit most riders.</b></p><p class="for">Affects the rider</p></div></div>
+        <div id="fix-seat-angle" class="remake panel live" role="tabpanel" aria-labelledby="tab-fix-seat-angle"><svg class="fig" data-fig="chair" data-hot="seat-angle" viewBox="-14 -18 122 122" aria-hidden="true"></svg>
+          <div><p class="sizes"><span><small>Current</small>6°</span><i aria-hidden="true">→</i><span class="to-be"><small>Recommended</small>3°, or 0–6°</span></p><p>A steeper seat puts more pressure on the buttocks over a long sit. <b>Around 3° is the most comfortable,</b> and ideally it adjusts from 0° to 6°.</p><p class="for">Affects the rider</p></div></div>
+        <div id="fix-handle-gap" class="remake panel live" role="tabpanel" aria-labelledby="tab-fix-handle-gap"><svg class="fig" data-fig="chair" data-hot="handle-gap" viewBox="-14 -18 122 122" aria-hidden="true"></svg>
+          <div><p class="sizes"><span><small>Current</small>40.89 cm</span><i aria-hidden="true">→</i><span class="to-be"><small>Recommended</small>44 cm</span></p><p>44 cm is based on shoulder breadth. This comes last because it depends on preference, and <b>today’s size is already within the range we found,</b> 40.56 to 51.95 cm.</p><p class="for">Affects the caregiver</p></div></div>
       </section>
 
       <footer class="outro">
@@ -252,8 +256,8 @@
 
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
-  <script src="../js/stories.js?v=6"></script>
-  <script src="../js/wheelchair.js?v=6"></script>
+  <script src="../js/stories.js?v=9"></script>
+  <script src="../js/wheelchair.js?v=9"></script>
 </body>
 
 </html>

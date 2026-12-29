@@ -68,14 +68,15 @@
 .weigh{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 3rem;margin:1.6rem 0 2rem;padding:0;list-style:none}
 .weigh li{display:grid;grid-template-columns:8.4rem minmax(0,1fr);gap:1.4rem;align-items:center}
 .weigh .fig{width:100%}.case .weigh p{margin:0;font-size:1.06rem;line-height:1.5}
-.fixes{display:grid;gap:1.2rem;margin:1.5rem 0 0;padding:0;list-style:none}
-.fixes li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:2rem;align-items:center;padding:1.4rem 1.9rem 1.5rem 1.6rem;transition:border-color .25s}
-.fixes li:hover{border-color:var(--gold)}
-.fixes .fig{height:8.4rem;margin:auto}
-.fixes div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1.4rem}
-.case .fixes h4{color:var(--gold);font:1.42rem/1.25 var(--serif)}
-.fixes div span{color:var(--soft);font:600 1.6rem/1.1 var(--hand)}.fixes div em{color:var(--gold);font-style:normal}
-.case .fixes p{margin-top:.5rem;font-size:1.06rem;line-height:1.55}
+/* one recommendation at a time */
+.picks[style*="--n:6"]{gap:.7rem}.picks[style*="--n:6"] button{max-width:9.4rem;padding-inline:.9rem}
+.remake{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:3rem;align-items:center;margin-top:1.2rem;padding:1.6rem 2.4rem 1.8rem}
+.remake[hidden]{display:none}
+.remake .fig{width:100%;height:11rem}
+.case .sizes{display:flex;align-items:flex-end;gap:1.5rem;margin:0;color:var(--soft);font:1.7rem/1.2 var(--serif)}
+.sizes small{display:block;margin-bottom:.25rem;color:var(--mute);font:.94rem/1.3 var(--sans)}.sizes i{font:1.3rem/1.55 var(--sans);color:var(--mute)}
+.sizes .to-be{color:var(--gold);font-size:2.1rem}
+.case .remake p+p{margin-top:.9rem}.case .remake .for{margin-top:.8rem;color:var(--mute);font-size:1rem}
 
 @media(max-width:1023px){
   .case .steps{--n:3!important}.steps li:nth-child(4) .to{display:none}
@@ -99,9 +100,10 @@
   .around li{position:static;translate:none;width:auto;align-content:end}.around li:last-child{grid-column:1/-1}
   .ranges,.weigh{grid-template-columns:minmax(0,1fr)}
   .weigh li{grid-template-columns:7rem minmax(0,1fr)}
-  .fixes li{display:block;padding:1.2rem 1.2rem 1.3rem}.fixes .fig{height:7rem;margin:0 0 .9rem}
 }
 @media(max-width:699px){.found{padding:1.4rem 1.2rem 1.6rem}.case .found ul{grid-template-columns:1fr;gap:1.8rem}.found li{grid-template-columns:5.6rem minmax(0,1fr);gap:1.1rem}.found .fig{height:6rem}.case .score p{flex-basis:100%}.score span{gap:.26rem}.score i{width:1.45rem;height:1.45rem}}
 @media(max-width:699px){.sized{display:none}.case .riders{gap:1rem}.riders li{flex-direction:column;align-items:flex-start;gap:.5rem;font-size:1.04rem}.riders .fig{width:7rem;height:6.2rem}}
 @media(max-width:699px){.set{grid-template-columns:1fr;gap:.8rem;padding:1.1rem 1.1rem 1rem}.set .fig{width:8rem}}
 @media(max-width:899px){.verdicts tbody tr:nth-child(7)>*{border:0}.verdicts tbody tr:nth-child(7){margin-top:2.2rem}}
+@media(max-width:1023px){.remake{grid-template-columns:9rem minmax(0,1fr);gap:2rem;padding-inline:1.6rem}}
+@media(max-width:699px){.remake{grid-template-columns:1fr;gap:1rem;padding:1.2rem 1.2rem 1.4rem}.remake .fig{width:8rem;height:8rem}.case .sizes{gap:.9rem;font-size:1.4rem}.sizes .to-be{font-size:1.6rem}}
