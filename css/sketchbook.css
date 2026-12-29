@@ -175,8 +175,15 @@ h2+.duo{margin-top:.9rem}
 .whole{grid-column:1/-1;margin-top:-1rem}.whole>.slip:first-child{margin-top:0}.whole>.slip+p{margin-top:1.8rem}
 .measures .icon+.icon{display:inline-block}.measures li:has(.icon+.icon) .icon{display:inline-block;margin-right:.8rem}
 .map .cols{stroke:#6b5b4d;fill:#24201c}
-/* two charts beside each other, of a size */
-.shown img{aspect-ratio:1.6;object-fit:cover}.heat img{aspect-ratio:1.8;object-fit:contain}
+/* charts, one column of dots per participant and two of them lit */
+.plot{margin:1.6rem 0 0;padding:1rem 1.1rem .9rem;border:1.5px solid #55443c;border-radius:.8rem;background:#24201c}.plot.wide+.plot{display:none}@media(max-width:699px){.plot{padding:.8rem .7rem .7rem}.plot.wide{display:none}.plot.wide+.plot{display:block}}
+.case .footing{margin-top:.8rem;color:var(--mute);font-size:.95rem}
+.plot svg{display:block;width:100%;overflow:visible}.plot text{fill:var(--soft);font:500 13px var(--sans)}.plot .name{fill:var(--cream);font:19px var(--serif)}
+.plot .tick{text-anchor:end}.plot :is(.who,.foot){text-anchor:middle}.plot .who.on{fill:var(--gold);font-weight:700}
+.plot path{fill:none}.plot .rule{stroke:#3d342d}.plot .base{stroke:#8a7660;stroke-width:1.5}.plot .band{fill:#4a382080;stroke:var(--gold);stroke-width:1.6;filter:url(#chalk)}
+.plot .dot{stroke:#24201c;stroke-width:1.2}.plot .s1{fill:#f3ead6}.plot .s2{fill:#e5a13f}.plot .s3{fill:#cf5f41}.plot g:not(.on)>g .dot{opacity:.72}.plot .on .dot{opacity:1!important}
+.plot .trend{stroke:#f3ead6;stroke-width:1.5}.plot .hit{fill:#0000}.plot g:hover>.dot{stroke:#fff;opacity:1}
+.heat img{aspect-ratio:1.8;object-fit:contain}
 .whitesheet.narrow{width:min(100%,38rem);margin-inline:auto}
 /* a drawing in front of its words */
 .cells.beside{align-items:start}.beside>li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.4rem;align-items:center}.beside .fig{width:100%;margin:0}
