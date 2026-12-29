@@ -101,5 +101,40 @@ window.Stories = (function () {
     });
   }
 
-  return { PANEL, BROWN, ALERT, RUST, LILAC, who, keep, move, spin, flip, size, paint, gone, when, line, curve, shape, box, arc, oval, tick, cross, stride, walker, phone, says, note, coin, poses, solid, play };
+  /* ---------- tabs, in boxes as if drawn by hand: gone over twice, and never quite the same ---------- */
+  let n = 7;
+  const off = k => { n = (n * 16807) % 2147483647; return (n / 2147483647 - 0.5) * 2 * k; };
+  const side = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / l, y = (b[1] - a[1]) / l, p = 1.5 + off(1.5), q = 1.5 + off(1.5), m = off(1.6); return `M${a[0] - x * p + off(0.8)} ${a[1] - y * p + off(0.8)}Q${(a[0] + b[0]) / 2 - y * m} ${(a[1] + b[1]) / 2 + x * m} ${b[0] + x * q + off(0.8)} ${b[1] + y * q + off(0.8)}`; };
+  const sketch = el => {
+    const h = 40, w = max(60, h * el.offsetWidth / max(1, el.offsetHeight)), c = [[2, 2], [w - 2, 2], [w - 2, h - 2], [2, h - 2]], frame = () => c.map((p, i) => side(p, c[(i + 1) % 4])).join('');
+    const svg = (name, inside) => `<svg class="sketch ${name}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${inside}</svg>`;
+    el.insertAdjacentHTML('afterbegin', svg('', `<path class="wash" d="M${c.map(p => p.join(' ')).join('L')}Z"/>`) + svg('chalky', `<path class="ink" d="${frame()}"/><path class="ink thin" d="${frame()}"/>`));
+  };
+  // call it after play(), since a figure behind a closed tab has no size
+  const tabs = () => document.querySelectorAll('[role=tablist]').forEach(row => {
+    const buttons = [...row.querySelectorAll('[role=tab]')], panels = buttons.map(b => document.getElementById(b.getAttribute('aria-controls')));
+    const open = (i, focus) => buttons.forEach((b, j) => {
+      b.setAttribute('aria-selected', i === j);
+      b.tabIndex = i === j ? 0 : -1;
+      panels[j].hidden = i !== j;
+      // a prototype loads when its tab is first opened, so that it knows its size
+      panels[j].querySelectorAll('iframe').forEach(f => {
+        if (i === j && f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; f.dataset.seen = ''; }
+        else if (i === j) f.dataset.seen = '';
+        else if (!('seen' in f.dataset) && !f.dataset.src) { f.dataset.src = f.src; f.removeAttribute('src'); }
+      });
+      if (focus && i === j) b.focus();
+    });
+    buttons.forEach((b, i) => {
+      sketch(b);
+      b.addEventListener('click', () => open(i));
+      b.addEventListener('keydown', e => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: buttons.length - 1 }[e.key];
+        if (to !== undefined) { e.preventDefault(); open((to + buttons.length) % buttons.length, true); }
+      });
+    });
+    open(max(0, panels.findIndex(p => '#' + p.id === location.hash)));
+  });
+
+  return { PANEL, BROWN, ALERT, RUST, LILAC, who, keep, move, spin, flip, size, paint, gone, when, line, curve, shape, box, arc, oval, tick, cross, stride, walker, phone, says, note, coin, poses, solid, play, sketch, tabs };
 })();
