@@ -62,7 +62,7 @@
         <p id="toc-h">Contents</p>
         <ol>
             <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#problem">02 / Problem Space<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#problem">02 / Problem<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#btc">03 / Behind The Curtains<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#applications">04 / Applications<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
         </ol>
@@ -79,25 +79,25 @@
         <div>
           <h2 id="h1"><span>01 /</span> Summary</h2>
           <p class="opening"><b>Emoi</b> is an intelligent, non-intrusive way to solicit your user’s feedback.</p>
-          <p>It helps companies, product designers and user researchers find the details they are seeking, but <b>without explicit questioning</b> through surveys or questionnaires.</p>
-          <p>Emoi aims to <b>quantify the qualitative aspects</b> of research, which are otherwise considered vague and subjective. This supports objective decisions, and gives researchers evidence when they propose improvements to engineering and management teams.</p>
+          <p>It helps companies, product designers and user researchers learn how people feel <b>without explicit questioning</b> through surveys. By <b>quantifying the qualitative aspects</b> of research, often considered vague and subjective, it supports objective decisions and gives researchers evidence when they propose improvements.</p>
+          <p class="byline"><b>Role:</b> Concept, User Research, Affective Computing Research, Product Development<br><b>Team members:</b> Swar Gujrania, Nitish Victor</p>
         </div>
         <div class="live"><svg class="fig" data-fig="scores" viewBox="0 -14 250 150" role="img" aria-label="A face with emotion scores: neutral 54.044, happiness 17.244, sadness 3.621, anger 2.997, disgust 0.684, surprise 0.097, fear 0.030"><text x="46" y="8" style="font-size:14px;">neutral</text><text x="46" y="24" style="font-size:14px;">54.044</text><text x="110" y="14" class="quiet" style="font-size:11px;">anger</text><text x="110" y="27" class="quiet" style="font-size:11px;">2.997</text><text x="14" y="48" class="quiet" style="font-size:11px;">fear</text><text x="14" y="61" class="quiet" style="font-size:11px;">0.030</text><text x="68" y="54" class="quiet" style="font-size:11px;">happiness</text><text x="68" y="67" class="quiet" style="font-size:11px;">17.244</text><text x="122" y="58" class="quiet" style="font-size:11px;">disgust</text><text x="122" y="71" class="quiet" style="font-size:11px;">0.684</text><text x="24" y="90" class="quiet" style="font-size:11px;">sadness</text><text x="24" y="103" class="quiet" style="font-size:11px;">3.621</text><text x="92" y="98" class="quiet" style="font-size:11px;">surprise</text><text x="92" y="111" class="quiet" style="font-size:11px;">0.097</text></svg></div>
         <div class="whole">
-<ul class="cells wide after" style="--n:2"><li class="live"><svg class="fig" data-fig="observe" viewBox="0 -24 190 132" aria-hidden="true"></svg><p>The system <b>observes the user’s physiology</b>, while she is immersed in an experience, capturing fine details of her natural reactions.</p></li><li class="live"><svg class="fig" data-fig="spider" viewBox="0 -24 190 132" aria-hidden="true"></svg><p>It then <b>analyzes these reactions</b> to infer user’s emotional state and visualizes it into a dynamic interactive representation.</p></li></ul>
+<ul class="cells wide after" style="--n:2"><li class="live"><svg class="fig" data-fig="observe" viewBox="0 -24 190 132" aria-hidden="true"></svg><p>The system <b>observes the user’s physiology</b>, while they are immersed in an experience, capturing fine details of their natural reactions.</p></li><li class="live"><svg class="fig" data-fig="spider" viewBox="0 -24 190 132" aria-hidden="true"></svg><p>It then <b>analyzes these reactions</b> to infer user’s emotional state and visualizes it into a dynamic interactive representation.</p></li></ul>
         </div>
       </section>
 
       <section id="problem" class="part" aria-labelledby="h2">
-        <h2 id="h2"><span>02 /</span> Problem Space</h2>
-<div class="duo"><div><p>As much tiring it is for the researchers to get accurate feedback, it is more so is for the customers, since the current practices warrants them to take time off of their actual priorities and go out of their way fulfill the feedback needs.</p>
+        <h2 id="h2"><span>02 /</span> Problem</h2>
+<div class="duo"><div><p>Getting accurate feedback is tiring for researchers, and even more so for customers, who have to take time off their actual priorities to give it.</p>
 <p>Because honestly, <b>those awe-filled eyes when you feel inspired, that nose twitch when you cringe, and that smirk when you’re trying hard not to laugh</b>, has a lot more to say than any 10 question page can handle.</p></div><div class="loopy"><iframe src="https://giphy.com/embed/l3q2vtrFjyZisKUwg" title="Hand-drawn animation of a face changing its expression" loading="lazy" allowfullscreen></iframe></div></div>
 <h3 class="next">Have you ever..</h3>
 <ul class="cells after" style="--n:4;--t:2">
-<li class="live"><svg class="fig" data-fig="door" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>walked out of an event, completely in awe, only to be forced out of your bubble by a volunteer, standing next to the door, holding a bunch of leaflets, requesting everyone for feedback</p></li>
-<li class="live"><svg class="fig" data-fig="writer" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>Reluctantly, you take the leaflet, and start filling it out. You maybe still in the moment, but the need to express your awe, or excitement on that scale of 5, dampens you a little.</p></li>
-<li class="live"><svg class="fig" data-fig="between" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>You spend first couple minutes understanding the questions, the next couple on deciding in between a 4 and a 5, while hoping for a 4.5.</p></li>
-<li class="live"><svg class="fig" data-fig="home" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>And ultimately, frustrated, just filling in a vague number and walking out hurriedly, because your daughter is waiting for you at home.</p></li>
+<li class="live"><svg class="fig" data-fig="door" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>walked out of an event in awe, only to be stopped at the door for feedback</p></li>
+<li class="live"><svg class="fig" data-fig="writer" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>started filling in the form, and felt your excitement fade</p></li>
+<li class="live"><svg class="fig" data-fig="between" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>been stuck between a 4 and a 5, hoping for a 4.5</p></li>
+<li class="live"><svg class="fig" data-fig="home" viewBox="0 -24 150 132" aria-hidden="true"></svg><p>put down a vague number and hurried out, because your daughter is waiting at home?</p></li>
 </ul>
 <h3 class="next">Asking people how they felt</h3>
 <p>Over the years, asking people how they felt during an experience has not changed much, if at all. You are required to fill out a form, earlier on paper, now on the internet, asking you to put a number on your feelings, often between 1 to 5.</p>
