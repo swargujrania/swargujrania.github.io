@@ -34,6 +34,8 @@ h2+.duo{margin-top:.9rem}
 .cells .fig{height:7rem;margin-bottom:.8rem}
 .case .cells h4{font-size:1.3rem}
 .case .cells p,.cells ul{margin-top:.4rem;font-size:1.04rem;line-height:1.52}
+/* two to a row: as large as the paragraphs around them */
+.case .even p{font-size:1.14rem;line-height:1.62}.case .even p:first-child{margin-top:0}
 .cells ul{padding:0;list-style:none;color:var(--paper)}
 .dotted li{position:relative;padding-left:1.1rem}.dotted li+li{margin-top:.2rem}
 .dotted li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.35rem;height:.35rem;border-radius:50%;background:var(--coral)}
@@ -146,6 +148,7 @@ h2+.duo{margin-top:.9rem}
 @media(max-width:699px){
   .first>.live{max-width:21rem;margin:1.8rem auto 1rem}
   .case .opening{font-size:1.2rem}
+  .case .even p{font-size:1.08rem}
   .duo,.duo.flip,.duo.small,.duo.small.flip,.sketch,.persona{display:block}
   .duo>.live,.duo>.fig{max-width:16rem;margin:1.5rem auto}
   .duo.flip>.live{margin-top:0}
