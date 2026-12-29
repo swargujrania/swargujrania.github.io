@@ -64,6 +64,7 @@
 .fit,.off{display:inline-flex;align-items:center;gap:.45rem;padding:.14rem .6rem .18rem;border-radius:.4rem}
 .fit{background:#4a3820;color:#f6dcae}.off{background:#5a2c1f;color:#ffc9b4;font-weight:650}
 .fit svg,.off svg{width:.9rem;height:.9rem;overflow:visible}
+.verdicts small{color:var(--mute);font-size:1em}.verdicts tbody tr:nth-child(7)>*{border-top:2px dashed #6b5548}
 .weigh{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 3rem;margin:1.6rem 0 2rem;padding:0;list-style:none}
 .weigh li{display:grid;grid-template-columns:8.4rem minmax(0,1fr);gap:1.4rem;align-items:center}
 .weigh .fig{width:100%}.case .weigh p{margin:0;font-size:1.06rem;line-height:1.5}
@@ -103,3 +104,4 @@
 @media(max-width:699px){.found{padding:1.4rem 1.2rem 1.6rem}.case .found ul{grid-template-columns:1fr;gap:1.8rem}.found li{grid-template-columns:5.6rem minmax(0,1fr);gap:1.1rem}.found .fig{height:6rem}.case .score p{flex-basis:100%}.score span{gap:.26rem}.score i{width:1.45rem;height:1.45rem}}
 @media(max-width:699px){.sized{display:none}.case .riders{gap:1rem}.riders li{flex-direction:column;align-items:flex-start;gap:.5rem;font-size:1.04rem}.riders .fig{width:7rem;height:6.2rem}}
 @media(max-width:699px){.set{grid-template-columns:1fr;gap:.8rem;padding:1.1rem 1.1rem 1rem}.set .fig{width:8rem}}
+@media(max-width:899px){.verdicts tbody tr:nth-child(7)>*{border:0}.verdicts tbody tr:nth-child(7){margin-top:2.2rem}}
