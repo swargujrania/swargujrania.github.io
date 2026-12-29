@@ -218,6 +218,7 @@ h2+.duo{margin-top:.9rem}
 .why{display:flex;align-items:center;gap:2rem;margin-top:2.2rem;padding:1.3rem 1.7rem 1.4rem;border-radius:.7rem;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43}
 .why>div{flex:1}.why .fig{flex:none;width:8.5rem}
 .case .why h4{margin:0 0 .3rem;color:var(--gold);font:400 1.3rem/1.3 var(--serif)}.case .why .big{margin:0;color:var(--cream);font:1.65rem/1.3 var(--serif)}.case .why p:not(.big){margin:0;font-size:1.14rem;line-height:1.55}
+.case .why.found .big+p{margin-top:.7rem}
 
 /* a saying, said quietly */
 .case .motto-line{margin:0 0 1.6rem;color:var(--mute);font:500 1.45rem/1.35 var(--hand)}.motto-line span{white-space:nowrap}.motto-line span::before{content:"— "}
