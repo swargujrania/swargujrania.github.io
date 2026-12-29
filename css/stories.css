@@ -110,6 +110,9 @@
 .picks button:hover,.picks [aria-selected=true]{color:var(--cream)}.picks [aria-selected=true]{font-weight:600}
 .picks small{color:var(--mute);font-size:.9rem;font-weight:400}.picks [aria-selected=true] small{color:var(--soft)}
 [role=tabpanel]>p:first-child{margin-top:1.5rem}[role=tabpanel]>.split:first-child{margin-top:1.8rem}
+/* a line where the tabbed part ends; the last section already has one below it */
+.fin{height:0;margin:2.8rem 0;border-top:1.5px solid var(--line)}.fin:last-child{margin-bottom:0}.case .fin+.next{margin-top:0}
+.part:has(+.outro)>.fin:last-child{display:none}
 .sketch{position:absolute;z-index:-1;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;color:#8d745d;stroke-width:2;transition:color .25s}
 .chalky{filter:url(#chalk)}
 .sketch path{vector-effect:non-scaling-stroke}.sketch .thin{stroke-width:1.2;opacity:.75}

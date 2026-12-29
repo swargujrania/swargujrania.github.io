@@ -134,6 +134,8 @@ window.Stories = (function () {
       });
     });
     open(max(0, panels.findIndex(p => '#' + p.id === location.hash)));
+    // a line where the tabbed part ends
+    panels[panels.length - 1].insertAdjacentHTML('afterend', '<div class="fin"></div>');
   });
 
   return { PANEL, BROWN, ALERT, RUST, LILAC, who, keep, move, spin, flip, size, paint, gone, when, line, curve, shape, box, arc, oval, tick, cross, stride, walker, phone, says, note, coin, poses, solid, play, sketch, tabs };
