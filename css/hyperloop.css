@@ -15,19 +15,23 @@
 .ideas .fig{width:6.2rem;height:5.6rem}
 
 /* ---------- colours ---------- */
-.tones{display:grid;grid-template-columns:6fr 5fr;gap:2rem 3rem;margin-top:1.8rem}
-.tones table{width:100%;border-collapse:collapse;table-layout:fixed}
-.tones caption,.mixes h4{padding-bottom:.6rem;color:var(--gold);font:1.42rem/1.25 var(--serif);text-align:left}
-.tones th{width:3.6rem;padding:0;color:var(--mute);font-size:1rem;font-weight:400;text-align:left}
-.tones td{height:3.1rem;padding:0;background:var(--c);transition:transform .25s var(--ease)}
-.tones td:hover{transform:scale(1.14);border-radius:.3rem;position:relative;z-index:1;box-shadow:0 .3rem .8rem #0008}
-.tones span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.mixes{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2rem}
-.case .mixes h4{margin:0}
-.mixes ul{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin:0;padding:0;list-style:none}
-.mixes li{height:3.6rem;border:1.5px solid #6d5a4f;border-radius:.35rem;background:var(--c);transition:translate .25s var(--ease)}.mixes li:hover{translate:0 -.3rem}
-
-.split>.rocket{height:8.5rem}
+.mains{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2rem 0 0;padding:0;list-style:none}
+.mains li{color:var(--mute);font-size:1rem}
+.mains li:nth-child(n+5){grid-column:span 2}
+.mains li::before{content:"";display:block;height:9rem;margin-bottom:.7rem;border-radius:.6rem;background:var(--c);box-shadow:0 0 0 1.5px #5b4e43}
+.mains li:nth-child(n+5)::before{height:4.2rem}
+.mains b{margin-right:.7rem;color:var(--cream);font-size:1.1rem}
+.mains+.picks{margin-top:2.6rem}
+.hues{margin-top:1.4rem}
+.tones{width:100%;border-collapse:collapse;table-layout:fixed}
+.tones caption{padding-bottom:.8rem;color:var(--mute);font-size:1.06rem;text-align:left}
+.tones th{width:4rem;padding:0;color:var(--mute);font-size:1rem;font-weight:400;text-align:left}
+.tones td{height:3.4rem;padding:0;background:var(--c);font-size:.95rem;text-align:center;transition:transform .25s var(--ease)}
+.tones td:hover{transform:scale(1.08);border-radius:.3rem;position:relative;z-index:1;box-shadow:0 .3rem .8rem #0008}
+.mixes{display:grid;gap:1.8rem}
+.case .mixes h4{margin:0 0 .7rem;color:var(--gold);font:1.3rem/1.25 var(--serif)}
+.mixes ul{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin:0;padding:0;list-style:none}
+.mixes li{height:5rem;border-radius:.5rem;background:var(--c);box-shadow:0 0 0 1.5px #5b4e43;transition:translate .25s var(--ease)}.mixes li:hover{translate:0 -.3rem}
 
 /* ---------- how the logo came about ---------- */
 .grew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.6rem;margin:1.8rem 0 0;padding:0;list-style:none}
@@ -66,10 +70,12 @@
 .ads .wide{grid-column:1/-1}
 .ads .photo figcaption{color:var(--ink);font:1.3rem/1.25 var(--serif)}
 
-@media(max-width:1023px){.tones,.mixes{gap:2rem}.tones th{width:3rem}.ads{gap:1.8rem 1.4rem}}
+@media(max-width:1023px){.tones th{width:3.2rem}.ads{gap:1.8rem 1.4rem}}
 @media(max-width:699px){
   .first>.zoom{margin:1.4rem auto 0}
-  .tones,.mixes,.faces,.boards{grid-template-columns:minmax(0,1fr)}
+  .mains{grid-template-columns:1fr 1fr}.mains li:nth-child(n+5){grid-column:auto}.mains li::before{height:6rem}
+  .tones td{font-size:0}.tones th{width:2.7rem}.mixes ul{gap:.5rem}.mixes li{height:3.6rem}
+  .faces,.boards{grid-template-columns:minmax(0,1fr)}
   .grew{grid-template-columns:1fr;gap:3.4rem}.grew li{grid-template-rows:auto auto}.grew li+li::before{left:calc(50% - .8rem);top:-2.6rem;rotate:90deg}
   .ideas{grid-template-columns:1fr 1fr;gap:1.6rem 1rem}
   .opener{padding:.7rem .7rem .8rem}.opener .wall{aspect-ratio:1000/560}.case .opener .wall p{font-size:1.15rem;letter-spacing:.13em}

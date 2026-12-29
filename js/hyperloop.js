@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { CREAM, GOLD, RED, TAN, WIRE, mix, span, closed } = window.Figures;
-  const { PANEL, BROWN, who, keep, move, when, line, curve, shape, box, arc, play } = window.Stories;
+  const { PANEL, BROWN, who, keep, move, when, line, curve, shape, box, arc, play, tabs } = window.Stories;
   const { sin, cos, PI, abs } = Math;
   const BLUE = '#5b8bf0', INDIGO = '#6459ff', AQUA = '#4fd3ea', WHITE = '#fff', GREY = '#b8b8b8';
 
@@ -58,4 +58,5 @@
       return [line(TAN, 4, [66, 105], [66, 8], [124, 8], [124, 105]), shape(CREAM, 3.6, '#17160f', [72, 14], [118, 14], [118, 82], [72, 82]), closed([BLUE, 2.8, [[73, 48], [98, 57], [117, 74], [117, 81], [73, 81], [86, 74], [86, 60], [73, 48]]], '#29408c'), line(CREAM, 2.6, [80, 26], [98, 26]), line(CREAM, 2.6, [80, 34], [90, 34]), ...who(RED, 34, p, 5, [[22, 50], [18, 66]], [[52, 40 - p], [66, 36 + n]], [25, 43]), line(GOLD, 4, [62, 28 + n], [70, 44 + n]), shape(GOLD, 3, BROWN, [11, 68], [25, 68], [23, 82], [13, 82])];
     },
   });
+  tabs();
 })();
