@@ -16,6 +16,8 @@
 .duo.flip{grid-template-columns:17rem minmax(0,1fr)}
 .duo .fig{width:100%}
 .duo p:first-child{margin-top:0}
+/* the first line's capitals level with the top of what is beside it */
+.duo.level{align-items:start}.duo.level>div:first-child{margin-top:-.42rem}.duo.level .cloud{padding-top:0}
 .duo.small{grid-template-columns:minmax(0,1fr) 11rem}.duo.small.flip{grid-template-columns:11rem minmax(0,1fr)}
 
 h2+.duo{margin-top:.9rem}
@@ -35,7 +37,7 @@ h2+.duo{margin-top:.9rem}
 .case .cells h4{font-size:1.3rem}
 .case .cells p,.cells ul{margin-top:.4rem;font-size:1.04rem;line-height:1.52}
 /* two to a row: as large as the paragraphs around them */
-.case .even p{font-size:1.14rem;line-height:1.62}.case .even p:first-child{margin-top:0}
+.case .full p{font-size:1.14rem;line-height:1.62}.case .full p:first-child{margin-top:0}
 .cells ul{padding:0;list-style:none;color:var(--paper)}
 .dotted li{position:relative;padding-left:1.1rem}.dotted li+li{margin-top:.2rem}
 .dotted li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.35rem;height:.35rem;border-radius:50%;background:var(--coral)}
@@ -148,10 +150,11 @@ h2+.duo{margin-top:.9rem}
 @media(max-width:699px){
   .first>.live{max-width:21rem;margin:1.8rem auto 1rem}
   .case .opening{font-size:1.2rem}
-  .case .even p{font-size:1.08rem}
+  .case .full p{font-size:1.08rem}
   .duo,.duo.flip,.duo.small,.duo.small.flip,.sketch,.persona{display:block}
   .duo>.live,.duo>.fig{max-width:16rem;margin:1.5rem auto}
   .duo.flip>.live{margin-top:0}
+  .duo.level>div:first-child{margin-top:0}
   .sketch .traits{margin-top:1.4rem}
   .slip.with{display:block}.slip.with .fig{margin:1rem auto 0}
   .case .slip{padding:1.1rem 1.2rem 1.2rem}

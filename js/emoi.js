@@ -112,11 +112,11 @@
     },
     // turns the table; on cream paper
     table(t) {
-      const a = 0.35 + 0.35 * sin(t * 2.2), c = '#cf5f41', d = '#26221d';
-      return [...who(34, 0, 5, [[48, 54], [66, 60 - 26 * a]], [[50, 62], [68, 68 - 26 * a]], [22, 44], undefined, c, d), ...spin([oval(d, 3.4, 98, 62, 34, 7, '#eeb064'), line(d, 4, [98, 69], [98, 98]), oval(d, 3, 98, 101, 15, 4, '#eeb064')], a, 122, 98), ...spin(page2(d, 96 + 24 * a, 14 - 34 * a), a * 2, 104, 20)];
+      const a = 0.35 + 0.35 * sin(t * 2.2), c = RED, d = CREAM;
+      return [...who(34, 0, 5, [[48, 54], [66, 60 - 26 * a]], [[50, 62], [68, 68 - 26 * a]], [22, 44], undefined, c, d), ...spin([oval(GOLD, 3.4, 98, 62, 34, 7, BROWN), line(GOLD, 4, [98, 69], [98, 98]), oval(GOLD, 3, 98, 101, 15, 4, BROWN)], a, 122, 98), ...spin(page2(d, 96 + 24 * a, 14 - 34 * a), a * 2, 104, 20)];
     },
   });
   function heartAt(x, y, s) { return [heart(RED, 2.6, x, y, s, RUST)]; }
   function bubbleAt(x, y) { return bubble(GOLD, 3, x, y, 20, 13, -1, BROWN); }
-  function page2(c, x, y) { return [box(c, 2.6, x, y, 18, 24, '#fbf5e8'), line(c, 2, [x + 4, y + 8], [x + 14, y + 8]), line(c, 2, [x + 4, y + 14], [x + 12, y + 14])]; }
+  function page2(c, x, y) { return [box(c, 2.6, x, y, 18, 24, PANEL), line(c, 2, [x + 4, y + 8], [x + 14, y + 8]), line(c, 2, [x + 4, y + 14], [x + 12, y + 14])]; }
 })();
