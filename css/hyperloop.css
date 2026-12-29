@@ -33,6 +33,10 @@
 .mixes ul{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin:0;padding:0;list-style:none}
 .mixes li{height:5rem;border-radius:.5rem;background:var(--c);box-shadow:0 0 0 1.5px #5b4e43;transition:translate .25s var(--ease)}.mixes li:hover{translate:0 -.3rem}
 
+.flame{display:grid;grid-template-columns:minmax(0,1fr) 3.4rem;gap:2.6rem;align-items:end}
+.flame .rocket{width:100%;height:5.1rem;margin-bottom:.6rem;overflow:visible}
+.case .flame p{margin-bottom:0}
+
 /* ---------- how the logo came about ---------- */
 .grew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.6rem;margin:1.8rem 0 0;padding:0;list-style:none}
 .grew li{position:relative;display:grid;grid-template-rows:8.5rem auto;gap:1rem;align-items:center}
