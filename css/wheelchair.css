@@ -9,7 +9,7 @@
 
 /* the result, before anything else */
 .more-of-it>.found{margin-top:2.4rem}
-.found{padding:1.9rem 2.2rem 2.1rem;background:#0f0e0d}
+.found{padding:1.9rem 2.2rem 2.1rem;border:0;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43}
 .case .found h3{margin:0}
 .score{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;margin-top:1rem}
 .case .score p{flex:1 1 24rem;margin:0;font-size:1.2rem;line-height:1.45}.case .score p b{margin-right:.35rem;color:var(--gold);font:2.3rem/1 var(--serif)}

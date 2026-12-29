@@ -26,8 +26,8 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
-  <link rel="stylesheet" href="../css/stories.css?v=4">
-  <link rel="stylesheet" href="../css/wheelchair.css?v=4">
+  <link rel="stylesheet" href="../css/stories.css?v=5">
+  <link rel="stylesheet" href="../css/wheelchair.css?v=5">
 </head>
 
 <body data-at="project">
@@ -105,6 +105,7 @@
 
       <section id="process" class="part" aria-labelledby="h2">
         <h2 id="h2"><span>02 /</span> Process</h2>
+        <p>We <b>compared the chair with the people it is built for</b>, in five steps. We started by choosing whose bodies to design for, and ended with what to change and in what order.</p>
         <ol class="cards steps" style="--n:5">
           <li class="live"><svg class="fig" data-fig="crowd" viewBox="6 -10 108 118" aria-hidden="true"></svg><p>Identify your specific population</p></li>
           <li class="live"><svg class="to" viewBox="0 0 60 32" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M2 19C16 9 34 8 52 17"/><path class="ink" stroke-width="2.6" d="M43 8L54 18L40 23"/></svg><svg class="fig" data-fig="gauged" viewBox="-6 -2 124 118" aria-hidden="true"></svg><p>Determine the key parameters of the wheelchair. Measure them.</p></li>
@@ -114,6 +115,7 @@
         </ol>
 
         <h3 class="next">Heuristics</h3>
+        <p>We measured <b>11 parameters</b> that decide how well the chair fits. <b>Seven affect the rider’s</b> comfort, such as seat width and armrest height. <b>Four affect the caregiver’s</b> grip and posture, such as push handle height.</p>
         <div class="around">
           <div class="hub live"><svg class="fig" data-fig="roller" viewBox="-18 -10 132 118" aria-hidden="true"></svg><b>Heuristics for<br>Wheelchair</b></div>
           <ul>
@@ -153,16 +155,17 @@
           <dt>Range:</dt><dd><b>25th</b> to <b>75th percentile</b></dd>
           <dt>Measurements:</dt><dd><b>CAESAR database (C</b>ivilian <b>A</b>merican and <b>E</b>uropean <b>S</b>urface <b>A</b>nthropometry <b>R</b>esource<b>)</b></dd>
         </dl>
-        <p>In general, <b>men had higher values of measure</b> (for 25th, 50th as well as 75th percentile) as compared to women. Only <b>for hip width measure did women have higher values</b> than men. Thus, for the current analysis, we choose:</p>
+        <p><b>Men measured larger than women</b> on everything <b>except hip width</b>, so for this analysis we chose:</p>
         <div class="ranges">
           <figure class="range panel live"><svg class="fig" data-fig="range" viewBox="-4 0 190 108" aria-hidden="true"></svg><div><span><b>25th</b>percentile<br>American woman</span><span><b>75th</b>percentile<br>American man</span></div><figcaption>Measures <b class="not">NOT</b> involving Hip-Width</figcaption></figure>
           <figure class="range panel live"><svg class="fig" data-fig="range" viewBox="-4 0 190 108" aria-hidden="true"></svg><div><span><b>25th</b>percentile<br>American woman</span><span><b>75th</b>percentile<br>American man</span></div><figcaption>Measures involving Hip-Width</figcaption></figure>
         </div>
 
         <h3 class="next">User dimensions</h3>
-        <p>For this assessment, two databases have been used: <b>CAESAR and ANSUR.</b> As CAESAR database is the most recent one, it has been used for almost all dimensions. ANSUR has been used for dimensions that have not been covered by CAESAR. For the key dimensions that are not directly linked to an anatomical measurement, <b>a range of optimal dimensions has been indicated.</b></p>
-        <table class="rows tight">
-          <caption>CAESAR database</caption>
+        <p>We compared the chair with <b>two databases of body measurements</b>. CAESAR is the most recent, so it covers most dimensions, and ANSUR fills in the rest. Where no body measurement applies directly, we used <b>the best range from published research</b>.</p>
+        <div class="picks" role="tablist" aria-label="Where the numbers come from" style="--n:3"><button type="button" role="tab" id="tab-caesar" aria-controls="caesar"><small>Database</small><span>CAESAR</span></button><button type="button" role="tab" id="tab-ansur" aria-controls="ansur"><small>Database</small><span>ANSUR</span></button><button type="button" role="tab" id="tab-research" aria-controls="research"><small>Based on</small><span>Research</span></button></div>
+        <div id="caesar" role="tabpanel" aria-labelledby="tab-caesar"><table class="rows tight">
+          <caption></caption>
           <thead><tr><th scope="col">Key dimensions</th><th scope="col">Wheelchair measurements (cm)</th><th scope="col">Anthropometric dimensions associated</th><th scope="col">Mean for American (cm)</th><th scope="col">Standard deviation (cm)</th><th scope="col">Z</th><th scope="col">Percentile</th></tr></thead>
           <tbody>
             <tr><th scope="row">Seat width</th><td data-label="Wheelchair measurements (cm)"><span>40.64</span></td><td data-label="Anthropometric dimensions associated"><span>Hip breadth sitting</span></td><td data-label="Mean for American (cm)"><span>39.5</span></td><td data-label="Standard deviation (cm)"><span>4.39</span></td><td data-label="Z"><span>0.259681</span></td><td data-label="Percentile"><span><span class="of" style="--p:60.24">60.24</span></span></td></tr>
@@ -172,10 +175,11 @@
             <tr><th scope="row">Push handle height</th><td data-label="Wheelchair measurements (cm)"><span>97.80</span></td><td data-label="Anthropometric dimensions associated"><span>Elbow standing height</span></td><td data-label="Mean for American (cm)"><span>109.5</span></td><td data-label="Standard deviation (cm)"><span>6.98</span></td><td data-label="Z"><span>-1.676218</span></td><td data-label="Percentile"><span><span class="of" style="--p:4.68">4.68</span></span></td></tr>
           </tbody>
         </table>
-        <p class="notes">*: For the seat height, the current dimension is higher than the mean and is equal to the 63.02th percentile. In other words, it means that for the people below the 63.02th percentile, it is inconvenient for them to sit easily on the wheelchair</p>
-        <p class="notes">**: As the armrest height is higher than the mean, it means that for 61.75th percentile, the armrests may be too high</p>
-        <table class="rows tight">
-          <caption>ANSUR database</caption>
+          <p class="notes">* The seat is higher than average, so people below the 63rd percentile may find it hard to sit down.</p>
+          <p class="notes">** The armrests are higher than average, so they may be too high for people below the 62nd percentile.</p>
+        </div>
+        <div id="ansur" role="tabpanel" aria-labelledby="tab-ansur"><table class="rows tight">
+          <caption></caption>
           <thead><tr><th scope="col">Key dimensions</th><th scope="col">Wheelchair measurements (cm)</th><th scope="col">Anthropometric dimensions associated</th><th scope="col">25th percentile women</th><th scope="col">Mean for American</th><th scope="col">75th percentile men</th></tr></thead>
           <tbody>
             <tr><th scope="row">Seat depth</th><td data-label="Wheelchair measurements (cm)"><span>43.18</span></td><td data-label="Anthropometric dimensions associated"><span>Buttock-Popliteal length</span></td><td data-label="25th percentile women"><span>46.3</span></td><td data-label="Mean for American"><span>48.75</span></td><td data-label="75th percentile men"><span>51.7</span></td></tr>
@@ -183,16 +187,16 @@
             <tr><th scope="row">Distance between handles</th><td data-label="Wheelchair measurements (cm)"><span>40.89</span></td><td data-label="Anthropometric dimensions associated"><span>Shoulder breadth</span></td><td data-label="25th percentile women"><span>40.56</span></td><td data-label="Mean for American"><span>46</span></td><td data-label="75th percentile men"><span>51.95</span></td></tr>
             <tr><th scope="row">Handle length</th><td data-label="Wheelchair measurements (cm)"><span>11</span></td><td data-label="Anthropometric dimensions associated"><span>Hand breadth</span></td><td data-label="25th percentile women"><span>7.7</span></td><td data-label="Mean for American"><span>8.05</span></td><td data-label="75th percentile men"><span>9.3</span></td></tr>
           </tbody>
-        </table>
-        <table class="rows tight">
-          <caption>Based on research</caption>
+        </table></div>
+        <div id="research" role="tabpanel" aria-labelledby="tab-research"><table class="rows tight">
+          <caption></caption>
           <thead><tr><th scope="col">Key dimensions</th><th scope="col">Wheelchair measurements</th><th scope="col">Range of optimal dimension based on research</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Handle diameter</th><td data-label="Wheelchair measurements"><span>3 cm</span></td><td data-label="Range of optimal dimension based on research"><span>3 cm - 5 cm for grip power <em>[8] [9]</em></span></td></tr>
-            <tr><th scope="row">Seat to back angle</th><td data-label="Wheelchair measurements"><span>92°</span></td><td data-label="Range of optimal dimension based on research"><span>90° - 110° <em>[2] [4] [5] [7]</em></span></td></tr>
-            <tr><th scope="row">Seat angle</th><td data-label="Wheelchair measurements"><span>6°</span></td><td data-label="Range of optimal dimension based on research"><span>1° - 3° <em>[1] [4] [6]</em></span></td></tr>
+            <tr><th scope="row">Handle diameter</th><td data-label="Wheelchair measurements"><span>3 cm</span></td><td data-label="Range of optimal dimension based on research"><span>3 cm - 5 cm for grip power</span></td></tr>
+            <tr><th scope="row">Seat to back angle</th><td data-label="Wheelchair measurements"><span>92°</span></td><td data-label="Range of optimal dimension based on research"><span>90° - 110°</span></td></tr>
+            <tr><th scope="row">Seat angle</th><td data-label="Wheelchair measurements"><span>6°</span></td><td data-label="Range of optimal dimension based on research"><span>1° - 3°</span></td></tr>
           </tbody>
-        </table>
+        </table></div>
       </section>
 
       <section id="analysis" class="part" aria-labelledby="h4">
@@ -228,7 +232,7 @@
             <li class="panel live"><svg class="fig" data-fig="chair" data-hot="push-height" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Push handle Height</h4><span>97.80 cm → <em>109.5 - 110.1 cm</em></span></div><p>We recommend push handle height to be <b>110 cm to cover the 75th percentile female and 25th percentile male.</b> The current dimension is too low for the male elbow standing height and, as mentioned, <b>can risk a low back pain</b> when pushing the wheelchair. Hence, like seat width, we assigned adjusting the push handle height to a high priority.</p></div></li>
             <li class="panel live"><svg class="fig" data-fig="chair" data-hot="seat-height" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Seat Height</h4><span>48.26 cm → <em>42.5 cm</em></span></div><p>The current seat height is too high to sit easily for the 75th female percentile. By decreasing the seat height, <b>it may become too low for male with longer legs,</b> which can cause discomfort when sitting down on the seat surface. However, such discomfort <b>does not exist after the user puts his or her feet</b> on the footrest, and thus, the priority is the lowest. The best trade-off would be making <b>the seat height adjustable to 42.5 cm to 52.2 cm</b> as explained previously.</p></div></li>
             <li class="panel live"><svg class="fig" data-fig="chair" data-hot="armrest" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Armrest Height</h4><span>25.4 cm → <em>21.5 cm</em></span></div><p>We recommend the armrest height to be <b>21.5 cm to accommodate majority</b> of target users and be higher than female’s 75th percentile elbow sitting height. The current measurement is high and can cause discomfort in the arms. This may apply to majority of the male population as seen from our calculation, and thus, we have placed it in 4th in the priority.</p></div></li>
-            <li class="panel live"><svg class="fig" data-fig="chair" data-hot="seat-angle" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Seat Angle</h4><span>6° → <em>3°, or 0-6°</em></span></div><p>We recommend the seat angle to be <b>around 3 degrees, with a possible adjustment between 0 and 6 degrees</b> as seen in a research paper [1]. The current seat angle of 6 degree, which is in the range, but if possible, the seat angle should be around 3 degrees for the best comfort. The higher angle can increase the pressure on buttocks after sitting for a long period, which is a small concern compared to the rest.</p></div></li>
+            <li class="panel live"><svg class="fig" data-fig="chair" data-hot="seat-angle" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Seat Angle</h4><span>6° → <em>3°, or 0-6°</em></span></div><p>We recommend the seat angle to be <b>around 3 degrees, with a possible adjustment between 0 and 6 degrees</b> as seen in published research. The current seat angle of 6 degree, which is in the range, but if possible, the seat angle should be around 3 degrees for the best comfort. The higher angle can increase the pressure on buttocks after sitting for a long period, which is a small concern compared to the rest.</p></div></li>
             <li class="panel live"><svg class="fig" data-fig="chair" data-hot="handle-gap" viewBox="-14 -18 122 122" aria-hidden="true"></svg><div><div><h4>Distance between handles</h4><span>40.89 cm → <em>44 cm</em></span></div><p>We recommend distance to be <b>44 cm using shoulder breadth</b> and concluding that the parameter value should not be large so that users with small shoulder breadth won’t be obstructed. However, this relies on users’ preference and the <b>range is discovered to be between 40.56 cm to 51.95 cm,</b> which does include the current dimension. Hence, we assigned priority as the least.</p></div></li>
           </ul>
       </section>
@@ -246,8 +250,8 @@
 
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
-  <script src="../js/stories.js?v=4"></script>
-  <script src="../js/wheelchair.js?v=4"></script>
+  <script src="../js/stories.js?v=5"></script>
+  <script src="../js/wheelchair.js?v=5"></script>
 </body>
 
 </html>
