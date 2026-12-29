@@ -1,15 +1,19 @@
 /* The Hyperloop page only. Goes after stories.css. */
 @font-face{font-family:"Major Mono";src:url(../fonts/majorMonoDisplay/majormonodisplay-regular-webfont.woff2) format("woff2");font-display:swap}
 
-.case .wordmark{margin:1.5rem 0 0;color:var(--cream);font:clamp(1.9rem,3.4vw,2.9rem)/1.15 "Major Mono",monospace;letter-spacing:.12em}
-.case .wordmark small{display:block;margin-top:.3rem;color:var(--mute);font-size:.95rem;letter-spacing:.3em}
+/* ---------- the opening ---------- */
+.opener{position:relative;display:grid;align-items:center;margin:2.4rem 0 1rem;aspect-ratio:1000/440;border-radius:.8rem;overflow:hidden;background:#000;box-shadow:0 0 0 1.5px #5b4e43}
+.opener svg{position:absolute;inset:0;width:100%;height:100%}
+.opener div{position:relative;padding:3% 0 0 6%}
+.opener img{display:block;width:clamp(4.5rem,12%,8rem);height:auto}
+.case .opener p{margin:1.1rem 0 0;color:#fff;font:clamp(1.35rem,3.5vw,3.1rem)/1 "Major Mono",monospace;letter-spacing:.2em}
 .first>.zoom{width:100%;align-self:center}
-.setting{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:1.2rem 3.4rem;align-items:center}
-.setting .next{grid-column:1/-1;margin-bottom:-.6rem}
-.case .setting p{margin:0}
-.setting img{width:100%;height:auto}
-.route b{display:block;margin-top:.8rem;color:var(--cream);font:1.06rem/1.3 var(--sans)}
-.route strong{color:var(--gold);font:2rem/1.1 var(--serif)}
+.ideas{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1rem 2rem;margin:1.2rem 0 0;padding:1.7rem 2.2rem;list-style:none;border-radius:.8rem;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43}
+.ideas li{color:var(--cream);font:clamp(1.2rem,1.9vw,1.65rem)/1.2 "Major Mono",monospace;letter-spacing:.08em}
+.trip{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.6rem;align-items:center;margin-top:2.4rem}
+.trip .fig{width:100%;height:9rem}
+.case .trip p{max-width:30rem;margin:0}
+.trip strong{display:block;margin-bottom:.4rem;color:var(--gold);font:2.4rem/1.1 var(--serif)}
 
 /* ---------- colours ---------- */
 .tones{display:grid;grid-template-columns:6fr 5fr;gap:2rem 3rem;margin-top:1.8rem}
@@ -55,8 +59,10 @@
 @media(max-width:1023px){.tones,.mixes{gap:2rem}.tones th{width:3rem}.ads{gap:1.8rem 1.4rem}}
 @media(max-width:699px){
   .first>.zoom{margin:1.4rem auto 0}
-  .setting,.tones,.mixes,.faces,.boards{grid-template-columns:minmax(0,1fr)}
-  .setting img{width:15rem}
+  .tones,.mixes,.faces,.boards{grid-template-columns:minmax(0,1fr)}
+  .ideas{grid-template-columns:auto auto;padding:1.3rem 1.4rem}
+  .trip{grid-template-columns:7.5rem minmax(0,1fr);gap:1.4rem}.trip .fig{height:7rem}.trip strong{font-size:1.9rem}
+  .opener{aspect-ratio:1000/560}.case .opener p{font-size:1.15rem;letter-spacing:.13em}
   .screens{grid-template-columns:1fr 1fr;gap:2.2rem 1rem}.screens li:first-child{grid-column:1/-1}.screens li:first-child img{width:12rem}
   .ads{grid-template-columns:1fr;gap:2.2rem}.ads .photo:not(.wide){width:min(100%,16rem);margin:auto}
 }
