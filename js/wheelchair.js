@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { CREAM, GOLD, RED, TAN, WIRE, mix, span, closed } = window.Figures;
-  const { PANEL, BROWN, ALERT, who, keep, move, flip, size, when, line, curve, shape, box, arc, oval, walker, play } = window.Stories;
+  const { PANEL, BROWN, ALERT, who, keep, move, flip, size, when, line, curve, shape, box, arc, oval, walker, play, tabs } = window.Stories;
   const { sin, cos, PI, abs, floor } = Math;
 
   // the wheelchair from the side, about 100 units each way; the ground is y = 96. `a` turns the wheels
@@ -90,4 +90,5 @@
       return [...man, ...when(n, [line(ALERT, 3.4, [15, 48], [6, 44]), line(ALERT, 3.4, [19, 39], [12, 31]), line(ALERT, 3.4, [28, 33], [25, 23])]), ...move(size(side(CREAM), 0.5, 0.75), 54, 57)];
     },
   });
+  tabs();
 })();
