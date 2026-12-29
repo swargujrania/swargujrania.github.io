@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { CREAM, GOLD, RED, TAN, mix, ease } = window.Figures;
-  const { PANEL, BROWN, INK, who, move, spin, size, line, curve, shape, box, arc, oval, disc, dash, tick, cross, hash, heart, star, phone, page, waves, bubble, fade, play } = window.Sketchbook;
+  const { PANEL, BROWN, INK, who, move, spin, size, line, curve, shape, box, arc, oval, disc, dash, tick, cross, hash, heart, star, phone, page, waves, bubble, fade, play, stages } = window.Sketchbook;
   const { sin, cos, PI, min, max, abs, floor } = Math;
   const RUST = '#43231a';
   const vase = (c, x, y, k = 1, fill = BROWN) => Object.assign(curve(c, 3 * min(1, k + 0.15), [x - 7 * k, y - 40 * k], [x - 4 * k, y - 33 * k], [x - 15 * k, y - 22 * k], [x - 14 * k, y - 10 * k], [x - 7 * k, y], [x + 7 * k, y], [x + 14 * k, y - 10 * k], [x + 15 * k, y - 22 * k], [x + 4 * k, y - 33 * k], [x + 7 * k, y - 40 * k], [x - 7 * k, y - 40 * k]), { fill });
@@ -14,66 +14,9 @@
   const picture = (c, x, y, a, b, t = 0) => [box(c, 3, x, y, a, b), line(TAN, 2.4, [x + a * 0.1, y + b * 0.85], [x + a * 0.38, y + b * 0.42], [x + a * 0.56, y + b * 0.66], [x + a * 0.68, y + b * 0.52], [x + a * 0.9, y + b * 0.85]), disc(GOLD, 2.4, x + a * 0.74, y + b * 0.27, min(a, b) * 0.09, BROWN)];
   const beret = (x, y) => [Object.assign(curve(RED, 3, [x - 13, y - 5], [x - 17, y - 14], [x - 2, y - 20], [x + 14, y - 14], [x + 12, y - 5], [x - 13, y - 5]), { fill: RUST }), line(RED, 3, [x - 1, y - 18], [x + 1, y - 23])];
 
-  /* ---------- the steps of the process: circles drawn by hand, and someone who sits on the open one ---------- */
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const row = $('.stages'), chair = $('[data-fig=sitting]'), rounds = $$('b', row), seat = { at: [[0, 0]], from: 0, to: 0, u: 1, was: 0 };
-  const off = (i, k) => k * sin(i * 12.9898 + 4.1);                 // the same small slips each time
-  const ink = (el, name, w, h, d, wash = '') => el.insertAdjacentHTML('afterbegin', `<svg class="drawn ${name}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${wash && `<path class="wash" d="${wash}"/>`}<path class="ink" d="${d}"/></svg>`);
-  const loop = (n, r) => Array.from({ length: 21 }, (_, i) => { const a = off(n, 3) + i * 0.33, k = r + off(n * 7 + i, 1.5) + (i > 18 ? 2 : 0); return `${i ? 'L' : 'M'}${(50 + cos(a) * k).toFixed(1)} ${(50 + sin(a) * k).toFixed(1)}`; }).join('');
-  rounds.forEach((b, i) => ink(b, 'o', 100, 100, loop(i + 1, 46), loop(i + 9, 44)));
-  $$('button+button', row).forEach((b, i) => ink(b, 'joint', 100, 10, `M0 ${5 + off(i, 2)}Q25 ${5 + off(i + 3, 5)} 50 5T100 ${5 + off(i + 5, 2)}`));
-  function measure() {
-    const o = chair.getBoundingClientRect(), k = parseFloat(getComputedStyle(document.documentElement).fontSize) * (innerWidth < 700 ? 4.4 : 5) / 105;
-    if (!o.width) return;
-    seat.at = rounds.map(b => { const r = b.getBoundingClientRect(); return [(r.left + r.width / 2 - o.left) / k, (r.top - o.top) / k - 105]; });
-    chair.setAttribute('viewBox', `0 0 ${(o.width / k).toFixed(1)} ${(o.height / k).toFixed(1)}`);
-  }
-  function sitting(t) {
-    seat.u = min(1, seat.u + min(0.2, max(0, t - seat.was)) / 0.7);
-    seat.was = t;
-    const u = seat.u, v = ease(u), A = seat.at[seat.from], B = seat.at[seat.to], a = 3 * sin(t * 2.4), b = 3 * sin(t * 2.4 + 2);
-    const man = u < 1 ? who(0, 0, B[0] < A[0] ? -5 : 5, [[-15, 30], [-27, 18]], [[23, 30], [33, 16]], [[-13, 90], [11, 86]]) : who(0, -33, -3 + 1.5 * sin(t * 1.3), [[-13, 84], [-17, 101]], [[12, 86], [21, 97]], [[31 + a, 125], [39 + b, 119]]);
-    return move(man, mix(A[0], B[0], v), mix(A[1], B[1], v) - 130 * v * (1 - v));
-  }
-  measure();
-  new ResizeObserver(measure).observe(row);
-  document.fonts.ready.then(measure);
-
-  const tabs = $$('[role=tab]', row), panels = tabs.map(b => document.getElementById(b.getAttribute('aria-controls')));
-  const open = (i, focus) => tabs.forEach((b, j) => {
-    b.setAttribute('aria-selected', i === j);
-    b.tabIndex = i === j ? 0 : -1;
-    panels[j].hidden = i !== j;
-    if (i !== j) return;
-    if (focus) b.focus({ preventScroll: true });
-    if (i !== seat.to) { seat.from = seat.to; seat.to = i; seat.u = still.matches ? 1 : 0; }
-  });
-  tabs.forEach((b, i) => {
-    b.addEventListener('click', () => open(i));
-    b.addEventListener('keydown', e => {
-      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-      if (to !== undefined) { e.preventDefault(); open((to + tabs.length) % tabs.length, true); }
-    });
-    // a step can be long, so its end leads back to the one before and on to the next
-    const ways = document.createElement('nav');
-    ways.className = 'ways';
-    ways.setAttribute('aria-label', 'Previous and next step');
-    [[i - 1, 'prev', s => `<i>←</i> Previous: ${s}`], [i + 1, 'onward', s => `Next: ${s} <i>→</i>`]].forEach(([to, name, words]) => {
-      if (!tabs[to]) return;
-      const a = document.createElement('a');
-      a.href = '#' + panels[to].id;
-      a.className = name;
-      a.innerHTML = words($('span', tabs[to]).textContent);
-      a.addEventListener('click', e => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault(); open(to, true); row.scrollIntoView({ block: 'start' });
-      });
-      ways.append(a);
-    });
-    panels[i].append(ways);
-  });
-  open(max(0, panels.findIndex(p => '#' + p.id === location.hash)));
+  const sitting = stages($('.stages'));
 
   /* ---------- the film of the prototype: plays by itself while it is in sight, until someone pauses it ---------- */
   const film = $('.walk video'), hold = $('.hold'), scenes = $$('.scenes button');

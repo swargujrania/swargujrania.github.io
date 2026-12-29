@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { CREAM, GOLD, RED, TAN, mix, ease } = window.Figures;
-  const { PANEL, BROWN, INK, who, size, flip, line, curve, shape, box, arc, oval, disc, dash, tick, cross, hash, heart, star, page, waves, bubble, stride, face, mesh, pad, spin, fade, play } = window.Sketchbook;
+  const { PANEL, BROWN, INK, who, size, flip, line, curve, shape, box, arc, oval, disc, dash, tick, cross, hash, heart, star, page, waves, bubble, stride, face, mesh, pad, spin, fade, play, stages } = window.Sketchbook;
   const { sin, cos, PI, min, max, abs, floor } = Math;
   const RUST = '#43231a';
   // a spider graph whose shape changes with the feelings
@@ -16,6 +16,7 @@
   const seat = (x, c, m, t, s = 1) => [...who(x, -18 + m, 0, [[x - 14, 76 - m], [x - 6, 88 - m]], [[x + 14, 76 - m], [x + 6, 88 - m]], [[x - 9, 105], [x + 9, 105]], undefined, c)];
 
   play({
+    sitting: stages(document.querySelector('.stages')),      // someone sits on the open step
     scores: t => mesh(196, 58, 1.18, t, 0.4 + 0.6 * sin(t * 1.1)),
     observe(t) {
       return [...cam(34, 40, 0.06 * sin(t * 2)), shape(GOLD, 0.6, '#ecb87322', [56, 40], [96, -10], [96, 94]), line(GOLD, 3, [32, 50], [32, 82]), line(GOLD, 3, [32, 82], [18, 105]), line(GOLD, 3, [32, 82], [46, 105]), ...mesh(134, 42, 1.12, t, sin(t * 1.3))];

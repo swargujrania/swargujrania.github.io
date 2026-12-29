@@ -260,8 +260,8 @@ h2+.duo{margin-top:.9rem}
 .scenes [aria-current]{color:var(--cream)}.scenes [aria-current]::before{scale:1 1}
 .case .walk .ways{justify-content:flex-start;gap:.6rem 1.8rem;margin:1.6rem 0 0 1.5rem}
 
-/* the steps of a process, one open at a time; the outlines are drawn in hashtag.js */
-.stages{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:5.4rem;scroll-margin-top:calc(var(--head) + 5.4rem)}
+/* the steps of a process, one open at a time; the outlines are drawn in sketchbook.js */
+.stages{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));margin-top:5.4rem;scroll-margin-top:calc(var(--head) + 5.4rem)}
 .stages .fig{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .stages button{position:relative;display:grid;justify-items:center;align-content:start;gap:.55rem;padding:0 .2rem;border:0;background:none;color:var(--soft);font:500 1.08rem/1.25 var(--sans);cursor:pointer}
 .case .stages b{position:relative;isolation:isolate;display:grid;place-items:center;width:3.3rem;height:3.3rem;color:var(--gold);font:600 1.3rem/1 var(--sans);transition:color .25s}

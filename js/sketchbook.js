@@ -3,8 +3,9 @@
    A figure moves while the .live around it is pointed at (on a touch screen: near the middle), or always when there is none. */
 window.Sketchbook = (function () {
   'use strict';
-  const { CREAM, GOLD, RED, TAN, mix, shift, turn, person, closed, draw } = window.Figures;
+  const { CREAM, GOLD, RED, TAN, mix, ease, shift, turn, person, closed, draw } = window.Figures;
   const { sin, cos, PI, min, max, abs } = Math;
+  const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const PANEL = '#2b2521', BROWN = '#4a3820', INK = '#26221d';
@@ -113,5 +114,67 @@ window.Sketchbook = (function () {
     open(0);
   });
 
-  return { PANEL, BROWN, INK, who, keep, move, spin, flip, size, line, curve, shape, box, arc, oval, disc, fade, dash, tick, cross, hash, heart, star, phone, page, waves, bubble, stride, face, mesh, drone, beacon, pad, play };
+  /* ---------- the steps of the process: circles drawn by hand, and someone who sits on the open one ---------- */
+  function stages(row) {
+    const chair = $('[data-fig=sitting]', row), rounds = $$('b', row), seat = { at: [[0, 0]], from: 0, to: 0, u: 1, was: 0 };
+    const slip = (i, k) => k * sin(i * 12.9898 + 4.1);                 // the same small slips each time
+    const ink = (el, name, w, h, d, wash = '') => el.insertAdjacentHTML('afterbegin', `<svg class="drawn ${name}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${wash && `<path class="wash" d="${wash}"/>`}<path class="ink" d="${d}"/></svg>`);
+    const loop = (n, r) => Array.from({ length: 21 }, (_, i) => { const a = slip(n, 3) + i * 0.33, k = r + slip(n * 7 + i, 1.5) + (i > 18 ? 2 : 0); return `${i ? 'L' : 'M'}${(50 + cos(a) * k).toFixed(1)} ${(50 + sin(a) * k).toFixed(1)}`; }).join('');
+    rounds.forEach((b, i) => ink(b, 'o', 100, 100, loop(i + 1, 46), loop(i + 9, 44)));
+    $$('button+button', row).forEach((b, i) => ink(b, 'joint', 100, 10, `M0 ${5 + slip(i, 2)}Q25 ${5 + slip(i + 3, 5)} 50 5T100 ${5 + slip(i + 5, 2)}`));
+    function measure() {
+      const o = chair.getBoundingClientRect(), k = parseFloat(getComputedStyle(document.documentElement).fontSize) * (innerWidth < 700 ? 4.4 : 5) / 105;
+      if (!o.width) return;
+      seat.at = rounds.map(b => { const r = b.getBoundingClientRect(); return [(r.left + r.width / 2 - o.left) / k, (r.top - o.top) / k - 105]; });
+      chair.setAttribute('viewBox', `0 0 ${(o.width / k).toFixed(1)} ${(o.height / k).toFixed(1)}`);
+    }
+    function sitting(t) {
+      seat.u = min(1, seat.u + min(0.2, max(0, t - seat.was)) / 0.7);
+      seat.was = t;
+      const u = seat.u, v = ease(u), A = seat.at[seat.from], B = seat.at[seat.to], a = 3 * sin(t * 2.4), b = 3 * sin(t * 2.4 + 2);
+      const man = u < 1 ? who(0, 0, B[0] < A[0] ? -5 : 5, [[-15, 30], [-27, 18]], [[23, 30], [33, 16]], [[-13, 90], [11, 86]]) : who(0, -33, -3 + 1.5 * sin(t * 1.3), [[-13, 84], [-17, 101]], [[12, 86], [21, 97]], [[31 + a, 125], [39 + b, 119]]);
+      return move(man, mix(A[0], B[0], v), mix(A[1], B[1], v) - 130 * v * (1 - v));
+    }
+    measure();
+    new ResizeObserver(measure).observe(row);
+    document.fonts.ready.then(measure);
+
+    const tabs = $$('[role=tab]', row), panels = tabs.map(b => document.getElementById(b.getAttribute('aria-controls')));
+    const open = (i, focus) => tabs.forEach((b, j) => {
+      b.setAttribute('aria-selected', i === j);
+      b.tabIndex = i === j ? 0 : -1;
+      panels[j].hidden = i !== j;
+      if (i !== j) return;
+      if (focus) b.focus({ preventScroll: true });
+      if (i !== seat.to) { seat.from = seat.to; seat.to = i; seat.u = still.matches ? 1 : 0; }
+    });
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => open(i));
+      b.addEventListener('keydown', e => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to !== undefined) { e.preventDefault(); open((to + tabs.length) % tabs.length, true); }
+      });
+      // a step can be long, so its end leads back to the one before and on to the next
+      const ways = document.createElement('nav');
+      ways.className = 'ways';
+      ways.setAttribute('aria-label', 'Previous and next step');
+      [[i - 1, 'prev', s => `<i>←</i> Previous: ${s}`], [i + 1, 'onward', s => `Next: ${s} <i>→</i>`]].forEach(([to, name, words]) => {
+        if (!tabs[to]) return;
+        const a = document.createElement('a');
+        a.href = '#' + panels[to].id;
+        a.className = name;
+        a.innerHTML = words($('span', tabs[to]).textContent);
+        a.addEventListener('click', e => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          e.preventDefault(); open(to, true); row.scrollIntoView({ block: 'start' });
+        });
+        ways.append(a);
+      });
+      panels[i].append(ways);
+    });
+    open(max(0, panels.findIndex(p => '#' + p.id === location.hash)));
+    return sitting;
+  }
+
+  return { PANEL, BROWN, INK, who, keep, move, spin, flip, size, line, curve, shape, box, arc, oval, disc, fade, dash, tick, cross, hash, heart, star, phone, page, waves, bubble, stride, face, mesh, drone, beacon, pad, play, stages };
 })();
