@@ -2,7 +2,7 @@
 .case .next{scroll-margin-top:3rem}
 .part>h2+.next{margin-top:1.8rem}
 .part .fig{display:block}
-.go{margin-top:1.4rem!important}
+.case .go{margin-top:1.4rem}
 .beside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:2.6rem;align-items:center;margin-top:2rem}
 .beside.even{grid-template-columns:1fr 1fr}.beside.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 .beside.narrow{grid-template-columns:minmax(0,19rem) minmax(0,1fr)}.beside.table{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}
@@ -18,7 +18,7 @@
 .part .closing .aside{margin-top:1.4rem;font-size:2.1rem}.closing .aside b{color:var(--gold);font-weight:700}
 
 /* ---------- summary ---------- */
-.case .viz-lead p:not(.byline){max-width:50rem}
+.case .viz-lead p{max-width:none;text-wrap:wrap}
 .case .byline{margin-top:.9rem;color:var(--mute);font-size:1rem;line-height:1.5}.byline b{color:var(--soft);font-weight:600}
 .whole{grid-column:1/-1}
 .case .whole>.next{margin-top:1.2rem}
@@ -44,6 +44,8 @@
 .read .icon{display:block;width:2.7rem;height:2.7rem;margin:0 auto .5rem;stroke-width:1.4;color:var(--gold)}
 .read li+li::before{content:"";position:absolute;left:-1.7rem;top:.9rem;width:1.7rem;height:1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 20' fill='none' stroke='%23eeb064' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 11C10 8 20 12 30 10M22 3L31 10L23 17'/%3E%3C/svg%3E") 50%/contain no-repeat}
 
+.case .read+.go{margin-top:1.8rem}
+
 /* ---------- the visualization, filmed ---------- */
 .viz-film{margin:1.8rem 0 0}
 .viz-film video{display:block;width:100%;height:auto;border-radius:.5rem;background:#fefdfa;box-shadow:0 0 0 1.5px #5b4e43,0 .8rem 1.8rem #0007;cursor:pointer}
@@ -63,5 +65,6 @@
   .hundreds{grid-template-columns:minmax(0,1fr)}
   .hundreds li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1.3rem;align-items:center}.case .hundreds p{margin:0}
   .read{padding:1.2rem 1.2rem 1.4rem}.read ol{gap:1.2rem;font-size:.95rem}.read li+li::before{left:-1.3rem;width:1.3rem}
+  .case .whole>.next{margin-top:2.6rem}
   .viz-film video{aspect-ratio:1420/1036;object-fit:cover;object-position:left}
 }
