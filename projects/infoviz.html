@@ -26,7 +26,7 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
-  <link rel="stylesheet" href="../css/infoviz.css?v=6">
+  <link rel="stylesheet" href="../css/infoviz.css?v=7">
 </head>
 
 <body data-at="project">
@@ -62,9 +62,9 @@
         <ol>
             <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#cartogram">02 / Disability across states<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#crosstab">03 / Types across age groups<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#bucket">04 / Earnings and education<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#radial">05 / Disability across jobs<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#radial">03 / Disability across jobs<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#crosstab">04 / Types across age groups<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#bucket">05 / Earnings and education<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
         </ol>
       </nav>
       <a class="up" href="#top">scroll <b>↑</b> for top,<br>you’ve reached the end</a>
@@ -109,8 +109,29 @@
           <figcaption><p>Select one state or several to compare their trends over the years, in numbers or percentages.</p><button type="button" class="hold">Pause</button></figcaption>
         </figure>
       </section>
-      <section id="crosstab" class="part" aria-labelledby="h3">
-        <h2 id="h3"><span>03 /</span> Disability type across age groups <small>– Crosstab View</small></h2>
+      <section id="radial" class="part" aria-labelledby="h3">
+        <h2 id="h3"><span>03 /</span> Disability across jobs <small>– Radial Bar Chart</small></h2>
+        <div class="picks" role="tablist" aria-label="Two views of disability at work"><button type="button" role="tab" id="t-industry" aria-controls="industry">Industry</button><button type="button" role="tab" id="t-worker" aria-controls="worker">Class of worker</button></div>
+        <div role="tabpanel" id="industry" aria-labelledby="t-industry" tabindex="0">
+          <h3 class="next">How each industry compares</h3>
+          <p>To understand how this translates to distribution across industries, we use a radial bar chart. In almost all, <b>people with disabilities form 11-16% of the workforce</b>. They form an even smaller portion of agriculture, forestry, fishing and mining, and the <b>Information sector has the lowest, only 5%</b>.</p>
+          <figure class="viz-film">
+            <div class="pan-x"><video muted loop playsinline preload="none" width="2040" height="1666" poster="../img/infoViz/industry.jpg" data-src="../img/infoViz/industry.mp4" aria-label="Thirteen industries as bars of hexagons around a circle, people with a disability on the inside. California is selected at the end."></video></div>
+            <figcaption><p>The percentages are the share of hexagons in orange</p><button type="button" class="hold">Pause</button></figcaption>
+          </figure>
+        </div>
+        <div role="tabpanel" id="worker" aria-labelledby="t-worker" tabindex="0">
+          <h3 class="next">How each class of worker compares</h3>
+          <p>Interestingly, people with disabilities have the <b>lowest representation in the government sector</b>, with only around 2% in state and federal governments, while the <b>highest representation is in the private sector, still just 5%</b>.</p>
+          <figure class="viz-film">
+            <div class="pan-x"><video muted loop playsinline preload="none" width="2040" height="1666" poster="../img/infoViz/worker.jpg" data-src="../img/infoViz/worker.mp4" aria-label="Nine classes of worker as bars of hexagons around a circle, people with a disability on the inside. California is selected at the end."></video></div>
+            <figcaption><p>Private companies hold most workers, so their bars run long</p><button type="button" class="hold">Pause</button></figcaption>
+          </figure>
+        </div>
+        <hr class="off">
+      </section>
+      <section id="crosstab" class="part" aria-labelledby="h4">
+        <h2 id="h4"><span>04 /</span> Disability type across age groups <small>– Crosstab View</small></h2>
         <div class="picks" role="tablist" aria-label="Three views of disability by age"><button type="button" role="tab" id="t-age-types" aria-controls="age-types">Types by age</button><button type="button" role="tab" id="t-age-all" aria-controls="age-all">Everyone in view</button><button type="button" role="tab" id="t-age-line" aria-controls="age-line">Compare one type</button></div>
         <div role="tabpanel" id="age-types" aria-labelledby="t-age-types" tabindex="0">
           <h3 class="next">Difficulty walking is far more common after 35</h3>
@@ -138,8 +159,8 @@
         </div>
         <hr class="off">
       </section>
-      <section id="bucket" class="part" aria-labelledby="h4">
-        <h2 id="h4"><span>04 /</span> Earnings, poverty and education <small>– Bucket View</small></h2>
+      <section id="bucket" class="part" aria-labelledby="h5">
+        <h2 id="h5"><span>05 /</span> Earnings, poverty and education <small>– Bucket View</small></h2>
         <div class="picks" role="tablist" aria-label="Three views of disability by income and education"><button type="button" role="tab" id="t-earnings" aria-controls="earnings">Earnings</button><button type="button" role="tab" id="t-poverty" aria-controls="poverty">Poverty</button><button type="button" role="tab" id="t-education" aria-controls="education">Education</button></div>
         <div role="tabpanel" id="earnings" aria-labelledby="t-earnings" tabindex="0">
           <h3 class="next">The higher the income, the smaller the share</h3>
@@ -166,29 +187,8 @@
           </figure>
         </div>
         <hr class="off">
-      </section>
-      <section id="radial" class="part" aria-labelledby="h5">
-        <h2 id="h5"><span>05 /</span> Disability across jobs <small>– Radial Bar Chart</small></h2>
-        <div class="picks" role="tablist" aria-label="Two views of disability at work"><button type="button" role="tab" id="t-industry" aria-controls="industry">Industry</button><button type="button" role="tab" id="t-worker" aria-controls="worker">Class of worker</button></div>
-        <div role="tabpanel" id="industry" aria-labelledby="t-industry" tabindex="0">
-          <h3 class="next">How each industry compares</h3>
-          <p>To understand how this translates to distribution across industries, we use a radial bar chart. In almost all, <b>people with disabilities form 11-16% of the workforce</b>. They form an even smaller portion of agriculture, forestry, fishing and mining, and the <b>Information sector has the lowest, only 5%</b>.</p>
-          <figure class="viz-film">
-            <div class="pan-x"><video muted loop playsinline preload="none" width="2040" height="1666" poster="../img/infoViz/industry.jpg" data-src="../img/infoViz/industry.mp4" aria-label="Thirteen industries as bars of hexagons around a circle, people with a disability on the inside. California is selected at the end."></video></div>
-            <figcaption><p>The percentages are the share of hexagons in orange</p><button type="button" class="hold">Pause</button></figcaption>
-          </figure>
-        </div>
-        <div role="tabpanel" id="worker" aria-labelledby="t-worker" tabindex="0">
-          <h3 class="next">How each class of worker compares</h3>
-          <p>Interestingly, people with disabilities have the <b>lowest representation in the government sector</b>, with only around 2% in state and federal governments, while the <b>highest representation is in the private sector, still just 5%</b>.</p>
-          <figure class="viz-film">
-            <div class="pan-x"><video muted loop playsinline preload="none" width="2040" height="1666" poster="../img/infoViz/worker.jpg" data-src="../img/infoViz/worker.mp4" aria-label="Nine classes of worker as bars of hexagons around a circle, people with a disability on the inside. California is selected at the end."></video></div>
-            <figcaption><p>Private companies hold most workers, so their bars run long</p><button type="button" class="hold">Pause</button></figcaption>
-          </figure>
-        </div>
-        <hr class="off">
         <div class="closing live">
-          <p>It’s important to understand that we need to think inclusively whenever we build something because the world is full of people with different needs and somebody who doesn’t have a special need today may not be the same in future. Maybe we can move beyond the point of thinking of differently-abled as less than something.</p>
+          <p>We need to think inclusively whenever we build something. The world is full of people with different needs, and somebody who doesn’t have a special need today may have one in the future.</p>
           <svg class="fig" data-fig="everyone" viewBox="0 -6 424 116" aria-hidden="true"></svg>
           <p class="aside">Because after all, we are all very differently <b>Abled_D</b>.</p>
         </div>

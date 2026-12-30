@@ -14,8 +14,8 @@
 .framed>a:hover{box-shadow:0 0 0 2px var(--gold),0 .8rem 1.8rem #0007}
 .framed img{max-width:100%;height:auto}.framed.full>a,.framed.full img{width:100%}
 .beside .framed{margin-top:0}
-.closing{margin-top:4rem;text-align:center}.closing p{max-width:44rem;margin-inline:auto}.closing .fig{width:min(100%,34rem);margin:2rem auto 0}
-.part .closing .aside{margin-top:1.4rem;font-size:2.1rem}.closing .aside b{color:var(--gold);font-weight:700}
+.closing{margin-top:3rem;text-align:center}.closing p{max-width:44rem;margin-inline:auto}.closing .fig{width:min(100%,22rem);margin:1.6rem auto 0}
+.part .closing .aside{margin-top:1rem;font-size:2.1rem}.closing .aside b{color:var(--gold);font-weight:700}
 
 /* what the part is about, then the chart that shows it */
 .case h2 small{color:#b9a893;font-size:.72em;white-space:nowrap}
