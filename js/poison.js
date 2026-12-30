@@ -1,4 +1,4 @@
-/* The Poison page only: posters that open full page. */
+/* The Poison page only: pictures that open full page. */
 (function () {
   'use strict';
   const big = document.createElement('dialog');
@@ -8,7 +8,7 @@
   document.body.append(big);
   document.querySelectorAll('.look').forEach(b => b.addEventListener('click', () => {
     big.querySelector('h2').textContent = b.dataset.title;
-    big.querySelector('div').replaceChildren(b.querySelector('img').cloneNode());
+    big.querySelector('div').replaceChildren(b.querySelector('img,svg').cloneNode(true));
     big.showModal();
   }));
   big.addEventListener('click', e => { if (!e.target.closest('header') || e.target.closest('button')) big.close(); });
