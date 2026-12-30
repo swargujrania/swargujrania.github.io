@@ -10,15 +10,15 @@
 .walk .screen{padding:.5rem;border-radius:.8rem;background:#0f0e0c;box-shadow:0 0 0 1.5px #6d5c4e,0 .8rem 1.6rem #0007}
 .walk video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:.45rem;background:#fff;cursor:pointer}
 .case .walk .see{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin:1.1rem 0 0;font-size:1.06rem;font-weight:500}
-.part .walk .see :is(a,button){padding:.3rem 0;border:0;background:none;color:#e58a68;font:inherit;text-decoration:none;cursor:pointer;transition:color .25s}
-.part .walk .see :is(a,button):hover{color:#f6b399}.see i{display:inline-block;font-style:normal;transition:translate .3s var(--ease)}.see a:hover i{translate:.25em 0}
+.part .walk .see :is(a,button){padding:.3rem 0;border:0;background:none;color:var(--gold);font:inherit;text-decoration:none;cursor:pointer;transition:color .25s}
+.part .walk .see :is(a,button):hover{color:#ffd59b}.see i{display:inline-block;font-style:normal;transition:translate .3s var(--ease)}.see a:hover i{translate:.25em 0}
 
 /* what I did, on a dark card */
 .mine{margin-top:3.4rem;padding:1.7rem 2.2rem 2rem;border-radius:.7rem;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43}
 .case .mine .next{margin-top:0}
 .did{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1.8rem;margin:1.4rem 0 0;padding:0;list-style:none}
 .did .fig{height:5.4rem;margin:0 0 .8rem}
-.case .did h4{color:#e58a68;font:1.32rem/1.25 var(--serif)}
+.case .did h4{color:var(--gold);font:1.32rem/1.25 var(--serif)}
 .case .did p{margin-top:.4rem;font-size:1.06rem;line-height:1.5}
 
 /* the problem */
@@ -54,7 +54,12 @@
 .big.near :is(rect,path){vector-effect:non-scaling-stroke}
 
 /* the process: pictures of one height side by side, and each opens full page */
-#role .track{margin-top:7rem}#role figure{margin:0}#role [role=tabpanel]{margin-top:1.6rem}
+#role figure{margin:0}#role [role=tabpanel]{margin-top:1.6rem}#role [role=tabpanel] .fin{display:none}
+/* the five steps are tabs, and two of them have tabs of their own, which are quieter */
+.scenes.outer button{text-wrap:balance}.scenes.outer b{font-size:1.5rem}.outer b span{margin-right:.2rem;color:#c8583a}
+.scenes.inner{gap:1rem 1.6rem}.scenes.inner button{padding:.6rem 0 .3rem}.scenes.inner button::before{height:1px}.scenes.inner button::after{height:2px}.scenes.inner b{font:600 1.06rem/1.4 var(--sans)}
+.ways-of{display:flex;flex-wrap:wrap;gap:.4rem 1.9rem;margin:0 0 1.6rem;padding:0;list-style:none;font-size:1.06rem;line-height:1.45;color:var(--soft)}
+.ways-of li{position:relative;margin:0;padding-left:1.1rem}.ways-of li::before{content:"";position:absolute;left:0;top:.55em;width:.42rem;height:.42rem;border-radius:50%;background:var(--gold)}
 .look{display:block;border-radius:.5rem;box-shadow:0 0 0 1.5px #5b4e43;overflow:hidden;cursor:zoom-in;transition:box-shadow .25s}.look:hover{box-shadow:0 0 0 2px var(--gold)}
 .look img{display:block;width:100%;height:auto}
 #role figcaption{margin-top:.7rem;color:var(--soft);font-size:1.06rem;line-height:1.45}
@@ -74,6 +79,7 @@
   .shelf{grid-template-columns:minmax(0,1fr)!important}.duo,.trey,.halves,.themes,.path,.turned{grid-template-columns:minmax(0,1fr)}.path{gap:2.6rem}.turned{gap:1.4rem}
   #step-affinity .shelf>:first-child{max-width:15rem}
   .path li+li::before{content:"↓";right:auto;left:0;top:-2.2rem}
+  .scenes.outer>:last-child{grid-column:1/-1}.ways-of{display:grid;grid-template-columns:auto auto;justify-content:start;gap:.4rem 1.4rem}
   .odd{grid-template-columns:minmax(0,1fr);gap:1.4rem}.odd .doodle{width:11rem;margin:0 auto}
   .days{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2.2rem}.days .to{right:calc(100% + .3rem);width:1.5rem}.days li:nth-child(odd) .to{display:none}
   .would,.then-so{grid-template-columns:minmax(0,1fr)}
