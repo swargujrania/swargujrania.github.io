@@ -87,12 +87,11 @@
 .pad.red{--c:#d9583b}.pad.blue{--c:var(--blue)}
 .clusters ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:1.1rem 0 0;padding:0;list-style:none}
 .clusters li{flex:1 1 40%;display:grid;place-content:center;padding:.55rem .7rem;border:1.5px solid #6d5c4e;border-radius:.4rem;font-size:.98rem;line-height:1.35;text-align:center;color:var(--soft)}
-.pads{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem;margin:2.2rem 0 0;padding:0;list-style:none}
-.pads .pad{width:7rem;min-height:5.4rem;margin:0;font-size:1.3rem}.pads .pad:nth-child(2n){rotate:2deg}
 
 /* ---------- how often each thing came up ---------- */
 .strip{display:flex;gap:.25rem;margin:1.6rem 0 0;padding:.6rem;list-style:none}
 .strip li{flex:var(--w) 1 0;min-width:0;display:grid;place-content:center;height:10.4rem;padding:.4rem;background:var(--c);color:var(--ink);font-size:.98rem;font-weight:500;line-height:1.3;text-align:center;transform-origin:bottom;transition:filter .25s}
+@media(min-width:640px) and (max-width:1023px){.strip li{font-size:.84rem;padding:.3rem .15rem}}
 .strip li:hover{filter:brightness(1.1)}
 .strip .dark{color:#fff8ea}
 .strip .up-text{transform-origin:center;padding:.2rem;writing-mode:vertical-rl;rotate:180deg}
