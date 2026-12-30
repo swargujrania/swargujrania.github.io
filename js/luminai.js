@@ -96,12 +96,13 @@
         ...who(RED, 214, 0, 0, [[202, 52], [211, 58 + n]], [[226, 52], [217, 58 - n]], [210, 218]), line(GOLD, 2.6, [194, 0], [194, 105]), line(GOLD, 2.6, [234, 0], [234, 105])];
     },
 
-    // the bot on the screen does what the one in front does, inside a hexagon
+    // the bot on the screen does what the one in front does; a dashed hexagon follows it
     curtain(t) {
-      const m = poses(HUMAN, beat(t)), bot = move(size(poses(SHADE, beat(t - 0.25) + 10), 0.8, 0.95), 155, -29), [, , x, y] = bot[5];
+      const open = l => l.slice(0, 4), m = poses(open(HUMAN), beat(t)), bot = move(size(poses(open(SHADE), beat(t - 0.25) + 8), 0.9, 0.98), 155, -33), [, , x, y] = bot[5];
       bot[5] = box(LILAC, 3.6, x - 10, y - 9, 20, 17, PANEL);
-      const hex = Array.from({ length: 7 }, (_, i) => { const a = i * PI / 3 - PI / 2, X = cos(a) * 58; return [155 + X, 14.5 + sin(a) * 58 + X * 0.235]; });
-      return [shape(CREAM, 3.4, '#3a332c', [84, -66], [226, -34], [226, 96], [84, 62]), line(GOLD, 1.6, ...hex), ...bot, line(LILAC, 3, [x - 4, y - 2], [x - 4, y + 1]), line(LILAC, 3, [x + 4, y - 2], [x + 4, y + 1]), line(LILAC, 2.4, [x, y - 9], [x, y - 14]), ...move(m, 56, 14), line(WIRE, 2.8, [8, 120], [112, 120])];
+      // its corners: both hands, both feet and the two top corners of the head, in order around the body
+      const c = [155, 14], tip = s => s[2][s[2].length - 1], hex = [tip(bot[0]), tip(bot[1]), tip(bot[3]), tip(bot[4]), [x - 10, y - 9], [x + 10, y - 9]].sort((p, q) => Math.atan2(p[1] - c[1], p[0] - c[0]) - Math.atan2(q[1] - c[1], q[0] - c[0]));
+      return [shape(CREAM, 3.4, '#3a332c', [84, -66], [226, -34], [226, 96], [84, 62]), line(GOLD, 1.8, ...hex, hex[0]), ...bot, line(LILAC, 3, [x - 4, y - 2], [x - 4, y + 1]), line(LILAC, 3, [x + 4, y - 2], [x + 4, y + 1]), line(LILAC, 2.4, [x, y - 9], [x, y - 14]), ...move(m, 56, 14), line(WIRE, 2.8, [8, 120], [112, 120])];
     },
     // how it answers: you move, it copies, it changes the step, or it remembers another
     you: t => [...move(poses(HUMAN, beat(t)), 62, 14), ...[0, 1].flatMap(i => { const k = 5 * ((t * 1.2 + i * 0.4) % 1); return [arc(GOLD, 2.8, 62, 62, 62 + i * 10 + k, -0.5, 0.35), arc(GOLD, 2.8, 62, 62, 62 + i * 10 + k, PI - 0.35, PI + 0.5)]; })],

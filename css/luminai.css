@@ -1,5 +1,5 @@
 /* The LuminAI page only. Goes after stories.css. */
-.duo{width:100%;max-width:21rem;margin-inline:auto}.duo .fig{display:block;width:100%}
+.duo{width:100%;max-width:21rem;margin-inline:auto}.duo .fig{display:block;width:100%}.duo path:nth-child(2){stroke-dasharray:5 6}
 .solids{display:flex;gap:2.6rem}
 .solids figure{margin:0;text-align:center}.solids figcaption{margin-top:.5rem;color:var(--soft)}
 .pair .solids .fig{height:7rem}
@@ -43,7 +43,7 @@
 .case .film h3{color:var(--cream)}
 @media(max-width:1023px){.moves{grid-template-columns:repeat(2,minmax(0,1fr))}.moves li:nth-child(3)::before{content:none}.view{grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}}
 @media(max-width:699px){
-  .duo{width:100%;max-width:21rem;margin-inline:auto}.duo .fig{display:block;width:100%}
+  .duo{width:100%;max-width:21rem;margin-inline:auto}.duo .fig{display:block;width:100%}.duo path:nth-child(2){stroke-dasharray:5 6}
   .parts{height:auto;display:grid;justify-items:center;gap:1.6rem}.parts>svg{display:none}
   .core{position:static;translate:none}
   .parts ul{display:grid;gap:1rem}
