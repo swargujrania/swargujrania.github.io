@@ -67,7 +67,7 @@
 .days.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:2rem 2.2rem;margin-top:2.2rem}.days strong{font-weight:600}
 .days.five .to{width:1.5rem;right:calc(100% + .35rem)}
 .grew{display:grid;grid-template-columns:minmax(0,1fr) 2.2rem minmax(0,1.25fr);gap:1rem;align-items:center}.grew .to{position:static;width:100%;margin:0 0 1.8rem;color:var(--gold);overflow:visible;filter:url(#chalk)}
-.case .onward{margin-top:1.8rem}.did.four{margin-top:2rem}
+.case .onward{margin-top:1.8rem}.did.four{margin-top:2rem}#role [role=tabpanel]>:is(p,ol):first-child{margin-top:2.2rem}
 .scenes.inner{gap:1rem 1.6rem}.scenes.inner button{padding:.6rem 0 .3rem}.scenes.inner button::before{height:1px}.scenes.inner button::after{height:2px}.scenes.inner b{font:600 1.06rem/1.4 var(--sans)}
 .ways-of{display:flex;flex-wrap:wrap;gap:.4rem 1.9rem;margin:0 0 1.6rem;padding:0;list-style:none;font-size:1.06rem;line-height:1.45;color:var(--soft)}
 .ways-of li{position:relative;margin:0;padding-left:1.1rem}.ways-of li::before{content:"";position:absolute;left:0;top:.55em;width:.42rem;height:.42rem;border-radius:50%;background:var(--gold)}
