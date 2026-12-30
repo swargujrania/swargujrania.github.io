@@ -37,7 +37,7 @@ h2+.duo{margin-top:.9rem}
 .case .cells h4{font-size:1.3rem}
 .case .cells p,.cells ul{margin-top:.4rem;font-size:1.04rem;line-height:1.52}
 /* two to a row: as large as the paragraphs around them */
-.case .full p{font-size:1.14rem;line-height:1.62}.case .full p:first-child{margin-top:0}
+.case .full p{font-size:1.14rem;line-height:1.62}.case .full p:first-child{margin-top:0}.case .full h4{color:var(--cream)}
 .cells ul{padding:0;list-style:none;color:var(--paper)}
 .dotted li{position:relative;padding-left:1.1rem}.dotted li+li{margin-top:.2rem}
 .dotted li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.35rem;height:.35rem;border-radius:50%;background:var(--coral)}
