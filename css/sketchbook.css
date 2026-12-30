@@ -16,6 +16,8 @@
 .duo.flip{grid-template-columns:17rem minmax(0,1fr)}
 .duo .fig{width:100%}
 .duo p:first-child{margin-top:0}
+/* the first line's capitals level with the top of what is beside it */
+.duo.level{align-items:start}.duo.level>div:first-child{margin-top:-.42rem}.duo.level .cloud{padding-top:0}
 .duo.small{grid-template-columns:minmax(0,1fr) 11rem}.duo.small.flip{grid-template-columns:11rem minmax(0,1fr)}
 
 h2+.duo{margin-top:.9rem}
@@ -34,6 +36,8 @@ h2+.duo{margin-top:.9rem}
 .cells .fig{height:7rem;margin-bottom:.8rem}
 .case .cells h4{font-size:1.3rem}
 .case .cells p,.cells ul{margin-top:.4rem;font-size:1.04rem;line-height:1.52}
+/* two to a row: as large as the paragraphs around them */
+.case .full p{font-size:1.14rem;line-height:1.62}.case .full p:first-child{margin-top:0}.case .full h4{color:var(--cream)}
 .cells ul{padding:0;list-style:none;color:var(--paper)}
 .dotted li{position:relative;padding-left:1.1rem}.dotted li+li{margin-top:.2rem}
 .dotted li::before{content:"";position:absolute;left:.1rem;top:.62em;width:.35rem;height:.35rem;border-radius:50%;background:var(--coral)}
@@ -146,9 +150,11 @@ h2+.duo{margin-top:.9rem}
 @media(max-width:699px){
   .first>.live{max-width:21rem;margin:1.8rem auto 1rem}
   .case .opening{font-size:1.2rem}
+  .case .full p{font-size:1.08rem}
   .duo,.duo.flip,.duo.small,.duo.small.flip,.sketch,.persona{display:block}
   .duo>.live,.duo>.fig{max-width:16rem;margin:1.5rem auto}
   .duo.flip>.live{margin-top:0}
+  .duo.level>div:first-child{margin-top:0}
   .sketch .traits{margin-top:1.4rem}
   .slip.with{display:block}.slip.with .fig{margin:1rem auto 0}
   .case .slip{padding:1.1rem 1.2rem 1.2rem}
@@ -241,6 +247,8 @@ h2+.duo{margin-top:.9rem}
 
 /* a line before a part that starts something new */
 .case .ruled{margin-top:3.2rem;padding-top:2.8rem;border-top:1.5px solid var(--line)}
+/* the end of a tabbed section */
+.case .off{margin:3.2rem 0 0;border:0;border-top:1.5px solid var(--line);opacity:1}.off+.ways{margin-top:1.4rem}
 
 /* what was asked, and why */
 .why.factor{display:grid;gap:1.1rem;margin:1.4rem 0 0}
@@ -260,8 +268,8 @@ h2+.duo{margin-top:.9rem}
 .scenes [aria-current]{color:var(--cream)}.scenes [aria-current]::before{scale:1 1}
 .case .walk .ways{justify-content:flex-start;gap:.6rem 1.8rem;margin:1.6rem 0 0 1.5rem}
 
-/* the steps of a process, one open at a time; the outlines are drawn in hashtag.js */
-.stages{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:5.4rem;scroll-margin-top:calc(var(--head) + 5.4rem)}
+/* the steps of a process, one open at a time; the outlines are drawn in sketchbook.js */
+.stages{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));margin-top:5.4rem;scroll-margin-top:calc(var(--head) + 5.4rem)}
 .stages .fig{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .stages button{position:relative;display:grid;justify-items:center;align-content:start;gap:.55rem;padding:0 .2rem;border:0;background:none;color:var(--soft);font:500 1.08rem/1.25 var(--sans);cursor:pointer}
 .case .stages b{position:relative;isolation:isolate;display:grid;place-items:center;width:3.3rem;height:3.3rem;color:var(--gold);font:600 1.3rem/1 var(--sans);transition:color .25s}
@@ -308,4 +316,16 @@ h2+.duo{margin-top:.9rem}
   .picks.ideas{grid-template-columns:1fr;gap:.8rem}.picks.ideas button{display:grid;grid-template-columns:5.6rem minmax(0,1fr);column-gap:1rem;padding:.9rem 1rem}
   .picks.ideas .fig{grid-row:1/3;width:100%;height:auto;margin:0;align-self:center}.picks.ideas strong{align-self:end}
   .picks.sub{gap:.4rem 1.2rem}.phase .dotted{grid-template-columns:auto}
+}
+/* the flaws of a feedback form, noted around it */
+.marked{display:grid;grid-template-columns:minmax(0,1fr) 19rem minmax(0,1fr);gap:1.6rem .6rem;margin-top:1.8rem;align-items:start}
+.marked .fig{grid-area:1/2/3/3;width:100%}
+.marked>div{padding-top:3.4rem}.marked>div:nth-of-type(n+3){padding-top:1.6rem}
+.marked .l{grid-column:1;text-align:right}.marked .r{grid-column:3}
+.case .marked h4{color:var(--cream)}.case .marked p{margin-top:.3rem}
+@media(max-width:1023px){.marked{grid-template-columns:minmax(0,1fr) 16rem minmax(0,1fr)}.marked>div{padding-top:2.6rem}.marked>div:nth-of-type(n+3){padding-top:.1rem}}
+@media(max-width:699px){
+  .marked{grid-template-columns:1fr 1fr;gap:1.4rem 1.2rem}.marked .fig{grid-area:auto/1/auto/3;max-width:19rem;margin:auto}
+  .marked>:is(.l,.r),.marked>div:nth-of-type(n+3){grid-column:auto;padding:0;text-align:left}
+  .marked .ink:nth-last-of-type(-n+8){display:none!important}      /* the arrows: the notes are below, not beside */
 }
