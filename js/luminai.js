@@ -27,17 +27,6 @@
     shade: t => poses(SHADE, beat(t - 0.75) + 10),
     cube: t => solid('cube', GOLD, 3, 0, 0, 40, t * 0.6, 0.55),
     ico: t => solid('ico', GOLD, 3, 0, 0, 40, t * 0.6, 0.3),
-    // person and machine hold one icosahedron between them
-    kin(t) {
-      const y = 40 + 4 * sin(t * 1.8), a = 0.12 * sin(t * 1.1), at = (d, r) => [110 + cos(d * PI / 180 + a) * r, y + sin(d * PI / 180 + a) * r];
-      const O = [-90, -30, 30, 90, 150, 210].map(d => at(d, 38)), I = [-90, 30, 150].map(d => at(d, 20)), n = 3 * sin(t * 1.8);
-      const arms = (hand, s) => [[[mix(s, hand[0], 0.5), 49 + n * 0.4], hand], [[s < 110 ? s - 17 : s + 17, 48], [s < 110 ? s - 25 : s + 25, 62 + n]]];
-      const L = arms(O[4], 36), Q = arms(O[2], 184), bot = who(LILAC, 184, 0, 0, Q[0], Q[1], [174, 194], undefined, LILAC);
-      bot[5] = box(LILAC, 4, 173, 8, 22, 19, PANEL);
-      return [...who(RED, 36, 0, 0, L[1], L[0], [26, 46]), ...bot, line(LILAC, 3.4, [180, 16], [180, 19]), line(LILAC, 3.4, [188, 16], [188, 19]),
-        line(GOLD, 3.4, ...O, O[0]), line(GOLD, 3.4, ...I, I[0]), line(GOLD, 3.4, O[5], I[0], O[1]), line(GOLD, 3.4, O[1], I[1], O[3]), line(GOLD, 3.4, O[3], I[2], O[5]), line(GOLD, 3.4, I[0], O[0]), line(GOLD, 3.4, I[1], O[2]), line(GOLD, 3.4, I[2], O[4])];
-    },
-
     // on-going work
     inside: t => [...solid('ico', GOLD, 2.8, 60, 50, 58, t * 0.45, 0.3, 0.4), ...move(size(poses(HUMAN, beat(t)), 0.62, 0.86), 60, 16)],
     // loose dots find their group
@@ -107,10 +96,12 @@
         ...who(RED, 214, 0, 0, [[202, 52], [211, 58 + n]], [[226, 52], [217, 58 - n]], [210, 218]), line(GOLD, 2.6, [194, 0], [194, 105]), line(GOLD, 2.6, [234, 0], [234, 105])];
     },
 
-    // the shadow on the screen does what the one in front does
+    // the bot on the screen does what the one in front does, inside a hexagon
     curtain(t) {
-      const m = poses(HUMAN, beat(t)), late = poses(SHADE, beat(t - 0.5) + 10);
-      return [shape(CREAM, 3.4, '#3a332c', [84, -66], [226, -34], [226, 96], [84, 62]), ...move(size(late, 0.92), 158, -38), ...move(m, 56, 14), line(WIRE, 2.8, [8, 120], [112, 120])];
+      const m = poses(HUMAN, beat(t)), bot = move(size(poses(SHADE, beat(t - 0.25) + 10), 0.8, 0.95), 155, -29), [, , x, y] = bot[5];
+      bot[5] = box(LILAC, 3.6, x - 10, y - 9, 20, 17, PANEL);
+      const hex = Array.from({ length: 7 }, (_, i) => { const a = i * PI / 3 - PI / 2, X = cos(a) * 58; return [155 + X, 14.5 + sin(a) * 58 + X * 0.235]; });
+      return [shape(CREAM, 3.4, '#3a332c', [84, -66], [226, -34], [226, 96], [84, 62]), line(GOLD, 1.6, ...hex), ...bot, line(LILAC, 3, [x - 4, y - 2], [x - 4, y + 1]), line(LILAC, 3, [x + 4, y - 2], [x + 4, y + 1]), line(LILAC, 2.4, [x, y - 9], [x, y - 14]), ...move(m, 56, 14), line(WIRE, 2.8, [8, 120], [112, 120])];
     },
     // how it answers: you move, it copies, it changes the step, or it remembers another
     you: t => [...move(poses(HUMAN, beat(t)), 62, 14), ...[0, 1].flatMap(i => { const k = 5 * ((t * 1.2 + i * 0.4) % 1); return [arc(GOLD, 2.8, 62, 62, 62 + i * 10 + k, -0.5, 0.35), arc(GOLD, 2.8, 62, 62, 62 + i * 10 + k, PI - 0.35, PI + 0.5)]; })],
