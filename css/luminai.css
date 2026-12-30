@@ -47,4 +47,9 @@
   .parts ul{display:grid;gap:1rem}
   .parts li{position:static;translate:none;width:auto;grid-template-columns:5.2rem 1fr;align-items:center;justify-items:start;text-align:left;gap:1.1rem}
 }
+.beside{display:grid;grid-template-columns:minmax(0,1fr) 11rem;gap:2.4rem;align-items:center}
+.beside .fig{width:100%}
+.mine{margin-top:3rem;padding:1.7rem 2.2rem 2rem;border-radius:.7rem;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43}
+.case .mine .next{margin-top:0}.mine .cards{margin-top:1.6rem}
+@media(max-width:699px){.beside{grid-template-columns:minmax(0,1fr);gap:1rem}.beside .fig{width:9rem}.mine{padding:1.4rem 1.3rem 1.6rem}}
 .watch{margin-top:1.6rem}.watch .film{padding-top:1.4rem}.watch .film .pic{margin:0}
