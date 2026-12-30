@@ -41,6 +41,7 @@
 .a1{left:16%;top:15%}.a2{left:80%;top:4%}.a3{left:13%;top:62%}.a4{left:53%;top:77%}.a5{left:89%;top:56%}
 
 .case .film h3{color:var(--cream)}
+.ahead{margin-bottom:2.6rem}
 @media(max-width:1023px){.moves{grid-template-columns:repeat(2,minmax(0,1fr))}.moves li:nth-child(3)::before{content:none}.view{grid-template-columns:minmax(0,1fr) 15rem;gap:2rem}}
 @media(max-width:699px){
   .duo{width:100%;max-width:21rem;margin-inline:auto}.duo .fig{display:block;width:100%}.duo path:nth-child(2){stroke-dasharray:5 6}
