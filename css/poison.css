@@ -25,7 +25,6 @@
 .beside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:2.6rem;align-items:center;margin-top:2rem}
 .beside.even{grid-template-columns:1fr 1fr}.beside.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 .beside>*{min-width:0}.beside>div>p:first-child{margin-top:0}
-.beside .fig{height:7.2rem;margin-top:1.4rem}.beside>.live>.fig{width:100%;height:auto;max-height:13rem;margin:0}
 .framed{position:relative;margin:1.6rem 0 0}
 .framed>a,.framed>.held{position:relative;display:block;width:fit-content;max-width:100%;margin-inline:auto;border-radius:.5rem;box-shadow:0 0 0 1.5px #5b4e43,0 .8rem 1.8rem #0007;overflow:hidden;transition:box-shadow .25s,translate .35s var(--ease)}
 .framed>a:hover{box-shadow:0 0 0 2px var(--gold),0 .8rem 1.8rem #0007}
@@ -49,6 +48,6 @@
   .prints{gap:1.1rem}.prints .photo{padding:.5rem .5rem .6rem}.prints .photo figcaption{margin-top:.5rem;font-size:1.35rem}
   .big header{padding:.8rem 1.2rem}.big>div{padding:1.2rem}
   .beside,.beside.even,.row:not(.keep){grid-template-columns:minmax(0,1fr)}
-  .beside{gap:1.6rem}.beside .fig{height:6.2rem}
+  .beside{gap:1.6rem}
   .swatches div{height:8rem}
 }
