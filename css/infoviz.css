@@ -2,7 +2,6 @@
 .case .next{scroll-margin-top:3rem}
 .part>h2+.next{margin-top:1.8rem}
 .part .fig{display:block}
-.case .go{margin-top:1.4rem}
 .beside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:2.6rem;align-items:center;margin-top:2rem}
 .beside.even{grid-template-columns:1fr 1fr}.beside.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 .beside.narrow{grid-template-columns:minmax(0,19rem) minmax(0,1fr)}.beside.table{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}
@@ -47,7 +46,6 @@
 .read .icon{display:block;width:2.7rem;height:2.7rem;margin:0 auto .5rem;stroke-width:1.4;color:var(--gold)}
 .read li+li::before{content:"";position:absolute;left:-1.7rem;top:.9rem;width:1.7rem;height:1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 20' fill='none' stroke='%23eeb064' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 11C10 8 20 12 30 10M22 3L31 10L23 17'/%3E%3C/svg%3E") 50%/contain no-repeat}
 
-.case .read+.go{margin-top:1.8rem}
 
 /* ---------- the visualization, filmed ---------- */
 .viz-film{margin:1.8rem 0 0}
