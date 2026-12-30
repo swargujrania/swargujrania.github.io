@@ -45,11 +45,25 @@
 .fin{margin:2.8rem 0 0;border-top:1.5px solid var(--line)}
 #solution .kind{margin-top:2rem}
 #solution .pan{margin-top:1.2rem;padding:0;border:0;border-radius:0;background:none}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.8rem;margin-top:1.2rem}.shots+.shots{margin-top:2.2rem}
-.shots.two{grid-template-columns:1fr 1fr}
-.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 0 1.5px #6d5c4e}
-.shots.tall img{max-width:14.3rem}
-.shots figcaption{margin-top:.8rem;font-size:1.06rem;line-height:1.5}.shots b{display:block;margin-bottom:.1rem;color:var(--gold);font:1.22rem/1.3 var(--serif)}
+/* a walk through the real screens: a ring where to click, and a note by hand in the empty part */
+.try{container-type:inline-size;margin-top:1.2rem}
+.try ol{margin:0;padding:0;list-style:none}.try li{position:relative;margin:0}
+.looker>div{position:relative}
+.try img{display:block;width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 0 1.5px #6d5c4e}
+.case .try p,.big .try p{position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0;color:#a3401f;font:600 clamp(1.2rem,2.7cqw,2.6rem)/1.12 var(--hand)}
+.try p b{color:inherit;font-weight:700}
+.try .to{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#cf5f41;filter:url(#chalk)}
+.spot{position:absolute;padding:0;border:3px solid #cf5f41;border-radius:.6rem;background:none;cursor:pointer}
+.spot::before{content:"";position:absolute;inset:-14px}
+.spot::after{content:"";position:absolute;inset:-3px;border:3px solid #cf5f41;border-radius:inherit;animation:ping 1.8s ease-out infinite}
+.spot:hover{background:#eeb06440}
+@keyframes ping{to{inset:-16px;opacity:0}}
+@media(prefers-reduced-motion:reduce){.spot::after{animation:none}}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.8rem}
+.steps button{padding:.3rem 0;border:0;background:none;color:var(--gold);font:600 1.06rem/1.3 var(--sans);cursor:pointer}
+.steps button:hover{color:var(--cream)}.steps button:disabled{visibility:hidden}
+.steps span{color:var(--soft);font-size:1.06rem}
+.big.stand .pan{display:grid;place-items:center}.stand .pan .to{width:100%;margin:0}.stand .pan>.try{width:min(100%,(100dvh - 12rem)*16/9);margin:0}
 .case .made-up{margin-top:1.4rem;font-size:1.4rem;text-align:left}
 
 /* a user flow, full page: the whole of it first, then one screen at a time */
@@ -71,7 +85,8 @@ html:has(.big[open]){overflow:hidden}
 @media(max-width:1023px){.did{grid-template-columns:1fr 1fr}}
 @media(max-width:699px){
   .big header{flex-wrap:wrap;column-gap:1.1rem;padding:.9rem 1.2rem}.big h2{flex:1}.big h2 span{display:none}.big header p{order:3;flex:0 0 100%}.big .pan{padding:1.2rem}
-  .shots,.shots.two{grid-template-columns:minmax(0,1fr)}.shots.tall img{max-width:12.4rem}
+  .case .try p,.big .try p{position:static;width:auto;min-height:4.6rem;margin-top:.8rem;color:#e6cfa9;font-size:1.5rem}.try .to{display:none}.spot,.spot::after{border-width:2px}.spot::after{inset:-2px}
+  .stand .looker{margin:0 -1.2rem;padding:0 1.2rem;overflow-x:auto}.stand .looker>div{width:50rem}
   .odd{grid-template-columns:minmax(0,1fr);gap:1.4rem}.odd .doodle{width:11rem;margin:0 auto}
   .days{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2.2rem}.days .to{right:calc(100% + .3rem);width:1.5rem}.days li:nth-child(odd) .to{display:none}
   .would,.then-so{grid-template-columns:minmax(0,1fr)}
