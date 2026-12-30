@@ -155,6 +155,19 @@
 
 /* ---------- problem ---------- */
 .crowded .hub{min-height:4.6rem}
+/* what is on the screen: labels above it, each with a dashed line down to its spot. Phones get numbers instead */
+.pointers{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pointers path{fill:none;stroke:var(--coral);stroke-width:2;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}.pointers circle{fill:var(--coral)}
+.framed.wired>a:hover{translate:none}
+@media(max-width:699px){.framed .pointers{display:none}}
+@media(min-width:700px){
+  .keys.tags{display:block;position:relative;height:3.2rem;margin-top:1.4rem}
+  .keys.across.tags li{position:absolute;bottom:0;width:max-content;max-width:8.4rem;padding:0;font-size:1.06rem;line-height:1.35}.keys.tags li::before{display:none}
+  .keys.tags li:nth-child(1){left:-1.3%}.keys.tags li:nth-child(2){left:21.3%}.keys.tags li:nth-child(3){left:56.2%;translate:-50% 0;text-align:center}
+  .keys.tags li:nth-child(4){right:9.2%;max-width:4rem;text-align:right}.keys.tags li:nth-child(5){right:-1.3%;max-width:5.6rem;text-align:right}
+  .framed.wired{margin-top:1.1rem}.wired .pin{display:none}
+}
+
 /* the five come down to one question: no card, only larger words and a drawn line under what matters */
 .hmw{margin:2.6rem 0 0;text-align:center}
 .hmw .down{display:block;width:1.5rem;margin:0 auto 1.1rem;opacity:.75}
