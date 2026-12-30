@@ -8,7 +8,6 @@
 #summary{margin-top:2.6rem}
 .muse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38rem);gap:3.4rem;align-items:center;margin-top:3.2rem}
 .case .muse .next{margin-top:0}
-.muse .fig{width:100%;height:auto;max-height:9rem;margin-top:1.8rem}
 .prints{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
 .prints img{display:block}
 .look{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
@@ -49,7 +48,7 @@
 @media(max-width:1023px){.muse{grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:2.2rem}.prints{gap:1.4rem}.beside{gap:1.8rem}}
 @media(max-width:699px){
   .opener{padding:.7rem .7rem .8rem}.opener .wall{aspect-ratio:1000/860}.opener .mark{width:66%}
-  .muse{grid-template-columns:minmax(0,1fr);gap:2rem}.muse .fig{max-height:7.5rem;margin-top:1.2rem}
+  .muse{grid-template-columns:minmax(0,1fr);gap:2rem}
   .prints{gap:1.1rem}.prints .photo{padding:.5rem .5rem .6rem}.prints .photo figcaption{margin-top:.5rem;font-size:1.35rem}
   .big header{padding:.8rem 1.2rem}.big>div{padding:1.2rem}
   .flowhead{display:block}.flowhead .fig{width:10rem;height:6rem;margin-top:1rem}
