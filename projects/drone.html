@@ -50,7 +50,6 @@
         <a href="../index.html#work" aria-current="true">Works<svg class="fig sit" data-fig="sitter" viewBox="-110 -180 220 245" aria-hidden="true"></svg></a>
         <a href="../index.html#about">About</a>
         <a href="../index.html#contact">Contact</a>
-        <svg class="fig rope" data-fig="climber" viewBox="1130 90 80 200" aria-hidden="true"></svg>
       </nav>
     </div>
   </header>
@@ -62,7 +61,7 @@
         <p id="toc-h">Contents</p>
         <ol>
             <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#problem">02 / Problem Space<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#problem">02 / Problem<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#btc">03 / Behind The Curtains<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#challenges">04 / Challenges<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
         </ol>
@@ -86,11 +85,8 @@
       </section>
 
       <section id="problem" class="part" aria-labelledby="h2">
-        <h2 id="h2"><span>02 /</span> Problem Space</h2>
-<div class="duo "><div><p><b>You got a new drone!</b> A shiny quad-copter, complete with a remote. You put the batteries in the remote controller and start flying. As you fly, you realize that the drone can go only a little distance, unless you are following it. That’s a little annoying! Your quad-copter has very limited range!</p></div><div class="live"><svg class="fig" data-fig="gift" viewBox="0 -24 150 132" aria-hidden="true"></svg></div></div>
-<div class="duo flip"><div class="live"><svg class="fig" data-fig="range" viewBox="0 -40 220 150" aria-hidden="true"></svg></div><div><p>A number of commercial drones, meant for non-business usage, have <b>very limited range of communication</b>. They often talk to the remote controller over WiFi channels.</p>
-<p>For this, drones need to have an in-built WiFi module that can connect with other WiFi enabled devices to receive commands for control.</p></div></div>
-<div class="duo "><div><p>Given the battery constraints, however, the drone’s WiFi module lacks significant range. As a result, you have <b>two options</b> if you want your drone to go afar:</p></div><div class="live"><svg class="fig" data-fig="hello" viewBox="0 -46 220 156" role="img" aria-label="A drone far away calls hello, and a beacon answers that it can’t hear it"><text x="152" y="-30" class="spoken">Hello!??</text><text x="58" y="34" class="spoken">Can’t hear you..</text></svg></div></div>
+        <h2 id="h2"><span>02 /</span> Problem</h2>
+<div class="duo "><div><p><b>You got a new drone!</b> You start flying, and realize that it can go only a little distance, unless you are following it. Many drones meant for personal use take commands over WiFi, and given the battery constraints, their WiFi module <b>lacks significant range</b>. So you have two options if you want your drone to go afar:</p></div><div class="live"><svg class="fig" data-fig="hello" viewBox="0 -46 220 156" role="img" aria-label="A drone far away calls hello, and a beacon answers that it can’t hear it"><text x="152" y="-30" class="spoken">Hello!??</text><text x="58" y="34" class="spoken">Can’t hear you..</text></svg></div></div>
 <ul class="cells wide" style="--n:2">
 <li class="live"><svg class="fig" data-fig="chase" viewBox="0 -52 240 160" aria-hidden="true"></svg><h4>Walk with the drone</h4><p>This simple solution becomes challenging since it’s difficult to keep up with the speed of the drone, while managing the controls like pitch and yaw of the drone. As a result, your attention gets distributed and you focus more on controlling and keeping up with the drone, instead of having fun with it.</p></li>
 <li class="live"><svg class="fig" data-fig="relay" viewBox="0 -52 240 160" aria-hidden="true"></svg><h4>Setup WiFi beacons</h4><p>You plan the drone path ahead of time, and setup WiFi beacons so that they can act as communication relay for your drone. This method is extremely expensive, not to mention tedious and highly constrained.</p></li>
