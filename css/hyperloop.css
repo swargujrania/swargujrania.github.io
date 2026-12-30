@@ -77,11 +77,12 @@
 .clip .landing{display:block;width:100%;height:auto}
 
 /* ---------- on paper and on walls ---------- */
-.ads{display:grid;grid-template-columns:1fr 1.32fr 1fr;gap:2.4rem 2.8rem;align-items:start;margin-top:2.6rem}
-.ads .wide{grid-column:1/-1}
+.ads{display:grid;gap:3rem;margin-top:2rem}
+.pair{display:grid;grid-template-columns:388fr 775fr;gap:2.8rem;align-items:start}
+.pair.last{grid-template-columns:22rem minmax(0,1fr);align-items:end}
 .ads .photo figcaption{color:var(--ink);font:1.3rem/1.25 var(--serif)}
 
-@media(max-width:1023px){.doorway{grid-template-columns:minmax(0,1fr) 15rem;gap:2.4rem}.screens{gap:2rem 1.4rem}.tones th{width:3.2rem}.ads{gap:1.8rem 1.4rem}}
+@media(max-width:1023px){.doorway{grid-template-columns:minmax(0,1fr) 15rem;gap:2.4rem}.screens{gap:2rem 1.4rem}.tones th{width:3.2rem}.ads{gap:2.2rem}.pair{gap:1.6rem}}
 @media(max-width:699px){
   .first>.zoom{margin:1.4rem auto 0}
   .mains{grid-template-columns:1fr 1fr}.mains li:nth-child(n+5){grid-column:auto}.mains li::before{height:6rem}
@@ -92,6 +93,6 @@
   .opener{padding:.7rem .7rem .8rem}.opener .wall{aspect-ratio:1000/560}.case .opener .wall p{font-size:1.15rem;letter-spacing:.13em}
   .doorway{grid-template-columns:1fr;gap:1.8rem}.doorway h3{margin-top:1.6rem!important}.doorway>div p:last-child{margin-bottom:0}.doorway img{width:min(100%,15rem);margin:auto}
   .screens{grid-template-columns:1fr;gap:2.6rem}.screens img{width:min(100%,15rem)}
-  .ads{grid-template-columns:1fr;gap:2.2rem}.ads .photo:not(.wide){width:min(100%,16rem);margin:auto}
+  .pair,.pair.last{grid-template-columns:1fr;gap:2.2rem}.pair .photo{width:min(100%,19rem);margin:auto}
 }
-.case .poster{height:9rem;margin:2.4rem auto -1.5rem}
+.case .poster{width:100%;height:14rem;margin:0}@media(max-width:699px){.case .poster{height:9rem}}
