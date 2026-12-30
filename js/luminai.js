@@ -27,28 +27,15 @@
     shade: t => poses(SHADE, beat(t - 0.75) + 10),
     cube: t => solid('cube', GOLD, 3, 0, 0, 40, t * 0.6, 0.55),
     ico: t => solid('ico', GOLD, 3, 0, 0, 40, t * 0.6, 0.3),
-    // each one inside an icosahedron, reaching for its corners; the machine answers with the mirrored gesture (Gujrania, Long & Magerko, 2019)
+    // person and machine hold one icosahedron between them
     kin(t) {
-      const a = 0.2 + 0.12 * sin(t * 0.7), b = 0.12 + 0.07 * sin(t * 0.9), F = 1.618, k = 74 / Math.hypot(1, F), Y = 54;
-      const V = [];
-      for (const p of [1, -1]) for (const q of [F, -F]) V.push([0, p, q], [p, q, 0], [q, 0, p]);
-      const at = V.map(([x, y, z]) => { const X = x * cos(a) + z * sin(a), Z = z * cos(a) - x * sin(a); return [X * k, (y * cos(b) - Z * sin(b)) * k, (y * sin(b) + Z * cos(b)) * k]; });
-      const find = (x, y, z) => at[V.findIndex(v => abs(v[0] - x) + abs(v[1] - y) + abs(v[2] - z) < 0.01)];
-      const UL = find(-1, -F, 0), UR = find(1, -F, 0), L = find(-F, 0, -1), E = find(F, 0, 1);
-      const reach = [[UL, E], [L, UR], [UL, UR], [L, E]];
-      const one = (u, wide = 0, up = 38) => {
-        const q = u % 4, i = floor(q), s = span(q - i, 0.5, 1), P = reach[i], Q = reach[(i + 1) % 4];
-        const hold = [0, 1].map(n => [mix(P[n][0], Q[n][0], s), mix(P[n][1], Q[n][1], s)]), mid = (hold[0][0] + hold[1][0]) * 0.06;
-        const arm = (p, way) => { const sh = [mid - wide * way, up - Y], d = Math.hypot(p[0] - sh[0], p[1] - sh[1]), x = (p[0] - sh[0]) / d, y = (p[1] - sh[1]) / d; return [[sh[0] + x * 20 - y * 5 * way, sh[1] + y * 20 + x * 5 * way], [sh[0] + x * 39, sh[1] + y * 39]]; };
-        return { hold, arms: [arm(hold[0], 1), arm(hold[1], -1)], mid };
-      };
-      const cage = (c, W) => { const o = []; for (let i = 0; i < 12; i++) for (let n = i + 1; n < 12; n++) if (Math.hypot(...V[i].map((v, m) => v - V[n][m])) < 2.1) o.push([at[i][2] + at[n][2] < -2 ? W : c, at[i][2] + at[n][2] < -2 ? 1.8 : 2.8, [at[i].slice(0, 2), at[n].slice(0, 2)]]); return o.sort((p, q) => p[1] - q[1]); };
-      const dots = (o, c) => o.hold.flatMap((h, i) => [line(c, 2, ...[0.3, 0.5].map(n => [mix(o.arms[i][1][0], h[0], n), mix(o.arms[i][1][1], h[1], n)])), Object.assign([c, 3, h[0], h[1], 4.6], { fill: c })]);
-      const m = one(t * 0.55), r = one(t * 0.55 + 4 - Math.min(0.3, t * 0.2), 11, 43);
-      const man = move(who(RED, 0, 0, m.mid, m.arms[0].map(p => [p[0], p[1] + Y]), m.arms[1].map(p => [p[0], p[1] + Y]), [-13, 13]), 0, -Y);
-      const bot = move(robot(0, [[r.arms[0][0][0], r.arms[0][0][1] + Y], [r.arms[0][1][0], r.arms[0][1][1] + Y]], [[r.arms[1][0][0], r.arms[1][0][1] + Y], [r.arms[1][1][0], r.arms[1][1][1] + Y]]), 0, -Y);
-      const X = 160 - E[0];
-      return [...move(cage(GOLD, WIRE), X, Y), ...move(man, X, Y), ...move(dots(m, GOLD), X, Y), ...flip(move([...cage(LILAC, WIRE), ...bot, ...dots(r, LILAC)], X, Y), 320)];
+      const y = 40 + 4 * sin(t * 1.8), a = 0.12 * sin(t * 1.1), at = (d, r) => [110 + cos(d * PI / 180 + a) * r, y + sin(d * PI / 180 + a) * r];
+      const O = [-90, -30, 30, 90, 150, 210].map(d => at(d, 38)), I = [-90, 30, 150].map(d => at(d, 20)), n = 3 * sin(t * 1.8);
+      const arms = (hand, s) => [[[mix(s, hand[0], 0.5), 49 + n * 0.4], hand], [[s < 110 ? s - 17 : s + 17, 48], [s < 110 ? s - 25 : s + 25, 62 + n]]];
+      const L = arms(O[4], 36), Q = arms(O[2], 184), bot = who(LILAC, 184, 0, 0, Q[0], Q[1], [174, 194], undefined, LILAC);
+      bot[5] = box(LILAC, 4, 173, 8, 22, 19, PANEL);
+      return [...who(RED, 36, 0, 0, L[1], L[0], [26, 46]), ...bot, line(LILAC, 3.4, [180, 16], [180, 19]), line(LILAC, 3.4, [188, 16], [188, 19]),
+        line(GOLD, 3.4, ...O, O[0]), line(GOLD, 3.4, ...I, I[0]), line(GOLD, 3.4, O[5], I[0], O[1]), line(GOLD, 3.4, O[1], I[1], O[3]), line(GOLD, 3.4, O[3], I[2], O[5]), line(GOLD, 3.4, I[0], O[0]), line(GOLD, 3.4, I[1], O[2]), line(GOLD, 3.4, I[2], O[4])];
     },
 
     // on-going work
@@ -98,6 +85,28 @@
     },
     kinesphere: t => [...solid('ico', TAN, 2.6, 60, 52, 62, 0.4, 0.3, 0.4), ...move(size(poses(HUMAN, beat(t)), 0.66, 0.9), 60, 16), curve(GOLD, 2.6, ...Array.from({ length: 8 }, (_, i) => { const a = t * 1.6 - i * 0.16; return [60 + cos(a) * 50, 50 + sin(a * 1.4) * 40]; }))],
 
+    // each quality of movement, from one end to the other
+    focus(t) {
+      const q = 0.5 - 0.5 * cos(t * 1.4), A = [mix(78, 124, q), 38], wave = n => [228 + 44 * n, 38 + 20 * sin(n * 9)], B = wave(q);
+      return [...who(RED, 46, 0, 3, [[33, 50], [27, 66]], [[64, 42], A], [36, 57]), line(TAN, 2, [78, 38], [134, 38]), Object.assign([GOLD, 3, 138, 38, 5], { fill: GOLD }),
+        ...who(RED, 196, 0, 3, [[183, 50], [177, 66]], [[213, 44], B], [186, 207]), [TAN, 2, Array.from({ length: 13 }, (_, i) => wave(i / 12)), true], Object.assign([GOLD, 3, 288, 38, 5], { fill: GOLD })];
+    },
+    mass(t) {
+      const k = 0.5 - 0.5 * cos(t * 1.1), y = mix(62, 50, k), f = 5 * sin(t * 1.8);
+      return [...who(RED, 66, -8 * (1 - k), 5, [[56, y + 6], [66, y + 14]], [[88, y + 2], [98, y + 14]], [54, 80]), box(GOLD, 3.6, 78, y - 14, 34, 28, BROWN),
+        ...who(RED, 214, 5, -2, [[199, 34], [189, 20 + f * 0.5]], [[230, 32], [240, 16 + f]], [208, 221]), oval(GOLD, 3.2, 246, -8 + f, 13, 15, PANEL), line(GOLD, 2, [246, 7 + f], [240, 16 + f])];
+    },
+    pace(t) {
+      const q = (t * 0.5) % 1, k = span(q, 0.3, 0.38) - span(q, 0.8, 0.95), s = 0.5 - 0.5 * cos(t * 0.8), burst = k > 0.9 && q < 0.62;
+      return [...who(RED, 60, 0, 4 * k, [[46, 50], [39, 64]], [[mix(70, 80, k), mix(52, 36, k)], [mix(62, 102, k), mix(66, 30, k)]], [49, 71 + 6 * k]), ...[-0.6, 0, 0.6].map(d => line(GOLD, burst ? 3 : 0, [110 + 2 * cos(d), 30 + 12 * sin(d)], [122, 30 + 24 * sin(d)])),
+        ...who(RED, 210, 0, 1, [[196, 50], [189, 64]], [[210 + 20 * cos(1.2 - 2.2 * s), 38 + 20 * sin(1.2 - 2.2 * s)], [211 + 40 * cos(1.2 - 2.2 * s), 38 + 40 * sin(1.2 - 2.2 * s)]], [199, 221]), arc(GOLD, 2.6, 211, 38, 50, -1, 1.2)];
+    },
+    loose(t) {
+      const w = sin(t * 2.6), v = cos(t * 2.6), n = 1.5 * sin(t * 9);
+      return [...who(RED, 66, 3 * abs(w), 6 * w, [[47, 40 - 10 * w], [30, 30 - 24 * w]], [[85, 40 + 10 * w], [102, 30 + 24 * w]], [54 - 3 * v, 78 + 3 * v]), arc(GOLD, 2.6, 66, 36, 48, -0.6, 0.6), arc(GOLD, 2.6, 66, 36, 48, PI - 0.6, PI + 0.6),
+        ...who(RED, 214, 0, 0, [[202, 52], [211, 58 + n]], [[226, 52], [217, 58 - n]], [210, 218]), line(GOLD, 2.6, [194, 0], [194, 105]), line(GOLD, 2.6, [234, 0], [234, 105])];
+    },
+
     // the shadow on the screen does what the one in front does
     curtain(t) {
       const m = poses(HUMAN, beat(t)), late = poses(SHADE, beat(t - 0.5) + 10);
@@ -125,4 +134,5 @@
       return [...solid('ico', WIRE, 2.6, 88, 50, 74, t * 0.3, 0.3, 0.6), ...m, ...at.map(([x, y]) => Object.assign([RED, 2.6, x, y, 4], { fill: '#8a3a26' })), box(GOLD, 3, 2, 88, 28, 12, BROWN), [GOLD, 2.2, 10, 94, 2], [GOLD, 2.2, 21, 94, 2], ...[0, 1].map(i => arc(GOLD, 2.6 * (1 - g * 0.6), 18, 84, 12 + 9 * i + 5 * g, -1.2, -0.2))];
     },
   });
+  window.Stories.tabs();
 })();

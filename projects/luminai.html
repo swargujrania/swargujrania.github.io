@@ -26,8 +26,8 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
-  <link rel="stylesheet" href="../css/stories.css?v=17">
-  <link rel="stylesheet" href="../css/luminai.css?v=17">
+  <link rel="stylesheet" href="../css/stories.css?v=20">
+  <link rel="stylesheet" href="../css/luminai.css?v=20">
 </head>
 
 <body data-at="project">
@@ -83,7 +83,7 @@
           <p><b>LuminAI is an interactive art installation</b> where people improvise movement together with an artificially intelligent virtual dance partner.</p>
           <p>The agent reads people’s movements through Viewpoints and Laban’s movement theory, from theater and dance, and improvises responses from memories of past interactions. In other words, <b>it learns how to dance by dancing with us.</b></p>
         </div>
-        <div class="duo live" role="img" aria-label="A person and a robot, each inside an icosahedron, reach for its corners and meet at the one they share"><svg class="fig" data-fig="kin" viewBox="8 -34 304 176" aria-hidden="true"></svg></div>
+        <div class="duo live" role="img" aria-label="A person and a robot hold an icosahedron between them"><svg class="fig" data-fig="kin" viewBox="2 -8 216 122" aria-hidden="true"></svg></div>
       </section>
 
       <div class="part more-of-it">
@@ -138,39 +138,74 @@
         </div>
       </section>
 
+      <section id="how" class="part" aria-labelledby="h2">
+        <h2 id="h2"><span>02 /</span> How It Works</h2>
+        <div class="split live" style="--side:20rem">
+          <p>The virtual dance partner appears as <b>a shadow on the screen in front of participants.</b> The shadow follows what people do. It starts in imitation mode, then moves into response mode, where it either changes the movement or answers with one it remembers.</p>
+          <svg class="fig" data-fig="curtain" viewBox="2 -70 230 196" aria-hidden="true"></svg>
+        </div>
+        <ol class="moves">
+          <li class="live"><svg class="fig" data-fig="you" viewBox="-26 -18 176 140" aria-hidden="true"></svg><h4>You move</h4><p>The agent recognizes your current movement</p></li>
+          <li class="live"><em>Imitation mode</em><svg class="fig" data-fig="copy" viewBox="0 -18 176 140" aria-hidden="true"></svg><h4>It imitates</h4><p>The shadow follows your movement</p></li>
+          <li class="live"><em>Response mode</em><svg class="fig" data-fig="vary" viewBox="0 -18 176 140" aria-hidden="true"></svg><h4>It transforms</h4><p>A random change to the same movement</p></li>
+          <li class="live either"><em>Response mode</em><svg class="fig" data-fig="recall" viewBox="0 -18 176 140" aria-hidden="true"></svg><h4>It recalls</h4><p>A similar gesture from its memory</p></li>
+        </ol>
+        <p>To recall a gesture, the agent looks for one that is <b>physically similar or close in time.</b> It keeps building and refining this knowledge with every person it dances with.</p>
+
+        <h3 class="next">Architecture</h3>
+        <p>Behind the shadow, the LuminAI core brings five parts together. They split movement into gestures, make sense of it through movement theory, keep it in memory, decide how to respond, and show the result on screen.</p>
+        <div class="parts live">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M22 25L37 39M75 15L60 34M19 67L37 58M51.500 68L52.500 76M63 58L83 65"/></svg>
+          <div class="core"><svg class="fig" data-fig="core" viewBox="-60 -16 120 126" aria-hidden="true"></svg><b>LuminAI Core</b></div>
+          <ul><li class="a1"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.500V13H18.500C18.500 17.200 15.200 20.500 11 20.500C6.800 20.500 3.500 17.200 3.500 13C3.500 8.800 6.800 5.500 11 5.500ZM14 3.200C17.800 3.200 20.800 6.200 20.800 10H14Z"/></svg></i><span>Gesture Segmentation</span></li><li class="a2"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.300C10.800 6.300 10.200 5.400 10.200 4.500C10.200 3.500 11 2.800 12 2.800C13 2.800 13.800 3.500 13.800 4.500C13.800 5.500 13 6.300 12 6.300ZM12 6.600L11.600 13L7 17.200M11.600 13L15 16.400L14.200 21.400M11.900 8.500L7 9.500L4 5.800M11.900 8.500L16.600 9.400L20.200 6.400"/></svg></i><span>Movement Theory</span></li><li class="a3"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.600 12C5 7.600 8.200 5.800 12 5.800C15.800 5.800 19 7.600 21.400 12C19 16.400 15.800 18.200 12 18.200C8.200 18.200 5 16.400 2.600 12ZM12 9C14 9 15.100 10.300 15.100 12C15.100 13.700 13.900 15 12 15C10.100 15 8.900 13.700 8.900 12C8.900 10.300 10 9 12 9"/></svg></i><span>Visualization</span></li><li class="a4"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19.600C5 19.600 3.600 18.200 3.600 16.400C3.600 14.600 5 13.200 7 13.200C8.800 13.200 10.200 14.600 10.200 16.400C10.200 18.200 8.800 19.600 7 19.600ZM17 19.600C15.200 19.600 13.800 18.200 13.800 16.400C13.800 14.600 15.200 13.200 17 13.200C19 13.200 20.400 14.600 20.400 16.400C20.400 18.200 19 19.600 17 19.600ZM12 11.800C10.200 11.800 8.800 10.400 8.800 8.500C8.800 6.700 10.200 5.200 12 5.200C13.800 5.200 15.200 6.700 15.200 8.500C15.200 10.400 13.800 11.800 12 11.800Z"/></svg></i><span>Memory</span></li><li class="a5"><i><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.600V21.400M12 4.800H18.400L21 7.200L18.400 9.600H12ZM12 11.800H5.600L3 14.200L5.600 16.600H12Z"/></svg></i><span>Decision Making</span></li></ul>
+        </div>
+      </section>
+
       <section id="laban" class="part" aria-labelledby="h3">
         <h2 id="h3"><span>03 /</span> Laban’s Movement Theory</h2>
-        <p>Rudolf Laban, and later others, developed a method and language to describe, visualize, interpret and document human movement, called <b>Laban Movement Analysis.</b> The method uses a multidisciplinary approach, incorporating contributions from anatomy, kinesiology, psychology, Labanotation and many other fields.</p>
+        <p>Rudolf Laban, and later others, developed a method and language to describe, visualize, interpret and document human movement, called <b>Laban Movement Analysis (LMA).</b> It draws on anatomy, kinesiology, psychology, Labanotation and many other fields.</p>
         <p class="source">Source: Wikipedia</p>
         <blockquote class="cite"><p>“LMA provides a rich overview of the scope of movement possibilities. These basic elements can be used for generating movement or for describing movement. They provide an inroad to understanding movement and for developing movement efficiency and expressiveness. Each human being combines these movement factors in his/her own unique way and organizes them to create phrases and relationships which reveal personal, artistic, or cultural style.”</p><footer>Peggy Hackney, Making Connections</footer></blockquote>
 
         <h3 class="next">Paradigms</h3>
-        <ul class="cards" style="--n:4;--m:2">
-          <li class="live"><svg class="fig" data-fig="joints" viewBox="4 -16 112 126" aria-hidden="true"></svg><h4>Body</h4><p>Describes the body parts that are moving, are connected, are influenced by others, and general statement about organization.</p></li>
-          <li class="live"><svg class="fig" data-fig="hull" viewBox="4 -16 112 126" aria-hidden="true"></svg><h4>Shape</h4><p>The way the body changes shape during movement is further experienced and analyzed through the Shape category.</p></li>
-          <li class="live"><svg class="fig" viewBox="-70 -72 140 144" aria-hidden="true"><g style="color:var(--gold)"><path class="ink" stroke-width="3.6" d="M0 -62V64M-52 0H52M0 0L24 -28V-68M24 -28H64"/><path class="ink" stroke-width="3.6" d="M-50 34H-22M24 34H52"/></g></svg><h4>Effort</h4><p>Effort describes the dynamic qualities of movement. It is intended towards understanding the inner intentions related to a movement</p></li>
-          <li class="live"><svg class="fig" data-fig="kinesphere" viewBox="-6 -12 132 126" aria-hidden="true"></svg><h4>Space</h4><p>Involves motion in connection with the environment, and with spatial patterns, pathways, and lines of spatial tension.</p></li>
-        </ul>
-        <p class="source">Source: Wikipedia</p>
+        <p>LMA looks at every movement through four paradigms. <small class="src">Source: Wikipedia</small></p>
+        <div class="picks" role="tablist" aria-label="Paradigms" style="--n:4"><button type="button" role="tab" id="tab-par-body" aria-controls="par-body"><span>Body</span></button><button type="button" role="tab" id="tab-par-shape" aria-controls="par-shape"><span>Shape</span></button><button type="button" role="tab" id="tab-par-effort" aria-controls="par-effort"><span>Effort</span></button><button type="button" role="tab" id="tab-par-space" aria-controls="par-space"><span>Space</span></button></div>
+        <div id="par-body" role="tabpanel" aria-labelledby="tab-par-body"><div class="view live"><p><b>Which body parts are moving,</b> how they connect and influence each other, and how the body is organized as a whole.</p><svg class="fig" data-fig="joints" viewBox="4 -16 112 126" aria-hidden="true"></svg></div></div>
+        <div id="par-shape" role="tabpanel" aria-labelledby="tab-par-shape"><div class="view live"><p><b>How the body changes shape</b> during a movement.</p><svg class="fig" data-fig="hull" viewBox="4 -16 112 126" aria-hidden="true"></svg></div></div>
+        <div id="par-effort" role="tabpanel" aria-labelledby="tab-par-effort"><div class="view live"><p><b>The dynamic qualities of a movement,</b> to understand the inner intention behind it. Its four qualities are explained below.</p><svg class="fig" viewBox="-70 -72 140 144" aria-hidden="true"><g style="color:var(--gold)"><path class="ink" stroke-width="3.6" d="M0 -62V64M-52 0H52M0 0L24 -28V-68M24 -28H64"/><path class="ink" stroke-width="3.6" d="M-50 34H-22M24 34H52"/></g></svg></div></div>
+        <div id="par-space" role="tabpanel" aria-labelledby="tab-par-space"><div class="view live"><p><b>How the body moves in connection with its environment,</b> through spatial patterns, pathways and lines of spatial tension.</p><svg class="fig" data-fig="kinesphere" viewBox="-6 -12 132 126" aria-hidden="true"></svg></div></div>
 
         <h3 class="next">Movement qualities</h3>
-        <p>Efforts or Movement Qualities in Laban’s theory attempts to describe the dynamic qualities of human movement. These include qualities like how sudden a movement is, or how free a movement is, amongst others. Each of these qualities are correspond to an inherent attitude, an innate nature. It is this innate nature that Laban tries to manifest through these qualities. There are <b>4 of these movement qualities</b> which, in Laban’s Notation, are represented as follows:</p>
-        <div class="efforts">
-          <svg class="graph" viewBox="-150 -132 300 236" role="img" aria-label="Laban’s notation for efforts: a long upright line for Weight, a long level line for Flow, a corner with a short slanted line for Space, and two short dashes for Time">
+        <p>Movement qualities, or <b>Efforts,</b> describe the dynamics of a movement, like how sudden or how free it is. Each one reflects an inner attitude. There are <b>four,</b> and Laban’s Notation represents them in one symbol.</p>
+        <div class="picks" role="tablist" aria-label="Movement qualities" style="--n:4"><button type="button" role="tab" id="tab-eff-space" aria-controls="eff-space"><span>Space</span></button><button type="button" role="tab" id="tab-eff-weight" aria-controls="eff-weight"><span>Weight</span></button><button type="button" role="tab" id="tab-eff-time" aria-controls="eff-time"><span>Time</span></button><button type="button" role="tab" id="tab-eff-flow" aria-controls="eff-flow"><span>Flow</span></button></div>
+        <div id="eff-space" role="tabpanel" aria-labelledby="tab-eff-space"><div class="view"><div><p><b>How direct or indirect the movement is.</b> This relates to how focused the performer’s attention is.</p><p class="mind"><b>Attention:</b> you attend to an object</p><figure class="ends live"><svg class="fig" data-fig="focus" viewBox="14 -26 284 136" aria-hidden="true"></svg><figcaption><span>Direct</span><span>Indirect</span></figcaption></figure></div><svg class="graph on-space" viewBox="-150 -132 300 236" role="img" aria-label="Laban’s notation for efforts, with space highlighted">
             <circle r="82"/>
             <g class="g-weight"><path class="ink" d="M0 -98V96"/><text y="-108">Weight</text></g>
             <g class="g-flow"><path class="ink" d="M-92 0H96"/><text x="-120" y="5">Flow</text></g>
             <g class="g-space"><path class="ink" d="M0 0L30 -34V-94M30 -34H88"/><text x="84" y="-60">Space</text></g>
             <g class="g-time"><path class="ink" d="M-60 40H-26M26 40H60"/><text x="82" y="66">Time</text></g>
-          </svg>
-          <p class="aside">Laban’s notation for efforts</p>
-          <ul class="cards four mid-cards" style="--n:4;--m:2">
-          <li class="q-space"><svg class="sign" viewBox="0 0 80 48" aria-hidden="true"><path class="ink" stroke-width="3.4" d="M30 32V4M30 32H62M30 32L20 44"/></svg><h4>Space</h4><p>How direct or indirect the movement is. This relates to how focussed the attention of a performer is</p><dl><dt>ATTENTION</dt><dd>You attend to an object</dd></dl></li>
-          <li class="q-weight"><svg class="sign" viewBox="0 0 80 48" aria-hidden="true"><path class="ink" stroke-width="3.4" d="M40 4V44"/></svg><h4>Weight</h4><p>How heavy or light the movement is. Physiologically, it relates to how much energy is exerted in movement</p><dl><dt>INTENTION</dt><dd>You identify the intention of dealing with object</dd></dl></li>
-          <li class="q-time"><svg class="sign" viewBox="0 0 80 48" aria-hidden="true"><path class="ink" stroke-width="3.4" d="M6 26H32M48 26H74"/></svg><h4>Time</h4><p>How sudden or sustained the movement is. This is related to how jerky the motion is</p><dl><dt>DECISION</dt><dd>You choose, quickly or slowly, whether to pursue the decision</dd></dl></li>
-          <li class="q-flow"><svg class="sign" viewBox="0 0 80 48" aria-hidden="true"><path class="ink" stroke-width="3.4" d="M8 26H72"/></svg><h4>Flow</h4><p>How free or bound the movement is. Physiologically it relates to muscle tension during the movement</p><dl><dt>PRECISION</dt><dd>You carry out the intended action with certain precision</dd></dl></li>
-        </ul>
-        </div>
+          </svg></div></div>
+        <div id="eff-weight" role="tabpanel" aria-labelledby="tab-eff-weight"><div class="view"><div><p><b>How heavy or light the movement is.</b> Physiologically, it relates to how much energy goes into the movement.</p><p class="mind"><b>Intention:</b> you identify how you intend to deal with the object</p><figure class="ends live"><svg class="fig" data-fig="mass" viewBox="14 -26 284 136" aria-hidden="true"></svg><figcaption><span>Heavy</span><span>Light</span></figcaption></figure></div><svg class="graph on-weight" viewBox="-150 -132 300 236" role="img" aria-label="Laban’s notation for efforts, with weight highlighted">
+            <circle r="82"/>
+            <g class="g-weight"><path class="ink" d="M0 -98V96"/><text y="-108">Weight</text></g>
+            <g class="g-flow"><path class="ink" d="M-92 0H96"/><text x="-120" y="5">Flow</text></g>
+            <g class="g-space"><path class="ink" d="M0 0L30 -34V-94M30 -34H88"/><text x="84" y="-60">Space</text></g>
+            <g class="g-time"><path class="ink" d="M-60 40H-26M26 40H60"/><text x="82" y="66">Time</text></g>
+          </svg></div></div>
+        <div id="eff-time" role="tabpanel" aria-labelledby="tab-eff-time"><div class="view"><div><p><b>How sudden or sustained the movement is.</b> This relates to how jerky the motion is.</p><p class="mind"><b>Decision:</b> you choose, quickly or slowly, whether to pursue it</p><figure class="ends live"><svg class="fig" data-fig="pace" viewBox="14 -26 284 136" aria-hidden="true"></svg><figcaption><span>Sudden</span><span>Sustained</span></figcaption></figure></div><svg class="graph on-time" viewBox="-150 -132 300 236" role="img" aria-label="Laban’s notation for efforts, with time highlighted">
+            <circle r="82"/>
+            <g class="g-weight"><path class="ink" d="M0 -98V96"/><text y="-108">Weight</text></g>
+            <g class="g-flow"><path class="ink" d="M-92 0H96"/><text x="-120" y="5">Flow</text></g>
+            <g class="g-space"><path class="ink" d="M0 0L30 -34V-94M30 -34H88"/><text x="84" y="-60">Space</text></g>
+            <g class="g-time"><path class="ink" d="M-60 40H-26M26 40H60"/><text x="82" y="66">Time</text></g>
+          </svg></div></div>
+        <div id="eff-flow" role="tabpanel" aria-labelledby="tab-eff-flow"><div class="view"><div><p><b>How free or bound the movement is.</b> Physiologically, it relates to muscle tension during the movement.</p><p class="mind"><b>Precision:</b> you carry out the action with a certain precision</p><figure class="ends live"><svg class="fig" data-fig="loose" viewBox="14 -26 284 136" aria-hidden="true"></svg><figcaption><span>Free</span><span>Bound</span></figcaption></figure></div><svg class="graph on-flow" viewBox="-150 -132 300 236" role="img" aria-label="Laban’s notation for efforts, with flow highlighted">
+            <circle r="82"/>
+            <g class="g-weight"><path class="ink" d="M0 -98V96"/><text y="-108">Weight</text></g>
+            <g class="g-flow"><path class="ink" d="M-92 0H96"/><text x="-120" y="5">Flow</text></g>
+            <g class="g-space"><path class="ink" d="M0 0L30 -34V-94M30 -34H88"/><text x="84" y="-60">Space</text></g>
+            <g class="g-time"><path class="ink" d="M-60 40H-26M26 40H60"/><text x="82" y="66">Time</text></g>
+          </svg></div></div>
       </section>
 
       <section id="next" class="part" aria-labelledby="h4">
@@ -211,8 +246,8 @@
 
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
-  <script src="../js/stories.js?v=17"></script>
-  <script src="../js/luminai.js?v=17"></script>
+  <script src="../js/stories.js?v=20"></script>
+  <script src="../js/luminai.js?v=20"></script>
 </body>
 
 </html>
