@@ -25,8 +25,9 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
-  <link rel="stylesheet" href="../css/project.css?v=21">
+  <link rel="stylesheet" href="../css/project.css?v=26">
   <link rel="stylesheet" href="../css/case-four.css?v=1">
+  <link rel="stylesheet" href="../css/repo.css?v=1">
 </head>
 
 <body data-at="project">
@@ -61,11 +62,10 @@
         <p id="toc-h">Contents</p>
         <ol>
             <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#role">02 / Process &amp; Role<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#role">02 / Process<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#problem">03 / Problem Space<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#solution">04 / Our Solution<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#prototype">05 / Prototype<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#curtains">06 / Behind The Curtains<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#curtains">05 / Behind The Curtains<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
         </ol>
       </nav>
       <a class="up" href="#top">scroll <b>↑</b> for top,<br>you’ve reached the end</a>
@@ -79,24 +79,37 @@
       <section id="summary" class="part first" aria-labelledby="h1">
         <div>
           <h2 id="h1"><span>01 /</span> Summary</h2>
-          <p>Atlanta-based Focus Brands Inc. is a franchiser and manager of many popular food service brands like Moe’s, Auntie Anne’s, Cinnabon etc. Each of these brands curate <b>their research independently</b>, as well as in association with Focus Brands, using a myriad of tools, platforms and services.</p>
-          <img class="brand" src="../img/ResearchRepo/s/s1-logo.jpg" width="425" height="197" alt="Focus Brands" loading="lazy">
+          <p class="opening"><b>Research Repository</b> is a set of four plug-ins for Microsoft Sharepoint that help Focus Brands’ teams <b>tag, find, share and organize</b> their research in one place.</p>
+          <p>Focus Brands franchises and manages food service brands like Moe’s, Auntie Anne’s and Cinnabon. Each brand kept its research <b>in its own tools and platforms</b>, so they partnered with Georgia Tech’s HCI program to bring it together, without the steep learning curve of a new platform.</p>
+          <img class="brand" src="../img/ResearchRepo/s/s1-logo.jpg" width="425" height="197" alt="Focus Brands">
         </div>
         <div class="live"><svg class="fig" data-fig="heap" viewBox="14 -46 254 156" aria-hidden="true"></svg></div>
       </section>
-      <div class="part">
-        <p>However, this distributed structure makes it difficult to define and enforce a singular process, or toolset, for managing &amp; accessing internal research collections, leading to problems like:</p>
-        <ul class="quad">
-          <li class="live"><svg class="fig" data-fig="copies" viewBox="6 -14 124 124" aria-hidden="true"></svg>Redundant research artifacts</li>
-          <li class="live"><svg class="fig" data-fig="seeker" viewBox="-6 -2 148 112" aria-hidden="true"></svg>Difficulty in searching</li>
-          <li class="live"><svg class="fig" data-fig="tosser" viewBox="4 -30 150 140" aria-hidden="true"></svg>Lack of organization</li>
-          <li class="live"><svg class="fig" data-fig="backs" viewBox="-12 -34 166 144" aria-hidden="true"></svg>Lack of collaboration, communication &amp; sharing</li>
-        </ul>
-        <p style="margin-top:2.4rem">For this, Focus Brands partnered with <b>Georgia Tech’s HCI program</b> to re-envision their internal knowledge management system, from ground up. It was aimed at:</p>
-        <p class="slip">Identifying potential methods of consolidating research artifacts across the company into a <b>single repository</b> that is <b>sharable, accessible and evident</b> for potential business decisions.</p>
+      <div class="part" id="prototype">
+        <figure class="walk">
+          <div class="screen"><video muted loop playsinline preload="none" width="1440" height="810" poster="../img/ResearchRepo/prototype.jpg" data-src="../img/ResearchRepo/prototype.mp4" aria-label="A walk through the four plug-ins in the Sharepoint prototype"></video></div>
+          <figcaption>
+            <ol class="scenes">
+              <li><button type="button" data-at="0"><b>Tag</b>Add tags, a location and people to a new file</button></li>
+              <li><button type="button" data-at="9.0"><b>Search</b>Filter, preview a file and see who has access</button></li>
+              <li><button type="button" data-at="24.1"><b>Request access</b>Ask the owner, who can accept on the spot</button></li>
+              <li><button type="button" data-at="37.6"><b>Organize</b>Pick which files to move and let it sort them</button></li>
+            </ol>
+            <p class="see"><button type="button" class="hold">Pause</button><a href="https://xd.adobe.com/embed/a7a0603b-5aaa-4771-4c7e-e7fd0f4f8a35-d191/" target="_blank" rel="noopener">Try the prototype <i aria-hidden="true">→</i></a></p>
+          </figcaption>
+        </figure>
+        <div class="mine">
+          <h3 class="next">My contributions</h3>
+          <ul class="did">
+            <li class="live"><svg class="fig" data-fig="talkers" viewBox="10 -36 128 146" aria-hidden="true"></svg><h4>Research &amp; analysis</h4><p>Secondary research, user interviews and a cognitive walkthrough, then task analysis, affinity and empathy maps.</p></li>
+            <li class="live"><svg class="fig" data-fig="pointer" viewBox="8 -14 172 124" aria-hidden="true"></svg><h4>Ideation</h4><p>Brainstormed design alternatives, wrote the narrative walkthrough and turned them into concepts.</p></li>
+            <li class="live"><svg class="fig" data-fig="typer" viewBox="10 -12 138 122" aria-hidden="true"></svg><h4>Design</h4><p>Sketches, paper prototypes and wireframes, refined with user feedback into the interactive prototype.</p></li>
+            <li class="live"><svg class="fig" data-fig="spotter" viewBox="16 -4 128 114" aria-hidden="true"></svg><h4>Testing</h4><p>Task-based usability sessions with think-aloud, then refined the design with the feedback.</p></li>
+          </ul>
+        </div>
       </div>
       <section id="role" class="part" aria-labelledby="h2">
-        <h2 id="h2"><span>02 /</span> Process &amp; Role</h2>
+        <h2 id="h2"><span>02 /</span> Process</h2>
         <p>We evaluated the status quo of different research repositories housed in Focus Brands to find gaps in harvest, consumption, organization and communication of research artifacts.</p>
         <div class="beside even">
           <div class="fan" style="grid-template-columns:8.5rem 4rem 1fr;margin:0">
@@ -112,7 +125,6 @@
           <div class="live"><svg class="fig" data-fig="plugger" viewBox="0 -6 192 116" aria-hidden="true"></svg></div>
         </div>
         <p style="margin-top:2rem">Once the gaps were identified, we designed <b>different extensions for their current platforms</b> to bridge these. The aim was to enhance users’ productivity, while keeping the learning curve of adapting to a new platform gradual.</p>
-        <h3 class="next">Process</h3>
         <div class="track">
           <ol>
             <li><span class="dot">1</span><h4>Research</h4><ul><li>Secondary research</li><li>Open Interviews</li><li>Semi-structured Interviews</li><li>Remote Observation</li><li>Cognitive Walkthrough</li></ul></li>
@@ -123,16 +135,18 @@
           </ol>
           <svg class="fig" data-fig="steps" viewBox="0 0 10 10" aria-hidden="true"></svg>
         </div>
-        <h3 class="next">Role</h3>
-        <div class="aims">
-          <div class="aim"><h4>Research &amp; Analysis</h4><p>Conducted secondary research, open &amp; semi-structured user interviews and cognitive walkthrough. Performed Task analysis, Affinity Maps and Empathy maps</p></div>
-          <div class="aim"><h4>Ideate</h4><p>Brainstormed different design alternatives, developed narrative walkthrough, conceptualized the alternatives</p></div>
-          <div class="aim"><h4>Design</h4><p>Sketched concepts, made paper prototypes and developed wireframes. Conducted user studies for design feedback and refined wireframes into interactive prototype for the Microsoft Sharepoint based plug-ins</p></div>
-          <div class="aim"><h4>Test</h4><p>Conducted task based usability testing sessions, along with think-aloud technique. Refined concept design feedback.</p></div>
-        </div>
       </section>
       <section id="problem" class="part" aria-labelledby="h3">
         <h2 id="h3"><span>03 /</span> Problem Space</h2>
+        <p>With every brand managing research its own way, it is difficult to define and enforce a singular process, or toolset, for managing &amp; accessing internal research collections, leading to problems like:</p>
+        <ul class="quad">
+          <li class="live"><svg class="fig" data-fig="copies" viewBox="6 -14 124 124" aria-hidden="true"></svg>Redundant research artifacts</li>
+          <li class="live"><svg class="fig" data-fig="seeker" viewBox="-6 -2 148 112" aria-hidden="true"></svg>Difficulty in searching</li>
+          <li class="live"><svg class="fig" data-fig="tosser" viewBox="4 -30 150 140" aria-hidden="true"></svg>Lack of organization</li>
+          <li class="live"><svg class="fig" data-fig="backs" viewBox="-12 -34 166 144" aria-hidden="true"></svg>Lack of collaboration, communication &amp; sharing</li>
+        </ul>
+        <p style="margin-top:2.4rem">For this, Focus Brands partnered with <b>Georgia Tech’s HCI program</b> to re-envision their internal knowledge management system, from ground up. It was aimed at:</p>
+        <p class="slip">Identifying potential methods of consolidating research artifacts across the company into a <b>single repository</b> that is <b>sharable, accessible and evident</b> for potential business decisions.</p>
         <p>The current users of the research infrastructure at Focus Brands is a large, mixed population that includes brand managers, marketing directors, customer analytics teams, and many others.</p>
         <div class="beside wide">
           <div><p>Teams at Focus Brands vary in their approach towards research storage through the usage of <b>different tools, folder structures, and naming convention</b>. This variance in approach has made the process of finding relevant research artifacts across the company difficult, as it often requires a lot of intuition in folder navigation, keyword searching, and word-of-mouth investigation.</p></div>
@@ -223,16 +237,8 @@
         <div class="pan" tabindex="0" role="group" aria-label="User flow: Auto-organization"><h4>Auto-organization</h4><svg viewBox="0 0 1200 680" role="img" aria-label="A right click opens the options, then come organization suggestions, moving files based on suggestions, and a success report."><image href="../img/ResearchRepo/s/s4-f21.jpg" x="0" y="240" width="290" height="163" preserveAspectRatio="none"/><rect x="0" y="240" width="290" height="163"/><text x="145" y="429">Right click action</text><image href="../img/ResearchRepo/s/s4-f20.jpg" x="440" y="0" width="290" height="163" preserveAspectRatio="none"/><rect x="440" y="0" width="290" height="163"/><text x="585" y="189">Choose options when organizing</text><image href="../img/ResearchRepo/s/s4-f23.jpg" x="440" y="240" width="290" height="163" preserveAspectRatio="none"/><rect x="440" y="240" width="290" height="163"/><text x="585" y="429">Organization suggestions</text><image href="../img/ResearchRepo/s/s4-f24.jpg" x="440" y="480" width="290" height="163" preserveAspectRatio="none"/><rect x="440" y="480" width="290" height="163"/><text x="585" y="669">Moving files based on suggestions</text><image href="../img/ResearchRepo/s/s4-f22.jpg" x="890" y="260" width="290" height="130" preserveAspectRatio="none"/><rect x="890" y="260" width="290" height="130"/><text x="1035" y="416">Success report</text><g class="ways"><path class="ink path" d="M145 234L145 80L434 80"/><path class="ink head" d="M424 87L434 80L424 73"/><path class="ink path" d="M585 200L585 234"/><path class="ink head" d="M592 224L585 234L578 224"/><path class="ink path" d="M585 440L585 474"/><path class="ink head" d="M592 464L585 474L578 464"/><path class="ink path" d="M736 560L1035 560L1035 430"/><path class="ink head" d="M1028 440L1035 430L1042 440"/></g></svg></div>
         <p class="swipe">Swipe sideways to see the whole diagram</p>
       </section>
-      <section id="prototype" class="part" aria-labelledby="h5">
-        <h2 id="h5"><span>05 /</span> Interactive Prototype</h2>
-        <p class="click"><svg class="down" viewBox="0 0 24 34" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M12 3C10.500 12 13.500 20 12 30M4 21C7 24 10 27 12 31C14 27 17 24 20 21"/></svg>Click on the prototype to interact with it</p>
-        <figure class="clip night proto">
-          <div class="bar"><i></i><i></i><i></i><span>Research Repository prototype</span><a href="https://xd.adobe.com/embed/a7a0603b-5aaa-4771-4c7e-e7fd0f4f8a35-d191/" target="_blank" rel="noopener">Open <b>↗</b></a></div>
-          <iframe src="https://xd.adobe.com/embed/a7a0603b-5aaa-4771-4c7e-e7fd0f4f8a35-d191/" title="Interactive prototype of the Sharepoint plug-ins" loading="lazy" allowfullscreen></iframe>
-        </figure>
-      </section>
       <section id="curtains" class="part" aria-labelledby="h6">
-        <h2 id="h6"><span>06 /</span> Behind The Curtains</h2>
+        <h2 id="h6"><span>05 /</span> Behind The Curtains</h2>
         <h3 class="next phase" style="margin-top:1.8rem">Stage 1: Research</h3>
         <div class="beside wide">
           <div><p>Given that our team is working with an industry partner, the time and access to company resources (both people and documentation) was limited. Within these constraints, we strived to understand the user context, needs and pain-points through following</p></div>
@@ -403,8 +409,9 @@
   </main>
 
   <script src="../js/figures.js?v=1"></script>
-  <script src="../js/project.js?v=17"></script>
+  <script src="../js/project.js?v=21"></script>
   <script src="../js/case-four.js?v=1"></script>
+  <script src="../js/repo.js?v=1"></script>
 </body>
 
 </html>
