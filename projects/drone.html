@@ -62,8 +62,9 @@
         <ol>
             <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#problem">02 / Problem<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#btc">03 / Behind The Curtains<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#challenges">04 / Challenges<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#solution">03 / Solution<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#btc">04 / Behind The Curtains<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#challenges">05 / Challenges<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
         </ol>
       </nav>
       <a class="up" href="#top">scroll <b>↑</b> for top,<br>you’ve reached the end</a>
@@ -97,20 +98,25 @@
 <li class="live"><svg class="fig" data-fig="stairs" viewBox="0 -24 150 132" aria-hidden="true"></svg><h4>Tedious</h4><p>Imagine setting up beacons everytime you want to fly the drone! It kinda takes the fun out of it. And unless you’re adept at dealing with wifi beacons and other similar devices, it may be really difficult for you.</p></li>
 <li class="live"><svg class="fig" data-fig="costly" viewBox="0 -24 150 132" aria-hidden="true"></svg><h4>Expensive</h4><p>Even if you don’t mind the constraints and tediousness, the price of the beacons will not be exactly cheap, not to mention the additional setup cost. And sensors and small communication devices often have high failure rate in the wild (uncontrolled) environments.</p></li>
 </ul>
-<h3 class="next">So what if..</h3>
-<p>In this problem, there are two areas where we could intervene:</p>
-<ul class="cells wide" style="--n:2">
-<li class="live"><svg class="fig" data-fig="boost" viewBox="0 -40 220 128" aria-hidden="true"></svg><p>Enhancing the WiFi reception of the drone. This is difficult given the proprietary nature of the device we were working with.</p></li>
-<li class="live"><svg class="fig" data-fig="swap" viewBox="0 -40 220 128" aria-hidden="true"></svg><p>Replace the need of WiFi beacon with <b>something more ubiquitous</b>.</p></li>
-</ul>
-<div class="slip with live"><div><p>While people don’t carry wifi beacons around with them, there is one communication device which almost everyone in an urbane scenario has - <b>a mobile phone</b>. We decided to figure a way out for using mobile devices as remote controllers.</p></div><svg class="fig" data-fig="idea" viewBox="0 -24 150 132" aria-hidden="true"></svg></div>
       </section>
 
-      <section id="btc" class="part" aria-labelledby="h3">
-        <h2 id="h3"><span>03 /</span> Behind The Curtains</h2>
+      <section id="solution" class="part" aria-labelledby="h3">
+        <h2 id="h3"><span>03 /</span> Solution</h2>
+<h3 class="next">Concept</h3>
+<p>In this problem, there are two areas where we could intervene:</p>
+<ul class="cells wide full" style="--n:2">
+<li class="live"><svg class="fig" data-fig="boost" viewBox="0 -40 220 128" aria-hidden="true"></svg><p>Enhancing the WiFi reception of the drone. This is difficult given the proprietary nature of the device we were working with.</p></li>
+<li class="live"><svg class="fig" data-fig="swap" viewBox="0 -40 220 128" aria-hidden="true"></svg><p>Replacing the WiFi beacons with <b>something more ubiquitous</b>.</p></li>
+</ul>
+<div class="why live"><div><p>While people don’t carry wifi beacons around with them, there is one communication device which almost everyone in an urbane scenario has - <b>a mobile phone</b>. We decided to figure a way out for using mobile devices as remote controllers.</p></div><svg class="fig" data-fig="idea" viewBox="0 -24 150 132" aria-hidden="true"></svg></div>
+<h3 class="next">How it works</h3>
 <p>Our team created a <b>small controller, that could be mounted on the drone</b> itself. People could use their mobile internet to talk to and give commands to this auxiliary controller, which then translated and passed them to the drone.</p>
 <figure class="map archi live"><div><div class="plate"><svg viewBox="0 0 940 275" role="img" aria-label="Commands go from the mobile phone to a server, on to Microsoft Azure IoT Hub and to the GSM module of the controller mounted on the drone, which also has GPS and WiFi. The controller talks to the drone over WiFi, and answers go back through the server to the phone."><g class="lines"><path class="ink dash" d="M100 140Q150 95 205 150"/><path class="ink " d="M194.8 147.5L205.0 150.0L202.5 139.8"/><path class="ink dash" d="M200 195Q150 235 98 180"/><path class="ink " d="M108.1 182.8L98.0 180.0L100.3 190.2"/><path class="ink dash" d="M268 140Q300 85 362 92"/><path class="ink " d="M352.5 96.4L362.0 92.0L353.7 85.6"/><path class="ink dash" d="M424 82Q500 52 566 92"/><path class="ink " d="M555.5 92.0L566.0 92.0L561.1 82.7"/><path class="ink dash" d="M590 130Q450 290 274 190"/><path class="ink " d="M284.5 189.8L274.0 190.0L279.2 199.1"/><path class="ink dash" d="M724 92Q780 62 842 100"/><path class="ink " d="M831.5 99.9L842.0 100.0L837.1 90.7"/><path class="ink dash" d="M836 124Q780 150 726 116"/><path class="ink " d="M736.5 116.2L726.0 116.0L730.7 125.4"/></g><g class="lines"><rect class="ink box red" x="48" y="112" width="42" height="76" rx="7"/><path class="ink" d="M62 179H76"/><circle class="ink box" cx="238" cy="170" r="32"/><path class="ink" d="M224 160H252V168H224ZM224 173H252V181H224ZM230 164H231M230 177H231"/><circle class="ink box" cx="392" cy="96" r="30"/><path class="ink" d="M380 106C371 105 371 94 380 94C381 84 396 82 399 91C409 89 412 105 402 106Z"/><circle class="ink box hot" cx="650" cy="116" r="36"/><path class="ink" d="M636 102H664V130H636ZM636 110H629M636 122H629M664 110H671M664 122H671M644 102V95M656 102V95M644 130V137M656 130V137"/><circle class="ink box" cx="586" cy="106" r="15"/><circle class="ink box" cx="650" cy="50" r="15"/><circle class="ink box" cx="708" cy="106" r="15"/><circle class="ink box" cx="860" cy="108" r="15"/></g><text x="69" y="216">Mobile</text><text x="69" y="237">phone</text><text x="238" y="228">Server</text><text x="392" y="36">Microsoft Azure</text><text x="392" y="57">IoT Hub</text><text x="576" y="74" class="quiet">GSM</text><text x="650" y="24" class="quiet">GPS</text><text x="722" y="74" class="quiet">WiFi</text><text x="876" y="82" class="quiet">WiFi</text><text x="650" y="180">Mounted</text><text x="650" y="201">controller</text><text x="860" y="214">Drone</text></svg><svg class="fig" data-fig="parcels" viewBox="0 0 940 275" aria-hidden="true"></svg></div></div><p class="swipe">Swipe sideways to see it all</p></figure>
 <p class="aside">This is a highly simplified way of explaining the whole architecture we developed.</p>
+      </section>
+
+      <section id="btc" class="part" aria-labelledby="h4">
+        <h2 id="h4"><span>04 /</span> Behind The Curtains</h2>
 <h3 class="next">The auxiliary controller</h3>
 <div class="duo small"><div><p>We used AR Parrot Drone 2.0 for our design, development and testing. Due to the proprietary nature of the drone, it was difficult to directly interface with the drone. So we designed an <b>auxiliary controller</b> that could be mounted on the drone. Our mobile interface communicated with the auxiliary controller, which in turn communicated with the drone.</p></div><div class="live"><svg class="fig" data-fig="mount" viewBox="0 -40 180 150" aria-hidden="true"></svg></div></div>
 <p>The auxiliary controller had the following components:</p>
@@ -120,8 +126,8 @@
 <p>Our mobile application communicated the controls and directions to the auxiliary controller (mounted on the drone) through Microsoft Azure IoT Hub over mobile data. For speed and performance, we used <b>LTE (or 4G mobile data)</b> to communicate to the mounted controller, which interfaced with and controlled the drone.</p></div><div class="live"><svg class="fig" data-fig="steer" viewBox="0 -40 180 150" aria-hidden="true"></svg></div></div>
       </section>
 
-      <section id="challenges" class="part" aria-labelledby="h4">
-        <h2 id="h4"><span>04 /</span> Challenges</h2>
+      <section id="challenges" class="part" aria-labelledby="h5">
+        <h2 id="h5"><span>05 /</span> Challenges</h2>
 <div class="duo "><div><p>This project was envisioned particularly around providing people the ability to <b>live-stream events at their convenience</b>. Given the numerous technical challenges and high-level nature of the problem, it had to be broken down into simpler, more low-level problems, out of which, we chose the problem of restriction on communication range to work on.</p></div><div class="live"><svg class="fig" data-fig="stream" viewBox="0 -50 200 160" aria-hidden="true"></svg></div></div>
 <h3 class="next">Less lag</h3>
 <div class="duo flip"><div class="live"><svg class="fig" data-fig="lag" viewBox="0 -6 230 112" role="img" aria-label="From more than 5 seconds to less than 1 second"><text x="50" y="103">&gt; 5 sec</text><text x="180" y="103">&lt; 1 sec</text></svg></div><div><p>We also faced some issues around the lag in communication with the drone. For instance, in the starting, it took the drone ~ 5 sec to receive a command and execute it. For this, we had to redesign our architecture and re-structure the components that we were using. We were able to bring the performance down to <b>&lt; 1 second</b>.</p></div></div>
@@ -143,7 +149,7 @@
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
   <script src="../js/sketchbook.js?v=3"></script>
-  <script src="../js/drone.js?v=1"></script>
+  <script src="../js/drone.js?v=2"></script>
 </body>
 
 </html>

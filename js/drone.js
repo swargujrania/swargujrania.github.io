@@ -66,10 +66,9 @@
       const o = 6 * sin(t * 2.4);
       return [beacon(54, 84, 1.7), ...waves(TAN, 2.8, 54, 40, -PI / 2, t, 3, 11), line(GOLD, 3, [96 + o, 48], [128 + o, 48]), line(GOLD, 3, [120 + o, 42], [128 + o, 48], [120 + o, 54]), line(CREAM, 3, [128 - o, 66], [96 - o, 66]), line(CREAM, 3, [104 - o, 60], [96 - o, 66], [104 - o, 72]), ...phone(GOLD, 3.4, 154, 18, 38, 66, BROWN), ...waves(RED, 2.6, 173, 60, -PI / 2, t, 3, 8)];
     },
-    // on cream paper: dark lines
     idea(t) {
       const y = 3 * sin(t * 3);
-      return [...who(56, 0, 0, [[42, 50], [46, 66]], [[72, 42], [86, 24 + y]], [47, 66], undefined, '#cf5f41', '#26221d'), ...phone('#26221d', 3, 80, -8 + y, 18, 30, '#eeb064'), ...[-0.9, -0.3, 0.3, 0.9].map(a => line('#b34526', 2.6, [89 + sin(a) * 24, 4 + y - cos(a) * 22], [89 + sin(a) * 32, 4 + y - cos(a) * 30]))];
+      return [...who(56, 0, 0, [[42, 50], [46, 66]], [[72, 42], [86, 24 + y]], [47, 66]), ...phone(GOLD, 3, 80, -8 + y, 18, 30, BROWN), ...[-0.9, -0.3, 0.3, 0.9].map(a => line(CREAM, 2.6, [89 + sin(a) * 24, 4 + y - cos(a) * 22], [89 + sin(a) * 32, 4 + y - cos(a) * 30]))];
     },
     // commands go one way, answers come back
     parcels(t) {
