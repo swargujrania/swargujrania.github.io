@@ -114,8 +114,13 @@
 .stats caption{caption-side:bottom;padding-top:.9rem;color:#d5bf9b;font:500 1.4rem/1.2 var(--hand)}
 .stats :is(th,td){padding:.7rem 0 .7rem 1rem;border-top:1.5px solid #463a33;text-align:right;font-weight:400;white-space:nowrap}
 .stats :is(th,td):first-child{padding-left:0;text-align:left;white-space:normal}
-.stats thead th{border:0;color:var(--mute);font-size:.95rem}.stats tbody th{color:var(--cream)}
+.stats thead td{border:0}.stats thead th{border:0;color:var(--mute);font-size:.95rem}.stats tbody th{color:var(--cream)}
 .stats .good{color:var(--gold);font-weight:700}
+.stats small{display:block;font-size:.88rem}.stats tbody+tbody tr:first-child>*{border-top-color:#8a7560}
+/* the first version: two screens of the same height */
+.shipped{display:grid;grid-template-columns:minmax(0,1.415fr) minmax(0,1.222fr);gap:0 2.2rem;margin-top:1.4rem}
+.shipped>div{display:grid;grid-template:subgrid/minmax(0,1fr);grid-row:span 3}.shipped .framed{min-width:0}
+.case .kept{margin:0;color:var(--soft);font-size:1.06rem;line-height:1.5}.kept b{display:block;color:var(--gold);font:1.22rem/1.4 var(--serif)}
 
 /* ---------- summary ---------- */
 .first>.live{max-width:21rem;width:100%;margin-inline:auto}
@@ -213,6 +218,7 @@
 /* ---------- tablets and phones ---------- */
 @media(max-width:1023px){
   @media(min-width:700px){.zoomed .keys.across.tags li{font-size:.88rem;max-width:7.2rem}}
+  @media(min-width:700px){.shipped .keys.across.tags li{font-size:.95rem;max-width:6.2rem}}
   .case .next{scroll-margin-top:7rem}
   .fan{grid-template-columns:10.5rem 4.4rem minmax(0,1fr)}
   .beside{gap:1.8rem}
@@ -233,8 +239,8 @@
   .strip li{margin:0!important}.strip .pick+.pick{margin-top:.5rem!important}.strip br{display:none}
   .quotes{grid-template-columns:1fr 1fr}
   .wishes{grid-template-columns:1fr 1fr}.wishes li,.wishes li:nth-child(5n+4){grid-column:auto;font-size:.98rem;padding:.6rem}
-  .stats{font-size:.96rem}.stats :is(th,td){padding-left:.6rem}
-  .both,.gains{grid-template-columns:1fr}.mine{padding:1.4rem 1.3rem 1.6rem}
+  .stats{font-size:.96rem}.stats :is(th,td){padding-left:.45rem}
+  .both,.gains,.shipped{grid-template-columns:minmax(0,1fr)}.shipped>div+div{margin-top:2.2rem}.mine{padding:1.4rem 1.3rem 1.6rem}
   .role{grid-template-columns:minmax(0,1fr)}.role .fig{width:10rem;height:8.4rem;margin:0 auto}.role{gap:1.6rem}
   .case .hmw p{font-size:1.6rem}
   .says{grid-template-columns:minmax(0,1fr) 5.6rem;gap:1.2rem}.says .fig{height:4.8rem}
