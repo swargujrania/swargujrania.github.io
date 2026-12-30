@@ -3,7 +3,7 @@
   'use strict';
   window.Stories.tabs();                                         // the four plug-ins
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const film = $('.walk video'), hold = $('.hold'), scenes = $$('.scenes button');
+  const film = $('.walk video'), hold = $('.hold'), scenes = $$('.walk .scenes button');
   if (!film) return;
   let held = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, loading;
   // fetched whole as it comes near, since a simple server can't send the part of a film that someone jumps to
