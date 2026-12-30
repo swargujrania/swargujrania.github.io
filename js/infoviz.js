@@ -28,7 +28,6 @@
   const hex = (x, y, r, c, fill) => closed([c, 2.4, Array.from({ length: 7 }, (_, i) => [x + sin(i * PI / 3) * r, y - cos(i * PI / 3) * r])], fill);
 
   const FIGS = {
-    pourer(t) { const a = 0.1 * sin(t * 2.5); return [...who(RED, 38, 0, 2, [[56, 40], [74, 30]], [[58, 36], [76, 22]], [28, 48]), ...spin([closed([GOLD, 3.2, [[72, 6], [98, 14], [90, 38], [68, 30], [72, 6]]], BROWN)], a, 82, 22), ...[0, 1, 2, 3].map(i => { const q = (t * 0.9 + i / 4) % 1; return hex(100 + 22 * q, 22 + 50 * q * q + 8 * q, 5 * min(1, 6 * (1 - q)), i % 4 ? PALE : AMBER, i % 4 ? PALE : AMBER); }), ...[[112, 88], [122, 96], [132, 88], [118, 80], [128, 80]].map(([x, y], i) => hex(x, y, 6, i === 1 ? AMBER : PALE, i === 1 ? AMBER : PALE)), line(CREAM, 3.6, [102, 66], [106, 105], [140, 105], [144, 66])]; },
     spinner(t) { const a = t * 0.5; return [...Array.from({ length: 9 }, (_, i) => { const q = a + i * PI * 2 / 9, r = [44, 28, 36, 50, 30, 40, 26, 46, 34][i], d = 0.27, X = 122, Y = 48, P = (z, s) => [X + cos(z) * s, Y + sin(z) * s]; return closed([PALE, 2.4, [P(q - d, 14), P(q - d, r), P(q, r + 1.5), P(q + d, r), P(q + d, 14), P(q - d, 14)]], i % 3 ? '#8a6330' : '#b8792c'); }), ...who(RED, 38, 0, 4, [[52, 54], [66, 46 + 7 * sin(t * 4)]], [[56, 48], [70, 38 + 7 * sin(t * 4)]], [28, 48])]; },
     // everyone, and all of them different
     everyone(t) {

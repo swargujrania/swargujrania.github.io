@@ -139,27 +139,33 @@
         <hr class="off">
       </section>
       <section id="bucket" class="part" aria-labelledby="h4">
-        <h2 id="h4"><span>04 /</span> Earnings, poverty and education <small>– Bucket View</small></h2><h3 class="next">Earnings</h3>
-        <div class="beside">
-          <div class="live"><p>Our understanding of this landscape would be incomplete without exploring economic characteristics. We look at the earnings of people with disability in the US. At first, it <b>seems that the number of people with disability in each income bracket is fairly similar</b>.</p><svg class="fig" data-fig="pourer" viewBox="18 -4 134 114" aria-hidden="true"></svg></div>
-          <figure class="framed full"><a href="../img/infoViz/earnings1.gif" target="_blank" rel="noopener"><img src="../img/infoViz/earnings1.gif" width="600" height="375" alt="Bucket view of people with disability by income bracket" loading="lazy"></a></figure>
+        <h2 id="h4"><span>04 /</span> Earnings, poverty and education <small>– Bucket View</small></h2>
+        <div class="picks" role="tablist" aria-label="Three views of disability by income and education"><button type="button" role="tab" id="t-earnings" aria-controls="earnings">Earnings</button><button type="button" role="tab" id="t-poverty" aria-controls="poverty">Poverty</button><button type="button" role="tab" id="t-education" aria-controls="education">Education</button></div>
+        <div role="tabpanel" id="earnings" aria-labelledby="t-earnings" tabindex="0">
+          <h3 class="next">The higher the income, the smaller the share</h3>
+          <p>At first, it seems that the number of people with a disability is fairly similar in every income bracket. As we bring everyone into the picture, the gap shows. They are about 11% of the lowest bracket, but <b>less than 5% of the highest</b>.</p>
+          <figure class="viz-film">
+            <div class="pan-x"><video muted loop playsinline preload="none" width="2040" height="1258" poster="../img/infoViz/earnings.jpg" data-src="../img/infoViz/earnings.mp4" aria-label="Hexagons with a disability fall into seven income buckets, then everyone else, then a pie for each bucket. California is selected at the end."></video></div>
+            <figcaption><p>Click a hexagon to see one state across every bracket</p><button type="button" class="hold">Pause</button></figcaption>
+          </figure>
         </div>
-        <div class="beside">
-          <div class="live"><p>But as we bring everyone into the picture, we see that <b>in the highest income bracket, people with a disability are less than 5%</b>.</p></div>
-          <figure class="framed full"><a href="../img/infoViz/earnings2.gif" target="_blank" rel="noopener"><img src="../img/infoViz/earnings2.gif" width="600" height="375" alt="Bucket view of income brackets including people without disability" loading="lazy"></a></figure>
+        <div role="tabpanel" id="poverty" aria-labelledby="t-poverty" tabindex="0">
+          <h3 class="next">Disability is twice as common below the poverty line</h3>
+          <p>About <b>25% of people below the poverty level</b> have a disability, against 12.5% of those at 150% of it and over. That last bucket holds 205 million people, so many that it doesn’t even fit the screen.</p>
+          <figure class="viz-film">
+            <div class="pan-x"><video muted loop playsinline preload="none" width="2040" height="1292" poster="../img/infoViz/poverty.jpg" data-src="../img/infoViz/poverty.mp4" aria-label="Hexagons fall into three poverty level buckets, then a pie for each. The bucket for 150% and over runs off the top of the screen."></video></div>
+            <figcaption><p>The last bucket keeps going, past the top of the screen</p><button type="button" class="hold">Pause</button></figcaption>
+          </figure>
         </div>
-        <div class="beside">
-          <div class="live"><p>We can also make state wise comparisons by selecting a state from the dropdown, or clicking a unit.</p></div>
-          <figure class="framed full"><a href="../img/infoViz/earnings3.gif" target="_blank" rel="noopener"><img src="../img/infoViz/earnings3.gif" width="600" height="375" alt="State-wise comparison of income brackets" loading="lazy"></a></figure>
-        </div><h3 class="next">Poverty Levels</h3>
-        <div class="beside">
-          <div class="live"><p>This trend pervades poverty levels too. <b>The numbers for over 150% of the poverty line is so high that it doesn’t even fit the screen.</b></p></div>
-          <figure class="framed full"><a href="../img/infoViz/poverty.gif" target="_blank" rel="noopener"><img src="../img/infoViz/poverty.gif" width="600" height="375" alt="Bucket view of poverty levels" loading="lazy"></a></figure>
-        </div><h3 class="next">Education</h3>
-        <div class="beside">
-          <div class="live"><p>But why this disparity? To understand this, we looked at people’s education levels</p><p>We see that people with disability form <b>about 25% of the people who have graduated high school</b>, <b>20% of those who’ve attended some college</b>, and <b>less than 10% of the people with a bachelor’s degree or higher</b>.</p></div>
-          <figure class="framed full"><a href="../img/infoViz/education.gif" target="_blank" rel="noopener"><img src="../img/infoViz/education.gif" width="600" height="375" alt="Bucket view of education levels" loading="lazy"></a></figure>
+        <div role="tabpanel" id="education" aria-labelledby="t-education" tabindex="0">
+          <h3 class="next">The share shrinks with each level of education</h3>
+          <p>But why this disparity? To understand this, we looked at education. People with a disability are about <b>21% of high school graduates</b>, 16% of those with some college and <b>9% of those with a bachelor’s degree or higher</b>.</p>
+          <figure class="viz-film">
+            <div class="pan-x"><video muted loop playsinline preload="none" width="2040" height="1292" poster="../img/infoViz/education.jpg" data-src="../img/infoViz/education.mp4" aria-label="Hexagons fall into three education buckets, then a pie for each. The part with a disability gets smaller from high school to a bachelor’s degree."></video></div>
+            <figcaption><p>Orange hexagons are people with a disability</p><button type="button" class="hold">Pause</button></figcaption>
+          </figure>
         </div>
+        <hr class="off">
       </section>
       <section id="radial" class="part" aria-labelledby="h5">
         <h2 id="h5"><span>05 /</span> Disability across jobs <small>– Radial Bar Chart</small></h2><h3 class="next">Industry</h3>
@@ -194,7 +200,7 @@
 
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
-  <script src="../js/infoviz.js?v=4"></script>
+  <script src="../js/infoviz.js?v=5"></script>
 </body>
 
 </html>
