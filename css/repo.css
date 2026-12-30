@@ -45,48 +45,35 @@
 .fin{margin:2.8rem 0 0;border-top:1.5px solid var(--line)}
 #solution .kind{margin-top:2rem}
 #solution .pan{margin-top:1.2rem;padding:0;border:0;border-radius:0;background:none}
-/* a walk through the real screens: a ring where to click, and a note by hand in the empty part */
-.try{container-type:inline-size;margin-top:1.2rem}
-.try ol{margin:0;padding:0;list-style:none}.try li{position:relative;margin:0}
-.looker>div{position:relative}
-.try img{display:block;width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 0 1.5px #6d5c4e}
-.case .try p,.big .try p{position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0;color:#a3401f;font:600 clamp(1.2rem,2.7cqw,2.6rem)/1.12 var(--hand)}
-.try p b{color:inherit;font-weight:700}
-.try .to{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#cf5f41;filter:url(#chalk)}
-.spot{position:absolute;padding:0;border:3px solid #cf5f41;border-radius:.6rem;background:none;cursor:pointer}
-.spot::before{content:"";position:absolute;inset:-14px}
-.spot::after{content:"";position:absolute;inset:-3px;border:3px solid #cf5f41;border-radius:inherit;animation:ping 1.8s ease-out infinite}
-.spot:hover{background:#eeb06440}
-@keyframes ping{to{inset:-16px;opacity:0}}
-@media(prefers-reduced-motion:reduce){.spot::after{animation:none}}
-.steps{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.8rem}
-.steps button{padding:.3rem 0;border:0;background:none;color:var(--gold);font:600 1.06rem/1.3 var(--sans);cursor:pointer}
-.steps button:hover{color:var(--cream)}.steps button:disabled{visibility:hidden}
-.steps span{color:var(--soft);font-size:1.06rem}
-.big.stand .pan{display:grid;place-items:center}.stand .pan .to{width:100%;margin:0}.stand .pan>.try{width:min(100%,(100dvh - 12rem)*16/9);margin:0}
 .case .made-up{margin-top:1.4rem;font-size:1.4rem;text-align:left}
 
 /* a user flow, full page: the whole of it first, then one screen at a time */
-.flow-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
-.zoom,.big button{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem 0;border:0;background:none;color:var(--gold);font:600 1.06rem/1.3 var(--sans);cursor:pointer}
-.zoom .icon,.big .icon{width:1.3rem;height:1.3rem;margin:0;stroke-width:1.7;color:inherit}
-:is(.zoom,.big button):hover{color:var(--cream)}
 #solution .pan svg{cursor:zoom-in}
-html:has(.big[open]){overflow:hidden}
-.big{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1b1916;color:var(--cream)}
-.big[open]{display:flex;flex-direction:column}
-.big header{all:unset;display:flex;align-items:center;gap:.4rem 1.8rem;padding:1rem 1.8rem;border-bottom:1.5px solid var(--line)}
-.big h2{margin:0;font:1.42rem/1.25 var(--serif)}.big header p{flex:1;margin:0;color:var(--soft);font-size:1.06rem}
-.big .pan{flex:1;display:flex;min-height:0;margin:0;padding:1.8rem;border:0;border-radius:0;background:none;overflow:auto}
 .big .pan svg{flex:none;width:var(--w);height:auto;margin:auto;cursor:zoom-in}
 .big.near .pan svg{cursor:zoom-out}.big.near .ways{filter:none}
 .big.near :is(rect,path){vector-effect:non-scaling-stroke}
 
+/* the process: pictures of one height side by side, and each opens full page */
+#role .track{margin-top:7rem}#role figure{margin:0}#role [role=tabpanel]{margin-top:1.6rem}
+.look{display:block;border-radius:.5rem;box-shadow:0 0 0 1.5px #5b4e43;overflow:hidden;cursor:zoom-in;transition:box-shadow .25s}.look:hover{box-shadow:0 0 0 2px var(--gold)}
+.look img{display:block;width:100%;height:auto}
+#role figcaption{margin-top:.7rem;color:var(--soft);font-size:1.06rem;line-height:1.45}
+.shelf,.duo,.solo,.trey,.pair,.halves{display:grid;gap:1.4rem;margin-top:1.6rem;align-items:start}
+.duo,.pair,.halves{grid-template-columns:repeat(2,minmax(0,1fr))}.trey{grid-template-columns:repeat(3,minmax(0,1fr))}.solo{max-width:38rem}
+.pair{gap:.8rem;margin-top:.8rem}.halves{gap:2.4rem}.halves .kind{margin:0}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.4rem;margin:2.2rem 0 0;padding:0;list-style:none;font-size:1.06rem;line-height:1.45}
+.themes li{margin:0}.themes b{display:block;color:var(--gold);font:1.22rem/1.3 var(--serif)}
+.path{display:grid;grid-template-columns:1.35fr .8fr 1.1fr;gap:3.4rem;margin:1.6rem 0 0;padding:0;list-style:none;font-size:1.06rem;line-height:1.45}
+.path li{position:relative;margin:0}.path h4{margin:0;color:var(--gold);font:1.35rem/1.25 var(--serif)}.case .path p{margin:.6rem 0 0;font-size:inherit;line-height:inherit}
+.path li+li::before{content:"→";position:absolute;right:calc(100% + 1rem);top:-.15rem;color:var(--gold);font:600 1.8rem/1 var(--hand)}
+.turned{display:grid;grid-template-columns:minmax(0,1fr) 11rem;gap:3rem;align-items:center}.turned .fig{width:100%;height:7rem}
+.big .full{flex:none;width:var(--w);height:auto;margin:auto;border-radius:.5rem;cursor:zoom-in}.big.near .full{cursor:zoom-out}
+
 @media(max-width:1023px){.did{grid-template-columns:1fr 1fr}}
 @media(max-width:699px){
-  .big header{flex-wrap:wrap;column-gap:1.1rem;padding:.9rem 1.2rem}.big h2{flex:1}.big h2 span{display:none}.big header p{order:3;flex:0 0 100%}.big .pan{padding:1.2rem}
-  .case .try p,.big .try p{position:static;width:auto;min-height:4.6rem;margin-top:.8rem;color:#e6cfa9;font-size:1.5rem}.try .to{display:none}.spot,.spot::after{border-width:2px}.spot::after{inset:-2px}
-  .stand .looker{margin:0 -1.2rem;padding:0 1.2rem;overflow-x:auto}.stand .looker>div{width:50rem}
+  .shelf{grid-template-columns:minmax(0,1fr)!important}.duo,.trey,.halves,.themes,.path,.turned{grid-template-columns:minmax(0,1fr)}.path{gap:2.6rem}.turned{gap:1.4rem}
+  #step-affinity .shelf>:first-child{max-width:15rem}
+  .path li+li::before{content:"↓";right:auto;left:0;top:-2.2rem}
   .odd{grid-template-columns:minmax(0,1fr);gap:1.4rem}.odd .doodle{width:11rem;margin:0 auto}
   .days{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2.2rem}.days .to{right:calc(100% + .3rem);width:1.5rem}.days li:nth-child(odd) .to{display:none}
   .would,.then-so{grid-template-columns:minmax(0,1fr)}

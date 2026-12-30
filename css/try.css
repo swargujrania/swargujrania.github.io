@@ -1,0 +1,43 @@
+/* A prototype made of real screens, the same on every project: a ring where to click, and a note by hand with an arrow. With js/try.js, after the page's own styles.
+   <div class="flow-head"><h4 class="kind">Interactive screens</h4><button type="button" class="zoom">Zoom in</button></div>
+   <div class="try" data-title="Tag" data-size="1920 1080"><ol>
+     <li data-click="x y w h" data-what="what the ring is on" data-note="x y w" data-arrow="x y x y"><img ...><p>The note</p></li> ...
+   All in the picture's own pixels; the arrow goes from its first point to its second. The last one has no data-click. */
+.flow-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.zoom,.big button{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem 0;border:0;background:none;color:var(--gold);font:600 1.06rem/1.3 var(--sans);cursor:pointer}
+.zoom .icon,.big .icon{width:1.3rem;height:1.3rem;margin:0;stroke-width:1.7;color:inherit}
+:is(.zoom,.big button):hover{color:var(--cream)}
+
+/* full page */
+html:has(.big[open]){overflow:hidden}
+.big{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1b1916;color:var(--cream)}
+.big[open]{display:flex;flex-direction:column}
+.big header{all:unset;display:flex;align-items:center;gap:.4rem 1.8rem;padding:1rem 1.8rem;border-bottom:1.5px solid var(--line)}
+.big h2{margin:0;font:1.42rem/1.25 var(--serif)}.big header p{flex:1;margin:0;color:var(--soft);font-size:1.06rem}
+.big .pan{flex:1;display:flex;min-height:0;margin:0;padding:1.8rem;border:0;border-radius:0;background:none;overflow:auto}
+
+/* a walk through the real screens: a ring where to click, and a note by hand in the empty part */
+.try{container-type:inline-size;margin-top:1.2rem}
+.try ol{margin:0;padding:0;list-style:none}.try li{position:relative;margin:0}
+.looker>div{position:relative}
+.try img{display:block;width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 0 1.5px #6d5c4e}
+.case .try p,.big .try p{position:absolute;left:var(--x);top:var(--y);width:var(--w);margin:0;color:#a3401f;font:600 clamp(1.2rem,2.7cqw,2.6rem)/1.12 var(--hand)}
+.try p b{color:inherit;font-weight:700}
+.try .to{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#cf5f41;filter:url(#chalk)}
+.spot{position:absolute;padding:0;border:3px solid #cf5f41;border-radius:.6rem;background:none;cursor:pointer}
+.spot::before{content:"";position:absolute;inset:-14px}
+.spot::after{content:"";position:absolute;inset:-3px;border:3px solid #cf5f41;border-radius:inherit;animation:ping 1.8s ease-out infinite}
+.spot:hover{background:#eeb06440}
+@keyframes ping{to{inset:-16px;opacity:0}}
+@media(prefers-reduced-motion:reduce){.spot::after{animation:none}}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.8rem}
+.steps button{padding:.3rem 0;border:0;background:none;color:var(--gold);font:600 1.06rem/1.3 var(--sans);cursor:pointer}
+.steps button:hover{color:var(--cream)}.steps button:disabled{visibility:hidden}
+.steps span{color:var(--soft);font-size:1.06rem}
+.big.stand .pan{display:grid;place-items:center}.stand .pan .to{width:100%;margin:0}.stand .pan>.try{width:min(100%,(100dvh - 12rem)*var(--ratio));margin:0}
+
+@media(max-width:699px){
+  .big header{flex-wrap:wrap;column-gap:1.1rem;padding:.9rem 1.2rem}.big h2{flex:1}.big h2 span{display:none}.big header p{order:3;flex:0 0 100%}.big .pan{padding:1.2rem}
+  .case .try p,.big .try p{position:static;width:auto;min-height:4.6rem;margin-top:.8rem;color:#e6cfa9;font-size:1.5rem}.try .to{display:none}.spot,.spot::after{border-width:2px}.spot::after{inset:-2px}
+  .stand .looker{margin:0 -1.2rem;padding:0 1.2rem;overflow-x:auto}.stand .looker>div{width:50rem}
+}
