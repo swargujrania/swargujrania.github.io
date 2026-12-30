@@ -94,11 +94,12 @@
   });
 
   /* ---------- the live prototypes: the first click on one takes its labelled picture away ---------- */
-  addEventListener('blur', () => setTimeout(() => {
+  // a click inside a prototype tells the page nothing, except that the prototype now has the focus
+  setInterval(() => {
     const f = document.activeElement;
-    if (f && f.matches('.proto-live iframe')) f.closest('.proto-live').classList.add('used');
-  }));
-  const again = fig => { const f = fig.querySelector('iframe'); f.src = f.src; fig.classList.remove('used'); };
+    if (f && f.matches('.proto-live:not(.used) iframe')) f.closest('.proto-live').classList.add('used');
+  }, 200);
+  const again = fig => { const f = fig.querySelector('iframe'); f.blur(); f.src = f.src; fig.classList.remove('used'); };
   $$('.proto-live').forEach(fig => fig.querySelector('figcaption button').addEventListener('click', () => again(fig)));
 
   /* ---------- zooming in: a copy of the screen and its labels fills the window ---------- */
@@ -107,6 +108,7 @@
   zoomed.innerHTML = '<div class="bar"><h2 id="zoomed"></h2><p></p><a class="tab" target="_blank" rel="noopener">Open in a new tab ↗</a><button class="again" type="button">Start over</button><button class="nearer" type="button"></button><button class="shut" type="button">Close</button></div><div class="room" tabindex="-1"><div></div></div>';
   zoomed.setAttribute('aria-labelledby', 'zoomed');
   document.body.append(zoomed);
+  let back = null;   // puts the page's own prototype back when the window closes, so that only one runs at a time
   const part = c => zoomed.querySelector(c), room = part('.room');
   const near = on => {
     // what is in the middle stays there
@@ -131,6 +133,11 @@
     part('.tab').href = a.href;
     zoomed.style.setProperty('--r', img.getAttribute('width') / img.getAttribute('height'));
     room.firstChild.replaceChildren(fig.previousElementSibling.cloneNode(true), copy);
+    if (live) {
+      const own = fig.querySelector('iframe'), held = own.parentNode, fresh = own.cloneNode();
+      own.remove();
+      back = () => { held.prepend(fresh); fig.classList.remove('used'); };
+    }
     zoomed.showModal();
     near(innerWidth < 700);
     room.scrollTo(0, 0);
@@ -138,5 +145,5 @@
   part('.again').addEventListener('click', () => again(part('.proto-live')));
   part('.nearer').addEventListener('click', () => near(!room.classList.contains('near')));
   part('.shut').addEventListener('click', () => zoomed.close());
-  zoomed.addEventListener('close', () => room.firstChild.replaceChildren());
+  zoomed.addEventListener('close', () => { room.firstChild.replaceChildren(); if (back) back(); back = null; });
 })();
