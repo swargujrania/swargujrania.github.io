@@ -74,4 +74,22 @@
     last = ms;
     for (const c of cast) if (c.seen && (!c.live || c.live.matches(':hover,:focus-within,.open'))) { c.time += dt; show(c); }
   });
+
+  /* ---------- the tabs of the prototype, see scenes.css ---------- */
+  $$('.scenes[role=tablist]').forEach(row => {
+    const buttons = $$('[role=tab]', row), panels = buttons.map(b => document.getElementById(b.getAttribute('aria-controls')));
+    const open = (i, focus) => {
+      buttons.forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; panels[j].hidden = i !== j; });
+      // a prototype loads when its tab is first opened, so that it knows its size
+      $$('iframe[data-src]', panels[i]).forEach(f => { f.src = f.dataset.src; f.removeAttribute('data-src'); });
+      if (focus) buttons[i].focus();
+    };
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => open(i));
+      b.addEventListener('keydown', e => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: buttons.length - 1 }[e.key];
+        if (to !== undefined) { e.preventDefault(); open((to + buttons.length) % buttons.length, true); }
+      });
+    });
+  });
 })();
