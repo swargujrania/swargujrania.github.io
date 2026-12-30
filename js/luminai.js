@@ -18,16 +18,37 @@
   const robot = (x, a, b, y = 0) => [box(CREAM, 3.4, x - 12, 12 - y, 24, 19, PANEL), line(CREAM, 2.8, [x, 12 - y], [x, 3 - y]), [GOLD, 2.8, x, y ? 0 - y : 0, 2.6], line(GOLD, 3.2, [x - 5, 20 - y], [x - 5, 22 - y]), line(GOLD, 3.2, [x + 5, 20 - y], [x + 5, 22 - y]),
     box(CREAM, 3.6, x - 11, 37 - y, 22, 32, PANEL), line(CREAM, 3.6, [x - 11, 43 - y], ...a), line(CREAM, 3.6, [x + 11, 43 - y], ...b), line(CREAM, 3.6, [x - 6, 69 - y], [x - 7, 105 - y * 0.5], [x - 13, 105 - y * 0.5]), line(CREAM, 3.6, [x + 6, 69 - y], [x + 7, 105 - y], [x + 13, 105 - y])];
 
+  // someone in front of the screen, and the shadow on it
+  const stage = (man, shade) => [shape(CREAM, 3.2, '#3a332c', [86, 20], [172, 20], [172, 116], [86, 116]), ...move(size(shade, 0.72, 0.86), 129, 32), ...move(size(man, 0.9, 0.95), 40, 26)];
+
   play({
     human: t => poses(HUMAN, beat(t)),
     // the same steps, a little late
     shade: t => poses(SHADE, beat(t - 0.75) + 10),
     cube: t => solid('cube', GOLD, 3, 0, 0, 40, t * 0.6, 0.55),
     ico: t => solid('ico', GOLD, 3, 0, 0, 40, t * 0.6, 0.3),
-    // hand in hand, person and machine
-    touch(t) {
-      const w = 6 * sin(t * 3.4), u = 4 * abs(sin(t * 3.4));
-      return [...who(RED, 34, u, 2 + w * 0.4, [[20, 34 - u], [8, 18 - w]], [[56, 48 - u], [79, 40 + w]], [[25, 105], [45 + w, 103 - u]]), ...robot(124, [[96, 50], [79, 40 + w]], [[146, 36], [156, 20 + w]], 4 - u), ...[0, 1, 2].map(i => line(GOLD, 2.8, [79 + sin(i - 1) * 10, 29 + w - cos(i - 1) * 2], [79 + sin(i - 1) * 17, 22 + w - cos(i - 1) * 3]))];
+    // each one inside an icosahedron, reaching for its corners; the machine answers with the mirrored gesture (Gujrania, Long & Magerko, 2019)
+    kin(t) {
+      const a = 0.2 + 0.12 * sin(t * 0.7), b = 0.12 + 0.07 * sin(t * 0.9), F = 1.618, k = 74 / Math.hypot(1, F), Y = 54;
+      const V = [];
+      for (const p of [1, -1]) for (const q of [F, -F]) V.push([0, p, q], [p, q, 0], [q, 0, p]);
+      const at = V.map(([x, y, z]) => { const X = x * cos(a) + z * sin(a), Z = z * cos(a) - x * sin(a); return [X * k, (y * cos(b) - Z * sin(b)) * k, (y * sin(b) + Z * cos(b)) * k]; });
+      const find = (x, y, z) => at[V.findIndex(v => abs(v[0] - x) + abs(v[1] - y) + abs(v[2] - z) < 0.01)];
+      const UL = find(-1, -F, 0), UR = find(1, -F, 0), L = find(-F, 0, -1), E = find(F, 0, 1);
+      const reach = [[UL, E], [L, UR], [UL, UR], [L, E]];
+      const one = (u, wide = 0, up = 38) => {
+        const q = u % 4, i = floor(q), s = span(q - i, 0.5, 1), P = reach[i], Q = reach[(i + 1) % 4];
+        const hold = [0, 1].map(n => [mix(P[n][0], Q[n][0], s), mix(P[n][1], Q[n][1], s)]), mid = (hold[0][0] + hold[1][0]) * 0.06;
+        const arm = (p, way) => { const sh = [mid - wide * way, up - Y], d = Math.hypot(p[0] - sh[0], p[1] - sh[1]), x = (p[0] - sh[0]) / d, y = (p[1] - sh[1]) / d; return [[sh[0] + x * 20 - y * 5 * way, sh[1] + y * 20 + x * 5 * way], [sh[0] + x * 39, sh[1] + y * 39]]; };
+        return { hold, arms: [arm(hold[0], 1), arm(hold[1], -1)], mid };
+      };
+      const cage = (c, W) => { const o = []; for (let i = 0; i < 12; i++) for (let n = i + 1; n < 12; n++) if (Math.hypot(...V[i].map((v, m) => v - V[n][m])) < 2.1) o.push([at[i][2] + at[n][2] < -2 ? W : c, at[i][2] + at[n][2] < -2 ? 1.8 : 2.8, [at[i].slice(0, 2), at[n].slice(0, 2)]]); return o.sort((p, q) => p[1] - q[1]); };
+      const dots = (o, c) => o.hold.flatMap((h, i) => [line(c, 2, ...[0.3, 0.5].map(n => [mix(o.arms[i][1][0], h[0], n), mix(o.arms[i][1][1], h[1], n)])), Object.assign([c, 3, h[0], h[1], 4.6], { fill: c })]);
+      const m = one(t * 0.55), r = one(t * 0.55 + 4 - Math.min(0.3, t * 0.2), 11, 43);
+      const man = move(who(RED, 0, 0, m.mid, m.arms[0].map(p => [p[0], p[1] + Y]), m.arms[1].map(p => [p[0], p[1] + Y]), [-13, 13]), 0, -Y);
+      const bot = move(robot(0, [[r.arms[0][0][0], r.arms[0][0][1] + Y], [r.arms[0][1][0], r.arms[0][1][1] + Y]], [[r.arms[1][0][0], r.arms[1][0][1] + Y], [r.arms[1][1][0], r.arms[1][1][1] + Y]]), 0, -Y);
+      const X = 160 - E[0];
+      return [...move(cage(GOLD, WIRE), X, Y), ...move(man, X, Y), ...move(dots(m, GOLD), X, Y), ...flip(move([...cage(LILAC, WIRE), ...bot, ...dots(r, LILAC)], X, Y), 320)];
     },
 
     // on-going work
@@ -81,6 +102,14 @@
     curtain(t) {
       const m = poses(HUMAN, beat(t)), late = poses(SHADE, beat(t - 0.5) + 10);
       return [shape(CREAM, 3.4, '#3a332c', [84, -66], [226, -34], [226, 96], [84, 62]), ...move(size(late, 0.92), 158, -38), ...move(m, 56, 14), line(WIRE, 2.8, [8, 120], [112, 120])];
+    },
+    // how it answers: you move, it copies, it changes the step, or it remembers another
+    you: t => [...move(poses(HUMAN, beat(t)), 62, 14), ...[0, 1].flatMap(i => { const k = 5 * ((t * 1.2 + i * 0.4) % 1); return [arc(GOLD, 2.8, 62, 62, 62 + i * 10 + k, -0.5, 0.35), arc(GOLD, 2.8, 62, 62, 62 + i * 10 + k, PI - 0.35, PI + 0.5)]; })],
+    copy: t => stage(poses(HUMAN, beat(t)), poses(SHADE, beat(t - 0.12) + 10)),
+    vary: t => [...stage(poses(HUMAN, beat(t)), flip(poses(SHADE, beat(t - 0.12) + 10), 0)), ...[1, -1].map(s => arc(GOLD, 2.8, 130, 6, 15, s > 0 ? 0.3 : PI + 0.3, s > 0 ? PI - 0.5 : 2 * PI - 0.5, 6)), line(GOLD, 2.8, [110, 2], [116, 9], [123, 5]), line(GOLD, 2.8, [150, 10], [144, 3], [137, 7])],
+    recall(t) {
+      const n = floor(t * 0.8) % 3;
+      return [...stage(poses(HUMAN, beat(t)), poses(SHADE, beat(t - 0.4) + 12.4)), ...[0, 1, 2].flatMap(i => [box(i === n ? GOLD : TAN, i === n ? 3 : 2, 91 + i * 27, -14, 22, 26, PANEL), ...move(size(paint([SHADE[1], SHADE[3], SHADE[2]][i], i === n ? LILAC : TAN), 0.17, 0.42), 102 + i * 27, -11)])];
     },
     core: t => poses(HUMAN, beat(t)),
 
