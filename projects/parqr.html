@@ -26,7 +26,8 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
-  <link rel="stylesheet" href="../css/parqr.css?v=7">
+  <link rel="stylesheet" href="../css/parqr.css?v=8">
+  <link rel="stylesheet" href="../css/scenes.css?v=1">
 </head>
 
 <body data-at="project">
@@ -62,8 +63,8 @@
         <ol>
             <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#problem">02 / Problem<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#research">03 / User Research<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#features">04 / Solution Design<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#solution">03 / Solution<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#research">04 / User Research<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#feedback">05 / User Feedback<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
         </ol>
       </nav>
@@ -114,7 +115,8 @@
       <section id="problem" class="part" aria-labelledby="h2">
         <h2 id="h2"><span>02 /</span> Problem</h2>
         <p>In a large class, a Piazza forum fills up quickly. <b>Finding what matters gets hard,</b> for students and instructors alike.</p>
-        <figure class="framed night full"><a href="../img/parqr/figures/piazza-forum-annotated.jpg" target="_blank" rel="noopener"><img src="../img/parqr/figures/piazza-forum-annotated.jpg" width="2000" height="946" alt="Annotated Piazza forum: different groups of content, general search capabilities, a large number of questions, follow-up discussion and some stats" loading="lazy"></a><figcaption>A typical class forum on Piazza</figcaption></figure>
+        <figure class="framed full"><a href="../img/parqr/figures/piazza-forum-annotated.jpg" target="_blank" rel="noopener"><img src="../img/parqr/figures/piazza-forum-screen.jpg" width="1224" height="821" alt="A class forum on Piazza, with a long list of questions on the left and one open question with its follow-up discussion on the right" loading="lazy"><i class="pin" style="left:86.8%;top:5.2%">1</i><i class="pin" style="left:23.2%;top:11.1%">2</i><i class="pin" style="left:21.4%;top:58.5%">3</i><i class="pin" style="left:52.6%;top:69.9%">4</i><i class="pin" style="left:39.9%;top:54.7%">5</i></a></figure>
+        <ol class="keys num across"><li>Different groups of content</li><li>General search capabilities</li><li>Large number of questions</li><li>Follow-up discussion</li><li>Some stats</li></ol>
         <div class="fan crowded live">
           <p class="hub" style="margin:auto 0">Five problems<svg class="fig" data-fig="flood" viewBox="-4 -48 206 158" aria-hidden="true"></svg></p>
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M2 50C40 50 50 10.0 98 10.0M2 50C40 50 50 30.0 98 30.0M2 50C40 50 50 50.0 98 50.0M2 50C40 50 50 70.0 98 70.0M2 50C40 50 50 90.0 98 90.0"/></svg>
@@ -126,10 +128,51 @@
             <li><b>Limited search</b>Results are static, and often miss the context.</li>
           </ul>
         </div>
-        <p class="hmw">How might we make online forums <b>more&nbsp;efficient, less&nbsp;redundant</b> and <b>better&nbsp;focused?</b></p>
+        <div class="hmw">
+          <svg class="down" viewBox="0 0 24 34" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M12 3C10.500 12 13.500 20 12 30M4 21C7 24 10 27 12 31C14 27 17 24 20 21"/></svg>
+          <h3>The final problem</h3>
+          <p>How might we make online forums <b>more&nbsp;efficient, less&nbsp;redundant</b> and <b>better&nbsp;focused?</b></p>
+        </div>
       </section>
-      <section id="research" class="part" aria-labelledby="h3">
-        <h2 id="h3"><span>03 /</span> User Research</h2>
+      <section id="solution" class="part" aria-labelledby="h3">
+        <h2 id="h3"><span>03 /</span> Solution</h2>
+        <p>Our team built a <b>machine learning recommender</b> on top of Piazza. It aims to reduce duplicate posts, and to make large volumes of information quicker to get through. Two of its features are for students and two for instructors.</p>
+        <div class="scenes" style="--n:4" role="tablist" aria-label="Features">
+          <button type="button" role="tab" id="tab-ask" aria-controls="ask" aria-selected="true"><b>Ask once</b>Related posts appear as students type</button>
+          <button type="button" role="tab" id="tab-catchup" aria-controls="catchup" aria-selected="false" tabindex="-1"><b>Catch up</b>Students see the posts they missed</button>
+          <button type="button" role="tab" id="tab-reuse" aria-controls="reuse" aria-selected="false" tabindex="-1"><b>Reuse an answer</b>Instructors see similar answered questions</button>
+          <button type="button" role="tab" id="tab-together" aria-controls="together" aria-selected="false" tabindex="-1"><b>Answer together</b>Instructors link similar open questions</button>
+        </div>
+        <div id="ask" role="tabpanel" aria-labelledby="tab-ask">
+          <div class="says live"><p>As students type a question, PARQR suggests related posts, <b>updated in real time.</b> This prevents duplicate questions, and gets students their answers sooner.</p><svg class="fig" data-fig="typer" viewBox="10 -12 138 122" aria-hidden="true"></svg></div>
+          <figure class="framed full"><a href="../img/parqr/figures/inline-recommendations-annotated.jpg" target="_blank" rel="noopener"><img src="../img/parqr/figures/inline-recommendations-screen.jpg" width="1260" height="564" alt="Piazza’s form for a new post. Under the half-typed summary “alpha beta pru”, PARQR lists five related posts" loading="lazy"><i class="pin" style="left:13.0%;top:46.1%">1</i><i class="pin" style="left:62.9%;top:36.7%">2</i><i class="pin" style="left:73.9%;top:36.7%">2</i><i class="pin" style="left:98.3%;top:52.8%">3</i><i class="pin" style="left:13.0%;top:67.7%">4</i><i class="pin" style="left:52.7%;top:74.5%">5</i></a></figure>
+          <ol class="keys num across"><li>Recommended posts</li><li>Metrics to judge what’s relevant</li><li>Why a post was recommended</li><li>Answered by an instructor</li><li>Already resolved</li></ol>
+        </div>
+        <div id="catchup" role="tabpanel" aria-labelledby="tab-catchup" hidden>
+          <div class="says live"><p>When students return to Piazza, a dashboard shows them the <b>important posts they may have missed</b> while they were away.</p><svg class="fig" data-fig="returner" viewBox="-4 -8 172 118" aria-hidden="true"></svg></div>
+          <figure class="clip night proto wide">
+            <div class="bar"><i></i><i></i><i></i><span>Click on it to interact</span><a href="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/?fullscreen" target="_blank" rel="noopener">Open <b>↗</b></a></div>
+            <iframe data-src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/?fullscreen" title="Prototype: what students missed" loading="lazy" allowfullscreen></iframe>
+          </figure>
+        </div>
+        <div id="reuse" role="tabpanel" aria-labelledby="tab-reuse" hidden>
+          <div class="says live"><p>When instructors answer a question, PARQR suggests <b>similar posts that already have an answer.</b> They can add a reference to it, which helps most when many questions are duplicates.</p><svg class="fig" data-fig="pointer" viewBox="8 -14 172 124" aria-hidden="true"></svg></div>
+          <figure class="clip night proto wide">
+            <div class="bar"><i></i><i></i><i></i><span>Click on it to interact</span><a href="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/c91814fd-381d-4cda-9a36-ef443219622d/Artboard-5/?fullscreen" target="_blank" rel="noopener">Open <b>↗</b></a></div>
+            <iframe data-src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/c91814fd-381d-4cda-9a36-ef443219622d/Artboard-5/?fullscreen" title="Prototype: similar questions that have an answer" loading="lazy" allowfullscreen></iframe>
+          </figure>
+        </div>
+        <div id="together" role="tabpanel" aria-labelledby="tab-together" hidden>
+          <div class="says live"><p>PARQR links similar unanswered questions, so instructors can <b>answer them all in one go.</b> One limit: the answer can’t be changed for each linked question.</p><svg class="fig" data-fig="bundler" viewBox="22 -4 152 114" aria-hidden="true"></svg></div>
+          <figure class="clip night proto wide">
+            <div class="bar"><i></i><i></i><i></i><span>Click on it to interact</span><a href="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/f9fc0037-823a-468d-b1e3-5ebf3c7328e2/Artboard-9/?fullscreen" target="_blank" rel="noopener">Open <b>↗</b></a></div>
+            <iframe data-src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/f9fc0037-823a-468d-b1e3-5ebf3c7328e2/Artboard-9/?fullscreen" title="Prototype: linking similar open questions" loading="lazy" allowfullscreen></iframe>
+          </figure>
+        </div>
+        <div class="fin"></div>
+      </section>
+      <section id="research" class="part" aria-labelledby="h4">
+        <h2 id="h4"><span>04 /</span> User Research</h2>
         <p>Every semester, the PARQR team rolled out a survey to a large number of OMS students of Georgia Tech to gather their feedback on the developments on PARQR.</p>
         <h3 class="next">Qualitative Feedback</h3>
         <p>The surveys we rolled out always had quantitative as well as qualitative components. We asked certain questions to identify:</p>
@@ -176,32 +219,6 @@
         <ul class="wishes"><li class="is">Sorted Recommendations</li><li class="is">Instructor or student endorsed answers</li><li>Activity level - no. of follow-up discussions</li><li>Recommendations according to class schedule</li><li class="is">Finding popular posts with many replies</li><li class="is">Questions with recent replies</li><li class="later">Semantic similarity, beyond word search<small>Future work</small></li><li>Information related to class logistics</li><li>Recommendations relevant to my most recent search</li><li>Best Answers</li></ul>
         <p style="margin-top:2rem">The decision was based on the <b>type of information we had access to</b>, since we were piggybacking on the <b>information available from Piazza</b>.</p>
       </section>
-      <section id="features" class="part" aria-labelledby="h4">
-        <h2 id="h4"><span>04 /</span> Solution Design</h2>
-        <p>Our team created an ML based post recommendation system, aimed specifically at reducing duplicate posts and focusing on making the process of consuming and managing large volumes of information efficient for students and instructors.</p>
-        <h3 class="next phase">For students</h3>
-        <div class="flowhead live" style="margin-top:1.4rem"><div><h3 class="next">In-line recommendation when creating posts</h3><p>PARQR suggests relevant content when users are typing the questions out. The recommendations <b>update in real-time</b> as students type. This <b>prevents duplicate questions</b>, and <b>gets answers to students more quickly</b>.</p></div><svg class="fig" data-fig="typer" viewBox="10 -12 138 122" aria-hidden="true"></svg></div>
-        <figure class="framed night full"><a href="../img/parqr/figures/inline-recommendations-annotated.jpg" target="_blank" rel="noopener"><img src="../img/parqr/figures/inline-recommendations-annotated.jpg" width="2000" height="1025" alt="Annotated new-post form showing PARQR’s in-line recommendations: recommended questions or posts; this question has been answered by an instructor; the question has been resolved; metrics about the recommended post to help students decide what recommendation might be relevant; highlighting why the system recommended this post based on similarity in content" loading="lazy"></a><figcaption>Recommended posts with answered and resolved markers, metrics to judge relevance, and highlighted text showing why each post was recommended</figcaption></figure>
-        <div class="flowhead live"><div><h3 class="next">Student recommendation dashboard</h3><p>When students return to Piazza, PARQR shows them the <b>important content that they may have missed out on,</b> while they were away, through a recommendation dashboard.</p></div><svg class="fig" data-fig="returner" viewBox="-4 -8 172 118" aria-hidden="true"></svg></div>
-        <p class="click"><svg class="down" viewBox="0 0 24 34" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M12 3C10.500 12 13.500 20 12 30M4 21C7 24 10 27 12 31C14 27 17 24 20 21"/></svg>Click on the prototype to interact with it</p>
-        <figure class="clip night proto">
-          <div class="bar"><i></i><i></i><i></i><span>Student recommendation dashboard</span><a href="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/?fullscreen" target="_blank" rel="noopener">Open <b>↗</b></a></div>
-          <iframe src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/?fullscreen" title="Prototype: student recommendation dashboard" loading="lazy" allowfullscreen></iframe>
-        </figure>
-        <h3 class="next phase">For instructors</h3>
-        <div class="flowhead live" style="margin-top:1.4rem"><div><h3 class="next">Recommending similar questions that have been answered</h3><p>When answering a question, PARQR suggests similar posts that have already been answered. The instructors can then simply add a reference to that answer to redirect students. This is really helpful when instructors have to answer large volumes of questions, many of which could be duplicate.</p></div><svg class="fig" data-fig="pointer" viewBox="8 -14 172 124" aria-hidden="true"></svg></div>
-        <p class="click"><svg class="down" viewBox="0 0 24 34" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M12 3C10.500 12 13.500 20 12 30M4 21C7 24 10 27 12 31C14 27 17 24 20 21"/></svg>Click on the prototype to interact with it</p>
-        <figure class="clip night proto">
-          <div class="bar"><i></i><i></i><i></i><span>Similar questions that have been answered</span><a href="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/c91814fd-381d-4cda-9a36-ef443219622d/Artboard-5/?fullscreen" target="_blank" rel="noopener">Open <b>↗</b></a></div>
-          <iframe src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/c91814fd-381d-4cda-9a36-ef443219622d/Artboard-5/?fullscreen" title="Prototype: recommending similar answered questions" loading="lazy" allowfullscreen></iframe>
-        </figure>
-        <div class="flowhead live"><div><h3 class="next">Linking similar unanswered questions</h3><p>In order to handle duplicate questions, PARQR provides the capability of combining multiple unanswered questions together such that the instructors can answer all the questions in one go. However, this functionality, as of now, does not allow modifying content for each linked question separately.</p></div><svg class="fig" data-fig="bundler" viewBox="22 -4 152 114" aria-hidden="true"></svg></div>
-        <p class="click"><svg class="down" viewBox="0 0 24 34" aria-hidden="true"><path class="ink" stroke-width="2.6" d="M12 3C10.500 12 13.500 20 12 30M4 21C7 24 10 27 12 31C14 27 17 24 20 21"/></svg>Click on the prototype to interact with it</p>
-        <figure class="clip night proto">
-          <div class="bar"><i></i><i></i><i></i><span>Linking similar unanswered questions</span><a href="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/f9fc0037-823a-468d-b1e3-5ebf3c7328e2/Artboard-9/?fullscreen" target="_blank" rel="noopener">Open <b>↗</b></a></div>
-          <iframe src="https://xd.adobe.com/embed/ab37cb3f-b324-43cc-62d3-c752fddb02a5-dd06/screen/f9fc0037-823a-468d-b1e3-5ebf3c7328e2/Artboard-9/?fullscreen" title="Prototype: linking similar unanswered questions" loading="lazy" allowfullscreen></iframe>
-        </figure>
-      </section>
       <section id="feedback" class="part" aria-labelledby="h5">
         <h2 id="h5"><span>05 /</span> User Feedback (from MVP)</h2>
         <p>Here are some results from <b>earlier user research</b> that inspired the final designs.</p>
@@ -232,7 +249,7 @@
 
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
-  <script src="../js/parqr.js?v=5"></script>
+  <script src="../js/parqr.js?v=6"></script>
 </body>
 
 </html>

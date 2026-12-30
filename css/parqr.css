@@ -155,8 +155,19 @@
 
 /* ---------- problem ---------- */
 .crowded .hub{min-height:4.6rem}
-.case .hmw{margin:2.8rem 0 0;padding:1.9rem 2.2rem 2.1rem;border-radius:.7rem;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43;color:var(--cream);font:1.75rem/1.35 var(--serif);text-align:center;text-wrap:balance}
-.case .hmw b{color:var(--gold);font-weight:400}
+/* the five come down to one: in the colour of the box they start from, and larger */
+.hmw{position:relative;margin:5.6rem 0 0;padding:1.7rem 2.2rem 2.2rem;border:2px solid var(--coral);border-radius:.8rem;background:#43231a;text-align:center;box-shadow:0 .8rem 2rem #0006}
+.hmw .down{position:absolute;left:50%;bottom:calc(100% + .7rem);width:1.9rem;translate:-50%}
+.case .hmw h3{color:var(--gold);font:600 1.1rem/1.4 var(--sans)}
+.case .hmw p{margin:.5rem 0 0;color:var(--cream);font:2.3rem/1.28 var(--serif);text-wrap:balance}.case .hmw b{color:var(--gold);font-weight:400}
+
+/* ---------- solution ---------- */
+.keys.across{display:flex;flex-wrap:wrap;gap:.7rem 2.2rem;margin-top:1.3rem}.keys.across li{padding-left:2.3rem;line-height:1.7rem}
+.framed .pin{font-style:normal}
+.says{display:grid;grid-template-columns:minmax(0,1fr) 8.4rem;gap:2.4rem;align-items:center;margin:1.4rem 0 1.5rem}
+.says .fig{width:100%;height:6.2rem}.case .says p{margin:0}
+[role=tabpanel] .framed{margin-top:0}
+.fin{height:0;margin-top:2.8rem;border-top:1.5px solid var(--line)}
 
 /* ---------- tablets and phones ---------- */
 @media(max-width:1023px){
@@ -184,5 +195,8 @@
   .stats{font-size:.96rem}.stats :is(th,td){padding-left:.6rem}
   .both,.gains{grid-template-columns:1fr}.mine{padding:1.4rem 1.3rem 1.6rem}
   .role{grid-template-columns:minmax(0,1fr)}.role .fig{width:10rem;height:8.4rem;margin:0 auto}.role{gap:1.6rem}
-  .case .hmw{padding:1.4rem 1.3rem 1.6rem;font-size:1.4rem}
+  .hmw{padding:1.4rem 1.2rem 1.6rem}.case .hmw p{font-size:1.65rem}
+  .says{grid-template-columns:minmax(0,1fr) 5.6rem;gap:1.2rem}.says .fig{height:4.8rem}
+  .framed.full{overflow-x:auto;border-radius:.5rem}.framed.full>a{width:180%;max-width:none}
+  .framed .pin{width:1.2rem;height:1.2rem;margin:-.6rem 0 0 -.6rem;font-size:.72rem}.keys.across{display:grid;gap:.5rem}
 }
