@@ -1,6 +1,7 @@
-/* The film of the prototype on the Research Repository page: plays by itself while it is in sight, until someone pauses it. */
+/* The tabs of the Research Repository page, and the film of its prototype, which plays by itself while it is in sight, until someone pauses it. */
 (function () {
   'use strict';
+  window.Stories.tabs();                                         // the four plug-ins
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const film = $('.walk video'), hold = $('.hold'), scenes = $$('.scenes button');
   if (!film) return;
