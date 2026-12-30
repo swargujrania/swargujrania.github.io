@@ -1,0 +1,102 @@
+/* Research Repository. Goes after site.css, project.css and case-four.css. */
+.case .first{align-items:start}
+/* the pile of files, under a sign with the logo */
+.yard{position:relative;width:100%;max-width:20rem;margin:.6rem auto 0}
+.yard svg{display:block;width:100%;height:auto;overflow:visible}.yard .fig{position:absolute;inset:0}
+.post-up{filter:url(#chalk)}.yard .brand{width:117px;height:54.2px;margin:0}
+
+/* a film of the prototype, and its scenes */
+.walk{margin:1.6rem 0 0}
+.walk .screen{padding:.5rem;border-radius:.8rem;background:#0f0e0c;box-shadow:0 0 0 1.5px #6d5c4e,0 .8rem 1.6rem #0007}
+.walk video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:.45rem;background:#fff;cursor:pointer}
+.case .walk .see{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin:1.1rem 0 0;font-size:1.06rem;font-weight:500}
+.part .walk .see :is(a,button){padding:.3rem 0;border:0;background:none;color:var(--gold);font:inherit;text-decoration:none;cursor:pointer;transition:color .25s}
+.part .walk .see :is(a,button):hover{color:#ffd59b}.see i{display:inline-block;font-style:normal;transition:translate .3s var(--ease)}.see a:hover i{translate:.25em 0}
+
+/* what I did, on a dark card */
+.mine{margin-top:3.4rem;padding:1.7rem 2.2rem 2rem;border-radius:.7rem;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43}
+.case .mine .next{margin-top:0}
+.did{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1.8rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.did .fig{height:5.4rem;margin:0 0 .8rem}
+.case .did h4{color:var(--gold);font:1.32rem/1.25 var(--serif)}
+.case .did p{margin-top:.4rem;font-size:1.06rem;line-height:1.5}
+
+/* the problem */
+.odd{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:3rem;align-items:center}
+.odd .doodle{width:100%}
+#problem .plain{margin-top:1.6rem;row-gap:.8rem}.case .plain li{margin:0}
+/* a storyboard, small and without frames */
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 2.6rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.days li{position:relative}
+.days .fig{width:100%;height:4.4rem}
+.days .to{position:absolute;right:calc(100% + .45rem);top:2rem;width:1.7rem;height:1.2rem;margin:0;overflow:visible;color:var(--gold);filter:url(#chalk)}
+.case .days p{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem;margin-top:.7rem;font-size:1.04rem;line-height:1.45}
+.days b{color:var(--gold);font:1.22rem/1.25 var(--serif)}
+.case .days+.aside{margin-top:1.3rem;font-size:1.4rem;text-align:left}
+.case .need p{margin-top:.8rem}
+.would{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 2.4rem;margin:1.2rem 0 0;padding:0;list-style:none;font-size:1.06rem;line-height:1.45}
+.would li{position:relative;padding-left:1.2rem}.would li::before{content:"";position:absolute;left:0;top:.55em;width:.42rem;height:.42rem;border-radius:50%;background:var(--gold)}
+.then-so{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin:1.8rem 0 0;padding:1.6rem 0 0;border-top:1.5px solid #5b4e43;list-style:none}
+.then-so li{display:flex;align-items:flex-end;gap:.9rem}.then-so .fig{flex:none;width:4.8rem;height:4.4rem}
+.then-so b{color:var(--gold);font:1.22rem/1.25 var(--serif)}
+
+/* the four plug-ins */
+.why{margin-top:2rem}.trio.why>li>.fig{height:4.8rem}
+.fin{margin:2.8rem 0 0;border-top:1.5px solid var(--line)}
+#solution .kind{margin-top:2rem}
+#solution .pan{margin-top:1.2rem;padding:0;border:0;border-radius:0;background:none}
+.case .made-up{margin-top:1.4rem;font-size:1.4rem;text-align:left}
+
+/* a user flow, full page: the whole of it first, then one screen at a time */
+#solution .pan svg{cursor:zoom-in}
+.big .pan svg{flex:none;width:var(--w);height:auto;margin:auto;cursor:zoom-in}
+.big.near .pan svg{cursor:zoom-out}.big.near .ways{filter:none}
+.big.near :is(rect,path){vector-effect:non-scaling-stroke}
+
+/* the process: pictures of one height side by side, and each opens full page */
+#role .track{margin-top:7rem}#role figure{margin:0}#role [role=tabpanel]{margin-top:1.6rem}#role [role=tabpanel] .fin{display:none}
+/* the five steps are tabs, and two of them have tabs of their own, which are quieter */
+.part:has(+.outro)>.fin:last-child{display:none}
+.stops [role=tablist]{--g:1.2rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);align-items:start}.stops .dot{margin:0 auto}.stops .sketch{display:none}
+.stops button{position:relative;display:block;padding:0 0 .4rem;border:0;background:none;color:#b3a18c;font:500 1.06rem/1.4 var(--sans);text-align:center;text-wrap:balance;cursor:pointer;transition:color .3s}
+.stops button+button::before{content:"";position:absolute;top:calc(var(--s)/2);left:calc(var(--s)/2 - 50% - var(--g) + .45rem);right:calc(50% + var(--s)/2 + .45rem);border-top:2px dashed #a58a6d;filter:url(#chalk)}
+.stops b{display:block;margin:.9rem 0 .15rem;color:inherit;font:1.42rem/1.25 var(--serif)}.stops .says{display:block}
+.stops button:hover,.stops [aria-selected=true]{color:var(--cream)}.stops [aria-selected=true] b{color:var(--gold)}
+.stops button:hover .dot::before{border-color:var(--gold)}.stops [aria-selected=true] .dot{color:#1c1a16}.stops [aria-selected=true] .dot::before{border-color:var(--gold);background:var(--gold)}
+.stops>.fig{pointer-events:none}
+.days.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:2rem 2.2rem;margin-top:2.2rem}.days strong{font-weight:600}
+.days.five .to{width:1.5rem;right:calc(100% + .35rem)}
+.grew{display:grid;grid-template-columns:minmax(0,1fr) 2.2rem minmax(0,1.25fr);gap:1rem;align-items:center}.grew .to{position:static;width:100%;margin:0 0 1.8rem;color:var(--gold);overflow:visible;filter:url(#chalk)}
+.case .onward{margin-top:1.8rem}.did.four{margin-top:2rem}#role [role=tabpanel]>:is(p,ol):first-child{margin-top:2.2rem}
+.scenes.inner{gap:1rem 1.6rem}.scenes.inner button{padding:.6rem 0 .3rem}.scenes.inner button::before{height:1px}.scenes.inner button::after{height:2px}.scenes.inner b{font:600 1.06rem/1.4 var(--sans)}
+.ways-of{display:flex;flex-wrap:wrap;gap:.4rem 1.9rem;margin:0 0 1.6rem;padding:0;list-style:none;font-size:1.06rem;line-height:1.45;color:var(--soft)}
+.ways-of li{position:relative;margin:0;padding-left:1.1rem}.ways-of li::before{content:"";position:absolute;left:0;top:.55em;width:.42rem;height:.42rem;border-radius:50%;background:var(--gold)}
+.look{display:block;border-radius:.5rem;box-shadow:0 0 0 1.5px #5b4e43;overflow:hidden;cursor:zoom-in;transition:box-shadow .25s}.look:hover{box-shadow:0 0 0 2px var(--gold)}
+.look img{display:block;width:100%;height:auto}
+#role figcaption{margin-top:.7rem;color:var(--soft);font-size:1.06rem;line-height:1.45}
+.shelf,.duo,.solo,.trey,.pair,.halves{display:grid;gap:1.4rem;margin-top:1.6rem;align-items:start}
+.duo,.pair,.halves{grid-template-columns:repeat(2,minmax(0,1fr))}.trey{grid-template-columns:repeat(3,minmax(0,1fr))}.solo{max-width:38rem}
+.pair{gap:.8rem;margin-top:.8rem}.halves{gap:2.4rem}.halves .kind{margin:0}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.4rem;margin:2.2rem 0 0;padding:0;list-style:none;font-size:1.06rem;line-height:1.45}
+.themes li{margin:0}.themes b{display:block;color:var(--gold);font:1.22rem/1.3 var(--serif)}
+.path{display:grid;grid-template-columns:1.35fr .8fr 1.1fr;gap:3.4rem;margin:1.6rem 0 0;padding:0;list-style:none;font-size:1.06rem;line-height:1.45}
+.path li{position:relative;margin:0}.path h4{margin:0;color:var(--gold);font:1.35rem/1.25 var(--serif)}.case .path p{margin:.6rem 0 0;font-size:inherit;line-height:inherit}
+.path li+li::before{content:"→";position:absolute;right:calc(100% + 1rem);top:-.15rem;color:var(--gold);font:600 1.8rem/1 var(--hand)}
+.turned{display:grid;grid-template-columns:minmax(0,1fr) 11rem;gap:3rem;align-items:center}.turned .fig{width:100%;height:7rem}
+.big .full{flex:none;width:var(--w);height:auto;margin:auto;border-radius:.5rem;cursor:zoom-in}.big.near .full{cursor:zoom-out}
+
+@media(max-width:1023px){.did{grid-template-columns:1fr 1fr}}
+@media(max-width:699px){
+  .shelf{grid-template-columns:minmax(0,1fr)!important}.duo,.trey,.halves,.themes,.path,.turned{grid-template-columns:minmax(0,1fr)}.path{gap:2.6rem}.turned{gap:1.4rem}
+  #step-affinity .shelf>:first-child{max-width:15rem}
+  .path li+li::before{content:"↓";right:auto;left:0;top:-2.2rem}
+  .stops{--s:3.4rem}.stops [role=tablist]{--g:.3rem}.stops button{font-size:.95rem}.stops b{margin-top:.6rem;font-size:1.02rem}.stops .says{display:none}#role .stops{margin-top:6.4rem}
+  .days.five{grid-template-columns:repeat(2,minmax(0,1fr))}.grew{grid-template-columns:minmax(0,1fr)}.grew .to{width:1.8rem;margin:0 auto;rotate:90deg}
+  .ways-of{display:grid;grid-template-columns:auto auto;justify-content:start;gap:.4rem 1.4rem}
+  .odd{grid-template-columns:minmax(0,1fr);gap:1.4rem}.odd .doodle{width:11rem;margin:0 auto}
+  .days{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2.2rem}.days .to{right:calc(100% + .3rem);width:1.5rem}.days li:nth-child(odd) .to{display:none}
+  .would,.then-so{grid-template-columns:minmax(0,1fr)}
+  .yard{max-width:16rem}
+  .mine{padding:1.4rem 1.3rem 1.6rem}
+  .did{grid-template-columns:minmax(0,1fr)}
+}
