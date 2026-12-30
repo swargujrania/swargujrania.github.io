@@ -25,8 +25,8 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
-  <link rel="stylesheet" href="../css/project.css?v=21">
-  <link rel="stylesheet" href="../css/case-four.css?v=1">
+  <link rel="stylesheet" href="../css/project.css?v=26">
+  <link rel="stylesheet" href="../css/parqr.css?v=1">
 </head>
 
 <body data-at="project">
@@ -78,18 +78,27 @@
       <section id="summary" class="part first" aria-labelledby="h1">
         <div>
           <h2 id="h1"><span>01 /</span> Summary</h2>
-          <p><b>PARQR (Piazza Automated Related Question Recommender)</b> is a Machine Learning driven recommendation system that improves the experience for online distance learning programs for both students and instructors. It <b>reduces duplicate content</b> and highlights <b>important class activity</b> to help users <b>navigate the volume of content</b> in a typical class of 200-300 students.</p>
+          <p><b>PARQR (Piazza Automated Related Question Recommender)</b> is a machine learning recommender that helps online classes keep up with their discussion forum. It <b>reduces duplicate posts</b> and highlights <b>important class activity.</b></p>
+          <p>It works as an add-on for Piazza, a discussion platform used by many universities. Georgia Tech started using it in its <b>Online Master’s of Science (OMS) programs</b> in 2018.</p>
         </div>
         <div class="live"><svg class="fig" data-fig="asker" viewBox="8 -44 276 154" aria-hidden="true"></svg></div>
       </section>
       <div class="part">
-        <p>Currently, it works as an add-on for Piazza - a widely used platform for student collaboration and communication by many universities for both their in-class offerings as well as distance learning programs. It’s been actively used by Georgia Tech for its <b>Online Master’s of Science (OMS) programs</b> since 2018.</p>
-        <p class="slip">This work was published at <b>ACM Conference on Learning @ Scale.</b> &nbsp;<a href="https://dl.acm.org/doi/abs/10.1145/3386527.3405914" target="_blank" rel="noopener" style="color:var(--lit)">Link to the publication</a></p>
-        <h3 class="next">Users</h3>
-        <p>PARQR focuses on two main user groups:</p>
-        <div class="people">
-          <div class="who live"><svg class="fig" data-fig="pupil" viewBox="8 -6 104 116" aria-hidden="true"></svg><div><h4>College Students</h4><p>who engage in class discussions. Their main tasks include posting questions, adding follow-ups to an existing post and answering questions.</p></div></div>
-          <div class="who live"><svg class="fig" data-fig="tutor" viewBox="8 -4 114 114" aria-hidden="true"></svg><div><h4>Instructors &amp; TAs</h4><p>who respond to students’ questions and keep on top of all class activity and discussions. Many TAs are students supporting the professors.</p></div></div>
+        <h3 class="next">Who it’s for</h3>
+        <ul class="both">
+          <li class="live"><svg class="fig" data-fig="pupil" viewBox="8 -6 104 116" aria-hidden="true"></svg><p><b>Students,</b> who ask, answer and follow up on questions</p></li>
+          <li class="live"><svg class="fig" data-fig="tutor" viewBox="8 -4 114 114" aria-hidden="true"></svg><p><b>Instructors and TAs,</b> who respond and keep on top of all class activity</p></li>
+        </ul>
+        <h3 class="next">What changed in one class</h3>
+        <dl class="gains">
+          <div><dt>of students used PARQR in Spring 2019</dt><dd>98%</dd></div>
+          <div><dt>duplicate posts during an assignment, from Spring 2017 (without PARQR) to Spring 2019</dt><dd>25.6% <i aria-label="to">→</i> 17.8%</dd></div>
+        </dl>
+        <div class="mine">
+          <h3 class="next">Publication</h3>
+          <ul class="pubs">
+            <li><time>2020</time><div><a href="https://dl.acm.org/doi/abs/10.1145/3386527.3405914" target="_blank" rel="noopener">PARQR: Automatic Post Suggestion in the Piazza Online Forum to Support Degree Seeking Online Masters Students</a><p>India Irish, Roy Finkelberg, Daniel Nkemelu, <b>Swar Gujrania</b>, Aadarsh Padiyath, Sumedha Raman, Chirag Tailor, Rosa Arriaga, Thad Starner</p><p class="venue">7th ACM Conference on Learning @ Scale (L@S)</p></div></li>
+          </ul>
         </div>
       </div>
       <section id="problem" class="part" aria-labelledby="h2">
@@ -213,8 +222,8 @@
   </main>
 
   <script src="../js/figures.js?v=1"></script>
-  <script src="../js/project.js?v=17"></script>
-  <script src="../js/case-four.js?v=1"></script>
+  <script src="../js/project.js?v=21"></script>
+  <script src="../js/parqr.js?v=1"></script>
 </body>
 
 </html>
