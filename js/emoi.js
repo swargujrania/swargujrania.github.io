@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const { CREAM, GOLD, RED, TAN, mix, ease } = window.Figures;
-  const { PANEL, BROWN, INK, who, size, flip, line, curve, shape, box, arc, oval, disc, dash, tick, cross, hash, heart, star, page, waves, bubble, stride, face, mesh, pad, spin, fade, play } = window.Sketchbook;
+  const { PANEL, BROWN, INK, who, size, flip, line, curve, shape, box, arc, oval, disc, dash, tick, cross, hash, heart, star, page, waves, bubble, stride, face, mesh, pad, spin, fade, play, stages } = window.Sketchbook;
   const { sin, cos, PI, min, max, abs, floor } = Math;
   const RUST = '#43231a';
   // a spider graph whose shape changes with the feelings
@@ -16,6 +16,13 @@
   const seat = (x, c, m, t, s = 1) => [...who(x, -18 + m, 0, [[x - 14, 76 - m], [x - 6, 88 - m]], [[x + 14, 76 - m], [x + 6, 88 - m]], [[x - 9, 105], [x + 9, 105]], undefined, c)];
 
   play({
+    // a feedback form, with arrows from its questions to the notes around it
+    form(t) {
+      const n = 93 + 28 * (2.5 + 0.5 * sin(t * 1.8)), k = 1.6 * sin(t * 3);
+      const point = (x, y, to, q) => { const s = Math.sign(to - x); return [curve(GOLD, 2.6, [x, y], [mix(x, to, 0.4), y - 3], [mix(x, to, 0.7), mix(y, q, 0.6)], [to + k * s, q]), line(GOLD, 2.6, [to - 8 * s + k * s, q - 7], [to + k * s, q], [to - 9 * s + k * s, q + 5])]; };
+      return [box(CREAM, 3.4, 72, 6, 156, 250, '#0000'), line(TAN, 2, [84, 40], [216, 40]), ...[0, 1, 2, 3, 4].map(i => disc(GOLD, 2.4, 94 + 28 * i, 80, 10, '#0000')), shape(RED, 2.4, RED, [n, 92], [n + 4, 106], [n + 7, 101], [n + 13, 101]), ...[0, 1].map(i => line(TAN, 2, [92, 130 + 9 * i], [i ? 176 : 208, 130 + 9 * i])), ...[0, 1].map(i => line(TAN, 2, [92, 176 + 9 * i], [i ? 150 : 208, 176 + 9 * i])), ...[0, 1, 2].flatMap(i => face(i === 1 ? RED : CREAM, 2.4, 118 + 32 * i, 234, 10, i === 1 ? sin(t * 1.4) : 1)), ...point(234, 80, 288, 66), ...point(66, 118, 12, 70), ...point(66, 172, 12, 190), ...point(234, 222, 288, 196)];
+    },
+    sitting: stages(document.querySelector('.stages')),      // someone sits on the open step
     scores: t => mesh(196, 58, 1.18, t, 0.4 + 0.6 * sin(t * 1.1)),
     observe(t) {
       return [...cam(34, 40, 0.06 * sin(t * 2)), shape(GOLD, 0.6, '#ecb87322', [56, 40], [96, -10], [96, 94]), line(GOLD, 3, [32, 50], [32, 82]), line(GOLD, 3, [32, 82], [18, 105]), line(GOLD, 3, [32, 82], [46, 105]), ...mesh(134, 42, 1.12, t, sin(t * 1.3))];
@@ -111,11 +118,11 @@
     },
     // turns the table; on cream paper
     table(t) {
-      const a = 0.35 + 0.35 * sin(t * 2.2), c = '#cf5f41', d = '#26221d';
-      return [...who(34, 0, 5, [[48, 54], [66, 60 - 26 * a]], [[50, 62], [68, 68 - 26 * a]], [22, 44], undefined, c, d), ...spin([oval(d, 3.4, 98, 62, 34, 7, '#eeb064'), line(d, 4, [98, 69], [98, 98]), oval(d, 3, 98, 101, 15, 4, '#eeb064')], a, 122, 98), ...spin(page2(d, 96 + 24 * a, 14 - 34 * a), a * 2, 104, 20)];
+      const a = 0.35 + 0.35 * sin(t * 2.2), c = RED, d = CREAM;
+      return [...who(34, 0, 5, [[48, 54], [66, 60 - 26 * a]], [[50, 62], [68, 68 - 26 * a]], [22, 44], undefined, c, d), ...spin([oval(GOLD, 3.4, 98, 62, 34, 7, BROWN), line(GOLD, 4, [98, 69], [98, 98]), oval(GOLD, 3, 98, 101, 15, 4, BROWN)], a, 122, 98), ...spin(page2(d, 96 + 24 * a, 14 - 34 * a), a * 2, 104, 20)];
     },
   });
   function heartAt(x, y, s) { return [heart(RED, 2.6, x, y, s, RUST)]; }
   function bubbleAt(x, y) { return bubble(GOLD, 3, x, y, 20, 13, -1, BROWN); }
-  function page2(c, x, y) { return [box(c, 2.6, x, y, 18, 24, '#fbf5e8'), line(c, 2, [x + 4, y + 8], [x + 14, y + 8]), line(c, 2, [x + 4, y + 14], [x + 12, y + 14])]; }
+  function page2(c, x, y) { return [box(c, 2.6, x, y, 18, 24, PANEL), line(c, 2, [x + 4, y + 8], [x + 14, y + 8]), line(c, 2, [x + 4, y + 14], [x + 12, y + 14])]; }
 })();
