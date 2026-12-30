@@ -28,7 +28,6 @@
   const hex = (x, y, r, c, fill) => closed([c, 2.4, Array.from({ length: 7 }, (_, i) => [x + sin(i * PI / 3) * r, y - cos(i * PI / 3) * r])], fill);
 
   const FIGS = {
-    stacker(t) { const n = (t * 0.5) % 1, C = ['#5fc0ac', '#c7415c', '#b48ad6', '#f0983c']; return [...C.flatMap((c, i) => Array.from({ length: [2, 5, 3, 4][i] }, (_, j) => box(c, 2.4, 78 + i * 20, 93 - j * 14, 14, 11, c + '88'))), ...who(RED, 38, 0, 5, [[54, 50], [68, mix(64, 34, ease(n))]], [[58, 46], [72, mix(62, 32, ease(n))]], [27, 47]), box('#5fc0ac', 2.4, 72, mix(54, 24, ease(n)), 14, 11, '#5fc0ac88')]; },
     pourer(t) { const a = 0.1 * sin(t * 2.5); return [...who(RED, 38, 0, 2, [[56, 40], [74, 30]], [[58, 36], [76, 22]], [28, 48]), ...spin([closed([GOLD, 3.2, [[72, 6], [98, 14], [90, 38], [68, 30], [72, 6]]], BROWN)], a, 82, 22), ...[0, 1, 2, 3].map(i => { const q = (t * 0.9 + i / 4) % 1; return hex(100 + 22 * q, 22 + 50 * q * q + 8 * q, 5 * min(1, 6 * (1 - q)), i % 4 ? PALE : AMBER, i % 4 ? PALE : AMBER); }), ...[[112, 88], [122, 96], [132, 88], [118, 80], [128, 80]].map(([x, y], i) => hex(x, y, 6, i === 1 ? AMBER : PALE, i === 1 ? AMBER : PALE)), line(CREAM, 3.6, [102, 66], [106, 105], [140, 105], [144, 66])]; },
     spinner(t) { const a = t * 0.5; return [...Array.from({ length: 9 }, (_, i) => { const q = a + i * PI * 2 / 9, r = [44, 28, 36, 50, 30, 40, 26, 46, 34][i], d = 0.27, X = 122, Y = 48, P = (z, s) => [X + cos(z) * s, Y + sin(z) * s]; return closed([PALE, 2.4, [P(q - d, 14), P(q - d, r), P(q, r + 1.5), P(q + d, r), P(q + d, 14), P(q - d, 14)]], i % 3 ? '#8a6330' : '#b8792c'); }), ...who(RED, 38, 0, 4, [[52, 54], [66, 46 + 7 * sin(t * 4)]], [[56, 48], [70, 38 + 7 * sin(t * 4)]], [28, 48])]; },
     // everyone, and all of them different
@@ -59,8 +58,40 @@
     for (const c of cast) if (c.seen && (!c.live || c.live.matches(':hover,:focus-within,.open'))) { c.time += dt; show(c); }
   });
 
+  /* ---------- boxes for the tabs, as if drawn by hand: gone over twice, and never quite the same ---------- */
+  let seed = 7;
+  const off = k => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647 - 0.5) * 2 * k; };
+  const pen = p => p.map(v => v.toFixed(1)).join(' ');
+  // one side, a little bowed and a little too long
+  const side = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), x = (b[0] - a[0]) / l, y = (b[1] - a[1]) / l, p = 1.5 + off(1.5), q = 1.5 + off(1.5), m = off(1.6); return `M${pen([a[0] - x * p + off(0.8), a[1] - y * p + off(0.8)])}Q${pen([(a[0] + b[0]) / 2 - y * m, (a[1] + b[1]) / 2 + x * m, b[0] + x * q + off(0.8), b[1] + y * q + off(0.8)])}`; };
+  const outline = b => {
+    const w = b.offsetWidth || 160, h = b.offsetHeight || 40, c = [[2, 2], [w - 2, 2], [w - 2, h - 2], [2, h - 2]];
+    const frame = () => c.map((p, i) => side(p, c[(i + 1) % 4])).join('');
+    b.insertAdjacentHTML('afterbegin', `<svg class="drawn o" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path class="wash" d="M${c.map(p => pen(p.map(v => v + off(1)))).join('L')}Z"/><path class="ink" d="${frame()}"/><path class="ink thin" d="${frame()}"/></svg>`);
+  };
+  $$('.picks:not(.sub) [role=tab]').forEach(outline);           // while they can still be measured
+
+  /* ---------- one of several boards at a time ---------- */
+  $$('.picks').forEach(row => {
+    const tabs = $$('[role=tab]', row);
+    const open = (i, focus) => tabs.forEach((b, j) => {
+      b.setAttribute('aria-selected', i === j);
+      b.tabIndex = i === j ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = i !== j;
+      if (focus && i === j) b.focus();
+    });
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => open(i));
+      b.addEventListener('keydown', e => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to !== undefined) { e.preventDefault(); open((to + tabs.length) % tabs.length, true); }
+      });
+    });
+    open(0);
+  });
+
   /* ---------- the films play while they are on screen ---------- */
-  $$('.viz-film').forEach(el => {
+  $$('.viz-film:has(video)').forEach(el => {
     const film = el.querySelector('video'), hold = el.querySelector('.hold');
     let held = still.matches, seen = false;
     const roll = () => {

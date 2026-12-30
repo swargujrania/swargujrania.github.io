@@ -26,7 +26,7 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
-  <link rel="stylesheet" href="../css/infoviz.css?v=4">
+  <link rel="stylesheet" href="../css/infoviz.css?v=5">
 </head>
 
 <body data-at="project">
@@ -111,18 +111,33 @@
       </section>
       <section id="crosstab" class="part" aria-labelledby="h3">
         <h2 id="h3"><span>03 /</span> Crosstab View</h2>
-        <div class="beside">
-          <div class="live"><p>Next, we tried to understand the prevalence of different <b>types of disabilities across age groups</b>. We can see that ambulatory disabilities increase dramatically in the older population. Also, <b>cognitive disabilities are the most common amongst children</b>.</p><svg class="fig" data-fig="stacker" viewBox="18 -4 146 114" aria-hidden="true"></svg></div>
-          <figure class="framed full"><a href="../img/infoViz/matrix1.gif" target="_blank" rel="noopener"><img src="../img/infoViz/matrix1.gif" width="600" height="503" alt="Animated crosstab of disability types across age groups" loading="lazy"></a></figure>
+        <p>Next, we looked at how common each <b>type of disability is across age groups</b>.</p>
+        <div class="picks" role="tablist" aria-label="Three views of disability by age"><button type="button" role="tab" id="t-age-types" aria-controls="age-types">Types by age</button><button type="button" role="tab" id="t-age-all" aria-controls="age-all">Everyone in view</button><button type="button" role="tab" id="t-age-line" aria-controls="age-line">Compare one type</button></div>
+        <div role="tabpanel" id="age-types" aria-labelledby="t-age-types" tabindex="0">
+          <h3 class="next">Difficulty walking is far more common after 35</h3>
+          <p>Ambulatory disabilities, in purple, increase dramatically in the older population. For everyone under 35, <b>cognitive disabilities are the most common</b>.</p>
+          <figure class="viz-film">
+            <div class="pan-x"><img src="../img/infoViz/age.jpg" width="2020" height="1456" alt="Hexagons for six types of disability in five age groups. Cognitive is the largest group under 35, and ambulatory the largest from 35 up." loading="lazy"></div>
+            <figcaption><p>Each hexagon is 50,000 people</p></figcaption>
+          </figure>
         </div>
-        <div class="beside">
-          <div class="live"><p>At first glance, it does not look like there is a huge difference between the younger and older age groups. However, with the population without disability in the view, it becomes evident that the <b>older age groups have a much higher proportion of disabled people</b>.</p></div>
-          <figure class="framed full"><a href="../img/infoViz/matrix2.gif" target="_blank" rel="noopener"><img src="../img/infoViz/matrix2.gif" width="600" height="505" alt="Crosstab view adding the population without disability" loading="lazy"></a></figure>
+        <div role="tabpanel" id="age-all" aria-labelledby="t-age-all" tabindex="0">
+          <h3 class="next">Older age groups have a much higher share</h3>
+          <p>At first glance, the age groups don’t look very different. Once people without a disability come into view, it becomes clear that <b>a far larger part of the older age groups has one</b>.</p>
+          <figure class="viz-film">
+            <div class="pan-x"><video muted loop playsinline preload="none" width="2020" height="1456" poster="../img/infoViz/age-all.jpg" data-src="../img/infoViz/age-all.mp4" aria-label="People without a disability fade in around the six types of disability. They crowd the younger age groups and are sparse in the older ones."></video></div>
+            <figcaption><p>The pale hexagons are people without a disability</p><button type="button" class="hold">Pause</button></figcaption>
+          </figure>
         </div>
-        <div class="beside">
-          <div class="live"><p>Additionally, one can click on a group and align a disability type, in order to make more accurate comparisons using <b>a dancing bar view</b>.</p></div>
-          <figure class="framed full"><a href="../img/infoViz/matrix3.gif" target="_blank" rel="noopener"><img src="../img/infoViz/matrix3.gif" width="600" height="502" alt="Dancing bar view aligning one disability type across age groups" loading="lazy"></a></figure>
+        <div role="tabpanel" id="age-line" aria-labelledby="t-age-line" tabindex="0">
+          <h3 class="next">One type at a time, side by side</h3>
+          <p>Selecting a type turns the chart into <b>a dancing bar view</b>. That type moves to the left edge in every age group, which makes the comparison more accurate.</p>
+          <figure class="viz-film">
+            <div class="pan-x"><video muted loop playsinline preload="none" width="2020" height="1456" poster="../img/infoViz/age-line.jpg" data-src="../img/infoViz/age-line.mp4" aria-label="Ambulatory and then cognitive disabilities are selected, and each lines up at the left edge of every age group"></video></div>
+            <figcaption><p>Click any hexagon to line up its type</p><button type="button" class="hold">Pause</button></figcaption>
+          </figure>
         </div>
+        <hr class="off">
       </section>
       <section id="bucket" class="part" aria-labelledby="h4">
         <h2 id="h4"><span>04 /</span> Bucket View</h2><h3 class="next">Earnings</h3>
@@ -180,7 +195,7 @@
 
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
-  <script src="../js/infoviz.js?v=3"></script>
+  <script src="../js/infoviz.js?v=4"></script>
 </body>
 
 </html>
