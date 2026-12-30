@@ -4,6 +4,81 @@
   window.Stories.tabs();                                         // the four plug-ins
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const film = $('.walk video'), hold = $('.hold'), scenes = $$('.walk .scenes button');
+
+  // a user flow opens full page; there, a click on a screen brings it up close, and another goes back
+  const big = document.createElement('dialog');
+  big.className = 'big';
+  big.setAttribute('aria-labelledby', 'big-title');
+  big.innerHTML = '<header><h2 id="big-title"></h2><p></p><button type="button" class="nearer"></button><button type="button" class="shut">Close</button></header><div class="pan" tabindex="0" role="group" aria-label="The user flow"></div>';
+  document.body.append(big);
+  const stage = big.querySelector('.pan'), nearer = big.querySelector('.nearer');
+  let near = false, flow, from, screen;
+  const fit = () => {
+    const { width: w, height: h } = flow.viewBox.baseVal, css = getComputedStyle(stage), pad = parseFloat(css.paddingLeft) * 2;
+    const whole = Math.min(stage.clientWidth - pad, (stage.clientHeight - pad) * w / h);
+    // close up, one screen fills most of the page, with room for what it says below
+    const pw = screen.width.baseVal.value, ph = screen.height.baseVal.value;
+    const wide = near ? Math.min(stage.clientWidth * 0.84, (stage.clientHeight - 150) * pw / ph) * w / pw : whole;
+    flow.style.setProperty('--w', wide + 'px');
+    // what it says stays a size to read, close to its own screen
+    const s = Math.min(1, 24 / 19 / (wide / w)), pics = [...flow.querySelectorAll('image')].map(i => ['x', 'y', 'width', 'height'].map(k => i[k].baseVal.value)), at = (t, k) => +t.getAttribute(k);
+    const says = [...flow.querySelectorAll('text')];
+    says.forEach(t => {
+      const x = at(t, 'x'), y = at(t, 'y'), edges = pics.filter(p => x > p[0] && x < p[0] + p[2]).flatMap(p => [p[1], p[1] + p[3]]).sort((a, b) => Math.abs(a - y) - Math.abs(b - y));
+      const o = Math.abs(edges[0] - y) < 60 ? edges[0] : Math.min(...says.filter(u => at(u, 'x') === x && Math.abs(at(u, 'y') - y) < 30).map(u => at(u, 'y')));
+      t.setAttribute('transform', `translate(${x} ${o}) scale(${s}) translate(${-x} ${-o})`);
+    });
+  };
+  const show = (to, pic) => {
+    near = to;
+    screen = pic || flow.querySelector('image');
+    const touch = matchMedia('(hover: none)').matches;
+    big.classList.toggle('near', near);
+    nearer.textContent = near ? 'Zoom out' : 'Zoom in';
+    big.querySelector('p').textContent = near ? (touch ? 'Swipe' : 'Scroll or drag') + ' to follow the arrows' : (touch ? 'Tap' : 'Click') + ' a screen to see it up close';
+    fit();
+    if (!near) return;
+    const a = screen.getBoundingClientRect(), b = stage.getBoundingClientRect();
+    stage.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, top: a.top + a.height / 2 - b.top - b.height / 2 + 25, behavior: 'instant' });
+  };
+  $$('#solution .pan').forEach(pan => {
+    const panel = pan.closest('[role=tabpanel]'), button = panel.querySelector('.zoom');
+    const enlarge = () => {
+      from = button;
+      flow = pan.querySelector('svg').cloneNode(true);
+      // the sharper screens go over the small ones, which show until they arrive
+      flow.querySelectorAll('image').forEach(i => { const l = i.cloneNode(); l.setAttribute('href', i.getAttribute('href').replace('.webp', '-large.webp')); i.after(l); });
+      stage.replaceChildren(flow);
+      big.querySelector('h2').innerHTML = document.getElementById(panel.getAttribute('aria-labelledby')).querySelector('b').textContent + '<span>: user flow</span>';
+      big.showModal();
+      show(innerWidth < 700);                                    // on a phone the whole of it would be smaller than on the page
+      stage.focus();
+    };
+    button.addEventListener('click', enlarge);
+    pan.querySelector('svg').addEventListener('click', enlarge);
+  });
+  let grip, moved = false;
+  stage.addEventListener('pointerdown', e => { moved = false; if (near && e.pointerType === 'mouse' && e.button === 0) grip = [e.clientX, e.clientY, stage.scrollLeft, stage.scrollTop]; });
+  addEventListener('pointermove', e => {
+    if (!grip) return;
+    const x = e.clientX - grip[0], y = e.clientY - grip[1];
+    if (Math.hypot(x, y) > 5) moved = true;
+    stage.scrollTo({ left: grip[2] - x, top: grip[3] - y, behavior: 'instant' });
+  });
+  addEventListener('pointerup', () => { grip = null; });
+  stage.addEventListener('dragstart', e => e.preventDefault());
+  stage.addEventListener('click', e => {
+    if (moved) return;
+    if (near) return show(false);
+    // the screen under the pointer, or the one nearest to it
+    const far = i => { const r = i.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY); };
+    show(true, [...flow.querySelectorAll('image')].sort((a, b) => far(a) - far(b))[0]);
+  });
+  nearer.addEventListener('click', () => show(!near));
+  big.querySelector('.shut').addEventListener('click', () => big.close());
+  big.addEventListener('close', () => { stage.replaceChildren(); from.focus({ preventScroll: true }); });
+  addEventListener('resize', () => { if (big.open) fit(); });
+
   if (!film) return;
   let held = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, loading;
   // fetched whole as it comes near, since a simple server can't send the part of a film that someone jumps to
