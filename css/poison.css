@@ -1,0 +1,59 @@
+/* The Poison page only. Goes after stories.css. */
+
+/* ---------- the opening: the logo, then the posters ---------- */
+.opener{margin:3rem 0 2.2rem;padding:1rem 1rem 1.1rem;rotate:-.7deg}
+.opener .wall{display:grid;place-items:center;aspect-ratio:1000/500;background:#000}
+.opener .mark{display:block;height:auto;width:43%;overflow:visible}
+.case .photo figcaption{color:var(--ink);font:600 1.55rem/1.2 var(--hand)}
+#summary{margin-top:2.6rem}
+.muse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38rem);gap:3.4rem;align-items:center;margin-top:3.2rem}
+.case .muse .next{margin-top:0}
+.muse .fig{width:100%;height:auto;max-height:9rem;margin-top:1.8rem}
+.prints{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.prints img{display:block}
+.look{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+
+/* a picture, full page */
+.big{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1b1916;color:var(--cream)}
+.big[open]{display:flex;flex-direction:column}html:has(.big[open]){overflow:hidden}
+.big header{display:flex;align-items:center;gap:1.6rem;padding:1rem 1.8rem;border-bottom:1.5px solid var(--line)}
+.big h2{margin:0 auto 0 0;color:var(--cream);font:1.42rem/1.25 var(--serif)}
+.big button{padding:.4rem 0;border:0;background:none;color:var(--gold);font:600 1.06rem/1.4 var(--sans);cursor:pointer}.big button:hover{color:var(--cream)}
+.big>div{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);padding:1.8rem}
+.big img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* ---------- the identity system ---------- */
+.flowhead{display:flex;align-items:flex-end;gap:2.6rem;margin-top:3.6rem}
+.flowhead>div{flex:1}.case .flowhead .next{margin-top:0}.flowhead .fig{flex:none;width:12rem;height:7.2rem}
+.beside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:2.6rem;align-items:center;margin-top:2rem}
+.beside.even{grid-template-columns:1fr 1fr}.beside.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.beside>*{min-width:0}.beside>div>p:first-child{margin-top:0}
+.beside .fig{height:7.2rem;margin-top:1.4rem}.beside>.live>.fig{width:100%;height:auto;max-height:13rem;margin:0}
+.framed{position:relative;margin:1.6rem 0 0}
+.framed>a,.framed>.held{position:relative;display:block;width:fit-content;max-width:100%;margin-inline:auto;border-radius:.5rem;box-shadow:0 0 0 1.5px #5b4e43,0 .8rem 1.8rem #0007;overflow:hidden;transition:box-shadow .25s,translate .35s var(--ease)}
+.framed>a:hover{box-shadow:0 0 0 2px var(--gold),0 .8rem 1.8rem #0007}
+.framed img{max-width:100%;height:auto}.framed.full>a,.framed.full img{width:100%}
+.beside .framed{margin-top:0}
+.framed figcaption{margin-top:.8rem;color:var(--soft);font-size:1rem;line-height:1.45;text-align:center}
+.framed.night>a{padding:1.2rem;background:#24201c;isolation:isolate}
+.framed.night img{mix-blend-mode:lighten;margin-inline:auto}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem;align-items:start;margin-top:1.6rem}.row .framed{margin:0}
+.ic{display:inline-block;height:1.7em;width:auto;margin:0 .15em;vertical-align:-.45em}
+.case em{color:#f0808a;font-style:normal}
+.bare{display:block;max-width:100%;height:auto;margin:0 auto;mix-blend-mode:lighten}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.swatches div{display:flex;height:11rem;border-radius:.4rem;overflow:hidden;box-shadow:0 0 0 1.5px #5b4e43}.swatches i{flex:1;transition:flex .4s var(--ease)}.swatches i:hover{flex:1.8}
+.swatches div+div{background:linear-gradient(#f76363,#ec575b 25%,#d33c47 50%,#ba2232 75%,#a2061c)}
+
+/* ---------- tablets and phones ---------- */
+@media(max-width:1023px){.muse{grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:2.2rem}.prints{gap:1.4rem}.beside{gap:1.8rem}}
+@media(max-width:699px){
+  .opener{padding:.7rem .7rem .8rem}.opener .wall{aspect-ratio:1000/860}.opener .mark{width:66%}
+  .muse{grid-template-columns:minmax(0,1fr);gap:2rem}.muse .fig{max-height:7.5rem;margin-top:1.2rem}
+  .prints{gap:1.1rem}.prints .photo{padding:.5rem .5rem .6rem}.prints .photo figcaption{margin-top:.5rem;font-size:1.35rem}
+  .big header{padding:.8rem 1.2rem}.big>div{padding:1.2rem}
+  .flowhead{display:block}.flowhead .fig{width:10rem;height:6rem;margin-top:1rem}
+  .beside,.beside.even,.row:not(.keep){grid-template-columns:minmax(0,1fr)}
+  .beside{gap:1.6rem}.beside .fig{height:6.2rem}
+  .swatches div{height:8rem}
+}
