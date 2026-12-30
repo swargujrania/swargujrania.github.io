@@ -91,38 +91,12 @@
     });
   });
 
-  /* ---------- the prototypes: a click on the ring goes on to the next screen ---------- */
-  const tap = matchMedia('(hover: none)').matches ? 'Tap' : 'Click';
-  // el holds the screens; the words and the buttons around them may be elsewhere, see the zoom
-  const play = (el, words, back, again, moved) => {
-    const screens = $$('.held img', el), spots = $$('.spot', el), p = { at: 0 };
-    p.go = (n, focus) => {
-      p.at = n;
-      [screens, spots].forEach(l => l.forEach((s, i) => s.classList.toggle('on', i === n)));
-      screens.forEach((s, i) => s.setAttribute('aria-hidden', i !== n));
-      el.classList.toggle('used', n > 0);
-      words.textContent = (!spots[n] ? 'Last screen' : tap + (n ? ' the ring' : ' the ring to use the prototype')) + ' · ' + (n + 1) + ' of ' + screens.length;
-      if (moved) moved(spots[n], screens[n]);
-      if (focus) (spots[n] || again).focus({ preventScroll: true });
-    };
-    spots.forEach((s, i) => s.addEventListener('click', () => p.go(i + 1, true)));
-    back.onclick = () => p.go(p.at - 1, true);
-    again.onclick = () => p.go(0, true);
-    return p;
-  };
-  const plays = new Map($$('.proto-live').map(fig => {
-    const p = play(fig, fig.querySelector('figcaption span'), fig.querySelector('.back'), fig.querySelector('.again'));
-    p.go(0);
-    return [fig, p];
-  }));
-
   /* ---------- zooming in: a copy of the screen and its labels fills the window ---------- */
   const zoomed = document.createElement('dialog');
   zoomed.className = 'zoomed';
-  zoomed.innerHTML = '<div class="bar"><h2 id="zoomed"></h2><p></p><a class="tab" target="_blank" rel="noopener">Open in a new tab ↗</a><button class="back" type="button">Back</button><button class="again" type="button">Start over</button><button class="nearer" type="button"></button><button class="shut" type="button">Close</button></div><div class="room" tabindex="-1"><div></div></div>';
+  zoomed.innerHTML = '<div class="bar"><h2 id="zoomed"></h2><p></p><a class="tab" target="_blank" rel="noopener">Open in a new tab ↗</a><button class="nearer" type="button"></button><button class="shut" type="button">Close</button></div><div class="room" tabindex="-1"><div></div></div>';
   zoomed.setAttribute('aria-labelledby', 'zoomed');
   document.body.append(zoomed);
-  let after = null;   // the page's own prototype goes to the screen that was reached in here
   const part = c => zoomed.querySelector(c), room = part('.room');
   const near = on => {
     // what is in the middle stays there
@@ -131,43 +105,24 @@
     part('.nearer').textContent = on ? 'Zoom out' : 'Zoom in';
     room.scrollTo(x * room.scrollWidth - room.clientWidth / 2, y * room.scrollHeight - room.clientHeight / 2);
   };
-  // the ring may be out of sight
-  const aim = (spot, screen) => {
-    let s = (spot || screen).getBoundingClientRect();
-    if (!spot) {   // the last screen has none, only a part that is new
-      const [x, y] = screen.dataset.look.split(' ');
-      s = new DOMRect(s.x + s.width * x / 100, s.y + s.height * y / 100, 0, 0);
-    }
-    const r = room.getBoundingClientRect();
-    if (s.left > r.left + 20 && s.right < r.right - 20 && s.top > r.top + 20 && s.bottom < r.bottom - 20) return;
-    room.scrollBy({ left: s.x + s.width / 2 - r.x - r.width / 2, top: s.y + s.height / 2 - r.y - r.height / 2, behavior: still.matches ? 'auto' : 'smooth' });
-  };
   $$('.wired .zoom').forEach(a => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || !zoomed.showModal) return;   // a link itself still opens a new tab
     e.preventDefault();
-    const fig = a.closest('.wired'), img = fig.querySelector('img'), copy = fig.cloneNode(true), own = plays.get(fig);
+    const fig = a.closest('.wired'), img = fig.querySelector('img'), copy = fig.cloneNode(true);
     copy.querySelector('figcaption').remove();
-    $$('img', copy).forEach(i => { i.loading = 'eager'; });
-    if (!own) {   // a picture is no link in here
-      const pic = copy.querySelector('.zoom'), held = document.createElement('div');
-      held.className = 'held'; held.append(...pic.childNodes); pic.replaceWith(held);
-    }
+    copy.querySelector('img').loading = 'eager';
+    const pic = copy.querySelector('.zoom'), held = document.createElement('div');   // a picture is no link in here
+    held.className = 'held'; held.append(...pic.childNodes); pic.replaceWith(held);
     part('h2').textContent = fig.dataset.name;
     part('p').textContent = '';
-    part('.tab').hidden = !!own;
-    if (!own) part('.tab').href = a.href;
+    part('.tab').href = a.href;
     zoomed.style.setProperty('--r', img.getAttribute('width') / img.getAttribute('height'));
     room.firstChild.replaceChildren(fig.previousElementSibling.cloneNode(true), copy);
     zoomed.showModal();
     near(innerWidth < 700);
     room.scrollTo(0, 0);
-    if (own) {
-      const p = play(copy, part('p'), part('.back'), part('.again'), aim);
-      p.go(own.at);
-      after = () => own.go(p.at);
-    }
   }));
   part('.nearer').addEventListener('click', () => near(!room.classList.contains('near')));
   part('.shut').addEventListener('click', () => zoomed.close());
-  zoomed.addEventListener('close', () => { room.firstChild.replaceChildren(); if (after) after(); after = null; });
+  zoomed.addEventListener('close', () => { room.firstChild.replaceChildren(); });
 })();
