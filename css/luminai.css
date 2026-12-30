@@ -46,7 +46,14 @@
   .parts li{position:static;translate:none;width:auto;grid-template-columns:5.2rem 1fr;align-items:center;justify-items:start;text-align:left;gap:1.1rem}
 }
 .mine{margin-top:3rem;padding:1.7rem 2.2rem 2rem;border-radius:.7rem;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43}
-.case .mine .next{margin-top:0}.mine .cards{margin-top:1.6rem}
+.case .mine .next{margin-top:0}
+.case .mine .pubs{margin-top:2.2rem;padding-top:1.9rem;border-top:2px dashed #6b5a4d}
+.papers{display:grid;gap:1.3rem;margin:1rem 0 0;padding:0;list-style:none}
+.papers li{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:1rem}
+.papers time{color:var(--gold);font:1.22rem/1.4 var(--serif)}
+.papers a{font-weight:600;line-height:1.4}
+.case .papers p{margin:.25rem 0 0;font-size:1.06rem;line-height:1.45}.case .papers .venue{color:var(--soft)}
+.mine .cards{margin-top:1.6rem}
 @media(max-width:699px){.mine{padding:1.4rem 1.3rem 1.6rem}}
 .watch{margin-top:1.6rem}.watch .film{padding-top:1.4rem}.watch .film .pic{margin:0}
 .case .after{margin-top:1.8rem}
