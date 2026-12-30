@@ -50,7 +50,7 @@
 
   /* ---------- the one who hops over the steps ----------
      At each step they do what it says; x = 0 is the middle of the circle and y = 105 its top. */
-  const YELLOW = '#eeb064', hop = { el: document.querySelector('[data-fig=steps]'), items: $$('.track>ol>li'), at: [] };
+  const YELLOW = '#eeb064', hop = { el: document.querySelector('[data-fig=steps]'), items: $$('.track>ol>li,.track [role=tab]'), at: [] };
   const me = (h, lean, l, r, f, g) => who(RED, 0, h, lean, l, r, f, g, YELLOW);
   const ACTS = [
     t => { const x = 5 * sin(t * 2); return [me(0, 9, [[2, 56], [-9, 66]], [[26, 54], [34 + x, 62]], -9, 9), lens(42 + x, 74, 11, 3.9)]; },
@@ -65,12 +65,24 @@
     hop.el.setAttribute('viewBox', `0 0 ${(o.width / k).toFixed(1)} ${(o.height / k).toFixed(1)}`);
   };
   function steps(t) {
-    const STAY = 2.6, HOP = 0.95, n = ACTS.length, way = [0, 1, 2, 3, 4, 3, 2, 1], q = t % (way.length * (STAY + HOP)), i = floor(q / (STAY + HOP)), r = q - i * (STAY + HOP), u = max(0, (r - STAY) / HOP), a = way[i], b = way[(i + 1) % way.length], A = hop.at[a], B = hop.at[b];
+    const STAY = 2.6, HOP = 0.95, n = ACTS.length, tabs = hop.items[0].matches('[role=tab]');
+    let a, b, r, u;
+    if (tabs) {                                                  // the steps are tabs: they hop to the one that is open, and stay
+      const open = max(0, hop.items.findIndex(el => el.getAttribute('aria-selected') === 'true'));
+      if (hop.b === undefined || still.matches) { hop.a = hop.b = open; hop.since = t - HOP; }
+      if (hop.a !== hop.b && t - hop.since >= HOP) hop.a = hop.b;
+      if (hop.a === hop.b && open !== hop.b) { hop.b = open; hop.since = t; }
+      a = hop.a; b = hop.b; u = a === b ? 0 : min(1, (t - hop.since) / HOP); r = t - hop.since - HOP;
+    } else {
+      const way = [0, 1, 2, 3, 4, 3, 2, 1], q = t % (way.length * (STAY + HOP)), i = floor(q / (STAY + HOP));
+      r = q - i * (STAY + HOP); u = max(0, (r - STAY) / HOP); a = way[i]; b = way[(i + 1) % way.length];
+    }
+    const A = hop.at[a], B = hop.at[b];
     if (hop.on !== (u ? -1 : a)) { hop.on = u ? -1 : a; hop.items.forEach((el, k) => el.classList.toggle('on', k === hop.on)); }
     const low = me(-13, 10, [[-8, 64], [-20, 74]], [[4, 66], [-8, 80]], -9, 9), air = me(4, 5, [[-15, 30], [-27, 18]], [[23, 30], [33, 16]], [[-13, 90], [11, 86]]), from = ACTS[a](t)[0], to = ACTS[b](t)[0];
     let man = !u ? from : u < 0.22 ? blend(from, low, ease(u / 0.22)) : u < 0.5 ? blend(low, air, ease((u - 0.22) / 0.28)) : u < 0.8 ? blend(air, low, ease((u - 0.5) / 0.3)) : blend(low, to, ease((u - 0.8) / 0.2));
     const v = min(1, max(0, (u - 0.2) / 0.6)), down = abs(B[1] - A[1]) > 40, x = mix(A[0], B[0], v) - (down ? 46 * sin(PI * v) : 0), y = mix(A[1], B[1], v) - (down ? 20 : 180) * v * (1 - v);
-    const things = ACTS.flatMap((f, k) => move(fade(f(t)[1], !u && k === a ? min(1, r * 4) : 0), ...hop.at[k]));
+    const things = ACTS.flatMap((f, k) => move(fade(f(t)[1], !u && k === a ? min(1, max(0, r * 4)) : 0), ...hop.at[k]));
     return [...shift(man, x, y), ...things];
   }
 
@@ -120,6 +132,14 @@
     pacer(t) { const x = 66 + 40 * sin(t * 0.7), way = cos(t * 0.7) > 0, man = walk(RED, t * 5); return [...[14, 40, 66, 92, 118].map((q, i) => line(q < x === way ? GOLD : TAN, 3.4, [q - 6, 106], [q + 6, 106])), ...move(way ? man : flip(man, 0), x, 0), ball(TAN, 2.6, x + 15, 2, 2.4), ball(TAN, 2.6, x + 22, -7, 3.6), ...spin([ball(GOLD, 3, x + 38, -22, 9), ...[0, 1, 2, 3, 4, 5].map(i => line(GOLD, 3.4, [x + 38 + cos(i * PI / 3) * 10, -22 + sin(i * PI / 3) * 10], [x + 38 + cos(i * PI / 3) * 14, -22 + sin(i * PI / 3) * 14]))], t, x + 38, -22)]; },
     // a call: they show, the others tell
     caller(t) { const a = (t * 0.5) % 2 < 1, face = (x, y, c) => [box(CREAM, 3.2, x, y, 46, 40), ball(c, 3.4, x + 23, y + 15, 7), curve(c, 3.6, [x + 9, y + 38], [x + 13, y + 28], [x + 23, y + 26], [x + 33, y + 28], [x + 37, y + 38])]; return [...sit(RED, 34, [[44, 58], [60, 60]], [[48, 54], [64, 58 + 2 * sin(t * 10)]]), ...desk(54, 100), ...laptop(84), ...face(114, -10, GOLD), ...face(114, 42, CREAM), ...fade(say(70, 0, 34), a ? 1 : 0), ...fade(say(190, 8, 34, CREAM), a ? 0 : 1)]; },
+    // draws it on a big sheet
+    sketcher(t) { const q = (t * 0.35) % 1, n = q * 4, L = [[92, 18, 138], [92, 30, 122], [92, 42, 132]], i = min(2, floor(n)), k = min(1, n - i), l = L[i], x = mix(l[0], l[2], k), y = l[1]; return [line(TAN, 3.2, [92, 58], [84, 105]), line(TAN, 3.2, [138, 58], [146, 105]), box(CREAM, 3.4, 80, 4, 70, 54), ...L.slice(0, i + 1).map((m, j) => line(GOLD, 3, [m[0], m[1]], [j < i ? m[2] : max(m[0] + 1, x), m[1]])), line(GOLD, 3.6, [x, y], [x - 11, y + 8]), ...who(RED, 46, 0, 3, [[32, 50], [27, 66]], [[62, 52], [x - 11, y + 8]], [36, 56])]; },
+    // not one more
+    fedup(t) { const w = 3 * sin(t * 4); return [...[[22, -8], [52, -22], [84, -22]].flatMap(([x, y], i) => [box(CREAM, 3, x + 2, y + 2 * sin(t * 2 + i), 22, 17), line(CREAM, 2.2, [x + 7, y + 8 + 2 * sin(t * 2 + i)], [x + 19, y + 8 + 2 * sin(t * 2 + i)])]), box(GOLD, 3, 116, -8, 24, 19, BROWN), ...cross(RED, 3.6, 128, 1.5, 5), ...who(RED, 80, 0, 0, [[62, 56], [48, 46 + w]], [[98, 56], [112, 46 + w]], [71, 89])]; },
+    // ten times: from no to yes
+    rating(t) { const n = floor(t * 1.1) % 4, P = [3, 1, 4]; return [box(CREAM, 3.4, 22, -4, 116, 108), ...[0, 1, 2].flatMap(j => [line(CREAM, 2.4, [36, 12 + j * 32], [j === 1 ? 104 : 88, 12 + j * 32]), ...[0, 1, 2, 3, 4].map(i => ball(GOLD, 2.8, 42 + i * 19, 25 + j * 32, 5.4, j < n && P[j] === i ? GOLD : 'none'))])]; },
+    // six scales, and how much of each
+    scales(t) { return [0, 1, 2, 3, 4, 5].flatMap(i => { const x = 76 + 40 * sin(t * 0.9 + i * 1.7), y = 2 + i * 19; return [line(CREAM, 3, [20, y], [140, y]), line(CREAM, 3, [20, y - 4], [20, y + 4]), line(CREAM, 3, [140, y - 4], [140, y + 4]), ball(GOLD, 3.2, x, y, 5.6, BROWN)]; }); },
     // the story of Roma
     day1(t) { const w = 6 * sin(t * 7); return [...who(RED, 90, 0, 0, [[76, 52], [82, 66]], [[106, 34], [112 + w, 12]], [81, 99]), box(GOLD, 2.8, 86, 48, 8, 10, BROWN), ...who(CREAM, 40, 0, 0, [[24, 34], [18 - w, 12]], [[56, 50], [66, 58]], [31, 49]), ...who(CREAM, 140, 0, 0, [[124, 50], [114, 58]], [[156, 34], [162 + w, 12]], [131, 149]), line(TAN, 2.6, [22, -20], [90, -13], [158, -20]), ...[0, 1, 2, 3, 4, 5].map(i => { const x = 28 + i * 23, y = -19 + 5 * sin(PI * (i + 0.5) / 6.2); return closed([i % 2 ? GOLD : RED, 2.6, [[x, y], [x + 14, y + 0.5], [x + 7, y + 13], [x, y]]], i % 2 ? '#8a6330' : BRICK); })]; },
     day2(t) { const b = 2 * sin(t * 3); return [...sit(RED, 40, [[50, 58], [66, 62]], [[54, 34], [48, 24 + b * 0.6]]), ...desk(60, 146), ...screen(80, 8, 56, 44), ...folder(108, 27, 1, GOLD), ...query(GOLD, 60, -6 + b)]; },
@@ -195,6 +215,7 @@
   const show = c => draw(c.el, c.nodes, c.fig(c.time).map(s => filled(s) ? s : closed(s, 'none')));
   if (hop.el) { place(); new ResizeObserver(() => { place(); cast.filter(c => c.el === hop.el).forEach(show); }).observe(hop.el); }
   cast.forEach(show);
+  if (still.matches) hop.items.forEach(el => el.addEventListener('click', () => cast.filter(c => c.el === hop.el).forEach(show)));
   const eye = new IntersectionObserver(es => { for (const e of es) cast.find(c => c.el === e.target).seen = e.isIntersecting; }, { rootMargin: '60px' });
   cast.forEach(c => eye.observe(c.el));
   let last = 0;

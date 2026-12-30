@@ -24,7 +24,7 @@
 /* the problem */
 .odd{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:3rem;align-items:center}
 .odd .doodle{width:100%}
-#problem .plain{margin-top:1.6rem;row-gap:.8rem}#problem .plain li{margin:0}
+#problem .plain{margin-top:1.6rem;row-gap:.8rem}.case .plain li{margin:0}
 /* a storyboard, small and without frames */
 .days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 2.6rem;margin:1.4rem 0 0;padding:0;list-style:none}
 .days li{position:relative}
@@ -54,9 +54,20 @@
 .big.near :is(rect,path){vector-effect:non-scaling-stroke}
 
 /* the process: pictures of one height side by side, and each opens full page */
-#role figure{margin:0}#role [role=tabpanel]{margin-top:1.6rem}#role [role=tabpanel] .fin{display:none}
+#role .track{margin-top:7rem}#role figure{margin:0}#role [role=tabpanel]{margin-top:1.6rem}#role [role=tabpanel] .fin{display:none}
 /* the five steps are tabs, and two of them have tabs of their own, which are quieter */
-.scenes.outer button{text-wrap:balance}.scenes.outer b{font-size:1.5rem}.outer b span{margin-right:.2rem;color:#c8583a}
+.part:has(+.outro)>.fin:last-child{display:none}
+.stops [role=tablist]{--g:1.2rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);align-items:start}.stops .dot{margin:0 auto}.stops .sketch{display:none}
+.stops button{position:relative;display:block;padding:0 0 .4rem;border:0;background:none;color:#b3a18c;font:500 1.06rem/1.4 var(--sans);text-align:center;text-wrap:balance;cursor:pointer;transition:color .3s}
+.stops button+button::before{content:"";position:absolute;top:calc(var(--s)/2);left:calc(var(--s)/2 - 50% - var(--g) + .45rem);right:calc(50% + var(--s)/2 + .45rem);border-top:2px dashed #a58a6d;filter:url(#chalk)}
+.stops b{display:block;margin:.9rem 0 .15rem;color:inherit;font:1.42rem/1.25 var(--serif)}.stops .says{display:block}
+.stops button:hover,.stops [aria-selected=true]{color:var(--cream)}.stops [aria-selected=true] b{color:var(--gold)}
+.stops button:hover .dot::before{border-color:var(--gold)}.stops [aria-selected=true] .dot{color:#1c1a16}.stops [aria-selected=true] .dot::before{border-color:var(--gold);background:var(--gold)}
+.stops>.fig{pointer-events:none}
+.days.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:2rem 2.2rem;margin-top:2.2rem}.days strong{font-weight:600}
+.days.five .to{width:1.5rem;right:calc(100% + .35rem)}
+.grew{display:grid;grid-template-columns:minmax(0,1fr) 2.2rem minmax(0,1.25fr);gap:1rem;align-items:center}.grew .to{position:static;width:100%;margin:0 0 1.8rem;color:var(--gold);overflow:visible;filter:url(#chalk)}
+.case .onward{margin-top:1.8rem}.did.four{margin-top:2rem}
 .scenes.inner{gap:1rem 1.6rem}.scenes.inner button{padding:.6rem 0 .3rem}.scenes.inner button::before{height:1px}.scenes.inner button::after{height:2px}.scenes.inner b{font:600 1.06rem/1.4 var(--sans)}
 .ways-of{display:flex;flex-wrap:wrap;gap:.4rem 1.9rem;margin:0 0 1.6rem;padding:0;list-style:none;font-size:1.06rem;line-height:1.45;color:var(--soft)}
 .ways-of li{position:relative;margin:0;padding-left:1.1rem}.ways-of li::before{content:"";position:absolute;left:0;top:.55em;width:.42rem;height:.42rem;border-radius:50%;background:var(--gold)}
@@ -79,7 +90,9 @@
   .shelf{grid-template-columns:minmax(0,1fr)!important}.duo,.trey,.halves,.themes,.path,.turned{grid-template-columns:minmax(0,1fr)}.path{gap:2.6rem}.turned{gap:1.4rem}
   #step-affinity .shelf>:first-child{max-width:15rem}
   .path li+li::before{content:"↓";right:auto;left:0;top:-2.2rem}
-  .scenes.outer>:last-child{grid-column:1/-1}.ways-of{display:grid;grid-template-columns:auto auto;justify-content:start;gap:.4rem 1.4rem}
+  .stops{--s:3.4rem}.stops [role=tablist]{--g:.3rem}.stops button{font-size:.95rem}.stops b{margin-top:.6rem;font-size:1.02rem}.stops .says{display:none}#role .stops{margin-top:6.4rem}
+  .days.five{grid-template-columns:repeat(2,minmax(0,1fr))}.grew{grid-template-columns:minmax(0,1fr)}.grew .to{width:1.8rem;margin:0 auto;rotate:90deg}
+  .ways-of{display:grid;grid-template-columns:auto auto;justify-content:start;gap:.4rem 1.4rem}
   .odd{grid-template-columns:minmax(0,1fr);gap:1.4rem}.odd .doodle{width:11rem;margin:0 auto}
   .days{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 2.2rem}.days .to{right:calc(100% + .3rem);width:1.5rem}.days li:nth-child(odd) .to{display:none}
   .would,.then-so{grid-template-columns:minmax(0,1fr)}
