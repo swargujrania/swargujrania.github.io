@@ -216,24 +216,28 @@
     }).filter(l => l.ch.trim());
   }
 
-  // Strolls beside the heading, slower and slower, sits down, lies back and sleeps; then up again and back.
+  // carries three boxes along the line, puts them down and sleeps beside them, then takes them back
   function stroller(t) {
     t = max(0, t - since.work);
-    const WALK = 4.6, ROUND = 13.4, trip = Math.floor(t / ROUND), s = still.matches ? 9 : t % ROUND, way = trip % 2 && !still.matches ? -1 : 1;
-    const u = min(1, s / WALK), gone = 1 - (1 - u) ** 1.7, x = way > 0 ? mix(56, 440, gone) : mix(440, 56, gone), tired = span(u, 0.35, 1);
-    const sit = span(s, WALK + 0.2, WALK + 1) - span(s, 12.4, 13.2), lie = span(s, WALK + 1.4, WALK + 2.2) - span(s, 11.5, 12.3);
-    const p = gone * 30, breath = lie * sin(t * 2.2), nap = span(s, 7.4, 7.8) - span(s, 11.2, 11.5), W = 3.6;
-    const foot = q => [13 * cos(q) * (1 - 0.4 * u), -7 * max(0, -sin(q)) * (1 - 0.5 * tired)];
+    const ROUND = 18.2, trip = Math.floor(t / ROUND), s = still.matches ? 13 : t % ROUND, dir = trip % 2 && !still.matches ? -1 : 1, old = trip && !still.matches ? -dir : dir, W = 3.6;
+    const u = min(1, max(0, (s - 2.4) / 4.6)), gone = 1 - (1 - u) ** 1.5, x = dir > 0 ? mix(56, 440, gone) : mix(440, 56, gone), p = gone * 10 * PI;
+    const held = span(s, 0.9, 1.8) - span(s, 7.2, 8.1), low = span(s, 0, 0.8) - span(s, 0.95, 1.8) + span(s, 7.2, 8.1) - span(s, 8.2, 8.9), grip = span(s, 0.3, 0.8) - span(s, 8.1, 8.5);
+    const front = mix(old, dir, span(s, 1.8, 2.3)), face = mix(front, -dir, span(s, 8.9, 9.3) - span(s, 17.4, 17.8));
+    const sit = span(s, 9.4, 10.2) - span(s, 16.5, 17.3), lie = span(s, 10.4, 11.2) - span(s, 15.6, 16.4), nap = span(s, 11.4, 11.9) - span(s, 15.2, 15.6), breath = lie * sin(t * 2.2);
     const pose = (hip, neck, head, legs, arms) => [...arms.map(a => [RED, W, a]), [RED, W, [neck, hip]], ...legs.map(l => [RED, W, l]), [CREAM, W * 0.85, ...head, 9.5]];
-    const hip = [0, -37 - abs(sin(p))], neck = [2 + 9 * tired, -66 + 5 * tired], hang = q => [neck, [neck[0] + 6 * sin(q) - 2, -50 + 4 * tired], [neck[0] + 12 * sin(q) * (1 - tired) + 5, -35 + 6 * tired]];
-    const step = q => { const f = foot(q); return [hip, knee(hip, f, 20, 20, 1), f, add(f, 7, 0)]; };
-    const walk = pose(hip, neck, [neck[0] + 3 + 5 * tired, neck[1] - 13 + 5 * tired], [step(p + PI), step(p)], [hang(p), hang(p + PI)]);
+    const hip = [mix(0, -11, low), mix(-37 - abs(sin(p)), -22, low)], neck = [mix(1, 7, low), mix(-66, -47, low)];
+    const off = mix(33, 26, held), base = -33 * held + held * abs(sin(p)) * 1.5, hold = [mix(off - 11, off - 3, held), base + mix(-7, 1, held)];
+    const arm = i => [neck, [mix(neck[0] - 3 + 4 * i, (neck[0] + hold[0]) / 2 - 3, grip), mix(neck[1] + 16, (neck[1] + hold[1]) / 2 + 6, grip)], [mix(neck[0] - 5 + 9 * i, hold[0] + 3 * i, grip), mix(neck[1] + 31, hold[1], grip)]];
+    const step = q => { const f = [9 * cos(q), -6 * max(0, -sin(q))]; return [hip, knee(hip, f, 20, 20, 1), f, add(f, 7, 0)]; };
+    const walk = pose(hip, neck, [neck[0] + 2 + 3 * low, neck[1] - 13], [step(p + PI), step(p)], [arm(0), arm(1)]);
     const down = pose([0, -5], [-7, -34], [-3, -47], [[[0, -5], [16, -25], [27, 0], [34, 0]], [[0, -5], [20, -20], [34, 0], [41, 0]]], [[[-7, -33], [-17, -17], [-19, 0]], [[-7, -33], [7, -24], [17, -22]]]);
     const flat = pose([8, -5], [-24, -7 - breath], [-37, -11 - breath * 0.5], [[[8, -5], [25, -26], [36, 0], [43, 0]], [[8, -5], [32, -4], [54, -2], [57, -9]]], [[[-24, -8], [-34, -24], [-46, -10]], [[-24, -8], [-13, -13 - breath], [0, -9 - breath]]]);
-    const zs = [0, 1].map(i => { const q = (t * 0.45 + i * 0.5) % 1, r = 3 + 3.5 * q, a = -46 - 16 * q - 4 * i, b = -30 - 40 * q, w = 2.4 * nap * sin(PI * q); return [GOLD, w, [[a - r, b - r], [a + r, b - r], [a - r, b + r], [a + r, b + r]]]; });
-    const me = [...blend(blend(walk, down, sit), flat, lie), ...zs];
-    const placed = me.map((l, i) => l.length === 5 ? [l[0], l[1], x + way * l[2], 92 + l[3], l[4]] : [l[0], l[1], l[2].map(q => [x + (i > 5 ? q[0] + (way < 0 ? 92 : 0) : way * q[0]), 92 + q[1]])]);
-    return unless('work', [[TAN, 2.6, [[14, 94], [170, 95.5], [340, 94], [506, 95.5]]], ...placed], 1);
+    const at = x + face * 33 * sit, me = blend(blend(walk, down, sit), flat, lie).map(l => l.length === 5 ? [l[0], l[1], at + face * l[2], 92 + l[3], l[4]] : [l[0], l[1], l[2].map(q => [at + face * q[0], 92 + q[1]])]);
+    const zs = [0, 1].map(i => { const q = (t * 0.45 + i * 0.5) % 1, r = 3 + 3.5 * q, a = at + face * (-32 - 8 * q - 4 * i), b = 60 - 40 * q, w = 2.4 * nap * sin(PI * q); return [GOLD, w, [[a - r, b - r], [a + r, b - r], [a - r, b + r], [a + r, b + r]]]; });
+    // the boxes wait on the line while he is in another section
+    const here = host === 'work' || still.matches, bx = here ? x + front * off : 89, by = here ? 92 + base : 92, sway = here ? held * sin(p) : 0;
+    const boxes = [[24, 14, 0], [20, 12, 14], [16, 11, 26]].flatMap(([w, h, y], i) => { const l = bx + sway * i * 0.9 - w / 2 + [0, 1, -1][i], b = by - y; return [closed([GOLD, 2.6, [[l, b], [l, b - h], [l + w, b - h], [l + w, b], [l, b]]], '#4a3820'), [TAN, 2, [[l + w / 2, b - h], [l + w / 2, b - h + 5]]]]; });
+    return unless('work', [[TAN, 2.6, [[14, 94], [170, 95.5], [340, 94], [506, 95.5]]], ...me, ...zs, ...boxes], 1, 9);
   }
 
   /* Two of them sit on a row of tabs, on the lit one: when another is lit they get up and hop there, from
@@ -623,7 +627,7 @@
       redraw(sitter);
       const f = b.dataset.f;
       const swap = () => {
-        for (const c of cards) c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f);
+        for (const c of cards) c.hidden = !c.dataset.tags.split(' ').includes(f);
       };
       swap();
       if (!still.matches) cards.filter(c => !c.hidden).forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
