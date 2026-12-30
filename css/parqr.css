@@ -128,12 +128,14 @@
 .both{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 3rem;margin:1rem 0 0;padding:0;list-style:none}
 .both li{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:1.2rem;align-items:center}
 .both .fig{width:100%;height:5rem}.case .both p{margin:0;font-size:1.06rem;line-height:1.5}
-/* what changed, in two numbers */
-.gains{display:grid;grid-template-columns:1fr 1.5fr;gap:1.4rem 3rem;margin:1.1rem 0 0}
+/* what changed, in three numbers */
+.gains{display:grid;grid-template-columns:1.5fr 1.15fr 1fr;gap:1.4rem 2.4rem;margin:1.1rem 0 0}
 .gains div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding-top:1rem;border-top:1.5px solid #55443c}
 .gains dd{margin:0;color:var(--gold);font:2.7rem/1.1 var(--serif)}
-.gains dd i{margin:0 .15em;color:var(--coral);font-style:normal;font-size:.75em}
 .gains dt{margin-top:.5rem;color:var(--paper);font-size:1.06rem;line-height:1.45}
+.case .source{margin-top:1.1rem;color:var(--mute);font-size:.98rem}
+/* the first screen of the prototype is twice as wide as it is high */
+.wide iframe{aspect-ratio:2/1;min-height:0!important;background:#fff}
 /* a dark card, as on LuminAI */
 .mine{margin-top:3rem;padding:1.7rem 2.2rem 2rem;border-radius:.7rem;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43}
 .case .mine .next{margin-top:0}
