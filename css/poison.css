@@ -36,7 +36,6 @@
 .framed.night img{mix-blend-mode:lighten;margin-inline:auto}
 .row{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem;align-items:start;margin-top:1.6rem}.row .framed{margin:0}
 .ic{display:inline-block;height:1.7em;width:auto;margin:0 .15em;vertical-align:-.45em}
-.case em{color:#f0808a;font-style:normal}
 .bare{display:block;max-width:100%;height:auto;margin:0 auto;mix-blend-mode:lighten}
 .swatches{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 .swatches div{display:flex;height:11rem;border-radius:.4rem;overflow:hidden;box-shadow:0 0 0 1.5px #5b4e43}.swatches i{flex:1;transition:flex .4s var(--ease)}.swatches i:hover{flex:1.8}
