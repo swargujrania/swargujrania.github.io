@@ -81,24 +81,26 @@
 .papers figure::before{content:"";position:absolute;z-index:1;left:calc(50% - 2.6rem);top:-.75rem;width:5.2rem;height:1.5rem;background:#cdbda5d9;rotate:-2deg;clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0)}
 
 /* ---------- sticky notes and what was written under them ---------- */
+.clusters{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:1.8rem;margin-top:1.8rem;align-items:start}
 .pad{--c:var(--note);display:grid;place-content:center;width:8rem;min-height:6.4rem;margin:0 auto;padding:.6rem;background:url(../img/site/grain.png) 0 0/160px,linear-gradient(#00000012 0 18%,#0000 18.5%),linear-gradient(160deg,#ffffff1f,#0000 60%),var(--c);background-blend-mode:soft-light,normal,normal,normal;color:#231a12;font:700 1.5rem/1.05 var(--hand);text-align:center;box-shadow:0 .1rem .2rem #0004,0 .6rem .9rem -.3rem #0009;rotate:-2.5deg;transition:rotate .4s var(--ease)}
-.pad:hover{rotate:0deg}.voices li:nth-child(2) .pad{rotate:2deg}
+.pad:hover{rotate:0deg}.lean .pad{rotate:2deg}
 .pad.red{--c:#d9583b}.pad.blue{--c:var(--blue)}
-
-.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem;margin:1.6rem 0 0;padding:0;list-style:none;text-align:center}
-.case .voices p:not(.pad){margin:1.1rem 0 0;color:var(--paper);font-size:1.06rem;line-height:1.45;text-wrap:balance}
-.case .voices .pad{margin:0 auto;color:#231a12;font:700 1.5rem/1.05 var(--hand)}
-.case .voices p+p+p{padding-top:1.1rem;border-top:1.5px solid #463a33}
-.case .minor.mid{margin-top:1.8rem;text-align:center}
+.clusters ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.clusters li{flex:1 1 40%;display:grid;place-content:center;padding:.55rem .7rem;border:1.5px solid #6d5c4e;border-radius:.4rem;font-size:.98rem;line-height:1.35;text-align:center;color:var(--soft)}
+.pads{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem;margin:2.2rem 0 0;padding:0;list-style:none}
+.pads .pad{width:7rem;min-height:5.4rem;margin:0;font-size:1.3rem}.pads .pad:nth-child(2n){rotate:2deg}
 
 /* ---------- how often each thing came up ---------- */
-/* one scale for both lists: --w is how much of the answers it is */
-.ranks{align-items:start;margin-top:1.7rem}.case .ranks .kind{margin-top:0}.ranks ol{margin:1rem 0 0;padding:0;list-style:none}
-.ranks ol li{display:grid;grid-template-columns:13.6rem minmax(0,1fr);gap:.9rem;align-items:center;min-height:2.1rem;padding:.2rem 0;box-sizing:border-box;color:var(--paper);font-size:1.06rem;line-height:1.3}
-.ranks ol li::after{content:"";width:calc(var(--w)*1%/.323);height:.85rem;border-radius:0 4px 4px 0;background:#7d6a5a}
-.ranks .pick{color:var(--cream);font-weight:600}.ranks .pick::after{background:var(--gold)!important}
-.asked{margin:1.3rem 0 0;padding:0;list-style:none}.asked li{padding:.45rem 0 .45rem 1rem;border-left:2px solid #5b4e43;color:var(--soft);font-size:1.06rem;font-style:italic;line-height:1.4}
-.key i{display:inline-block;width:1.4rem;height:.75rem;margin-right:.5rem;border-radius:0 4px 4px 0;background:var(--gold)}
+.strip{display:flex;gap:.25rem;margin:1.6rem 0 0;padding:.6rem;list-style:none}
+.strip li{flex:var(--w) 1 0;min-width:0;display:grid;place-content:center;height:10.4rem;padding:.4rem;background:var(--c);color:var(--ink);font-size:.98rem;font-weight:500;line-height:1.3;text-align:center;transform-origin:bottom;transition:filter .25s}
+.strip li:hover{filter:brightness(1.1)}
+.strip .dark{color:#fff8ea}
+.strip .up-text{transform-origin:center;padding:.2rem;writing-mode:vertical-rl;rotate:180deg}
+.strip .pick{outline:2px dashed var(--cream);outline-offset:4px;z-index:1}
+.strip .pick+.pick{margin-left:.55rem}.strip li:not(.pick)+.pick{margin-left:.55rem}.strip .pick+li:not(.pick){margin-left:.55rem}
+.quotes{display:grid;grid-template-columns:1.3fr 1.3fr .8fr 1.1fr;gap:1.4rem;margin:1rem 0 0;padding:0 .6rem}
+.quotes div{border-top:3px solid var(--c);padding-top:.6rem}.quotes dt{color:var(--gold);font:1.14rem/1.3 var(--serif)}
+.quotes dd{margin:.35rem 0 0;font-size:1rem;font-style:italic;line-height:1.4;color:var(--soft)}
 
 /* ---------- what to recommend ---------- */
 .ideas{display:grid;grid-template-columns:1.35fr 1fr;gap:2.6rem;margin-top:.4rem}.case .ideas .kind{margin-top:0}
@@ -206,7 +208,7 @@
   @media(min-width:700px){.shipped .keys.across.tags li{font-size:.95rem;max-width:6.2rem}}
   .case .next{scroll-margin-top:7rem}
   .fan{grid-template-columns:10.5rem 4.4rem minmax(0,1fr)}
-  .beside{gap:1.8rem}.ranks ol li{grid-template-columns:9.4rem minmax(0,1fr)}
+  .beside{gap:1.8rem}
 }
 @media(max-width:699px){
   .first>.live{max-width:22rem;margin:1.8rem auto 1.4rem}
@@ -214,13 +216,16 @@
   .quad,.quad.five,.trio{grid-template-columns:1fr 1fr;font-size:1.02rem}
   :is(.quad.five,.trio)>li:last-child:nth-child(odd){grid-column:1/-1}
   .flowhead{display:block}.flowhead .fig{width:10rem;height:6rem;margin-top:1rem}
-  .beside,.beside.even,.beside.wide,.beside.narrow,.beside.table,.row:not(.keep),.papers,.papers.three,.voices,.ideas{grid-template-columns:minmax(0,1fr)}
+  .beside,.beside.even,.beside.wide,.beside.narrow,.beside.table,.row:not(.keep),.papers,.papers.three,.clusters,.ideas{grid-template-columns:minmax(0,1fr)}
   .beside{gap:1.6rem}.beside .fig{height:6.2rem}
   .row.keep{gap:.8rem}
   .fan{display:block}.fan>svg{display:none}.hub{min-height:0;padding:1.2rem 1rem}.crowded{padding-top:8.8rem}
   .fan ul,.fan.cols ul{grid-template-columns:1fr;grid-auto-rows:auto;margin:.4rem 0 0 1.2rem;border-left:2px dashed #a58a6d}
   .fan li{position:relative;padding:.7rem 0 .2rem 1.5rem}.fan li::before{content:"";position:absolute;left:0;top:1.4rem;width:1rem;border-top:2px dashed #a58a6d}
-  .voices{gap:2rem}.ideas{gap:1.8rem}.ideas div:first-child li{padding:.7rem .5rem}.ranks ol li{grid-template-columns:11.4rem minmax(0,1fr)}
+  .strip{flex-direction:column}.strip li,.strip .up-text{transform-origin:center;flex:none;height:auto;min-height:2.6rem;width:max(calc(var(--w)*2.6%),9.5rem);max-width:100%;padding:.4rem .8rem;writing-mode:horizontal-tb;rotate:none;place-content:center start;text-align:left}
+  .strip li{margin:0!important}.strip .pick+.pick{margin-top:.5rem!important}.strip br{display:none}
+  .quotes{grid-template-columns:1fr 1fr}
+  .ideas{gap:1.8rem}.ideas div:first-child li{padding:.7rem .5rem}
   .stats{font-size:.96rem}.stats :is(th,td){padding-left:.45rem}
   .both,.gains,.shipped{grid-template-columns:minmax(0,1fr)}.shipped>div+div{margin-top:2.2rem}.mine{padding:1.4rem 1.3rem 1.6rem}
   .role{grid-template-columns:minmax(0,1fr)}.role .fig{width:10rem;height:8.4rem;margin:0 auto}.role{gap:1.6rem}
