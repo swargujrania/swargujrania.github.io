@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
   <link rel="stylesheet" href="../css/case-four.css?v=1">
-  <link rel="stylesheet" href="../css/repo.css?v=3">
+  <link rel="stylesheet" href="../css/repo.css?v=4">
   <link rel="stylesheet" href="../css/scenes.css?v=1">
 </head>
 
@@ -63,9 +63,9 @@
         <p id="toc-h">Contents</p>
         <ol>
             <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#role">02 / Process<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#problem">03 / Problem Space<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#solution">04 / Our Solution<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#problem">02 / Problem<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#solution">03 / Solution<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#role">04 / Process<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
             <li><a href="#curtains">05 / Behind The Curtains<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
         </ol>
       </nav>
@@ -115,71 +115,50 @@
           </ul>
         </div>
       </div>
-      <section id="role" class="part" aria-labelledby="h2">
-        <h2 id="h2"><span>02 /</span> Process</h2>
-        <p>We evaluated the status quo of different research repositories housed in Focus Brands to find gaps in harvest, consumption, organization and communication of research artifacts.</p>
-        <div class="beside even">
-          <div class="fan" style="grid-template-columns:8.5rem 4rem 1fr;margin:0">
-          <p class="hub" style="margin:auto 0">Research</p>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M2 50C40 50 50 12.5 98 12.5M2 50C40 50 50 37.5 98 37.5M2 50C40 50 50 62.5 98 62.5M2 50C40 50 50 87.5 98 87.5"/></svg>
-          <ul>
-            <li>Harvest</li>
-            <li>Consumption</li>
-            <li>Organization</li>
-            <li>Communication</li>
-          </ul>
-        </div>
-          <div class="live"><svg class="fig" data-fig="plugger" viewBox="0 -6 192 116" aria-hidden="true"></svg></div>
-        </div>
-        <p style="margin-top:2rem">Once the gaps were identified, we designed <b>different extensions for their current platforms</b> to bridge these. The aim was to enhance users’ productivity, while keeping the learning curve of adapting to a new platform gradual.</p>
-        <div class="track">
-          <ol>
-            <li><span class="dot">1</span><h4>Research</h4><ul><li>Secondary research</li><li>Open Interviews</li><li>Semi-structured Interviews</li><li>Remote Observation</li><li>Cognitive Walkthrough</li></ul></li>
-            <li><span class="dot">2</span><h4>Analyze</h4><ul><li>Task Analysis</li><li>Affinity mapping</li><li>Empathy Mapping</li><li>User Persona</li></ul></li>
-            <li><span class="dot">3</span><h4>Ideate</h4><ul><li>Narrative walkthrough</li><li>Storyboarding</li><li>Brainstorming</li><li>Idea synthesis</li><li>Designed alternatives</li></ul></li>
-            <li><span class="dot">4</span><h4>Design</h4><ul><li>Concept Sketching</li><li>Paper prototype</li><li>Wireframes</li><li>User flows</li><li>System design</li><li>Interactive prototype</li></ul></li>
-            <li><span class="dot">5</span><h4>Test</h4><ul><li>Task-based User Testing</li><li>Usability Testing (SUS)</li><li>NASA TLX</li><li>Learnability assessment</li><li>Prototype Refinement</li></ul></li>
-          </ol>
-          <svg class="fig" data-fig="steps" viewBox="0 0 10 10" aria-hidden="true"></svg>
-        </div>
-      </section>
-      <section id="problem" class="part" aria-labelledby="h3">
-        <h2 id="h3"><span>03 /</span> Problem Space</h2>
-        <p>With every brand managing research its own way, it is difficult to define and enforce a singular process, or toolset, for managing &amp; accessing internal research collections, leading to problems like:</p>
-        <ul class="quad">
-          <li class="live"><svg class="fig" data-fig="copies" viewBox="6 -14 124 124" aria-hidden="true"></svg>Redundant research artifacts</li>
-          <li class="live"><svg class="fig" data-fig="seeker" viewBox="-6 -2 148 112" aria-hidden="true"></svg>Difficulty in searching</li>
-          <li class="live"><svg class="fig" data-fig="tosser" viewBox="4 -30 150 140" aria-hidden="true"></svg>Lack of organization</li>
-          <li class="live"><svg class="fig" data-fig="backs" viewBox="-12 -34 166 144" aria-hidden="true"></svg>Lack of collaboration, communication &amp; sharing</li>
-        </ul>
-        <p style="margin-top:2.4rem">For this, Focus Brands partnered with <b>Georgia Tech’s HCI program</b> to re-envision their internal knowledge management system, from ground up. It was aimed at:</p>
-        <p class="slip">Identifying potential methods of consolidating research artifacts across the company into a <b>single repository</b> that is <b>sharable, accessible and evident</b> for potential business decisions.</p>
-        <p>The current users of the research infrastructure at Focus Brands is a large, mixed population that includes brand managers, marketing directors, customer analytics teams, and many others.</p>
-        <div class="beside wide">
-          <div><p>Teams at Focus Brands vary in their approach towards research storage through the usage of <b>different tools, folder structures, and naming convention</b>. This variance in approach has made the process of finding relevant research artifacts across the company difficult, as it often requires a lot of intuition in folder navigation, keyword searching, and word-of-mouth investigation.</p></div>
+      <section id="problem" class="part" aria-labelledby="h2">
+        <h2 id="h2"><span>02 /</span> Problem</h2>
+        <div class="odd">
+          <p>Brand managers, marketing directors and analytics teams all rely on research, but each team stores it with <b>its own tools, folder structures and names</b>. Finding the right file takes intuition, guessing at keywords and asking around.</p>
           <svg class="doodle" viewBox="0 0 300 80" role="img" aria-label="A circle is not a triangle, and a triangle is not a square"><path class="ink c-gold" stroke-width="3" fill="#4a3820" style="fill:#4a3820" d="M36 6C57 5 70 20 69 40C68 60 54 73 35 72C16 71 4 58 5 38C6 19 18 6 38 7"/><path class="ink c-cream" stroke-width="3" d="M86 34L108 33M86 46L108 45M104 24L90 56"/><path class="ink c-red" stroke-width="3" style="fill:#5a2c1f" d="M150 6L184 71L117 72Z"/><path class="ink c-cream" stroke-width="3" d="M194 34L216 33M194 46L216 45M212 24L198 56"/><path class="ink c-cream" stroke-width="3" style="color:#ecb873;fill:#2b2521" d="M230 8L294 7L295 72L231 71Z"/></svg>
         </div>
-        <p style="margin-top:2.2rem">For this, there is a need for <b>a centralized repository and a standardized procedure</b> for managing research artifacts</p>
-        <div class="fan">
-          <p class="hub" style="margin:auto 0">A centralized repository &amp; standardized interface would</p>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M2 50C40 50 50 10.0 98 10.0M2 50C40 50 50 30.0 98 30.0M2 50C40 50 50 50.0 98 50.0M2 50C40 50 50 70.0 98 70.0M2 50C40 50 50 90.0 98 90.0"/></svg>
-          <ul>
-            <li>Provide a single access point for research</li>
-            <li>Allow for faster and more efficient data gathering</li>
-            <li>Reduce the risk of losing artifacts when employees leave the company.</li>
-            <li>Streamline the process for finding &amp; accessing relevant research</li>
-            <li>Reduce the need to keep research in impermanent places like personal email.</li>
+        <ul class="quad">
+          <li class="live"><svg class="fig" data-fig="copies" viewBox="6 -14 124 124" aria-hidden="true"></svg>Redundant research</li>
+          <li class="live"><svg class="fig" data-fig="seeker" viewBox="-6 -2 148 112" aria-hidden="true"></svg>Difficult to search</li>
+          <li class="live"><svg class="fig" data-fig="tosser" viewBox="4 -30 150 140" aria-hidden="true"></svg>Lack of organization</li>
+          <li class="live"><svg class="fig" data-fig="backs" viewBox="-12 -34 166 144" aria-hidden="true"></svg>Little collaboration and sharing</li>
+        </ul>
+
+        <h3 class="next">A day in the life of a new employee</h3>
+        <ol class="days">
+          <li class="live"><svg class="fig" data-fig="day1" viewBox="8 -34 164 144" aria-hidden="true"></svg><p>Roma, new at Focus Brands, looks through his team’s shared drive.</p></li>
+          <li class="live"><svg class="fig" data-fig="day2" viewBox="10 -30 150 140" aria-hidden="true"></svg><p>He finds a useful project from another brand, but not who worked on it.</p></li>
+          <li class="live"><svg class="fig" data-fig="day3" viewBox="10 -30 170 140" aria-hidden="true"></svg><p>He emails people at that brand and waits.</p></li>
+          <li class="live"><svg class="fig" data-fig="day4" viewBox="6 -24 168 134" aria-hidden="true"></svg><p>A week passes without a reply.</p></li>
+          <li class="live"><svg class="fig" data-fig="day5" viewBox="20 -40 146 150" aria-hidden="true"></svg><p>He asks around the office, but nobody has a record of who made it.</p></li>
+          <li class="live"><svg class="fig" data-fig="day6" viewBox="20 -24 138 134" aria-hidden="true"></svg><p>He assumes that person has left, and their research with them.</p></li>
+          <li class="live"><svg class="fig" data-fig="day7" viewBox="20 -4 160 114" aria-hidden="true"></svg><p>So he buys the same data from a vendor.</p></li>
+        </ol>
+        <p class="minor">An illustrative story: it doesn’t show any actual Focus Brands system, data or people.</p>
+
+        <div class="mine need">
+          <h3 class="next">What they needed</h3>
+          <p><b>One central repository, and one standard way of managing research,</b> so that it’s sharable, accessible and evident when business decisions are made. It would:</p>
+          <ul class="would">
+            <li>Give everyone a single access point for research</li>
+            <li>Make gathering data faster and more efficient</li>
+            <li>Streamline finding and accessing relevant research</li>
+            <li>Keep research out of impermanent places like personal email</li>
+            <li>Lower the risk of losing files when employees leave</li>
+          </ul>
+          <ul class="then-so">
+            <li class="live"><svg class="fig" data-fig="riser" viewBox="4 -34 138 144" aria-hidden="true"></svg><b>Faster project turnaround</b></li>
+            <li class="live"><svg class="fig" data-fig="binner" viewBox="6 -6 136 116" aria-hidden="true"></svg><b>Less redundant research</b></li>
+            <li class="live"><svg class="fig" data-fig="sprint" viewBox="-16 -30 140 140" aria-hidden="true"></svg><b>More efficient employees</b></li>
           </ul>
         </div>
-        <p class="aside" style="margin-top:2.2rem">resulting into</p>
-        <ul class="trio">
-          <li class="live"><svg class="fig" data-fig="riser" viewBox="4 -34 138 144" aria-hidden="true"></svg>Increased project turnover</li>
-          <li class="live"><svg class="fig" data-fig="binner" viewBox="6 -6 136 116" aria-hidden="true"></svg>Lower redundant research</li>
-          <li class="live"><svg class="fig" data-fig="sprint" viewBox="-16 -30 140 140" aria-hidden="true"></svg>Improved employee efficiency</li>
-        </ul>
       </section>
-      <section id="solution" class="part" aria-labelledby="h4">
-        <h2 id="h4"><span>04 /</span> Our Solution</h2>
+      <section id="solution" class="part" aria-labelledby="h3">
+        <h2 id="h3"><span>03 /</span> Solution</h2>
         <p>We originally considered the idea of introducing a brand new centralized system for managing research artifacts. However, as our research progressed, it became evident that this approach would not quite resonate with Focus Brands employees, since they already need to work with multitude of tools. Our solution would be a mere add-on.</p>
         <p class="slip">Hence, we decided to retrofit our designs into their existing system as <b>“add-ons” or “plugins”</b></p>
         <p style="margin-top:2.2rem">For this research project, we developed add-ons for <b>Microsoft Sharepoint</b> because of:</p>
@@ -243,6 +222,34 @@
         <p class="swipe">Swipe sideways to see the whole diagram</p>
         <div class="pan" tabindex="0" role="group" aria-label="User flow: Auto-organization"><h4>Auto-organization</h4><svg viewBox="0 0 1200 680" role="img" aria-label="A right click opens the options, then come organization suggestions, moving files based on suggestions, and a success report."><image href="../img/ResearchRepo/s/s4-f21.jpg" x="0" y="240" width="290" height="163" preserveAspectRatio="none"/><rect x="0" y="240" width="290" height="163"/><text x="145" y="429">Right click action</text><image href="../img/ResearchRepo/s/s4-f20.jpg" x="440" y="0" width="290" height="163" preserveAspectRatio="none"/><rect x="440" y="0" width="290" height="163"/><text x="585" y="189">Choose options when organizing</text><image href="../img/ResearchRepo/s/s4-f23.jpg" x="440" y="240" width="290" height="163" preserveAspectRatio="none"/><rect x="440" y="240" width="290" height="163"/><text x="585" y="429">Organization suggestions</text><image href="../img/ResearchRepo/s/s4-f24.jpg" x="440" y="480" width="290" height="163" preserveAspectRatio="none"/><rect x="440" y="480" width="290" height="163"/><text x="585" y="669">Moving files based on suggestions</text><image href="../img/ResearchRepo/s/s4-f22.jpg" x="890" y="260" width="290" height="130" preserveAspectRatio="none"/><rect x="890" y="260" width="290" height="130"/><text x="1035" y="416">Success report</text><g class="ways"><path class="ink path" d="M145 234L145 80L434 80"/><path class="ink head" d="M424 87L434 80L424 73"/><path class="ink path" d="M585 200L585 234"/><path class="ink head" d="M592 224L585 234L578 224"/><path class="ink path" d="M585 440L585 474"/><path class="ink head" d="M592 464L585 474L578 464"/><path class="ink path" d="M736 560L1035 560L1035 430"/><path class="ink head" d="M1028 440L1035 430L1042 440"/></g></svg></div>
         <p class="swipe">Swipe sideways to see the whole diagram</p>
+      </section>
+      <section id="role" class="part" aria-labelledby="h4">
+        <h2 id="h4"><span>04 /</span> Process</h2>
+        <p>We evaluated the status quo of different research repositories housed in Focus Brands to find gaps in harvest, consumption, organization and communication of research artifacts.</p>
+        <div class="beside even">
+          <div class="fan" style="grid-template-columns:8.5rem 4rem 1fr;margin:0">
+          <p class="hub" style="margin:auto 0">Research</p>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="ink" vector-effect="non-scaling-stroke" d="M2 50C40 50 50 12.5 98 12.5M2 50C40 50 50 37.5 98 37.5M2 50C40 50 50 62.5 98 62.5M2 50C40 50 50 87.5 98 87.5"/></svg>
+          <ul>
+            <li>Harvest</li>
+            <li>Consumption</li>
+            <li>Organization</li>
+            <li>Communication</li>
+          </ul>
+        </div>
+          <div class="live"><svg class="fig" data-fig="plugger" viewBox="0 -6 192 116" aria-hidden="true"></svg></div>
+        </div>
+        <p style="margin-top:2rem">Once the gaps were identified, we designed <b>different extensions for their current platforms</b> to bridge these. The aim was to enhance users’ productivity, while keeping the learning curve of adapting to a new platform gradual.</p>
+        <div class="track">
+          <ol>
+            <li><span class="dot">1</span><h4>Research</h4><ul><li>Secondary research</li><li>Open Interviews</li><li>Semi-structured Interviews</li><li>Remote Observation</li><li>Cognitive Walkthrough</li></ul></li>
+            <li><span class="dot">2</span><h4>Analyze</h4><ul><li>Task Analysis</li><li>Affinity mapping</li><li>Empathy Mapping</li><li>User Persona</li></ul></li>
+            <li><span class="dot">3</span><h4>Ideate</h4><ul><li>Narrative walkthrough</li><li>Storyboarding</li><li>Brainstorming</li><li>Idea synthesis</li><li>Designed alternatives</li></ul></li>
+            <li><span class="dot">4</span><h4>Design</h4><ul><li>Concept Sketching</li><li>Paper prototype</li><li>Wireframes</li><li>User flows</li><li>System design</li><li>Interactive prototype</li></ul></li>
+            <li><span class="dot">5</span><h4>Test</h4><ul><li>Task-based User Testing</li><li>Usability Testing (SUS)</li><li>NASA TLX</li><li>Learnability assessment</li><li>Prototype Refinement</li></ul></li>
+          </ol>
+          <svg class="fig" data-fig="steps" viewBox="0 0 10 10" aria-hidden="true"></svg>
+        </div>
       </section>
       <section id="curtains" class="part" aria-labelledby="h6">
         <h2 id="h6"><span>05 /</span> Behind The Curtains</h2>
@@ -354,19 +361,6 @@
           <figure><a href="../img/ResearchRepo/s/s7-f6.jpg" target="_blank" rel="noopener"><img src="../img/ResearchRepo/s/s7-f6.jpg" width="660" height="776" alt="Persona: Grace Silva, CPG Licensing and Marketing" loading="lazy"></a><figcaption>User who prioritizes organization over speed</figcaption></figure>
           <figure><a href="../img/ResearchRepo/s/s7-f7.jpg" target="_blank" rel="noopener"><img src="../img/ResearchRepo/s/s7-f7.jpg" width="660" height="776" alt="Persona: Roma Mueller, Growth initiative director" loading="lazy"></a><figcaption>User who is new to a brand (new employee, or a person who recently switched teams)</figcaption></figure>
         </div>
-        <h4 class="kind" style="margin-top:2.8rem">Narrative walkthrough</h4>
-        <p style="margin-top:.6rem">Our users primarily interact with screen based interfaces when using the research repository. To communicate the higher level pain points of this interaction, and provide situational context, we derived a narrative walkthrough of the “<b>day in the life of a new employee</b>”</p>
-        <ol class="comic">
-          <li class="live"><svg class="fig" data-fig="day1" viewBox="8 -34 164 144" aria-hidden="true"></svg><p>Roma just joined Focus Brands as a new employee. As part of his first week at work, he’s browsing through his team’s shared drive.</p></li>
-          <li class="live"><svg class="fig" data-fig="day2" viewBox="10 -30 150 140" aria-hidden="true"></svg><p>He comes across a past project under a different brand that he thinks would be relevant to the work he’s doing. Unfortunately, he does not know who worked on the project.</p></li>
-          <li class="live"><svg class="fig" data-fig="day3" viewBox="10 -30 170 140" aria-hidden="true"></svg><p>He decides to email people working within that specific brand, and waits for a response.</p></li>
-          <li class="live"><svg class="fig" data-fig="day4" viewBox="6 -24 168 134" aria-hidden="true"></svg><p>A week passes, the person he reached out to still hasn’t responded. It is likely that they are busy with their own projects and his request is low priority</p></li>
-          <li class="live"><svg class="fig" data-fig="day5" viewBox="20 -40 146 150" aria-hidden="true"></svg><p>He decides to find out more info about the file and who created it through his personal network within the office. This proves more fruitful in terms of responses, but nobody has record of who worked on that project anymore.</p></li>
-          <li class="live"><svg class="fig" data-fig="day6" viewBox="20 -24 138 134" aria-hidden="true"></svg><p>Frustrated, he assumes that the person either no longer works and hence that he can no longer access their research</p></li>
-          <li class="live"><svg class="fig" data-fig="day7" viewBox="20 -4 160 114" aria-hidden="true"></svg><p>He decides to go to a third party vendor and buy data that would have been covered by that file.</p></li>
-        </ol>
-        <p class="minor"><b>Disclaimer:</b> The images and narration used here is purely for informational purposes and <b>do not</b> represent any actual Focus Brands system, data or personnel information</p>
-
         <h3 class="next phase">Stage 3: Ideation</h3>
         <p>The analysis of all the data collected presented to us with multiple sectors for design intervention. We then collected all of the ideas together and grouped them into major themes:</p>
         <div class="fan">
