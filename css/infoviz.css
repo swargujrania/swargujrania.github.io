@@ -17,6 +17,9 @@
 .closing{margin-top:4rem;text-align:center}.closing p{max-width:44rem;margin-inline:auto}.closing .fig{width:min(100%,34rem);margin:2rem auto 0}
 .part .closing .aside{margin-top:1.4rem;font-size:2.1rem}.closing .aside b{color:var(--gold);font-weight:700}
 
+/* what the part is about, then the chart that shows it */
+.case h2 small{color:#b9a893;font-size:.72em;white-space:nowrap}
+
 /* ---------- summary ---------- */
 .case .viz-lead p{max-width:none;text-wrap:wrap}
 .case .byline{margin-top:.9rem;color:var(--mute);font-size:1rem;line-height:1.5}.byline b{color:var(--soft);font-weight:600}

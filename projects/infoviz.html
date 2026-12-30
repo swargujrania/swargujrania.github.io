@@ -26,7 +26,7 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
-  <link rel="stylesheet" href="../css/infoviz.css?v=5">
+  <link rel="stylesheet" href="../css/infoviz.css?v=6">
 </head>
 
 <body data-at="project">
@@ -61,10 +61,10 @@
         <p id="toc-h">Contents</p>
         <ol>
             <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#cartogram">02 / Tiled Cartogram<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#crosstab">03 / Crosstab View<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#bucket">04 / Bucket View<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
-            <li><a href="#radial">05 / Radial Bar Chart<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#cartogram">02 / Disability across states<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#crosstab">03 / Types across age groups<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#bucket">04 / Earnings and education<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#radial">05 / Disability across jobs<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
         </ol>
       </nav>
       <a class="up" href="#top">scroll <b>↑</b> for top,<br>you’ve reached the end</a>
@@ -101,7 +101,7 @@
         </div>
       </section>
       <section id="cartogram" class="part" aria-labelledby="h2">
-        <h2 id="h2"><span>02 /</span> Tiled Cartogram</h2>
+        <h2 id="h2"><span>02 /</span> Disability across states <small>– Tiled Cartogram</small></h2>
         <h3 class="next">Disability is nearly twice as common in West Virginia as in Utah</h3>
         <p>The map shows how common disability is in each state, with every state <b>re-sized by its population</b>. West Virginia has the highest share of any state, and Utah the lowest.</p>
         <figure class="viz-film">
@@ -110,8 +110,7 @@
         </figure>
       </section>
       <section id="crosstab" class="part" aria-labelledby="h3">
-        <h2 id="h3"><span>03 /</span> Crosstab View</h2>
-        <p>Next, we looked at how common each <b>type of disability is across age groups</b>.</p>
+        <h2 id="h3"><span>03 /</span> Disability type across age groups <small>– Crosstab View</small></h2>
         <div class="picks" role="tablist" aria-label="Three views of disability by age"><button type="button" role="tab" id="t-age-types" aria-controls="age-types">Types by age</button><button type="button" role="tab" id="t-age-all" aria-controls="age-all">Everyone in view</button><button type="button" role="tab" id="t-age-line" aria-controls="age-line">Compare one type</button></div>
         <div role="tabpanel" id="age-types" aria-labelledby="t-age-types" tabindex="0">
           <h3 class="next">Difficulty walking is far more common after 35</h3>
@@ -140,7 +139,7 @@
         <hr class="off">
       </section>
       <section id="bucket" class="part" aria-labelledby="h4">
-        <h2 id="h4"><span>04 /</span> Bucket View</h2><h3 class="next">Earnings</h3>
+        <h2 id="h4"><span>04 /</span> Earnings, poverty and education <small>– Bucket View</small></h2><h3 class="next">Earnings</h3>
         <div class="beside">
           <div class="live"><p>Our understanding of this landscape would be incomplete without exploring economic characteristics. We look at the earnings of people with disability in the US. At first, it <b>seems that the number of people with disability in each income bracket is fairly similar</b>.</p><svg class="fig" data-fig="pourer" viewBox="18 -4 134 114" aria-hidden="true"></svg></div>
           <figure class="framed full"><a href="../img/infoViz/earnings1.gif" target="_blank" rel="noopener"><img src="../img/infoViz/earnings1.gif" width="600" height="375" alt="Bucket view of people with disability by income bracket" loading="lazy"></a></figure>
@@ -163,7 +162,7 @@
         </div>
       </section>
       <section id="radial" class="part" aria-labelledby="h5">
-        <h2 id="h5"><span>05 /</span> Radial Bar Chart</h2><h3 class="next">Industry</h3>
+        <h2 id="h5"><span>05 /</span> Disability across jobs <small>– Radial Bar Chart</small></h2><h3 class="next">Industry</h3>
         <div class="beside">
           <div class="live"><p>To understand how does this translate to distribution across industries, we use a radial bar chart.</p><svg class="fig" data-fig="spinner" viewBox="18 -8 160 118" aria-hidden="true"></svg></div>
           <figure class="framed full"><a href="../img/infoViz/industry.png" target="_blank" rel="noopener"><img src="../img/infoViz/industry.png" width="1978" height="1844" alt="Radial bar chart of people with disability by industry" loading="lazy"></a></figure>
