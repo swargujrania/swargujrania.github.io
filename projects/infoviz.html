@@ -159,28 +159,34 @@
         </div>
         <div role="tabpanel" id="education" aria-labelledby="t-education" tabindex="0">
           <h3 class="next">The share shrinks with each level of education</h3>
-          <p>But why this disparity? To understand this, we looked at education. People with a disability are about <b>21% of high school graduates</b>, 16% of those with some college and <b>9% of those with a bachelor’s degree or higher</b>.</p>
+          <p>But why this disparity? To understand this, we looked at people’s education levels. For every 100 high school graduates without a disability, <b>about 25 have one</b>. That falls to <b>20 among those who’ve attended some college</b>, and <b>less than 10 among people with a bachelor’s degree or higher</b>.</p>
           <figure class="viz-film">
-            <div class="pan-x"><video muted loop playsinline preload="none" width="2040" height="1292" poster="../img/infoViz/education.jpg" data-src="../img/infoViz/education.mp4" aria-label="Hexagons fall into three education buckets, then a pie for each. The part with a disability gets smaller from high school to a bachelor’s degree."></video></div>
+            <div class="pan-x"><video muted loop playsinline preload="none" width="2040" height="1292" poster="../img/infoViz/education.jpg?v=2" data-src="../img/infoViz/education.mp4?v=2" aria-label="Hexagons fall into three education buckets. For every 100 people without a disability there are 26 with one among high school graduates, 19 with some college and 9.6 with a bachelor’s degree or higher."></video></div>
             <figcaption><p>Orange hexagons are people with a disability</p><button type="button" class="hold">Pause</button></figcaption>
           </figure>
         </div>
         <hr class="off">
       </section>
       <section id="radial" class="part" aria-labelledby="h5">
-        <h2 id="h5"><span>05 /</span> Disability across jobs <small>– Radial Bar Chart</small></h2><h3 class="next">Industry</h3>
-        <div class="beside">
-          <div class="live"><p>To understand how does this translate to distribution across industries, we use a radial bar chart.</p><svg class="fig" data-fig="spinner" viewBox="18 -8 160 118" aria-hidden="true"></svg></div>
-          <figure class="framed full"><a href="../img/infoViz/industry.png" target="_blank" rel="noopener"><img src="../img/infoViz/industry.png" width="1978" height="1844" alt="Radial bar chart of people with disability by industry" loading="lazy"></a></figure>
+        <h2 id="h5"><span>05 /</span> Disability across jobs <small>– Radial Bar Chart</small></h2>
+        <div class="picks" role="tablist" aria-label="Two views of disability at work"><button type="button" role="tab" id="t-industry" aria-controls="industry">Industry</button><button type="button" role="tab" id="t-worker" aria-controls="worker">Class of worker</button></div>
+        <div role="tabpanel" id="industry" aria-labelledby="t-industry" tabindex="0">
+          <h3 class="next">How each industry compares</h3>
+          <p>To understand how this translates to distribution across industries, we use a radial bar chart. In almost all, <b>people with disabilities form 11-16% of the workforce</b>. They form an even smaller portion of agriculture, forestry, fishing and mining, and the <b>Information sector has the lowest, only 5%</b>.</p>
+          <figure class="viz-film">
+            <div class="pan-x"><video muted loop playsinline preload="none" width="2040" height="1666" poster="../img/infoViz/industry.jpg" data-src="../img/infoViz/industry.mp4" aria-label="Thirteen industries as bars of hexagons around a circle, people with a disability on the inside. California is selected at the end."></video></div>
+            <figcaption><p>The percentages are the share of hexagons in orange</p><button type="button" class="hold">Pause</button></figcaption>
+          </figure>
         </div>
-        <div class="beside">
-          <div class="live"><p>In almost all, <b>people with disabilities form 11-16% of the workforce</b>. For agriculture, forestry, fishing and mining industry, they form an even smaller portion. This is understandable because of the physically intensive nature of the work involved.</p><p>However, it’s interesting to see that the <b>Information sector has the lowest number of people with disability - only 5%</b>.</p></div>
-          <figure class="framed full"><a href="../img/infoViz/industry.gif" target="_blank" rel="noopener"><img src="../img/infoViz/industry.gif" width="600" height="375" alt="Animated radial bar chart of industries" loading="lazy"></a></figure>
-        </div><h3 class="next">Class of Worker</h3>
-        <div class="beside">
-          <div class="live"><p>Interestingly, people with disabilities have the <b>lowest representation in the government sector</b>, with only <b>around 2%</b> in state and federal governments while the <b>highest representation is in the private sector - still just 5%</b>.</p></div>
-          <figure class="framed full"><a href="../img/infoViz/cow.png" target="_blank" rel="noopener"><img src="../img/infoViz/cow.png" width="2168" height="1838" alt="Radial bar chart by class of worker" loading="lazy"></a></figure>
-        </div><figure class="framed"><a href="../img/infoViz/class.gif" target="_blank" rel="noopener"><img src="../img/infoViz/class.gif" width="600" height="375" alt="Animated radial bar chart by class of worker" loading="lazy"></a></figure>
+        <div role="tabpanel" id="worker" aria-labelledby="t-worker" tabindex="0">
+          <h3 class="next">How each class of worker compares</h3>
+          <p>Interestingly, people with disabilities have the <b>lowest representation in the government sector</b>, with only around 2% in state and federal governments, while the <b>highest representation is in the private sector, still just 5%</b>.</p>
+          <figure class="viz-film">
+            <div class="pan-x"><video muted loop playsinline preload="none" width="2040" height="1666" poster="../img/infoViz/worker.jpg" data-src="../img/infoViz/worker.mp4" aria-label="Nine classes of worker as bars of hexagons around a circle, people with a disability on the inside. California is selected at the end."></video></div>
+            <figcaption><p>Private companies hold most workers, so their bars run long</p><button type="button" class="hold">Pause</button></figcaption>
+          </figure>
+        </div>
+        <hr class="off">
         <div class="closing live">
           <p>It’s important to understand that we need to think inclusively whenever we build something because the world is full of people with different needs and somebody who doesn’t have a special need today may not be the same in future. Maybe we can move beyond the point of thinking of differently-abled as less than something.</p>
           <svg class="fig" data-fig="everyone" viewBox="0 -6 424 116" aria-hidden="true"></svg>
@@ -200,7 +206,7 @@
 
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
-  <script src="../js/infoviz.js?v=5"></script>
+  <script src="../js/infoviz.js?v=6"></script>
 </body>
 
 </html>
