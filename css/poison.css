@@ -21,9 +21,7 @@
 .big>div{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);padding:1.8rem}
 .big img{display:block;width:100%;height:100%;object-fit:contain}
 
-/* ---------- the identity system ---------- */
-.flowhead{display:flex;align-items:flex-end;gap:2.6rem;margin-top:3.6rem}
-.flowhead>div{flex:1}.case .flowhead .next{margin-top:0}.flowhead .fig{flex:none;width:12rem;height:7.2rem}
+/* ---------- the sections ---------- */
 .beside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:2.6rem;align-items:center;margin-top:2rem}
 .beside.even{grid-template-columns:1fr 1fr}.beside.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
 .beside>*{min-width:0}.beside>div>p:first-child{margin-top:0}
@@ -51,7 +49,6 @@
   .muse{grid-template-columns:minmax(0,1fr);gap:2rem}
   .prints{gap:1.1rem}.prints .photo{padding:.5rem .5rem .6rem}.prints .photo figcaption{margin-top:.5rem;font-size:1.35rem}
   .big header{padding:.8rem 1.2rem}.big>div{padding:1.2rem}
-  .flowhead{display:block}.flowhead .fig{width:10rem;height:6rem;margin-top:1rem}
   .beside,.beside.even,.row:not(.keep){grid-template-columns:minmax(0,1fr)}
   .beside{gap:1.6rem}.beside .fig{height:6.2rem}
   .swatches div{height:8rem}
