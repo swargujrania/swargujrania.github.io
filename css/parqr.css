@@ -179,7 +179,7 @@
 .says{display:grid;grid-template-columns:minmax(0,1fr) 8.4rem;gap:2.4rem;align-items:center;margin:1.4rem 0 1.5rem}
 .wired .pointers{height:auto}
 /* the prototypes are in try.css */
-.case .flow-head .kind{margin:0}.try .to{margin:0}.framed>.zoom{padding:0}
+.case .flow-head .kind{margin:0}.framed>.zoom{padding:0}
 .wired figcaption{display:flex;gap:1.6rem;align-items:baseline;justify-content:flex-end;text-align:left}.wired figcaption span{flex:1}
 .wired figcaption :is(a,button){padding:0;border:0;background:none;color:#e98a6c;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
 .wired figcaption :is(a,button):hover{color:var(--gold)}

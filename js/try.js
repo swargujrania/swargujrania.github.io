@@ -14,8 +14,13 @@
     box.insertAdjacentHTML('beforeend', '<div class="steps"><button type="button">Back</button><span aria-live="polite"></span><button type="button"></button></div>');
     const [back, on] = box.querySelectorAll('.steps button'), count = box.querySelector('.steps span');
     let at = 0;
-    // full page on a phone, the screen is wider than the page: bring the part it is about to the middle
-    const aim = () => { const pic = steps[at].querySelector('.looker'), x = nums(steps[at].dataset.arrow)[2]; pic.scrollLeft = pic.scrollWidth * x / W - pic.clientWidth / 2; };
+    // full page on a phone, the screen is wider than the page: bring the ring to the middle, with what the arrow points to if both fit
+    const aim = () => {
+      const li = steps[at], pic = li.querySelector('.looker'), k = pic.scrollWidth / W, tip = nums(li.dataset.arrow)[2];
+      let x = tip;
+      if (li.dataset.click) { const [l, , w] = nums(li.dataset.click), ring = l + w / 2; x = (Math.abs(ring - tip) + w) * k < pic.clientWidth * 0.8 ? (ring + tip) / 2 : ring; }
+      pic.scrollLeft = x * k - pic.clientWidth / 2;
+    };
     const go = (n, focus) => {
       at = n;
       steps.forEach((li, i) => { li.hidden = i !== at; });
