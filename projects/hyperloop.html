@@ -1,521 +1,225 @@
 <!doctype html>
-<!--
-Website By Miradontsoa / MiVFX
-http://twitter.com/miradontsoa
-http://miradontsoa.com
--->
-
-<html class="no-js" lang="en">
+<html lang="en" prefix="og: http://ogp.me/ns#">
 
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <title>Hyperloop | Swar Gujrania</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A speculative identity system, mobile app and communication material for SpaceX’s Hyperloop. A visual design project by Swar Gujrania.">
+  <meta name="theme-color" content="#1b1a17">
 
-  <!-- Page Title Here -->
-  <title>Swar Gujrania's story</title>
+  <meta name="twitter:site" content="@thevoidview">
+  <meta name="twitter:creator" content="@thevoidview">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Hyperloop | Swar Gujrania">
+  <meta name="twitter:description" content="Visual exploration of SpaceX’s Hyperloop">
+  <meta name="twitter:image" content="https://swargujrania.com/img/title3-2.png">
+  <meta property="og:url" content="https://swargujrania.com/projects/hyperloop.html">
+  <meta property="og:title" content="Hyperloop | Swar Gujrania">
+  <meta property="og:description" content="Visual exploration of SpaceX’s Hyperloop">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://swargujrania.com/img/title3-2.png">
 
-  <!-- Meta -->
-  <!-- Page Description Here -->
-  <meta name="description" content="Story of my works, art and passion">
-
-  <!-- Disable screen scaling-->
-  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1, user-scalable=0">
-
- <!-- Twitter Meta -->
- <meta name="twitter:site" content="@thevoidview">
- <meta name="twitter:creator" content="@thevoidview">
- <meta name="twitter:card" content="summary">
- <meta name="twitter:title" content="Swar Gujrania">
- <meta name="twitter:description" content="Swar Gujrania's Portfolio">
-
- <!--TODO: CHANGE-->
- <!-- Facebook Meta -->
- <meta property="og:url" content="swargujrania.com">
- <meta property="og:title" content="Swar Gujrania">
- <meta property="og:description" content="Swar Gujrania's Portfolio">
- <meta property="og:type" content="website">
- <meta property="og:image:type" content="image/jpg">
- <meta property="og:image:width" content="1200">
- <meta property="og:image:height" content="630">
-
-  <!-- Place favicon.ico and apple-touch-icon(s) in the root directory -->
-  <!-- Web fonts and Web Icons -->
-  <link rel="stylesheet" href="../fonts/opensans/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/bebas/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/ionicons.min.css">
-  <link rel="stylesheet" href="../fonts/font-awesome.min.css">
-
-  <!-- Vendor CSS style -->
-  <link rel="stylesheet" href="../css/pageloader.css">
-
-  <!-- Uncomment below to load individualy vendor CSS -->
-  <link rel="stylesheet" href="../css/bootstrap.min.css">
-  <link rel="stylesheet" href="../js/vendor/swiper.min.css">
-  <link rel="stylesheet" href="../js/vendor/jquery.fullpage.min.css">
-  <link rel="stylesheet" href="../js/vegas/vegas.min.css">
-
-  <!-- Main CSS files -->
-  <link rel="stylesheet" href="../css/main.css">
-
-  <!-- add alt layout here -->
-  <link rel="stylesheet" href="../css/style-default.css">
-  <link rel="stylesheet" href="../css/case-study.css?v=25">
-  <link rel="stylesheet" href="../css/m/hyperloop.css?v=1">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&amp;family=Nunito+Sans:wght@300;400;600&amp;display=swap">
-
-  <script src="../js/vendor/modernizr-2.7.1.min.js"></script>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/site.css?v=68">
+  <link rel="stylesheet" href="../css/project.css?v=26">
+  <link rel="stylesheet" href="../css/stories.css?v=28">
+  <link rel="stylesheet" href="../css/hyperloop.css?v=28">
 </head>
 
-<body id="menu" class="body-item">
+<body data-at="project">
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <!-- gives drawn lines the dry, broken edge of chalk -->
+    <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" result="d"/>
+      <feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.75" result="g"/>
+      <feComposite in="d" in2="g" operator="in"/>
+    </filter>
+  </defs></svg>
+  <a class="skip" href="#summary">Skip to the project</a>
 
-
-  <!-- Page Loader : just comment these lines to remove it -->
-  <div class="page-loader" id="page-loader">
-    <div>
-      <div class="icon ion-spin"></div>
-      <p>loading</p>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="../index.html#home">Swar Gujrania
+        <svg class="doodle star" viewBox="0 0 60 60" aria-hidden="true"><path class="ink c-tan" stroke-width="2.6" d="M14 54L31 5L43 52L4 23L56 21L13 55"/></svg></a>
+      <nav class="tabs" aria-label="Main">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#work" aria-current="true">Works<svg class="fig sit" data-fig="sitter" viewBox="-110 -180 220 245" aria-hidden="true"></svg></a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
     </div>
-  </div>
-
-  <!-- BEGIN OF site header Menu -->
-  <header class="page-header navbar page-header-alpha scrolled-white menu-right topmenu-right">
-
-    <!-- Begin of menu icon toggler -->
-    <button class="navbar-toggler site-menu-icon" id="navMenuIcon">
-      <!-- Available class : menu-icon-dot / menu-icon-thick /menu-icon-random -->
-      <span class="menu-icon menu-icon-random">
-        <span class="bars">
-          <span class="bar1"></span>
-          <span class="bar2"></span>
-          <span class="bar3"></span>
-        </span>
-      </span>
-    </button>
-    <!-- End of menu icon toggler -->
-
-    <!-- Begin of logo/brand -->
-    <a class="navbar-brand" href="../index.html#projects">
-      <span class="logo">
-        <img class="light-logo" style="height: 20px;" src="../img/back.png" alt="Back">
-      </span>
-      <span class="text">
-        <span class="line">Back</span>
-
-      </span>
-    </a>
-    <!-- End of logo/brand -->
-
-    <!-- begin of menu wrapper -->
-    <div class="all-menu-wrapper" id="navbarMenu">
-      <!-- Begin of top menu -->
-      <nav class="navbar-topmenu">
-        <!-- Begin of CTA Actions, & Icons menu -->
-
-        <!-- End of CTA & Icons menu -->
-      </nav>
-      <!-- End of top menu -->
-
-      <!-- Begin of hamburger mainmenu menu -->
-      <nav class="navbar-mainmenu">
-
-
-        <ul class="navbar-nav mr-auto">
-          <li class="nav-item active">
-            <a class="nav-link" href="../index.html#home">Home
-              <span class="sr-only">(current)</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#projects">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#art-intro">Arts</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#contact">Contact</a>
-          </li>
-        </ul>
-      </nav>
-      <!-- End of hamburger mainmenu menu -->
-
-      <!-- Begin of sidebar nav menu params class: text-only / icon-only-->
-      <nav class="navbar-sidebar icon-only">
-        <ul class="navbar-nav" id="qmenu">
-          <li class="nav-item">
-            <a href="#summary">
-              <i class="icon ion-ios-information-outline"></i>
-              Summary
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#is">
-              <i class="icon ion-ios-information-outline"></i>
-              Identity System
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#asd">
-              <i class="icon ion-ios-information-outline"></i>
-              App Screen designs
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#cm">
-              <i class="icon ion-ios-information-outline"></i>
-              Communication material
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <!-- End of sidebar nav menu -->
-    </div>
-    <!-- end of menu wrapper -->
-
   </header>
-  <!-- END OF site header Menu-->
 
-  <!-- BEGIN OF page main content -->
-  <main class="page-main page-fullpage main-anim" id="itempage">
-
-    <!-- Begin of list two side 1 section -->
-    <div class="section section-twoside fp-auto-height-responsive section-item" data-section="item-alpha">
-      <div class="section-cover-tier mask-black" style="background-image:url('../img/hyperloop/h0.jpg')">
-        <div class="cover-content">
-          <div class="title-desc">
-            <h2 class="display-4 display-title">Hyperloop</h2>
-            <p>Visual exploration of SpaceX's Hyperloop</p>
-          </div>
-        </div>
-      </div>
-      <!-- Begin of section wrapper -->
-      <div class="section-wrapper largewidth" style="max-width:100%;">
-
-        <!-- text or illustration order are manipulated via Bootstrap order-md-1, order-md-2 class -->
-
-
-        <!-- begin of item -->
-        <div class="item row">
-          <!-- margi reservation -->
-          <div class="col-12 col-md-4">
-          </div>
-
-          <!-- begin of text content -->
-          <div class="col-12 col-md-8 center-vh">
-            <!-- content -->
-            <div class="section-content anim scrollable fullwidth">
-
-              <article class="article article-light">
-
-                <div class="article-content">
-                  <div class="wrapper partialwidth cs cs-hl">
-
-                    <div class="cs-slides" id="summary">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/446;">
-                      <img loading="lazy" class="cs-g" src="../img/hyperloop/s/s1-g1.png" alt="" style="position:absolute;left:69.067%;top:66.816%;width:30.467%;height:13.229%;--d:0.40s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:0.309%;font-size:3.933cqw;line-height:5.349cqw;font-weight:400;color:#fefefe;left:48.967%;transform:translateX(-50%);text-align:center;--d:0.02s;font-family:'Major Mono Display', monospace;letter-spacing:0.600em;-webkit-text-stroke:.045em currentColor;">Hyperloop</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:20.870%;font-size:2.100cqw;line-height:2.856cqw;font-weight:400;color:#d6d6d6;left:48.667%;transform:translateX(-50%);text-align:center;--d:0.14s;font-family:'Major Mono Display', monospace;letter-spacing:0.380em;">the project</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:40.754%;font-size:2.572cqw;line-height:3.498cqw;font-weight:400;color:#ffffff;left:0.333%;--d:0.26s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">SCENARIO</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:61.211%;font-size:1.755cqw;line-height:2.533cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.37s;">SpaceX’s Hyperloop is an ultra high-speed, cross-country mode of terrestrial<br>transportation. It’s been sometime now and the system is running successfully.<br>The company now wants to roll out a mobile application that will allow its<br>passengers to book their trips easily.</p>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/738;">
-                      <img loading="lazy" class="cs-g" src="../img/hyperloop/s/s1-g2.png" alt="" style="position:absolute;left:44.000%;top:43.089%;width:10.133%;height:20.461%;--d:0.26s;">
-                      <img loading="lazy" class="cs-g" src="../img/hyperloop/s/s1-g3.png" alt="" style="position:absolute;left:7.200%;top:45.122%;width:8.267%;height:16.396%;--d:0.27s;">
-                      <img loading="lazy" class="cs-g" src="../img/hyperloop/s/s1-g4.png" alt="" style="position:absolute;left:75.800%;top:46.883%;width:20.000%;height:21.138%;--d:0.28s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:2.591%;font-size:1.769cqw;line-height:2.517cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.02s;">This project aims at visualizing, and designing a cohesive identity system of a mobile application that, in future, will be<br>used by people to book their rides in SpaceX’s Hyperloop.  The design is speculative and the theme for this project<br>centers around the idea of future. It aims to communicate the ideas such as speed, future, scientific nature and precision.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:28.066%;font-size:2.586cqw;line-height:3.517cqw;font-weight:400;color:#fefefe;left:0.333%;--d:0.18s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">BACKGROUND</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:71.689%;font-size:1.493cqw;line-height:2.125cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.43s;">A Hyperloop is a proposed mode of<br>passenger and/or freight transportation,<br>first used to describe an open-source<br>vactrain design released by a joint team<br>from Tesla and SpaceX.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:71.655%;font-size:1.503cqw;line-height:2.092cqw;font-weight:400;color:#fefefe;left:34.133%;--d:0.43s;">It is a sealed tube or system of tubes<br>through which a pod may travel free of air <span style="display:block;margin-top:0.183cqw;">resistance or friction conveying people or</span>objects at high speed while being very<br>efficient.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:72.934%;font-size:1.503cqw;line-height:2.167cqw;font-weight:400;color:#fefefe;left:70.400%;--d:0.44s;">You could travel from Los Angeles to SF<br>Bay Area, 350 mile corridor, at 760 mph.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:85.999%;font-size:1.601cqw;line-height:2.177cqw;font-weight:400;color:#fefefe;left:81.600%;--d:0.52s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">That’s just</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:90.679%;font-size:3.165cqw;line-height:4.305cqw;font-weight:400;color:#ffffff;left:77.000%;--d:0.55s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">35 minutes!</p>
-                      </div>
-                    </div>
-                    <br>
-                    <br>
-                    <br>
-                    <h1 id="is">IDENTITY SYSTEM</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/901;">
-                      <div class="cs-s" style="position:absolute;left:9.867%;top:39.179%;width:38.133%;height:50.166%;background:#ffffff;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:10.333%;top:39.845%;width:6.067%;height:8.768%;background:#000000;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:16.533%;top:39.845%;width:6.133%;height:8.768%;background:#b8b8b8;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:22.800%;top:39.845%;width:6.133%;height:8.768%;background:#ffffff;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:29.067%;top:39.845%;width:6.067%;height:8.768%;background:#12e1f3;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:35.267%;top:39.845%;width:6.067%;height:8.768%;background:#6459ff;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:41.467%;top:39.845%;width:6.133%;height:8.768%;background:#cdfc7a;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:10.333%;top:49.834%;width:6.067%;height:8.768%;background:#333333;--d:0.30s;"></div>
-                      <div class="cs-s" style="position:absolute;left:16.533%;top:49.834%;width:6.133%;height:8.768%;background:#c6c6c6;--d:0.30s;"></div>
-                      <div class="cs-s" style="position:absolute;left:22.800%;top:49.834%;width:6.133%;height:8.768%;background:#ffffff;--d:0.30s;"></div>
-                      <div class="cs-s" style="position:absolute;left:29.067%;top:49.834%;width:6.067%;height:8.768%;background:#41e7f5;--d:0.30s;"></div>
-                      <div class="cs-s" style="position:absolute;left:35.267%;top:49.834%;width:6.067%;height:8.768%;background:#847aff;--d:0.30s;"></div>
-                      <div class="cs-s" style="position:absolute;left:41.467%;top:49.834%;width:6.133%;height:8.768%;background:#d7fc93;--d:0.30s;"></div>
-                      <div class="cs-s" style="position:absolute;left:10.333%;top:59.822%;width:6.067%;height:8.768%;background:#666666;--d:0.36s;"></div>
-                      <div class="cs-s" style="position:absolute;left:16.533%;top:59.822%;width:6.133%;height:8.768%;background:#d4d4d4;--d:0.36s;"></div>
-                      <div class="cs-s" style="position:absolute;left:22.800%;top:59.822%;width:6.133%;height:8.768%;background:#ffffff;--d:0.36s;"></div>
-                      <div class="cs-s" style="position:absolute;left:29.067%;top:59.822%;width:6.067%;height:8.768%;background:#71edf7;--d:0.36s;"></div>
-                      <div class="cs-s" style="position:absolute;left:35.267%;top:59.822%;width:6.067%;height:8.768%;background:#a19bff;--d:0.36s;"></div>
-                      <div class="cs-s" style="position:absolute;left:41.467%;top:59.822%;width:6.133%;height:8.768%;background:#e1fdb0;--d:0.36s;"></div>
-                      <div class="cs-s" style="position:absolute;left:10.333%;top:69.811%;width:6.067%;height:8.768%;background:#999999;--d:0.42s;"></div>
-                      <div class="cs-s" style="position:absolute;left:16.533%;top:69.811%;width:6.133%;height:8.768%;background:#e3e3e3;--d:0.42s;"></div>
-                      <div class="cs-s" style="position:absolute;left:22.800%;top:69.811%;width:6.133%;height:8.768%;background:#ffffff;--d:0.42s;"></div>
-                      <div class="cs-s" style="position:absolute;left:29.067%;top:69.811%;width:6.067%;height:8.768%;background:#a0f3fb;--d:0.42s;"></div>
-                      <div class="cs-s" style="position:absolute;left:35.267%;top:69.811%;width:6.067%;height:8.768%;background:#c2bdff;--d:0.42s;"></div>
-                      <div class="cs-s" style="position:absolute;left:41.467%;top:69.811%;width:6.133%;height:8.768%;background:#ebfdcb;--d:0.42s;"></div>
-                      <div class="cs-s" style="position:absolute;left:10.333%;top:79.800%;width:6.067%;height:8.768%;background:#cccccc;--d:0.48s;"></div>
-                      <div class="cs-s" style="position:absolute;left:16.533%;top:79.800%;width:6.133%;height:8.768%;background:#f1f1f1;--d:0.48s;"></div>
-                      <div class="cs-s" style="position:absolute;left:22.800%;top:79.800%;width:6.133%;height:8.768%;background:#ffffff;--d:0.48s;"></div>
-                      <div class="cs-s" style="position:absolute;left:29.067%;top:79.800%;width:6.067%;height:8.768%;background:#d0f9fd;--d:0.48s;"></div>
-                      <div class="cs-s" style="position:absolute;left:35.267%;top:79.800%;width:6.067%;height:8.768%;background:#dfdefe;--d:0.48s;"></div>
-                      <div class="cs-s" style="position:absolute;left:41.467%;top:79.800%;width:6.133%;height:8.768%;background:#f5fde5;--d:0.48s;"></div>
-                      <div class="cs-s" style="position:absolute;left:64.000%;top:38.957%;width:33.200%;height:50.388%;background:#ffffff;--d:0.23s;"></div>
-                      <div class="cs-s" style="position:absolute;left:64.733%;top:40.067%;width:6.267%;height:8.879%;background:#3024ae;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:71.133%;top:40.067%;width:6.200%;height:8.879%;background:#c66dd7;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:77.467%;top:40.067%;width:6.267%;height:8.879%;background:#fb698e;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:83.867%;top:40.067%;width:6.200%;height:8.879%;background:#ffe1b2;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:90.200%;top:40.067%;width:6.267%;height:8.879%;background:#a1c65c;--d:0.24s;"></div>
-                      <div class="cs-s" style="position:absolute;left:64.733%;top:50.055%;width:6.267%;height:8.546%;background:#594fbf;--d:0.30s;"></div>
-                      <div class="cs-s" style="position:absolute;left:71.133%;top:50.055%;width:6.200%;height:8.546%;background:#d38bdf;--d:0.30s;"></div>
-                      <div class="cs-s" style="position:absolute;left:77.467%;top:50.055%;width:6.267%;height:8.546%;background:#fd87a7;--d:0.30s;"></div>
-                      <div class="cs-s" style="position:absolute;left:83.867%;top:50.055%;width:6.200%;height:8.546%;background:#ffe7c1;--d:0.30s;"></div>
-                      <div class="cs-s" style="position:absolute;left:90.200%;top:50.055%;width:6.267%;height:8.546%;background:#b2d27d;--d:0.30s;"></div>
-                      <div class="cs-s" style="position:absolute;left:64.733%;top:59.600%;width:6.267%;height:8.879%;background:#837bd0;--d:0.36s;"></div>
-                      <div class="cs-s" style="position:absolute;left:71.133%;top:59.600%;width:6.200%;height:8.879%;background:#dea8e6;--d:0.36s;"></div>
-                      <div class="cs-s" style="position:absolute;left:77.467%;top:59.600%;width:6.267%;height:8.879%;background:#fea5bb;--d:0.36s;"></div>
-                      <div class="cs-s" style="position:absolute;left:83.867%;top:59.600%;width:6.200%;height:8.879%;background:#feedd1;--d:0.36s;"></div>
-                      <div class="cs-s" style="position:absolute;left:90.200%;top:59.600%;width:6.267%;height:8.879%;background:#c7dd9d;--d:0.36s;"></div>
-                      <div class="cs-s" style="position:absolute;left:64.733%;top:69.811%;width:6.267%;height:8.213%;background:#aca7df;--d:0.42s;"></div>
-                      <div class="cs-s" style="position:absolute;left:71.133%;top:69.811%;width:6.200%;height:8.213%;background:#eac5f0;--d:0.42s;"></div>
-                      <div class="cs-s" style="position:absolute;left:77.467%;top:69.811%;width:6.267%;height:8.213%;background:#fdc3d2;--d:0.42s;"></div>
-                      <div class="cs-s" style="position:absolute;left:83.867%;top:69.811%;width:6.200%;height:8.213%;background:#fff2df;--d:0.42s;"></div>
-                      <div class="cs-s" style="position:absolute;left:90.200%;top:69.811%;width:6.267%;height:8.213%;background:#d9e8bd;--d:0.42s;"></div>
-                      <div class="cs-s" style="position:absolute;left:64.733%;top:79.245%;width:6.267%;height:8.768%;background:#d6d3ee;--d:0.48s;"></div>
-                      <div class="cs-s" style="position:absolute;left:71.133%;top:79.245%;width:6.200%;height:8.768%;background:#f4e3f6;--d:0.48s;"></div>
-                      <div class="cs-s" style="position:absolute;left:77.467%;top:79.245%;width:6.267%;height:8.768%;background:#ffe1e9;--d:0.48s;"></div>
-                      <div class="cs-s" style="position:absolute;left:83.867%;top:79.245%;width:6.200%;height:8.768%;background:#fff9ef;--d:0.48s;"></div>
-                      <div class="cs-s" style="position:absolute;left:90.200%;top:79.245%;width:6.267%;height:8.768%;background:#ecf4df;--d:0.48s;"></div>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:0.957%;font-size:2.586cqw;line-height:3.517cqw;font-weight:400;color:#ffffff;left:0.533%;--d:0.01s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">COLOR PALETTE</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:11.591%;font-size:1.759cqw;line-height:2.542cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.07s;">Inspired by the bluish-indigo flame that is associated with high energy combustion engines (as that of the rocket), I chose<br>the following color palettes. Black and white are primary colors, but I explored different options in terms of accent/<br>highlight colors.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:33.238%;font-size:1.473cqw;line-height:2.003cqw;font-weight:400;color:#9f9f9f;left:57.333%;--d:0.20s;">Secondary colors</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:33.461%;font-size:1.423cqw;line-height:1.936cqw;font-weight:400;color:#a0a0a0;left:2.733%;--d:0.20s;">Primary colors</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:42.645%;font-size:1.497cqw;line-height:2.036cqw;font-weight:400;color:#9e9e9e;left:2.733%;--d:0.26s;">100%</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:43.119%;font-size:1.471cqw;line-height:2.000cqw;font-weight:400;color:#9d9d9d;left:57.467%;--d:0.26s;">100%</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:52.508%;font-size:1.559cqw;line-height:2.121cqw;font-weight:400;color:#9c9c9c;left:2.600%;--d:0.32s;">80%</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:52.913%;font-size:1.593cqw;line-height:2.167cqw;font-weight:400;color:#9d9d9d;left:57.200%;--d:0.32s;">80%</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:62.552%;font-size:1.559cqw;line-height:2.121cqw;font-weight:400;color:#9c9c9c;left:2.667%;--d:0.38s;">60%</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:62.941%;font-size:1.559cqw;line-height:2.121cqw;font-weight:400;color:#9d9d9d;left:57.267%;--d:0.38s;">60%</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:72.524%;font-size:1.525cqw;line-height:2.075cqw;font-weight:400;color:#9d9d9d;left:2.667%;--d:0.44s;">40%</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:72.891%;font-size:1.593cqw;line-height:2.167cqw;font-weight:400;color:#9c9c9c;left:57.200%;--d:0.44s;">40%</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:82.475%;font-size:1.559cqw;line-height:2.121cqw;font-weight:400;color:#9b9b9b;left:2.600%;--d:0.50s;">20%</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:82.918%;font-size:1.559cqw;line-height:2.121cqw;font-weight:400;color:#9a9a9a;left:57.267%;--d:0.50s;">20%</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:93.232%;font-size:1.468cqw;line-height:1.997cqw;font-weight:400;color:#a5a5a5;left:2.800%;--d:0.56s;">Color Combinations</p>
-                      </div>
-                      <div class="cs-mcustom hl-m">
-                        <p class="hl-h">COLOR PALETTE</p>
-                        <p class="hl-p">Inspired by the bluish-indigo flame that is associated with high energy combustion engines (as that of the rocket), I chose the following color palettes. Black and white are primary colors, but I explored different options in terms of accent/ highlight colors.</p>
-                        <p class="hl-l">Primary colors</p>
-                        <div class="hl-pal" style="--n:6" aria-hidden="true"><span>100%</span><i style="background:#000000"></i><i style="background:#b8b8b8"></i><i style="background:#ffffff"></i><i style="background:#12e1f3"></i><i style="background:#6459ff"></i><i style="background:#cdfc7a"></i><span>80%</span><i style="background:#333333"></i><i style="background:#c6c6c6"></i><i style="background:#ffffff"></i><i style="background:#41e7f5"></i><i style="background:#847aff"></i><i style="background:#d7fc93"></i><span>60%</span><i style="background:#666666"></i><i style="background:#d4d4d4"></i><i style="background:#ffffff"></i><i style="background:#71edf7"></i><i style="background:#a19bff"></i><i style="background:#e1fdb0"></i><span>40%</span><i style="background:#999999"></i><i style="background:#e3e3e3"></i><i style="background:#ffffff"></i><i style="background:#a0f3fb"></i><i style="background:#c2bdff"></i><i style="background:#ebfdcb"></i><span>20%</span><i style="background:#cccccc"></i><i style="background:#f1f1f1"></i><i style="background:#ffffff"></i><i style="background:#d0f9fd"></i><i style="background:#dfdefe"></i><i style="background:#f5fde5"></i></div>
-                        <p class="hl-l">Secondary colors</p>
-                        <div class="hl-pal" style="--n:5" aria-hidden="true"><span>100%</span><i style="background:#3024ae"></i><i style="background:#c66dd7"></i><i style="background:#fb698e"></i><i style="background:#ffe1b2"></i><i style="background:#a1c65c"></i><span>80%</span><i style="background:#594fbf"></i><i style="background:#d38bdf"></i><i style="background:#fd87a7"></i><i style="background:#ffe7c1"></i><i style="background:#b2d27d"></i><span>60%</span><i style="background:#837bd0"></i><i style="background:#dea8e6"></i><i style="background:#fea5bb"></i><i style="background:#feedd1"></i><i style="background:#c7dd9d"></i><span>40%</span><i style="background:#aca7df"></i><i style="background:#eac5f0"></i><i style="background:#fdc3d2"></i><i style="background:#fff2df"></i><i style="background:#d9e8bd"></i><span>20%</span><i style="background:#d6d3ee"></i><i style="background:#f4e3f6"></i><i style="background:#ffe1e9"></i><i style="background:#fff9ef"></i><i style="background:#ecf4df"></i></div>
-                      </div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/319;">
-                      <div class="cs-s" style="position:absolute;left:2.533%;top:10.972%;width:6.267%;height:25.392%;background:#000000;--d:0.07s;"></div>
-                      <div class="cs-s" style="position:absolute;left:8.800%;top:10.972%;width:6.267%;height:25.392%;background:#ffffff;--d:0.07s;"></div>
-                      <div class="cs-s" style="position:absolute;left:2.533%;top:10.972%;width:12.533%;height:25.392%;background:transparent;border:1px solid #4c4c4c;box-sizing:border-box;--d:0.07s;"></div>
-                      <div class="cs-s" style="position:absolute;left:2.533%;top:68.652%;width:12.533%;height:25.078%;background:linear-gradient(90deg, #090909 0%, #3a3a3a 25%, #6c6c6c 50%, #9d9d9d 75%, #cecece 100%);border:1px solid #4c4c4c;box-sizing:border-box;--d:0.41s;"></div>
-                      <div class="cs-s" style="position:absolute;left:23.000%;top:10.972%;width:6.267%;height:25.392%;background:#6459ff;--d:0.07s;"></div>
-                      <div class="cs-s" style="position:absolute;left:29.267%;top:10.972%;width:6.267%;height:25.392%;background:#12e1f3;--d:0.07s;"></div>
-                      <div class="cs-s" style="position:absolute;left:23.000%;top:68.652%;width:12.533%;height:25.078%;background:linear-gradient(90deg, #6459ff 0%, #6459ff 25%, #4a84fb 50%, #2db4f7 75%, #11e4f3 100%);--d:0.41s;"></div>
-                      <div class="cs-s" style="position:absolute;left:43.533%;top:10.972%;width:6.267%;height:25.392%;background:#12e1f3;--d:0.07s;"></div>
-                      <div class="cs-s" style="position:absolute;left:49.800%;top:10.972%;width:6.267%;height:25.392%;background:#c3fdff;--d:0.07s;"></div>
-                      <div class="cs-s" style="position:absolute;left:43.533%;top:68.652%;width:12.533%;height:25.078%;background:linear-gradient(90deg, #19e2f3 0%, #41e8f7 25%, #6aeff9 50%, #92f5fc 75%, #bafcfe 100%);--d:0.41s;"></div>
-                      <div class="cs-s" style="position:absolute;left:64.067%;top:10.972%;width:6.267%;height:25.392%;background:#3024ae;--d:0.07s;"></div>
-                      <div class="cs-s" style="position:absolute;left:70.333%;top:10.972%;width:6.267%;height:25.392%;background:#c66dd7;--d:0.07s;"></div>
-                      <div class="cs-s" style="position:absolute;left:64.067%;top:68.652%;width:12.533%;height:25.078%;background:linear-gradient(90deg, #3625af 0%, #5837b9 25%, #7c47c2 50%, #9e59cd 75%, #c16ad5 100%);--d:0.41s;"></div>
-                      <div class="cs-s" style="position:absolute;left:84.600%;top:10.972%;width:6.267%;height:25.392%;background:#fb698e;--d:0.07s;"></div>
-                      <div class="cs-s" style="position:absolute;left:90.867%;top:10.972%;width:6.333%;height:25.392%;background:#ffe1b2;--d:0.07s;"></div>
-                      <div class="cs-s" style="position:absolute;left:84.600%;top:68.652%;width:12.600%;height:25.078%;background:linear-gradient(90deg, #fb698e 0%, #fb698e 25%, #fb6a8e 50%, #fd9e9e 75%, #fed7ae 100%);--d:0.41s;"></div>
-                      <img loading="lazy" class="cs-g" src="../img/hyperloop/s/s2-g1.png" alt="" style="position:absolute;left:2.400%;top:10.658%;width:7.067%;height:26.332%;--d:0.06s;">
-                      <img loading="lazy" class="cs-g" src="../img/hyperloop/s/s2-g2.png" alt="" style="position:absolute;left:2.400%;top:68.025%;width:7.067%;height:26.332%;--d:0.41s;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:53.010%;font-size:1.461cqw;line-height:1.987cqw;font-weight:400;color:#a3a3a3;left:2.800%;--d:0.33s;">Color Gradient</p>
-                      </div>
-                      <div class="cs-mcustom hl-m">
-                        <div class="hl-combos" aria-hidden="true">
-                          <p class="hl-l">Color Combinations</p><p class="hl-l">Color Gradient</p>
-                          <div class="hl-cb hl-ln"><i style="background:#000000"></i><i style="background:#ffffff"></i></div><div class="hl-gr hl-ln" style="background:linear-gradient(90deg, #090909 0%, #3a3a3a 25%, #6c6c6c 50%, #9d9d9d 75%, #cecece 100%)"></div><div class="hl-cb"><i style="background:#6459ff"></i><i style="background:#12e1f3"></i></div><div class="hl-gr" style="background:linear-gradient(90deg, #6459ff 0%, #6459ff 25%, #4a84fb 50%, #2db4f7 75%, #11e4f3 100%)"></div><div class="hl-cb"><i style="background:#12e1f3"></i><i style="background:#c3fdff"></i></div><div class="hl-gr" style="background:linear-gradient(90deg, #19e2f3 0%, #41e8f7 25%, #6aeff9 50%, #92f5fc 75%, #bafcfe 100%)"></div><div class="hl-cb"><i style="background:#3024ae"></i><i style="background:#c66dd7"></i></div><div class="hl-gr" style="background:linear-gradient(90deg, #3625af 0%, #5837b9 25%, #7c47c2 50%, #9e59cd 75%, #c16ad5 100%)"></div><div class="hl-cb"><i style="background:#fb698e"></i><i style="background:#ffe1b2"></i></div><div class="hl-gr" style="background:linear-gradient(90deg, #fb698e 0%, #fb698e 25%, #fb6a8e 50%, #fd9e9e 75%, #fed7ae 100%)"></div>
-                        </div>
-                      </div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/1209;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:59.000%;top:11.166%;width:30.000%;height:20.678%;--d:0.07s;"><img loading="lazy" src="../img/hyperloop/s/s3-avenir.jpg" alt="Avenir Next specimen: HYPERLOOP and hyperloop" style="width:100%;height:100%;display:block;"></figure>
-                      <figure class="cs-f " style="margin:0;position:absolute;left:0.000%;top:37.055%;width:100.000%;height:56.410%;--d:0.22s;"><img loading="lazy" src="../img/hyperloop/s/s3-specimens.jpg" alt="Type specimens on light and dark backgrounds: title in Major Mono Display, body copy in Avenir Next" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:-0.213%;font-size:2.556cqw;line-height:3.476cqw;font-weight:400;color:#ffffff;left:0.333%;--d:0.01s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">TYPOGRAPHY</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:11.319%;font-size:1.584cqw;line-height:2.155cqw;font-weight:400;color:#cccccc;left:6.067%;--d:0.07s;font-family:'Major Mono Display', monospace;letter-spacing:0.120em;">major mono display</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:15.352%;font-size:4.745cqw;line-height:6.453cqw;font-weight:400;color:#ffffff;left:5.867%;--d:0.10s;font-family:'Major Mono Display', monospace;">hyperloop</p>
-                      </div>
-                      <div class="cs-mcustom hl-m">
-                        <p class="hl-h">TYPOGRAPHY</p>
-                        <div class="hl-type">
-                          <div class="hl-mono"><p class="hl-mono-l">major mono display</p><p class="hl-mono-w">hyperloop</p></div>
-                          <img loading="lazy" class="hl-avenir" src="../img/hyperloop/s/s3-avenir.jpg" alt="Avenir Next specimen: HYPERLOOP and hyperloop">
-                        </div>
-                        <img loading="lazy" class="hl-full" src="../img/hyperloop/s/s3-specimens.jpg" alt="Type specimens on light and dark backgrounds: title in Major Mono Display, body copy in Avenir Next">
-                      </div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/803;">
-                      <img loading="lazy" class="cs-g" src="../img/hyperloop/s/s3-g1.png" alt="" style="position:absolute;left:6.067%;top:47.572%;width:15.600%;height:12.951%;--d:0.29s;">
-                      <img loading="lazy" class="cs-g" src="../img/hyperloop/s/s3-g2.png" alt="" style="position:absolute;left:30.867%;top:47.572%;width:15.600%;height:12.951%;--d:0.29s;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:49.600%;top:43.462%;width:45.600%;height:54.545%;--d:0.26s;"><img loading="lazy" src="../img/hyperloop/s/s3-marks.jpg" alt="Logo and alternative marks on a white background" style="width:100%;height:100%;display:block;"></figure>
-                      <figure class="cs-f " style="margin:0;position:absolute;left:4.000%;top:64.882%;width:45.667%;height:32.379%;--d:0.39s;"><img loading="lazy" src="../img/hyperloop/s/s3-marks-dark.jpg" alt="Logo and alternative marks on a black background: white, gradient and circular versions" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:8.878%;font-size:2.667cqw;line-height:3.628cqw;font-weight:400;color:#ffffff;left:0.267%;--d:0.06s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">LOGO &amp; ALTERNATIVE MARKS</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:20.470%;font-size:1.763cqw;line-height:2.483cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.12s;"><span style="display:block;padding-left:0.667cqw;">I based my logo on the side view of a train, with tapering edges that give a feel of an extremely high speed. It employs</span>the use of negative space as well as figure-ground principles to achieve the desired look. Alternatively, it looked like the<span style="display:block;margin-top:0.133cqw;">alphabet 'h’ and hence provides an alternative meaning. I played around with colors a lot to identify both main logo and</span>alternative marks.</p>
-                      </div>
-                      <div class="cs-mcustom hl-m">
-                        <p class="hl-h">LOGO &amp; ALTERNATIVE MARKS</p>
-                        <p class="hl-p">I based my logo on the side view of a train, with tapering edges that give a feel of an extremely high speed. It employs the use of negative space as well as figure-ground principles to achieve the desired look. Alternatively, it looked like the alphabet 'h&rsquo; and hence provides an alternative meaning. I played around with colors a lot to identify both main logo and alternative marks.</p>
-                        <div class="hl-logos"><img loading="lazy" src="../img/hyperloop/s/s3-g1.png" alt=""><img loading="lazy" src="../img/hyperloop/s/s3-g2.png" alt=""></div>
-                        <img loading="lazy" class="hl-full" src="../img/hyperloop/s/s3-marks-dark.jpg" alt="Logo and alternative marks on a black background: white, gradient and circular versions">
-                        <img loading="lazy" class="hl-full" src="../img/hyperloop/s/s3-marks.jpg" alt="Logo and alternative marks on a white background">
-                      </div>
-                    </div>
-                    <br>
-                    <br>
-                    <br>
-                    <h1 id="asd">APP SCREEN DESIGNS</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/940;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:35.733%;top:17.340%;width:22.467%;height:74.894%;--d:0.10s;"><img loading="lazy" src="../img/hyperloop/s/s4-app1.jpg" alt="App screen: Home screen with the expanded logo" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:1.516%;font-size:1.756cqw;line-height:2.567cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.01s;">I tried to ensure that the app carried the same feel as my design system. Also, I integrated logos and marks within the<br>app screens in different ways, which we’ll see as we go further.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:49.934%;font-size:1.503cqw;line-height:2.150cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.30s;">This home screen shows the the expanded<br>usage of the logo, which alternatively looks<br>like a path that goes far back</p>
-                      </div>
-                      <div class="cs-mcustom hl-m">
-                        <p class="hl-p">I tried to ensure that the app carried the same feel as my design system. Also, I integrated logos and marks within the app screens in different ways, which we&rsquo;ll see as we go further.</p>
-                        <div class="hl-apps"><figure class="hl-scr"><p class="hl-c">This home screen shows the the expanded usage of the logo, which alternatively looks like a path that goes far back</p><img loading="lazy" src="../img/hyperloop/s/s4-app1.jpg" alt="App screen: Home screen with the expanded logo"></figure></div>
-                      </div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/856;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:22.133%;top:8.528%;width:22.800%;height:83.178%;--d:0.05s;"><img loading="lazy" src="../img/hyperloop/s/s4-app2.jpg" alt="App screen: Route information screen showing the Blue Route" style="width:100%;height:100%;display:block;"></figure>
-                      <figure class="cs-f " style="margin:0;position:absolute;left:49.667%;top:9.463%;width:22.800%;height:83.178%;--d:0.06s;"><img loading="lazy" src="../img/hyperloop/s/s4-app3.jpg" alt="App screen: Choose your route screen with a floating route button" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:41.289%;font-size:1.467cqw;line-height:2.142cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.25s;">Displaying route information<span style="display:block;margin-top:0.125cqw;">with starting and final stations,</span>total trip time etc.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:41.384%;font-size:1.496cqw;line-height:2.167cqw;font-weight:400;color:#fefefe;left:76.000%;--d:0.25s;">Choosing other routes (Use<br>of floating button)</p>
-                      </div>
-                      <div class="cs-mcustom hl-m"><div class="hl-apps"><figure class="hl-scr"><p class="hl-c">Displaying route information with starting and final stations, total trip time etc.</p><img loading="lazy" src="../img/hyperloop/s/s4-app2.jpg" alt="App screen: Route information screen showing the Blue Route"></figure><figure class="hl-scr"><p class="hl-c">Choosing other routes (Use of floating button)</p><img loading="lazy" src="../img/hyperloop/s/s4-app3.jpg" alt="App screen: Choose your route screen with a floating route button"></figure></div></div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/812;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:25.000%;top:7.512%;width:23.333%;height:89.778%;--d:0.05s;"><img loading="lazy" src="../img/hyperloop/s/s4-app4.jpg" alt="App screen: Route search from Mumbai to Uzuk" style="width:100%;height:100%;display:block;"></figure>
-                      <figure class="cs-f " style="margin:0;position:absolute;left:53.133%;top:8.251%;width:23.333%;height:89.778%;--d:0.05s;"><img loading="lazy" src="../img/hyperloop/s/s4-app5.jpg" alt="App screen: Choosing the type of pod: basic, lux or ruby" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:39.709%;font-size:1.474cqw;line-height:2.208cqw;font-weight:400;color:#fefefe;left:0.200%;--d:0.24s;">Information about a route<br>based on specific source and<br>target stations.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:49.078%;font-size:1.518cqw;line-height:2.065cqw;font-weight:400;color:#ffffff;left:79.200%;--d:0.30s;">Choosing the type of car/pod</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:55.811%;font-size:1.477cqw;line-height:2.108cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.34s;">Informations displayed includes<br>route color(s), estimated time,<br>estimated fare etc.</p>
-                      </div>
-                      <div class="cs-mcustom hl-m"><div class="hl-apps"><figure class="hl-scr"><p class="hl-c">Information about a route based on specific source and target stations.</p><p class="hl-c">Informations displayed includes route color(s), estimated time, estimated fare etc.</p><img loading="lazy" src="../img/hyperloop/s/s4-app4.jpg" alt="App screen: Route search from Mumbai to Uzuk"></figure><figure class="hl-scr"><p class="hl-c">Choosing the type of car/pod</p><img loading="lazy" src="../img/hyperloop/s/s4-app5.jpg" alt="App screen: Choosing the type of pod: basic, lux or ruby"></figure></div></div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/813;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:25.267%;top:1.968%;width:22.867%;height:89.422%;--d:0.01s;"><img loading="lazy" src="../img/hyperloop/s/s5-app1.jpg" alt="App screen: Feedback screen" style="width:100%;height:100%;display:block;"></figure>
-                      <figure class="cs-f " style="margin:0;position:absolute;left:53.533%;top:1.968%;width:22.800%;height:89.176%;--d:0.01s;"><img loading="lazy" src="../img/hyperloop/s/s5-app2.jpg" alt="App screen: Lux zone pod profile with amenities" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:38.261%;font-size:1.486cqw;line-height:2.125cqw;font-weight:400;color:#fefefe;left:79.067%;--d:0.23s;">Car profile in this case is<br>called pod profile or coach<br>profile. It describes the<span style="display:block;margin-top:0.125cqw;">amenities each hyperloop</span>pod/coach has.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:47.323%;font-size:1.594cqw;line-height:2.168cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.29s;">This shows a feedback screen.</p>
-                      </div>
-                      <div class="cs-mcustom hl-m"><div class="hl-apps"><figure class="hl-scr"><p class="hl-c">This shows a feedback screen.</p><img loading="lazy" src="../img/hyperloop/s/s5-app1.jpg" alt="App screen: Feedback screen"></figure><figure class="hl-scr"><p class="hl-c">Car profile in this case is called pod profile or coach profile. It describes the amenities each hyperloop pod/coach has.</p><img loading="lazy" src="../img/hyperloop/s/s5-app2.jpg" alt="App screen: Lux zone pod profile with amenities"></figure></div></div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/848;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:23.200%;top:8.137%;width:22.867%;height:85.731%;--d:0.05s;"><img loading="lazy" src="../img/hyperloop/s/s5-app3.jpg" alt="App screen: Ride request for me, another person or many people" style="width:100%;height:100%;display:block;"></figure>
-                      <figure class="cs-f " style="margin:0;position:absolute;left:54.400%;top:8.137%;width:22.867%;height:85.731%;--d:0.05s;"><img loading="lazy" src="../img/hyperloop/s/s5-app4.jpg" alt="App screen: Rider profile with trips and favourite locations" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:43.809%;font-size:1.408cqw;line-height:2.267cqw;font-weight:400;color:#fefefe;left:79.733%;--d:0.27s;">This shows a rider profile<br>screen.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:44.517%;font-size:1.565cqw;line-height:2.333cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.27s;">This is a ride request<br>scenario</p>
-                      </div>
-                      <div class="cs-mcustom hl-m"><div class="hl-apps"><figure class="hl-scr"><p class="hl-c">This is a ride request scenario</p><img loading="lazy" src="../img/hyperloop/s/s5-app3.jpg" alt="App screen: Ride request for me, another person or many people"></figure><figure class="hl-scr"><p class="hl-c">This shows a rider profile screen.</p><img loading="lazy" src="../img/hyperloop/s/s5-app4.jpg" alt="App screen: Rider profile with trips and favourite locations"></figure></div></div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/1214;">
-                      <div class="cs-s" data-m="drop" style="position:absolute;left:0.000%;top:10.544%;width:0.133%;height:87.809%;background:#ffffff;--d:0.06s;"></div>
-                      <figure class="cs-f " style="margin:0;position:absolute;left:0.133%;top:10.214%;width:99.733%;height:88.468%;--d:0.06s;"><img loading="lazy" src="../img/hyperloop/s/s5-landing.jpg" alt="Website landing screen: SpaceX Hyperloop, Enter the loop" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:3.553%;font-size:2.634cqw;line-height:3.582cqw;font-weight:400;color:#ffffff;left:0.267%;--d:0.03s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">WEBSITE LANDING SCREEN</p>
-                      </div>
-                    </div>
-
-                    <br>
-                    <br>
-                    <br>
-                    <h1 id="cm">COMMUNICATION MATERIAL</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/656;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:0.133%;top:14.482%;width:99.733%;height:72.866%;--d:0.09s;"><img loading="lazy" src="../img/hyperloop/s/s6-horizontal.jpg" alt="Horizontal advertisement: Now on your phone. SpaceX Hyperloop. Far? What’s that now?" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:1.218%;font-size:2.648cqw;line-height:3.601cqw;font-weight:400;color:#ffffff;left:0.267%;--d:0.02s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">HORIZONTAL ADVERTISEMENT</p>
-                      </div>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/1690;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:31.600%;top:10.828%;width:36.800%;height:84.260%;--d:0.06s;"><img loading="lazy" src="../img/hyperloop/s/s6-vertical.jpg" alt="Vertical advertisement: SpaceX Hyperloop. Far? What’s that now? Now on your phone" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:4.382%;font-size:2.642cqw;line-height:3.592cqw;font-weight:400;color:#ffffff;left:0.267%;--d:0.03s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">VERTICAL ADVERTISEMENT</p>
-                      </div>
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/1109;">
-                      <figure class="cs-f " style="margin:0;position:absolute;left:0.133%;top:15.780%;width:41.200%;height:82.777%;--d:0.09s;"><img loading="lazy" src="../img/hyperloop/s/s6-busstop.jpg" alt="Bus stop advertisement mockup" style="width:100%;height:100%;display:block;"></figure>
-                      <figure class="cs-f " style="margin:0;position:absolute;left:66.933%;top:15.960%;width:29.200%;height:82.417%;--d:0.10s;"><img loading="lazy" src="../img/hyperloop/s/s6-instagram.jpg" alt="Instagram advertisement mockup" style="width:100%;height:100%;display:block;"></figure>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:6.672%;font-size:2.648cqw;line-height:3.602cqw;font-weight:400;color:#ffffff;left:0.400%;--d:0.05s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">BUS STOP ADVERTISEMENT</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:6.637%;font-size:2.637cqw;line-height:3.586cqw;font-weight:400;color:#ffffff;left:62.933%;--d:0.05s;font-family:'Nunito Sans', 'Open Sans', sans-serif;">INSTAGRAM ADVERTISEMENT</p>
-                      </div>
-                      <div class="cs-mcustom hl-m">
-                        <div class="hl-ads">
-                          <figure><p class="hl-h">BUS STOP ADVERTISEMENT</p><img loading="lazy" src="../img/hyperloop/s/s6-busstop.jpg" alt="Bus stop advertisement mockup"></figure>
-                          <figure><p class="hl-h">INSTAGRAM ADVERTISEMENT</p><img loading="lazy" src="../img/hyperloop/s/s6-instagram.jpg" alt="Instagram advertisement mockup"></figure>
-                        </div>
-                      </div>
-                    </div>
-                    <br>
-                    <br>
-
-                  </div>
-                </div>
-                <footer class="article-footer">
-                  <div class="article-details">
-
-                      <!-- Action button -->
-                    <div class="footer-right btns-action mt-4 ml-4 mr-4">
-                      <a class="btn btn-transp-arrow btn-outline btn-primary btn-round btn-faint" style="float:right" href="poison.html">
-                        <span class="icon arrow-right"></span>
-                        <span class="text">Next</span>
-                      </a>
-                    </div>
-
-                    <div class="footer-left btns-action mt-4 ml-4 mr-4">
-                      <a class="btn btn-transp-arrow btn-outline btn-primary btn-round icon-left btn-faint" style="float:left" href="hashtag.html">
-                        <span class="icon arrow-left"></span>
-                        <span class="text">Prev</span>
-                      </a>
-                    </div>
-                  </div>
-                </footer>
-              </article>
-            </div>
-          </div>
-          <!-- end of text content -->
-        </div>
-        <!-- end of item -->
-
-      </div>
-      <!-- End of section wrapper -->
+  <main class="case wrap">
+    <div class="side">
+      <a class="back" href="../index.html#work"><i aria-hidden="true">←</i> Back to Works</a>
+      <nav class="toc" aria-labelledby="toc-h">
+        <p id="toc-h">Contents</p>
+        <ol>
+            <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#is">02 / Logo and Identity<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#asd">03 / App Screen Designs<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#cm">04 / Branding<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+        </ol>
+      </nav>
+      <a class="up" href="#top">scroll <b>↑</b> for top,<br>you’ve reached the end</a>
     </div>
-    <!-- End of list two side 1 section -->
+
+    <article>
+      <h1>Hyperloop</h1>
+      <p class="sub">Visual exploration of SpaceX’s Hyperloop</p>
+      <ul class="chips"><li>Visual design</li><li>Branding</li><li>Identity system</li><li>Mobile app</li><li>Speculative design</li></ul>
+
+      <figure class="photo opener"><i class="tape"></i>
+        <div class="wall">
+          <svg viewBox="0 0 1000 440" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="loop"><stop offset=".12" stop-color="#6459ff"/><stop offset=".55" stop-color="#4a84fb"/><stop offset="1" stop-color="#12e1f3"/></linearGradient></defs><path fill="url(#loop)" d="M0 10C370 50 730 140 1000 265V440H150C430 428 640 410 655 320C665 230 450 70 0 18Z"/></svg>
+          <div><img src="../img/hyperloop/s/s3-g1.png" width="234" height="104" alt="The Hyperloop logo"><p>Hyperloop</p></div>
+        </div>
+        <figcaption>The Hyperloop logo and wordmark</figcaption>
+      </figure>
+
+      <section id="summary" class="part first" aria-labelledby="h1">
+        <div>
+          <h2 id="h1"><span>01 /</span> Summary</h2>
+          <p>Hyperloop is an <b>ultra high-speed way to travel across the country.</b> Pods carry people through a sealed tube, almost free of air resistance and friction.</p>
+          <p>This speculative project imagines a future where it’s up and running, and SpaceX wants an app for booking rides. I designed <b>a cohesive identity system for that app.</b></p>
+        </div>
+        <svg class="fig zoom" data-fig="zoom" viewBox="-12 8 264 104" aria-hidden="true"></svg>
+      </section>
+
+      <div class="part more-of-it">
+        <h3 class="next">Ideas behind the look</h3>
+        <ul class="ideas"><li class="live"><svg class="fig" data-fig="dial" viewBox="0 0 100 90" aria-hidden="true"></svg><span>speed</span></li><li class="live"><svg class="fig" data-fig="scope" viewBox="0 0 100 90" aria-hidden="true"></svg><span>future</span></li><li class="live"><svg class="fig" data-fig="atom" viewBox="0 0 100 90" aria-hidden="true"></svg><span>science</span></li><li class="live"><svg class="fig" data-fig="aim" viewBox="0 0 100 90" aria-hidden="true"></svg><span>precision</span></li></ul>
+      </div>
+
+      <section id="is" class="part" aria-labelledby="h2">
+        <h2 id="h2"><span>02 /</span> Logo and Identity</h2>
+        <h3 class="next">Logo</h3>
+        <p>I based my logo on the <b>side view of a train.</b> It relies on negative space and figure-ground, so the empty curve matters as much as the solid shape.</p>
+        <ol class="grew">
+          <li class="live"><svg class="fig" data-fig="train" viewBox="0 0 150 100" aria-hidden="true"></svg><p>It starts as a <b>train seen from the side</b></p></li>
+          <li class="live"><svg class="fig" data-fig="taper" viewBox="0 0 150 100" aria-hidden="true"></svg><p>The edges taper, for a feel of <b>extremely high speed</b></p></li>
+          <li><img loading="lazy" src="../img/hyperloop/s/s3-g2.png" width="234" height="104" alt="The logo in a gradient from indigo to aqua"><p>The result also looks like the <b>letter ‘h’</b></p></li>
+        </ol>
+
+        <h3 class="next">Alternative marks</h3>
+        <p>I played with color to find both the <b>main logo</b> and its <b>alternative marks,</b> on dark and on light.</p>
+        <div class="boards">
+          <div><p class="duo"><img loading="lazy" src="../img/hyperloop/s/s3-g1.png" width="234" height="104" alt="The logo in white"><img loading="lazy" src="../img/hyperloop/s/s3-g2.png" width="234" height="104" alt="The logo in a gradient from indigo to aqua"></p><img loading="lazy" src="../img/hyperloop/s/s3-marks-dark.jpg" width="900" height="341" alt="Logo and alternative marks on a black background: white, gradient and circular versions"></div>
+          <div><img loading="lazy" src="../img/hyperloop/s/s3-marks.jpg" width="900" height="576" alt="Logo and alternative marks on a white background"></div>
+        </div>
+
+        <div class="flame live">
+          <div>
+            <h3 class="next">Color palette</h3>
+            <p>The colors come from the <b>bluish-indigo flame</b> of high-energy combustion engines, like a rocket’s. Black and white lead, and I explored other options for <b>accents and highlights.</b></p>
+          </div>
+          <svg class="fig rocket" data-fig="rocket" viewBox="62 0 60 102" aria-hidden="true"></svg>
+        </div>
+        <ul class="mains"><li style="--c:#000000"><b>Black</b><span>#000000</span></li><li style="--c:#ffffff"><b>White</b><span>#ffffff</span></li><li style="--c:#6459ff"><b>Indigo</b><span>#6459ff</span></li><li style="--c:#12e1f3"><b>Aqua</b><span>#12e1f3</span></li><li style="--c:#b8b8b8"><b>Gray</b><span>#b8b8b8</span></li><li style="--c:#cdfc7a"><b>Lime</b><span>#cdfc7a</span></li></ul>
+
+        <div class="picks" role="tablist" aria-label="The full palette" style="--n:3"><button type="button" role="tab" id="tab-hue-1" aria-controls="hue-1"><span>Primary tints</span></button><button type="button" role="tab" id="tab-hue-2" aria-controls="hue-2"><span>Secondary tints</span></button><button type="button" role="tab" id="tab-hue-3" aria-controls="hue-3"><span>Combinations and gradients</span></button></div>
+        <div id="hue-1" class="hues" role="tabpanel" aria-labelledby="tab-hue-1"><table class="tones">
+            <caption>Primary colors, from 100% to 20%</caption>
+            <tr><th scope="row">100%</th><td style="--c:#000000;color:#fff">#000000</td><td style="--c:#b8b8b8;color:#000">#b8b8b8</td><td style="--c:#ffffff;color:#000">#ffffff</td><td style="--c:#12e1f3;color:#000">#12e1f3</td><td style="--c:#6459ff;color:#fff">#6459ff</td><td style="--c:#cdfc7a;color:#000">#cdfc7a</td></tr>
+            <tr><th scope="row">80%</th><td style="--c:#333333;color:#fff">#333333</td><td style="--c:#c6c6c6;color:#000">#c6c6c6</td><td style="--c:#ffffff;color:#000">#ffffff</td><td style="--c:#41e7f5;color:#000">#41e7f5</td><td style="--c:#847aff;color:#000">#847aff</td><td style="--c:#d7fc93;color:#000">#d7fc93</td></tr>
+            <tr><th scope="row">60%</th><td style="--c:#666666;color:#fff">#666666</td><td style="--c:#d4d4d4;color:#000">#d4d4d4</td><td style="--c:#ffffff;color:#000">#ffffff</td><td style="--c:#71edf7;color:#000">#71edf7</td><td style="--c:#a19bff;color:#000">#a19bff</td><td style="--c:#e1fdb0;color:#000">#e1fdb0</td></tr>
+            <tr><th scope="row">40%</th><td style="--c:#999999;color:#000">#999999</td><td style="--c:#e3e3e3;color:#000">#e3e3e3</td><td style="--c:#ffffff;color:#000">#ffffff</td><td style="--c:#a0f3fb;color:#000">#a0f3fb</td><td style="--c:#c2bdff;color:#000">#c2bdff</td><td style="--c:#ebfdcb;color:#000">#ebfdcb</td></tr>
+            <tr><th scope="row">20%</th><td style="--c:#cccccc;color:#000">#cccccc</td><td style="--c:#f1f1f1;color:#000">#f1f1f1</td><td style="--c:#ffffff;color:#000">#ffffff</td><td style="--c:#d0f9fd;color:#000">#d0f9fd</td><td style="--c:#dfdefe;color:#000">#dfdefe</td><td style="--c:#f5fde5;color:#000">#f5fde5</td></tr>
+          </table></div>
+        <div id="hue-2" class="hues" role="tabpanel" aria-labelledby="tab-hue-2"><table class="tones">
+            <caption>Secondary colors, from 100% to 20%</caption>
+            <tr><th scope="row">100%</th><td style="--c:#3024ae;color:#fff">#3024ae</td><td style="--c:#c66dd7;color:#000">#c66dd7</td><td style="--c:#fb698e;color:#000">#fb698e</td><td style="--c:#ffe1b2;color:#000">#ffe1b2</td><td style="--c:#a1c65c;color:#000">#a1c65c</td></tr>
+            <tr><th scope="row">80%</th><td style="--c:#594fbf;color:#fff">#594fbf</td><td style="--c:#d38bdf;color:#000">#d38bdf</td><td style="--c:#fd87a7;color:#000">#fd87a7</td><td style="--c:#ffe7c1;color:#000">#ffe7c1</td><td style="--c:#b2d27d;color:#000">#b2d27d</td></tr>
+            <tr><th scope="row">60%</th><td style="--c:#837bd0;color:#000">#837bd0</td><td style="--c:#dea8e6;color:#000">#dea8e6</td><td style="--c:#fea5bb;color:#000">#fea5bb</td><td style="--c:#feedd1;color:#000">#feedd1</td><td style="--c:#c7dd9d;color:#000">#c7dd9d</td></tr>
+            <tr><th scope="row">40%</th><td style="--c:#aca7df;color:#000">#aca7df</td><td style="--c:#eac5f0;color:#000">#eac5f0</td><td style="--c:#fdc3d2;color:#000">#fdc3d2</td><td style="--c:#fff2df;color:#000">#fff2df</td><td style="--c:#d9e8bd;color:#000">#d9e8bd</td></tr>
+            <tr><th scope="row">20%</th><td style="--c:#d6d3ee;color:#000">#d6d3ee</td><td style="--c:#f4e3f6;color:#000">#f4e3f6</td><td style="--c:#ffe1e9;color:#000">#ffe1e9</td><td style="--c:#fff9ef;color:#000">#fff9ef</td><td style="--c:#ecf4df;color:#000">#ecf4df</td></tr>
+          </table></div>
+        <div id="hue-3" class="hues" role="tabpanel" aria-labelledby="tab-hue-3"><div class="mixes">
+          <div><h4>Color combinations</h4><ul><li style="--c:linear-gradient(90deg,#000 50%,#fff 0)" title="#000 and #fff"></li><li style="--c:linear-gradient(90deg,#6459ff 50%,#12e1f3 0)" title="#6459ff and #12e1f3"></li><li style="--c:linear-gradient(90deg,#12e1f3 50%,#c3fdff 0)" title="#12e1f3 and #c3fdff"></li><li style="--c:linear-gradient(90deg,#3024ae 50%,#c66dd7 0)" title="#3024ae and #c66dd7"></li><li style="--c:linear-gradient(90deg,#fb698e 50%,#ffe1b2 0)" title="#fb698e and #ffe1b2"></li></ul></div>
+          <div><h4>Color gradients</h4><ul><li style="--c:linear-gradient(90deg,#090909,#cecece)"></li><li style="--c:linear-gradient(90deg,#6459ff 25%,#4a84fb,#2db4f7,#11e4f3)"></li><li style="--c:linear-gradient(90deg,#19e2f3,#bafcfe)"></li><li style="--c:linear-gradient(90deg,#3625af,#5837b9,#7c47c2,#9e59cd,#c16ad5)"></li><li style="--c:linear-gradient(90deg,#fb698e 25%,#fb6a8e,#fd9e9e,#fed7ae)"></li></ul></div>
+        </div></div>
+
+        <h3 class="next">Typography</h3>
+        <p><b>Major Mono Display</b> sets the titles, and <b>Avenir Next</b> sets the body text.</p>
+        <div class="faces">
+          <div><h4>Titles</h4><p>Hyperloop</p><p class="abc">abcdefghijklm nopqrstuvwxyz 0123456789</p><small>Major Mono Display</small></div>
+          <div><h4>Body text</h4><img loading="lazy" src="../img/hyperloop/s/s3-avenir2.png" width="380" height="122" alt="hyperloop, set in the light and medium weights of Avenir Next"><img loading="lazy" src="../img/hyperloop/s/s3-avenir3.png" width="525" height="145" alt="A paragraph of placeholder text set in Avenir Next"><small>Avenir Next</small></div>
+        </div>
+        <h4 class="both">Together, on light and on dark</h4>
+        <figure class="spread"><img loading="lazy" src="../img/hyperloop/s/s3-specimens.jpg" width="1500" height="682" alt="Type specimens on light and dark backgrounds: title in Major Mono Display, body copy in Avenir Next"></figure>
+      </section>
+
+      <section id="asd" class="part" aria-labelledby="h3">
+        <h2 id="h3"><span>03 /</span> App Screen Designs</h2>
+        <div class="doorway">
+          <div>
+            <p>I made sure the app carries the <b>same feel as the identity system.</b> The logo and marks are worked into its screens in different ways.</p>
+            <h3>Home</h3>
+            <p>On the home screen, the logo expands into a <b>path that stretches far back.</b></p>
+          </div>
+          <img loading="lazy" src="../img/hyperloop/s/s4-app1.jpg" width="506" height="1056" alt="App screen: Home screen with the expanded logo">
+        </div>
+        <div class="picks" role="tablist" aria-label="App screens" style="--n:3"><button type="button" role="tab" id="tab-app-plan" aria-controls="app-plan"><span>Plan a route</span></button><button type="button" role="tab" id="tab-app-ride" aria-controls="app-ride"><span>Book a ride</span></button><button type="button" role="tab" id="tab-app-after" aria-controls="app-after"><span>After the ride</span></button></div>
+        <div id="app-plan" role="tabpanel" aria-labelledby="tab-app-plan"><ul class="screens">
+          <li><h3>Route information</h3><img loading="lazy" src="../img/hyperloop/s/s4-app2.jpg" width="513" height="1068" alt="App screen: Route information screen showing the Blue Route"><p>Start and final stations, stops, <b>total trip time</b> and cost</p></li>
+          <li><h3>Choose a route</h3><img loading="lazy" src="../img/hyperloop/s/s4-app3.jpg" width="512" height="1068" alt="App screen: Choose your route screen with a floating route button"><p>Other routes open from a <b>floating button</b></p></li>
+          <li><h3>Route details</h3><img loading="lazy" src="../img/hyperloop/s/s4-app4.jpg" width="526" height="1094" alt="App screen: Route search from Mumbai to Uzuk"><p>Route color, time and fare <b>between two chosen stations</b></p></li>
+        </ul></div>
+        <div id="app-ride" role="tabpanel" aria-labelledby="tab-app-ride"><ul class="screens">
+          <li><h3>Choose a pod</h3><img loading="lazy" src="../img/hyperloop/s/s4-app5.jpg" width="524" height="1093" alt="App screen: Choosing the type of pod: basic, lux or ruby"><p>The <b>type of pod:</b> Basic, Lux or Ruby</p></li>
+          <li><h3>Pod profile</h3><img loading="lazy" src="../img/hyperloop/s/s5-app2.jpg" width="514" height="1088" alt="App screen: Lux zone pod profile with amenities"><p>The <b>amenities</b> each pod has</p></li>
+          <li><h3>Ride request</h3><img loading="lazy" src="../img/hyperloop/s/s5-app3.jpg" width="514" height="1090" alt="App screen: Ride request for me, another person or many people"><p>A ride for <b>yourself, someone else or many people</b></p></li>
+        </ul></div>
+        <div id="app-after" role="tabpanel" aria-labelledby="tab-app-after"><ul class="screens">
+          <li><h3>Feedback</h3><img loading="lazy" src="../img/hyperloop/s/s5-app1.jpg" width="515" height="1091" alt="App screen: Feedback screen"><p><b>Rating a trip,</b> with room for a comment</p></li>
+          <li><h3>Rider profile</h3><img loading="lazy" src="../img/hyperloop/s/s5-app4.jpg" width="514" height="1090" alt="App screen: Rider profile with trips and favourite locations"><p><b>Trips and favorite places</b> of a rider</p></li>
+        </ul></div>
+      </section>
+
+      <section id="cm" class="part" aria-labelledby="h4">
+        <h2 id="h4"><span>04 /</span> Branding</h2>
+        <p>The <b>logo’s shape and colors</b> run through everything around the app. On the ads, they come with one line: <b>“Far? What’s that now?”</b></p>
+        <h3 class="next">Website landing screen</h3>
+        <figure class="clip night proto">
+          <div class="bar"><i></i><i></i><i></i><span>SpaceX Hyperloop</span></div>
+          <img class="landing" loading="lazy" src="../img/hyperloop/s/s5-landing.jpg" width="1500" height="1077" alt="Website landing screen: SpaceX Hyperloop, Enter the loop">
+        </figure>
+
+        <h3 class="next">Advertisements</h3>
+        <div class="ads">
+          <figure class="photo wide"><i class="tape"></i><img loading="lazy" src="../img/hyperloop/s/s6-horizontal.jpg" width="1500" height="479" alt="Horizontal advertisement: Now on your phone. SpaceX Hyperloop. Far? What’s that now?"><figcaption>Horizontal</figcaption></figure>
+          <div class="pair">
+            <figure class="photo"><i class="tape"></i><img loading="lazy" src="../img/hyperloop/s/s6-vertical.jpg" width="700" height="1806" alt="Vertical advertisement: SpaceX Hyperloop. Far? What’s that now? Now on your phone"><figcaption>Vertical</figcaption></figure>
+            <figure class="photo"><i class="tape"></i><img loading="lazy" src="../img/hyperloop/s/s6-busstop2.jpg" width="888" height="1146" alt="The vertical advertisement at a bus stop"><figcaption>At a bus stop</figcaption></figure>
+          </div>
+          <div class="pair last live">
+            <figure class="photo"><i class="tape"></i><img loading="lazy" src="../img/hyperloop/s/s6-instagram.jpg" width="657" height="1371" alt="The advertisement as an Instagram post by Hyperloop"><figcaption>On Instagram</figcaption></figure>
+            <svg class="fig poster" data-fig="poster" viewBox="4 0 126 110" aria-hidden="true"></svg>
+          </div>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <p>To learn more, please reach out to <a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
+        <svg class="doodle" viewBox="0 0 66 48" aria-hidden="true"><path class="ink c-cream" stroke-width="2.4" d="M4 14L46 11L49 41L6 44ZM4 14.500L27 30L46 11.500M6 43.500L21 26.500M49 40.500L33 25.500"/><path class="ink c-gold" stroke-width="2.200" d="M52 9L56 2M56 13L63 8M57 18L64 19"/></svg>
+      </footer>
+      <nav class="turn" aria-label="More projects">
+        <a href="hashtag.html"><i aria-hidden="true">←</i><span><small>Prev</small>Hashtag Guru</span></a>
+        <a href="poison.html"><span><small>Next</small>Poison</span><i aria-hidden="true">→</i></a>
+      </nav>
+    </article>
   </main>
-  <!-- END OF page main content -->
 
-
-
-  <!-- scripts -->
-  <!-- All Javascript plugins goes here -->
-  <script src="../js/vendor/jquery-1.12.4.min.js"></script>
-
-  <!-- All vendor scripts -->
-  <script src="../js/vendor/scrolloverflow.min.js"></script>
-  <script src="../js/vendor/all.js"></script>
-  <script src="../js/particlejs/particles.min.js"></script>
-
-  <!-- Countdown script -->
-  <script src="../js/jquery.downCount.js"></script>
-
-  <!-- Form script -->
-  <script src="../js/form_script.js"></script>
-
-  <!-- Javascript main files -->
-  <script src="../js/main.js"></script>
-  <script src="../js/case-study.js?v=26"></script>
-
-
+  <script src="../js/figures.js?v=1"></script>
+  <script src="../js/project.js?v=21"></script>
+  <script src="../js/stories.js?v=28"></script>
+  <script src="../js/hyperloop.js?v=28"></script>
 </body>
 
 </html>

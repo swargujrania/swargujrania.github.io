@@ -1,0 +1,109 @@
+/* The Medline Wheelchair page only. Goes after stories.css. */
+.first:has(.sized){grid-template-columns:minmax(0,1fr) 13rem;column-gap:4rem}
+.sized .fig{width:100%;height:auto}
+/* the two who use it, side by side */
+.case .two{margin-top:1.8rem}
+.case .riders{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2.4rem;margin:1.2rem 0 0;padding:0;list-style:none}
+.riders li{display:flex;align-items:center;gap:1.4rem;font-size:1.14rem;font-weight:500;line-height:1.35}
+.riders .fig{flex:none;width:8.4rem;height:7.2rem}
+
+/* the result, before anything else */
+.more-of-it>.found{margin-top:2.4rem}
+.found{padding:1.9rem 2.2rem 2.1rem;border:0;background:#302b26;box-shadow:0 0 0 1.5px #5b4e43}
+.case .found h3{margin:0}
+.score{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;margin-top:1rem}
+.case .score p{flex:1 1 24rem;margin:0;font-size:1.2rem;line-height:1.45}.case .score p b{margin-right:.35rem;color:var(--gold);font:2.3rem/1 var(--serif)}
+.score span{display:flex;gap:.4rem}.score i{display:grid;place-items:center;width:1.75rem;height:1.75rem;padding:0}
+.score i svg{width:.85rem;height:.85rem}
+.case .found .most{margin-top:1.5rem;font-weight:600;color:var(--cream)}
+.case .found ul{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.found li{display:grid;align-content:start;grid-template-columns:7rem minmax(0,1fr);gap:1.5rem;align-items:start}.found .fig{width:100%;height:7.4rem}
+.found small{color:var(--mute);font-size:.94rem}.case .found h4{color:var(--gold);font:1.42rem/1.25 var(--serif)}
+.case .found li p{margin:.35rem 0 0;font-size:1.06rem;line-height:1.45}
+.case .found .was-to{color:var(--soft);font-weight:500}.was-to em{color:var(--cream);font-style:normal;font-weight:700}
+.found+h3{margin-top:3rem}
+.case .meaning{margin-top:.8rem;color:var(--mute);font-size:1rem;line-height:1.5}.meaning b{color:var(--soft);font-weight:600}
+
+/* one step after another */
+.case .steps{gap:2rem 3rem}
+.steps li{position:relative}
+.steps .to{right:calc(100% + .35rem);top:3.5rem;width:2.4rem;margin-top:-.7rem}
+.steps .fig{height:6.4rem}
+
+/* ---------- what there is to measure ---------- */
+.around{position:relative;height:49rem;margin-top:1rem}
+.around ul{margin:0;padding:0;list-style:none}
+.around li{position:absolute;display:grid;justify-items:center;gap:.7rem;width:10rem;translate:-50%;text-align:center;font-size:1.06rem;font-weight:500;line-height:1.25;transition:color .25s}
+.around li:hover{color:var(--gold)}
+.around li .fig{height:6.6rem}
+.hub{position:absolute;left:50%;top:48%;translate:-50% -50%;display:grid;place-content:center;justify-items:center;gap:.7rem;width:17rem;height:17rem;border:2px solid var(--lit);border-radius:50%;background:#43231a;text-align:center}
+.hub .fig{height:7.6rem}.hub b{font:1.32rem/1.2 var(--serif)}
+.p1{left:50%;top:0}.p2{left:73%;top:6%}.p3{left:87%;top:26%}.p4{left:91%;top:47%}.p5{left:82%;top:67%}.p6{left:61%;top:80%}.p7{left:39%;top:80%}.p8{left:18%;top:67%}.p9{left:9%;top:47%}.p10{left:13%;top:26%}.p11{left:27%;top:6%}
+
+.set{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:3rem;align-items:center;margin-top:1.2rem;padding:1.4rem 2.2rem 1.3rem}
+.set[hidden]{display:none}
+.set .fig{width:100%;height:auto}
+.set .rows{margin:0}.set .rows td{width:9rem;padding-right:0;text-align:right}.set .rows thead th:last-child{padding-right:0;text-align:right}
+
+/* ---------- who it is for ---------- */
+.facts{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.4rem;margin:1.2rem 0 0;font-size:1.14rem;line-height:1.5}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.ranges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;margin-top:1.7rem}
+.range{margin:0;padding:1.3rem 1.4rem 1.2rem}
+.range .fig{height:8.6rem;max-width:100%;margin:0 auto}
+.range div{display:flex;justify-content:space-between;gap:1rem;width:20rem;max-width:100%;margin:.6rem auto 0;text-align:center;line-height:1.35}
+.range div b{display:block;color:var(--gold);font:1.5rem/1.2 var(--serif)}
+.range figcaption{margin-top:1rem;padding-top:.8rem;border-top:2px solid var(--lit);color:var(--soft);text-align:center}
+.tight{font-size:.98rem}
+.tight thead th{max-width:9rem}
+.of{display:inline-block;min-width:5.4rem;padding-bottom:.28rem;background:linear-gradient(90deg,var(--gold) calc(var(--p)*1%),#4a3c32 0) 0 100%/100% .28rem no-repeat;font-weight:650;color:var(--cream)}
+.case .notes{margin-top:1rem;color:var(--mute);font-size:.98rem;line-height:1.5}.case .notes+.notes{margin-top:.4rem}
+.rows em{color:var(--mute)}
+
+/* ---------- what to change ---------- */
+.fit,.off{display:inline-flex;align-items:center;gap:.45rem;padding:.14rem .6rem .18rem;border-radius:.4rem}
+.fit{background:#4a3820;color:#f6dcae}.off{background:#5a2c1f;color:#ffc9b4;font-weight:650}
+.fit svg,.off svg{width:.9rem;height:.9rem;overflow:visible}
+.verdicts small{color:var(--mute);font-size:1em}.verdicts tbody tr:nth-child(7)>*{border-top:2px dashed #6b5548}
+.weigh{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem 3rem;margin:1.6rem 0 2rem;padding:0;list-style:none}
+.weigh li{display:grid;grid-template-columns:8.4rem minmax(0,1fr);gap:1.4rem;align-items:center}
+.weigh .fig{width:100%}.case .weigh p{margin:0;font-size:1.06rem;line-height:1.5}
+/* one recommendation at a time */
+.picks[style*="--n:6"]{gap:.7rem}.picks[style*="--n:6"] button{max-width:9.4rem;padding-inline:.9rem}
+.remake{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:3rem;align-items:center;margin-top:1.2rem;padding:1.6rem 2.4rem 1.8rem}
+.remake[hidden]{display:none}
+.remake .fig{width:100%;height:11rem}
+.case .sizes{display:flex;align-items:flex-end;gap:1.5rem;margin:0;color:var(--soft);font:1.7rem/1.2 var(--serif)}
+.sizes small{display:block;margin-bottom:.25rem;color:var(--mute);font:.94rem/1.3 var(--sans)}.sizes i{font:1.3rem/1.55 var(--sans);color:var(--mute)}
+.sizes .to-be{color:var(--gold);font-size:2.1rem}
+.case .remake p+p{margin-top:.9rem}.case .remake .for{margin-top:.8rem;color:var(--mute);font-size:1rem}
+
+@media(max-width:1023px){
+  .case .steps{--n:3!important}.steps li:nth-child(4) .to{display:none}
+  .around{height:44rem}.around li{width:8rem}.around li .fig{height:5.6rem}.hub{width:14rem;height:14rem}.hub .fig{height:6rem}
+  .set{grid-template-columns:9rem minmax(0,1fr);gap:2rem;padding-inline:1.5rem}
+}
+@media(max-width:899px){
+  .set .rows tbody tr{margin-top:0;padding:.55rem 0;border-width:1.5px 0 0;border-radius:0;background:none;grid-template-columns:1fr auto}
+  .set .rows tbody th{grid-column:auto;font-size:1.02rem}.set .rows td::before{content:none}
+}
+@media(max-width:699px){
+  .first .photo{width:16rem;margin:1.8rem auto}
+  .riders .fig{height:7rem}.split .fig[data-fig=measured]{height:12rem}
+  .case .steps{grid-template-columns:1fr;gap:2.8rem}
+  .steps li{display:grid;grid-template-columns:8rem 1fr;gap:1.2rem;align-items:center}
+  .steps .fig{width:100%;height:auto;margin:0}
+  .steps .to,.steps li:nth-child(4) .to{display:block;right:auto;left:2.8rem;top:-1.6rem;rotate:90deg}
+  .around{height:auto}
+  .hub{position:static;translate:none;margin:0 auto 1.8rem}
+  .around ul{display:grid;grid-template-columns:repeat(2,1fr);gap:1.8rem 1rem}
+  .around li{position:static;translate:none;width:auto;align-content:end}.around li:last-child{grid-column:1/-1}
+  .ranges,.weigh{grid-template-columns:minmax(0,1fr)}
+  .weigh li{grid-template-columns:7rem minmax(0,1fr)}
+}
+@media(max-width:699px){.found{padding:1.4rem 1.2rem 1.6rem}.case .found ul{grid-template-columns:1fr;gap:1.8rem}.found li{grid-template-columns:5.6rem minmax(0,1fr);gap:1.1rem}.found .fig{height:6rem}.case .score p{flex-basis:100%}.score span{gap:.26rem}.score i{width:1.45rem;height:1.45rem}}
+@media(max-width:699px){.sized{display:none}.case .riders{gap:1rem}.riders li{flex-direction:column;align-items:flex-start;gap:.5rem;font-size:1.04rem}.riders .fig{width:7rem;height:6.2rem}}
+@media(max-width:699px){.set{grid-template-columns:1fr;gap:.8rem;padding:1.1rem 1.1rem 1rem}.set .fig{width:8rem}}
+@media(max-width:899px){.verdicts tbody tr:nth-child(7)>*{border:0}.verdicts tbody tr:nth-child(7){margin-top:2.2rem}}
+@media(max-width:1023px){.remake{grid-template-columns:9rem minmax(0,1fr);gap:2rem;padding-inline:1.6rem}}
+@media(max-width:699px){.remake{grid-template-columns:1fr;gap:1rem;padding:1.2rem 1.2rem 1.4rem}.remake .fig{width:8rem;height:8rem}.case .sizes{gap:.9rem;font-size:1.4rem}.sizes .to-be{font-size:1.6rem}}
