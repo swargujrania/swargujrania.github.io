@@ -1,441 +1,183 @@
 <!doctype html>
-<!--
-Website By Miradontsoa / MiVFX
-http://twitter.com/miradontsoa
-http://miradontsoa.com
--->
-
-<html class="no-js" lang="en">
+<html lang="en" prefix="og: http://ogp.me/ns#">
 
 <head>
-  <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <title>Abled_D | Swar Gujrania</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Abled_D raises awareness about disability through an interactive visualization of US census data, where each hexagon stands for 50,000 people.">
+  <meta name="theme-color" content="#1b1a17">
 
-  <!-- Page Title Here -->
-  <title>Swar Gujrania's story</title>
-
-  <!-- Meta -->
-  <!-- Page Description Here -->
-  <meta name="description" content="Story of my works, art and passion">
-
-  <!-- Disable screen scaling-->
-  <meta name="viewport"
-    content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1, user-scalable=0">
-
-  <!-- Twitter Meta -->
   <meta name="twitter:site" content="@thevoidview">
   <meta name="twitter:creator" content="@thevoidview">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Swar Gujrania">
-  <meta name="twitter:description" content="Swar Gujrania's Portfolio">
+  <meta name="twitter:title" content="Abled_D | Swar Gujrania">
+  <meta name="twitter:description" content="Visualizing the lives of specially-abled to raise awareness">
+  <meta name="twitter:image" content="https://swargujrania.com/img/infoViz/iv0.jpg">
+  <meta property="og:url" content="https://swargujrania.com/projects/infoviz.html">
+  <meta property="og:title" content="Abled_D | Swar Gujrania">
+  <meta property="og:description" content="Visualizing the lives of specially-abled to raise awareness">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://swargujrania.com/img/infoViz/iv0.jpg">
 
-  <!--TODO: CHANGE-->
-  <!-- Facebook Meta -->
-  <meta property="og:url" content="swargujrania.com">
-  <meta property="og:title" content="Swar Gujrania">
-  <meta property="og:description" content="Swar Gujrania's Portfolio">
-  <meta property="og:type" content="website">
-  <meta property="og:image:type" content="image/jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-
-  <!-- Place favicon.ico and apple-touch-icon(s) in the root directory -->
-  <!-- Web fonts and Web Icons -->
-  <link rel="stylesheet" href="../fonts/opensans/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/bebas/stylesheet.css">
-  <link rel="stylesheet" href="../fonts/ionicons.min.css">
-  <link rel="stylesheet" href="../fonts/font-awesome.min.css">
-
-  <!-- Vendor CSS style -->
-  <link rel="stylesheet" href="../css/pageloader.css">
-
-  <!-- Uncomment below to load individualy vendor CSS -->
-  <link rel="stylesheet" href="../css/bootstrap.min.css">
-  <link rel="stylesheet" href="../js/vendor/swiper.min.css">
-  <link rel="stylesheet" href="../js/vendor/jquery.fullpage.min.css">
-  <link rel="stylesheet" href="../js/vegas/vegas.min.css">
-
-  <!-- Main CSS files -->
-  <link rel="stylesheet" href="../css/main.css">
-
-  <!-- add alt layout here -->
-  <link rel="stylesheet" href="../css/style-default.css">
-  <link rel="stylesheet" href="../css/case-study.css?v=25">
-  <link rel="stylesheet" href="../css/m/infoviz.css?v=1">
-
-  <script src="../js/vendor/modernizr-2.7.1.min.js"></script>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/site.css?v=68">
+  <link rel="stylesheet" href="../css/project.css?v=26">
+  <link rel="stylesheet" href="../css/infoviz.css?v=1">
 </head>
 
-<body id="menu" class="body-item">
+<body data-at="project">
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <!-- gives drawn lines the dry, broken edge of chalk -->
+    <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.3" result="d"/>
+      <feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3 2.75" result="g"/>
+      <feComposite in="d" in2="g" operator="in"/>
+    </filter>
+  </defs></svg>
+  <a class="skip" href="#summary">Skip to the project</a>
 
-
-  <!-- Page Loader : just comment these lines to remove it -->
-  <div class="page-loader" id="page-loader">
-    <div>
-      <div class="icon ion-spin"></div>
-      <p>loading</p>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="../index.html#home">Swar Gujrania
+        <svg class="doodle star" viewBox="0 0 60 60" aria-hidden="true"><path class="ink c-tan" stroke-width="2.6" d="M14 54L31 5L43 52L4 23L56 21L13 55"/></svg></a>
+      <nav class="tabs" aria-label="Main">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#work" aria-current="true">Works<svg class="fig sit" data-fig="sitter" viewBox="-110 -180 220 245" aria-hidden="true"></svg></a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
     </div>
-  </div>
-
-  <!-- BEGIN OF site header Menu -->
-  <header class="page-header navbar page-header-alpha scrolled-white menu-right topmenu-right">
-
-    <!-- Begin of menu icon toggler -->
-    <button class="navbar-toggler site-menu-icon" id="navMenuIcon">
-      <!-- Available class : menu-icon-dot / menu-icon-thick /menu-icon-random -->
-      <span class="menu-icon menu-icon-random">
-        <span class="bars">
-          <span class="bar1"></span>
-          <span class="bar2"></span>
-          <span class="bar3"></span>
-        </span>
-      </span>
-    </button>
-    <!-- End of menu icon toggler -->
-
-    <!-- Begin of logo/brand -->
-    <a class="navbar-brand" href="../index.html#projects">
-      <span class="logo">
-        <img class="light-logo" style="height: 20px;" src="../img/back.png" alt="Back">
-      </span>
-      <span class="text">
-        <span class="line">Back</span>
-
-      </span>
-    </a>
-    <!-- End of logo/brand -->
-
-    <!-- begin of menu wrapper -->
-    <div class="all-menu-wrapper" id="navbarMenu">
-      <!-- Begin of top menu -->
-      <nav class="navbar-topmenu">
-        <!-- Begin of CTA Actions, & Icons menu -->
-
-        <!-- End of CTA & Icons menu -->
-      </nav>
-      <!-- End of top menu -->
-
-      <!-- Begin of hamburger mainmenu menu -->
-      <nav class="navbar-mainmenu">
-
-
-        <ul class="navbar-nav mr-auto">
-          <li class="nav-item active">
-            <a class="nav-link" href="../index.html#home">Home
-              <span class="sr-only">(current)</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#projects">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#art-intro">Arts</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="../index.html#contact">Contact</a>
-          </li>
-        </ul>
-      </nav>
-      <!-- End of hamburger mainmenu menu -->
-
-      <!-- Begin of sidebar nav menu params class: text-only / icon-only-->
-      <nav class="navbar-sidebar icon-only">
-        <ul class="navbar-nav" id="qmenu">
-          <li class="nav-item">
-            <a href="#summary">
-              <i class="icon ion-ios-information-outline"></i>
-              Summary
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#sec1">
-              <i class="icon ion-ios-information-outline"></i>
-              Tiled Cartogram
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#sec2">
-              <i class="icon ion-ios-information-outline"></i>
-              Crosstab View
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#sec3">
-              <i class="icon ion-ios-information-outline"></i>
-              Bucket View
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="#sec4">
-              <i class="icon ion-ios-information-outline"></i>
-              Radial Bar Chart
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <!-- End of sidebar nav menu -->
-    </div>
-    <!-- end of menu wrapper -->
-
   </header>
-  <!-- END OF site header Menu-->
 
-  <!-- BEGIN OF page main content -->
-  <main class="page-main page-fullpage main-anim" id="itempage">
-
-    <!-- Begin of list two side 1 section -->
-    <div class="section section-twoside fp-auto-height-responsive section-item" data-section="item-alpha">
-      <div class="section-cover-tier mask-black" style="background-image:url('../img/infoViz/iv01.jpg')">
-        <div class="cover-content">
-          <div class="title-desc">
-            <h2 class="display-4 display-title">Able_D</h2>
-            <p>Visualizing the lives of specially-abled to raise awareness</p>
-          </div>
-        </div>
-      </div>
-      <!-- Begin of section wrapper -->
-      <div class="section-wrapper largewidth" style="max-width:100%;">
-
-        <!-- text or illustration order are manipulated via Bootstrap order-md-1, order-md-2 class -->
-
-
-        <!-- begin of item -->
-        <div class="item row">
-          <!-- margi reservation -->
-          <div class="col-12 col-md-4">
-          </div>
-
-          <!-- begin of text content -->
-          <div class="col-12 col-md-8 center-vh">
-            <!-- content -->
-            <div class="section-content anim scrollable fullwidth">
-
-              <article class="article article-light">
-
-                <div class="article-content">
-                  <div class="wrapper partialwidth cs cs-iv">
-                    <h1 id="summary"> SUMMARY</h1>
-                    <br>
-                    <div class="cs-slides">
-
-                      <div class="cs-slide cs-observe" data-m="custom" style="position:relative;aspect-ratio:1500/818;">
-                      <svg class="cs-v" viewBox="0 0 1500 818" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;"><line x1="962.5" y1="137.5" x2="440.5" y2="137.5" stroke="#e89820" stroke-width="3.0"/><line x1="586.5" y1="648.5" x2="586.5" y2="715.5" stroke="#1e0700" stroke-width="1.0"/><line x1="705.5" y1="649.5" x2="705.5" y2="715.5" stroke="#1e0700" stroke-width="1.0"/><line x1="782.5" y1="649.5" x2="782.5" y2="714.5" stroke="#160b04" stroke-width="1.0"/></svg>
-                      <img loading="lazy" class="cs-g" src="../img/infoViz/s/iv2-g1.png" alt="" style="position:absolute;left:88.800%;top:0.000%;width:11.200%;height:17.359%;--d:0.00s;">
-                      <img loading="lazy" class="cs-g" src="../img/infoViz/s/iv2-g2.png" alt="" style="position:absolute;left:83.333%;top:4.645%;width:5.067%;height:12.714%;--d:0.03s;">
-                      <img loading="lazy" class="cs-g" src="../img/infoViz/s/iv2-g3.png" alt="" style="position:absolute;left:19.933%;top:32.029%;width:56.400%;height:12.225%;--d:0.19s;">
-                      <div class="cs-x" style="position:absolute;left:39.133%;top:75.061%;width:7.867%;height:16.626%;--d:0.45s;"><svg viewBox="0 0 118 136" aria-hidden="true" style="display:block;width:100%;height:100%"><polygon points="59,0 118,34 118,102 59,136 0,102 0,34" fill="#fe9900"/></svg></div>
-                      <div class="cs-x" style="position:absolute;left:52.200%;top:75.061%;width:7.867%;height:16.626%;--d:0.45s;"><svg viewBox="0 0 118 136" aria-hidden="true" style="display:block;width:100%;height:100%"><polygon points="59,0 118,34 118,102 59,136 0,102 0,34" fill="#f9ca9c"/></svg></div>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:4.539%;font-size:1.547cqw;line-height:2.117cqw;font-weight:400;color:#fefefe;left:0.067%;width:79.533%;text-align:justify;--d:0.03s;letter-spacing:0.025em;"><span style="display:block;text-align-last:justify;">One of our greatest barriers to making progress when it comes to being more inclusive is that we have a</span><span style="display:block;text-align-last:justify;">tendency to design and engineer things for ourselves. This project is an attempt to tackle that by raising</span>awareness about disability through an <b class="cs-ul">interactive visualization of US census data.</b></p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:25.578%;font-size:1.547cqw;line-height:2.103cqw;font-weight:400;color:#fefefe;left:0.267%;--d:0.16s;letter-spacing:0.025em;">Our visualization takes Schneiderman’s approach to design:</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:47.521%;font-size:1.547cqw;line-height:2.103cqw;font-weight:400;color:#fefefe;left:17.600%;--d:0.29s;letter-spacing:0.025em;">Overview First</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:47.460%;font-size:1.547cqw;line-height:2.103cqw;font-weight:400;color:#fdfdfd;left:43.867%;--d:0.29s;letter-spacing:0.025em;">Zoom and Filter</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:47.460%;font-size:1.547cqw;line-height:2.103cqw;font-weight:400;color:#ffffff;left:68.400%;--d:0.29s;letter-spacing:0.025em;">Details on Demand</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:65.920%;font-size:1.547cqw;line-height:2.103cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.40s;letter-spacing:0.025em;">We went for a unit visualization approach with each unit being a hexagon representing 50,000 people.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:80.654%;font-size:1.547cqw;line-height:2.233cqw;font-weight:400;color:#fefefe;left:71.150%;transform:translateX(-50%);text-align:center;--d:0.49s;letter-spacing:0.025em;">Lighter ones<br>represent those without</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:80.410%;font-size:1.547cqw;line-height:2.300cqw;font-weight:400;color:#fefefe;left:28.483%;transform:translateX(-50%);text-align:center;--d:0.49s;letter-spacing:0.025em;">Darker ones represent<br>people with disability</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:81.751%;font-size:1.547cqw;line-height:2.103cqw;font-weight:400;color:#fffeec;left:40.667%;--d:0.49s;letter-spacing:0.025em;">50,000</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:81.812%;font-size:1.547cqw;line-height:2.103cqw;font-weight:400;color:#060000;left:53.733%;--d:0.49s;letter-spacing:0.025em;">50,000</p>
-                      </div>
-                      <div class="cs-mcustom cs-iv-m0">
-                        <div class="cs-iv-art"><img src="../img/infoViz/s/iv2-g2.png" alt=""><img src="../img/infoViz/s/iv2-g1.png" alt=""></div>
-                        <p>One of our greatest barriers to making progress when it comes to being more inclusive is that we have a tendency to design and engineer things for ourselves. This project is an attempt to tackle that by raising awareness about disability through an <b class="cs-ul">interactive visualization of US census data.</b></p>
-                        <p>Our visualization takes Schneiderman’s approach to design:</p>
-                        <div class="cs-iv-steps">
-                          <img src="../img/infoViz/s/iv2-g3.png" alt="">
-                          <ul><li>Overview First</li><li>Zoom and Filter</li><li>Details on Demand</li></ul>
-                        </div>
-                        <p>We went for a unit visualization approach with each unit being a hexagon representing 50,000 people.</p>
-                        <ul class="cs-iv-hex">
-                          <li><span class="cs-iv-hx cs-iv-dark">50,000</span>Darker ones represent people with disability</li>
-                          <li><span class="cs-iv-hx cs-iv-light">50,000</span>Lighter ones represent those without</li>
-                        </ul>
-                      </div>
-                      <br>
-                      <br>
-                      <br>
-                      <center><b>You can find the complete scrollytelling visualization here:</b> <br> <u><a href="http://swargujrania.com/usdisabilityawareness/"> http://swargujrania.com/usdisabilityawareness/ </a></u>
-                    </div>
-                    <br>
-                    <br>
-                    <br>
-                    <h1 id="sec1">TILED CARTOGRAM</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/230;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:1.413%;font-size:1.547cqw;line-height:2.100cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.01s;letter-spacing:0.025em;">We start off by providing an overview of prevalence of disability throughout the US through a <b class="cs-ul">Tiled Cartogram</b>, in which the states<br>are <b>re-sized according to their population</b>. On the side, we can also see trends in prevalence over the years, in both actual<br>numbers and percentages using line charts. When no state is selected, users see trends for the whole country. On selection, the<br>view updates for those specific states.</p>
-                      </div>
-                      <center><img style='height: 70%; width: 70%; object-fit: contain' loading="lazy" src="../img/infoViz/cartogram.gif"
-                          alt="Animated tiled cartogram of disability prevalence across US states, with trend line charts">
-                      </center>
-                      <div class="cs-gap" aria-hidden="true" style="aspect-ratio:2250/189"></div>
-                    </div>
-                    <br>
-                    <br>
-                    <br>
-                    <br>
-                    <br>
-                    <h1 id="sec2">CROSSTAB VIEW</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/156;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:2.244%;font-size:1.547cqw;line-height:2.133cqw;font-weight:400;color:#fefefe;left:0.200%;--d:0.02s;letter-spacing:0.025em;">Next, we tried to understand the prevalence of different <b>types of disabilities across age groups</b>. We can see that ambulatory<br>disabilities increase dramatically in the older population. Also, <b>cognitive disabilities are the most common amongst children</b>.</p>
-                      </div>
-                      <center><img style='height: 60%; width: 60%; object-fit: contain' loading="lazy" src="../img/infoViz/matrix1.gif"
-                          alt="Animated crosstab of disability types across age groups">
-                      </center>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/318;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:49.509%;font-size:1.547cqw;line-height:2.142cqw;font-weight:400;color:#fefefe;left:0.067%;width:94.800%;text-align:justify;--d:0.30s;letter-spacing:0.025em;"><span style="display:block;text-align-last:justify;">At first glance, it does not look like there is a huge difference between the younger and older age groups. However, with the</span><span style="display:block;text-align-last:justify;">population without disability in the view, it becomes evident that the <b>older age groups have a much higher proportion of</b></span><b>disabled people</b>.</p>
-                      </div>
-                      <center><img style='height: 60%; width: 60%; object-fit: contain' loading="lazy" src="../img/infoViz/matrix2.gif"
-                          alt="Crosstab view adding the population without disability">
-                      </center>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/284;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:46.655%;font-size:1.547cqw;line-height:2.067cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.28s;letter-spacing:0.025em;">Additionally, one can click on a group and align a disability type, in order to make more accurate comparisons using <b>a dancing bar</b><br><b>view</b>.</p>
-                      </div>
-                      <center><img style='height: 60%; width: 60%; object-fit: contain' loading="lazy" src="../img/infoViz/matrix3.gif"
-                          alt="Dancing bar view aligning one disability type across age groups">
-                      </center>
-                    </div>
-                    <br>
-                    <br>
-                    <br>
-                    <br>
-                    <br>
-                    <h1 id="sec3">BUCKET VIEW</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/214;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:8.019%;font-size:1.700cqw;line-height:2.312cqw;font-weight:700;color:#fefefe;left:0.267%;--d:0.06s;letter-spacing:0.025em;">Earnings</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:25.818%;font-size:1.547cqw;line-height:2.100cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.16s;letter-spacing:0.025em;">Our understanding of this landscape would be incomplete without exploring economic characteristics. We look at the earnings of<br>people with disability in the US. At first, it <b>seems that the number of people with disability in each income bracket is fairly</b><br><b>similar</b>.</p>
-                      </div>
-                      <center><img style='height: 60%; width: 60%; object-fit: contain' loading="lazy" src="../img/infoViz/earnings1.gif"
-                          alt="Bucket view of people with disability by income bracket"></center>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/234;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:43.910%;font-size:1.547cqw;line-height:2.167cqw;font-weight:400;color:#fefefe;left:0.200%;--d:0.27s;letter-spacing:0.025em;">But as we bring everyone into the picture, we see that <b>in the highest income bracket, people with a disability are less than 5%</b>.<br>We can also make state wise comparisons by selecting a state from the dropdown, or clicking a unit.</p>
-                      </div>
-                      <center><img style='height: 60%; width: 60%; object-fit: contain' loading="lazy" src="../img/infoViz/earnings2.gif"
-                          alt="Bucket view of income brackets including people without disability"> </center>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/158;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:36.534%;font-size:1.547cqw;line-height:2.103cqw;font-weight:400;color:#fefefe;left:0.200%;--d:0.22s;letter-spacing:0.025em;">We can also make state wise comparisons by selecting a state from the dropdown, or clicking  a unit.</p>
-                      </div>
-                      <center><img style='height: 60%; width: 60%; object-fit: contain' loading="lazy" src="../img/infoViz/earnings3.gif"
-                          alt="State-wise comparison of income brackets"></center>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/342;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:48.585%;font-size:1.700cqw;line-height:2.312cqw;font-weight:700;color:#fefefe;left:0.267%;--d:0.30s;letter-spacing:0.025em;">Poverty Levels</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:62.061%;font-size:1.547cqw;line-height:2.233cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.38s;letter-spacing:0.025em;">This trend pervades poverty levels too. <b>The numbers for over 150% of the poverty line is so high that it doesn’t even fit the</b><br><b>screen.</b></p>
-                      </div>
-                      <center><img style='height: 60%; width: 60%; object-fit: contain' loading="lazy" src="../img/infoViz/poverty.gif"
-                          alt="Bucket view of poverty levels"></center>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/342;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:54.287%;font-size:1.700cqw;line-height:2.312cqw;font-weight:700;color:#fefefe;left:0.333%;--d:0.34s;letter-spacing:0.025em;">Education</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:65.416%;font-size:1.547cqw;line-height:2.103cqw;font-weight:400;color:#ffffff;left:0.133%;--d:0.40s;letter-spacing:0.025em;">But why this disparity? To understand this, we looked at people’s education levels</p>
-                      </div>
-                      <center><img style='height: 60%; width: 60%; object-fit: contain' loading="lazy" src="../img/infoViz/education.gif"
-                          alt="Bucket view of education levels"></center>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/158;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:33.861%;font-size:1.547cqw;line-height:2.133cqw;font-weight:400;color:#fefefe;left:0.200%;--d:0.21s;letter-spacing:0.025em;">We see that people with disability form <b>about 25% of the people who have graduated high school</b>, <b>20% of those who’ve</b><br><b>attended some college</b>, and <b>less than 10% of the people with a bachelor’s degree or higher</b>.</p>
-                      </div>
-                    </div>
-                    <br>
-                    <br>
-                    <br>
-                    <br>
-                    <br>
-                    <h1 id="sec4">RADIAL BAR CHART</h1>
-                    <br>
-                    <div class="cs-slides">
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/164;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:14.122%;font-size:1.700cqw;line-height:2.312cqw;font-weight:700;color:#fefefe;left:0.267%;--d:0.09s;letter-spacing:0.025em;">Industry</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:36.722%;font-size:1.547cqw;line-height:2.103cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.23s;letter-spacing:0.025em;">To understand how does this translate to distribution across  industries, we use a radial bar chart.</p>
-                      </div>
-                      <center><img style='height: 70%; width: 70%; object-fit: contain' loading="lazy" src="../img/infoViz/industry.png"
-                          alt="Radial bar chart of people with disability by industry"> </center>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/276;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:46.467%;font-size:1.547cqw;line-height:2.167cqw;font-weight:400;color:#fefefe;left:0.067%;width:98.933%;text-align:justify;--d:0.28s;letter-spacing:0.025em;"><span style="display:block;text-align-last:justify;">In almost all, <b>people with disabilities form 11-16% of the workforce</b>. For agriculture, forestry, fishing and mining industry, they</span><span style="display:block;text-align-last:justify;">form an even smaller portion. This is understandable because of the physically intensive nature of the work involved. However, it’s</span>interesting to see that the <b>Information sector has the lowest number of people with disability - only 5%</b>.</p>
-                      </div>
-                      <center><img style='height: 60%; width: 60%; object-fit: contain' loading="lazy" src="../img/infoViz/industry.gif"
-                          alt="Animated radial bar chart of industries"></center>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/324;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:46.191%;font-size:1.700cqw;line-height:2.312cqw;font-weight:700;color:#fefefe;left:0.333%;--d:0.29s;letter-spacing:0.025em;">Class of Worker</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:59.259%;font-size:1.547cqw;line-height:2.067cqw;font-weight:400;color:#fefefe;left:0.133%;--d:0.36s;letter-spacing:0.025em;">Interestingly, people with disabilities have the <b>lowest representation in the government sector</b>, with only <b>around 2%</b> in state<br>and federal governments while the <b>highest representation is in the private sector - still just 5%</b>.</p>
-                      </div>
-                      <center><img style='height: 70%; width: 70%; object-fit: contain' loading="lazy" src="../img/infoViz/cow.png"
-                          alt="Radial bar chart by class of worker"> </center>
-                      <br>
-                      <br>
-                      <br>
-                      <center><img style='height: 60%; width: 60%; object-fit: contain' loading="lazy" src="../img/infoViz/class.gif"
-                          alt="Animated radial bar chart by class of worker"></center>
-                      <div class="cs-slide cs-observe" style="position:relative;aspect-ratio:1500/460;">
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:52.391%;font-size:1.547cqw;line-height:2.133cqw;font-weight:400;color:#fefefe;left:0.133%;width:97.400%;text-align:justify;--d:0.32s;letter-spacing:0.025em;"><span style="display:block;text-align-last:justify;">It’s important to understand that we need to think inclusively whenever we build something because the world is full of people</span><span style="display:block;text-align-last:justify;">with different needs and somebody who doesn’t have a special need today may not be the same in future. Maybe we can move</span>beyond the point of thinking of differently-abled as less than something.</p>
-                      <p class="cs-t" style="position:absolute;margin:0;white-space:nowrap;top:81.027%;font-size:1.547cqw;line-height:2.103cqw;font-weight:400;color:#ffffff;left:30.133%;--d:0.49s;letter-spacing:0.025em;">Because after all, we are all very differently <b>Abled_D</b>.</p>
-                      </div>
-
-                    </div>
-                    <br>
-                    <br>
-
-                  </div>
-                </div>
-                <footer class="article-footer">
-                  <div class="article-details">
-
-                    <!-- Action button -->
-                    <div class="footer-right btns-action mt-4 ml-4 mr-4">
-                      <a class="btn btn-transp-arrow btn-outline btn-primary btn-round btn-faint" style="float:right"
-                        href="dbhub.html">
-                        <span class="icon arrow-right"></span>
-                        <span class="text">Next</span>
-                      </a>
-                    </div>
-
-                    <div class="footer-left btns-action mt-4 ml-4 mr-4">
-                      <a class="btn btn-transp-arrow btn-outline btn-primary btn-round icon-left btn-faint"
-                        style="float:left" href="drone.html">
-                        <span class="icon arrow-left"></span>
-                        <span class="text">Prev</span>
-                      </a>
-                    </div>
-                  </div>
-                </footer>
-              </article>
-            </div>
-          </div>
-          <!-- end of text content -->
-        </div>
-        <!-- end of item -->
-
-      </div>
-      <!-- End of section wrapper -->
+  <main class="case wrap">
+    <div class="side">
+      <a class="back" href="../index.html#work"><i aria-hidden="true">←</i> Back to Works</a>
+      <nav class="toc" aria-labelledby="toc-h">
+        <p id="toc-h">Contents</p>
+        <ol>
+            <li><a href="#summary">01 / Summary<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#cartogram">02 / Tiled Cartogram<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#crosstab">03 / Crosstab View<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#bucket">04 / Bucket View<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+            <li><a href="#radial">05 / Radial Bar Chart<svg viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path class="ink" stroke-width="2" vector-effect="non-scaling-stroke" d="M2 5C50 2 120 6 198 3"/></svg></a></li>
+        </ol>
+      </nav>
+      <a class="up" href="#top">scroll <b>↑</b> for top,<br>you’ve reached the end</a>
     </div>
-    <!-- End of list two side 1 section -->
+
+    <article>
+      <h1>Abled_D</h1>
+      <p class="sub">Visualizing the lives of specially-abled to raise awareness</p>
+      <ul class="chips"><li>Information visualization</li><li>Data analysis</li><li>Prototyping</li><li>US census data</li></ul>
+
+      <section id="summary" class="part first" aria-labelledby="h1">
+        <div>
+          <h2 id="h1"><span>01 /</span> Summary</h2>
+          <p class="opening"><b>Abled_D</b> is an <b>interactive visualization of US census data</b> that raises awareness about disability.</p>
+          <p>One of our greatest barriers to being more inclusive is that we tend to design and engineer things for ourselves. This project is an attempt to tackle that.</p>
+          <p class="go"><a class="btn" href="https://swargujrania.com/usdisabilityawareness/" target="_blank" rel="noopener">Open the full visualization <i aria-hidden="true">→</i></a></p>
+        </div>
+        <div class="live"><svg class="fig" data-fig="ramp" viewBox="0 -56 294 166" aria-hidden="true"></svg></div>
+        <div class="whole">
+          <h3 class="next">The higher the pay, the fewer people with a disability</h3>
+          <ul class="hundreds">
+            <li><svg viewBox="0 0 113 96" role="img" aria-label="13 of 100 hexagons are dark"><path class="without" d="M37.8 75.3L42.2 77.9L42.2 83.0L37.8 85.5L33.4 83.0L33.4 77.9ZM48.4 75.3L52.8 77.9L52.8 83.0L48.4 85.5L44.0 83.0L44.0 77.9ZM59.0 75.3L63.4 77.9L63.4 83.0L59.0 85.5L54.6 83.0L54.6 77.9ZM69.6 75.3L74.0 77.9L74.0 83.0L69.6 85.5L65.2 83.0L65.2 77.9ZM80.2 75.3L84.6 77.9L84.6 83.0L80.2 85.5L75.8 83.0L75.8 77.9ZM90.8 75.3L95.2 77.9L95.2 83.0L90.8 85.5L86.4 83.0L86.4 77.9ZM101.4 75.3L105.8 77.9L105.8 83.0L101.4 85.5L97.0 83.0L97.0 77.9ZM11.3 66.0L15.7 68.6L15.7 73.7L11.3 76.2L6.9 73.7L6.9 68.6ZM21.9 66.0L26.3 68.6L26.3 73.7L21.9 76.2L17.5 73.7L17.5 68.6ZM32.5 66.0L36.9 68.6L36.9 73.7L32.5 76.2L28.1 73.7L28.1 68.6ZM43.1 66.0L47.5 68.6L47.5 73.7L43.1 76.2L38.7 73.7L38.7 68.6ZM53.7 66.0L58.1 68.6L58.1 73.7L53.7 76.2L49.3 73.7L49.3 68.6ZM64.3 66.0L68.7 68.6L68.7 73.7L64.3 76.2L59.9 73.7L59.9 68.6ZM74.9 66.0L79.3 68.6L79.3 73.7L74.9 76.2L70.5 73.7L70.5 68.6ZM85.5 66.0L89.9 68.6L89.9 73.7L85.5 76.2L81.1 73.7L81.1 68.6ZM96.1 66.0L100.5 68.6L100.5 73.7L96.1 76.2L91.7 73.7L91.7 68.6ZM106.7 66.0L111.1 68.6L111.1 73.7L106.7 76.2L102.3 73.7L102.3 68.6ZM6.0 56.7L10.4 59.3L10.4 64.4L6.0 66.9L1.6 64.4L1.6 59.3ZM16.6 56.7L21.0 59.3L21.0 64.4L16.6 66.9L12.2 64.4L12.2 59.3ZM27.2 56.7L31.6 59.3L31.6 64.4L27.2 66.9L22.8 64.4L22.8 59.3ZM37.8 56.7L42.2 59.3L42.2 64.4L37.8 66.9L33.4 64.4L33.4 59.3ZM48.4 56.7L52.8 59.3L52.8 64.4L48.4 66.9L44.0 64.4L44.0 59.3ZM59.0 56.7L63.4 59.3L63.4 64.4L59.0 66.9L54.6 64.4L54.6 59.3ZM69.6 56.7L74.0 59.3L74.0 64.4L69.6 66.9L65.2 64.4L65.2 59.3ZM80.2 56.7L84.6 59.3L84.6 64.4L80.2 66.9L75.8 64.4L75.8 59.3ZM90.8 56.7L95.2 59.3L95.2 64.4L90.8 66.9L86.4 64.4L86.4 59.3ZM101.4 56.7L105.8 59.3L105.8 64.4L101.4 66.9L97.0 64.4L97.0 59.3ZM11.3 47.4L15.7 50.0L15.7 55.0L11.3 57.6L6.9 55.1L6.9 50.0ZM21.9 47.4L26.3 50.0L26.3 55.0L21.9 57.6L17.5 55.1L17.5 50.0ZM32.5 47.4L36.9 50.0L36.9 55.0L32.5 57.6L28.1 55.1L28.1 50.0ZM43.1 47.4L47.5 50.0L47.5 55.0L43.1 57.6L38.7 55.1L38.7 50.0ZM53.7 47.4L58.1 50.0L58.1 55.0L53.7 57.6L49.3 55.1L49.3 50.0ZM64.3 47.4L68.7 50.0L68.7 55.0L64.3 57.6L59.9 55.1L59.9 50.0ZM74.9 47.4L79.3 50.0L79.3 55.0L74.9 57.6L70.5 55.1L70.5 50.0ZM85.5 47.4L89.9 50.0L89.9 55.0L85.5 57.6L81.1 55.1L81.1 50.0ZM96.1 47.4L100.5 50.0L100.5 55.0L96.1 57.6L91.7 55.1L91.7 50.0ZM106.7 47.4L111.1 50.0L111.1 55.0L106.7 57.6L102.3 55.1L102.3 50.0ZM6.0 38.1L10.4 40.7L10.4 45.8L6.0 48.3L1.6 45.8L1.6 40.7ZM16.6 38.1L21.0 40.7L21.0 45.8L16.6 48.3L12.2 45.8L12.2 40.7ZM27.2 38.1L31.6 40.7L31.6 45.8L27.2 48.3L22.8 45.8L22.8 40.7ZM37.8 38.1L42.2 40.7L42.2 45.8L37.8 48.3L33.4 45.8L33.4 40.7ZM48.4 38.1L52.8 40.7L52.8 45.8L48.4 48.3L44.0 45.8L44.0 40.7ZM59.0 38.1L63.4 40.7L63.4 45.8L59.0 48.3L54.6 45.8L54.6 40.7ZM69.6 38.1L74.0 40.7L74.0 45.8L69.6 48.3L65.2 45.8L65.2 40.7ZM80.2 38.1L84.6 40.7L84.6 45.8L80.2 48.3L75.8 45.8L75.8 40.7ZM90.8 38.1L95.2 40.7L95.2 45.8L90.8 48.3L86.4 45.8L86.4 40.7ZM101.4 38.1L105.8 40.7L105.8 45.8L101.4 48.3L97.0 45.8L97.0 40.7ZM11.3 28.8L15.7 31.4L15.7 36.5L11.3 39.0L6.9 36.5L6.9 31.4ZM21.9 28.8L26.3 31.4L26.3 36.5L21.9 39.0L17.5 36.5L17.5 31.4ZM32.5 28.8L36.9 31.4L36.9 36.5L32.5 39.0L28.1 36.5L28.1 31.4ZM43.1 28.8L47.5 31.4L47.5 36.5L43.1 39.0L38.7 36.5L38.7 31.4ZM53.7 28.8L58.1 31.4L58.1 36.5L53.7 39.0L49.3 36.5L49.3 31.4ZM64.3 28.8L68.7 31.4L68.7 36.5L64.3 39.0L59.9 36.5L59.9 31.4ZM74.9 28.8L79.3 31.4L79.3 36.5L74.9 39.0L70.5 36.5L70.5 31.4ZM85.5 28.8L89.9 31.4L89.9 36.5L85.5 39.0L81.1 36.5L81.1 31.4ZM96.1 28.8L100.5 31.4L100.5 36.5L96.1 39.0L91.7 36.5L91.7 31.4ZM106.7 28.8L111.1 31.4L111.1 36.5L106.7 39.0L102.3 36.5L102.3 31.4ZM6.0 19.5L10.4 22.1L10.4 27.1L6.0 29.7L1.6 27.2L1.6 22.1ZM16.6 19.5L21.0 22.1L21.0 27.1L16.6 29.7L12.2 27.2L12.2 22.1ZM27.2 19.5L31.6 22.1L31.6 27.1L27.2 29.7L22.8 27.2L22.8 22.1ZM37.8 19.5L42.2 22.1L42.2 27.1L37.8 29.7L33.4 27.2L33.4 22.1ZM48.4 19.5L52.8 22.1L52.8 27.1L48.4 29.7L44.0 27.2L44.0 22.1ZM59.0 19.5L63.4 22.1L63.4 27.1L59.0 29.7L54.6 27.2L54.6 22.1ZM69.6 19.5L74.0 22.1L74.0 27.1L69.6 29.7L65.2 27.2L65.2 22.1ZM80.2 19.5L84.6 22.1L84.6 27.1L80.2 29.7L75.8 27.2L75.8 22.1ZM90.8 19.5L95.2 22.1L95.2 27.1L90.8 29.7L86.4 27.2L86.4 22.1ZM101.4 19.5L105.8 22.1L105.8 27.1L101.4 29.7L97.0 27.2L97.0 22.1ZM11.3 10.2L15.7 12.8L15.7 17.8L11.3 20.4L6.9 17.9L6.9 12.8ZM21.9 10.2L26.3 12.8L26.3 17.8L21.9 20.4L17.5 17.9L17.5 12.8ZM32.5 10.2L36.9 12.8L36.9 17.8L32.5 20.4L28.1 17.9L28.1 12.8ZM43.1 10.2L47.5 12.8L47.5 17.8L43.1 20.4L38.7 17.9L38.7 12.8ZM53.7 10.2L58.1 12.8L58.1 17.8L53.7 20.4L49.3 17.9L49.3 12.8ZM64.3 10.2L68.7 12.8L68.7 17.8L64.3 20.4L59.9 17.9L59.9 12.8ZM74.9 10.2L79.3 12.8L79.3 17.8L74.9 20.4L70.5 17.9L70.5 12.8ZM85.5 10.2L89.9 12.8L89.9 17.8L85.5 20.4L81.1 17.9L81.1 12.8ZM96.1 10.2L100.5 12.8L100.5 17.8L96.1 20.4L91.7 17.9L91.7 12.8ZM106.7 10.2L111.1 12.8L111.1 17.8L106.7 20.4L102.3 17.9L102.3 12.8ZM6.0 0.9L10.4 3.4L10.4 8.5L6.0 11.1L1.6 8.6L1.6 3.4ZM16.6 0.9L21.0 3.4L21.0 8.5L16.6 11.1L12.2 8.6L12.2 3.4ZM27.2 0.9L31.6 3.4L31.6 8.5L27.2 11.1L22.8 8.6L22.8 3.4ZM37.8 0.9L42.2 3.4L42.2 8.5L37.8 11.1L33.4 8.6L33.4 3.4ZM48.4 0.9L52.8 3.4L52.8 8.5L48.4 11.1L44.0 8.6L44.0 3.4ZM59.0 0.9L63.4 3.4L63.4 8.5L59.0 11.1L54.6 8.6L54.6 3.4ZM69.6 0.9L74.0 3.4L74.0 8.5L69.6 11.1L65.2 8.6L65.2 3.4ZM80.2 0.9L84.6 3.4L84.6 8.5L80.2 11.1L75.8 8.6L75.8 3.4ZM90.8 0.9L95.2 3.4L95.2 8.5L90.8 11.1L86.4 8.6L86.4 3.4ZM101.4 0.9L105.8 3.4L105.8 8.5L101.4 11.1L97.0 8.6L97.0 3.4Z"/><path class="with" d="M11.3 84.6L15.7 87.2L15.7 92.2L11.3 94.8L6.9 92.2L6.9 87.2ZM21.9 84.6L26.3 87.2L26.3 92.2L21.9 94.8L17.5 92.2L17.5 87.2ZM32.5 84.6L36.9 87.2L36.9 92.2L32.5 94.8L28.1 92.2L28.1 87.2ZM43.1 84.6L47.5 87.2L47.5 92.2L43.1 94.8L38.7 92.2L38.7 87.2ZM53.7 84.6L58.1 87.2L58.1 92.2L53.7 94.8L49.3 92.2L49.3 87.2ZM64.3 84.6L68.7 87.2L68.7 92.2L64.3 94.8L59.9 92.2L59.9 87.2ZM74.9 84.6L79.3 87.2L79.3 92.2L74.9 94.8L70.5 92.2L70.5 87.2ZM85.5 84.6L89.9 87.2L89.9 92.2L85.5 94.8L81.1 92.2L81.1 87.2ZM96.1 84.6L100.5 87.2L100.5 92.2L96.1 94.8L91.7 92.2L91.7 87.2ZM106.7 84.6L111.1 87.2L111.1 92.2L106.7 94.8L102.3 92.2L102.3 87.2ZM6.0 75.3L10.4 77.9L10.4 83.0L6.0 85.5L1.6 83.0L1.6 77.9ZM16.6 75.3L21.0 77.9L21.0 83.0L16.6 85.5L12.2 83.0L12.2 77.9ZM27.2 75.3L31.6 77.9L31.6 83.0L27.2 85.5L22.8 83.0L22.8 77.9Z"/></svg><p><strong>13%</strong> of everyone in the US</p></li>
+            <li><svg viewBox="0 0 113 96" role="img" aria-label="11 of 100 hexagons are dark"><path class="without" d="M16.6 75.3L21.0 77.9L21.0 83.0L16.6 85.5L12.2 83.0L12.2 77.9ZM27.2 75.3L31.6 77.9L31.6 83.0L27.2 85.5L22.8 83.0L22.8 77.9ZM37.8 75.3L42.2 77.9L42.2 83.0L37.8 85.5L33.4 83.0L33.4 77.9ZM48.4 75.3L52.8 77.9L52.8 83.0L48.4 85.5L44.0 83.0L44.0 77.9ZM59.0 75.3L63.4 77.9L63.4 83.0L59.0 85.5L54.6 83.0L54.6 77.9ZM69.6 75.3L74.0 77.9L74.0 83.0L69.6 85.5L65.2 83.0L65.2 77.9ZM80.2 75.3L84.6 77.9L84.6 83.0L80.2 85.5L75.8 83.0L75.8 77.9ZM90.8 75.3L95.2 77.9L95.2 83.0L90.8 85.5L86.4 83.0L86.4 77.9ZM101.4 75.3L105.8 77.9L105.8 83.0L101.4 85.5L97.0 83.0L97.0 77.9ZM11.3 66.0L15.7 68.6L15.7 73.7L11.3 76.2L6.9 73.7L6.9 68.6ZM21.9 66.0L26.3 68.6L26.3 73.7L21.9 76.2L17.5 73.7L17.5 68.6ZM32.5 66.0L36.9 68.6L36.9 73.7L32.5 76.2L28.1 73.7L28.1 68.6ZM43.1 66.0L47.5 68.6L47.5 73.7L43.1 76.2L38.7 73.7L38.7 68.6ZM53.7 66.0L58.1 68.6L58.1 73.7L53.7 76.2L49.3 73.7L49.3 68.6ZM64.3 66.0L68.7 68.6L68.7 73.7L64.3 76.2L59.9 73.7L59.9 68.6ZM74.9 66.0L79.3 68.6L79.3 73.7L74.9 76.2L70.5 73.7L70.5 68.6ZM85.5 66.0L89.9 68.6L89.9 73.7L85.5 76.2L81.1 73.7L81.1 68.6ZM96.1 66.0L100.5 68.6L100.5 73.7L96.1 76.2L91.7 73.7L91.7 68.6ZM106.7 66.0L111.1 68.6L111.1 73.7L106.7 76.2L102.3 73.7L102.3 68.6ZM6.0 56.7L10.4 59.3L10.4 64.4L6.0 66.9L1.6 64.4L1.6 59.3ZM16.6 56.7L21.0 59.3L21.0 64.4L16.6 66.9L12.2 64.4L12.2 59.3ZM27.2 56.7L31.6 59.3L31.6 64.4L27.2 66.9L22.8 64.4L22.8 59.3ZM37.8 56.7L42.2 59.3L42.2 64.4L37.8 66.9L33.4 64.4L33.4 59.3ZM48.4 56.7L52.8 59.3L52.8 64.4L48.4 66.9L44.0 64.4L44.0 59.3ZM59.0 56.7L63.4 59.3L63.4 64.4L59.0 66.9L54.6 64.4L54.6 59.3ZM69.6 56.7L74.0 59.3L74.0 64.4L69.6 66.9L65.2 64.4L65.2 59.3ZM80.2 56.7L84.6 59.3L84.6 64.4L80.2 66.9L75.8 64.4L75.8 59.3ZM90.8 56.7L95.2 59.3L95.2 64.4L90.8 66.9L86.4 64.4L86.4 59.3ZM101.4 56.7L105.8 59.3L105.8 64.4L101.4 66.9L97.0 64.4L97.0 59.3ZM11.3 47.4L15.7 50.0L15.7 55.0L11.3 57.6L6.9 55.1L6.9 50.0ZM21.9 47.4L26.3 50.0L26.3 55.0L21.9 57.6L17.5 55.1L17.5 50.0ZM32.5 47.4L36.9 50.0L36.9 55.0L32.5 57.6L28.1 55.1L28.1 50.0ZM43.1 47.4L47.5 50.0L47.5 55.0L43.1 57.6L38.7 55.1L38.7 50.0ZM53.7 47.4L58.1 50.0L58.1 55.0L53.7 57.6L49.3 55.1L49.3 50.0ZM64.3 47.4L68.7 50.0L68.7 55.0L64.3 57.6L59.9 55.1L59.9 50.0ZM74.9 47.4L79.3 50.0L79.3 55.0L74.9 57.6L70.5 55.1L70.5 50.0ZM85.5 47.4L89.9 50.0L89.9 55.0L85.5 57.6L81.1 55.1L81.1 50.0ZM96.1 47.4L100.5 50.0L100.5 55.0L96.1 57.6L91.7 55.1L91.7 50.0ZM106.7 47.4L111.1 50.0L111.1 55.0L106.7 57.6L102.3 55.1L102.3 50.0ZM6.0 38.1L10.4 40.7L10.4 45.8L6.0 48.3L1.6 45.8L1.6 40.7ZM16.6 38.1L21.0 40.7L21.0 45.8L16.6 48.3L12.2 45.8L12.2 40.7ZM27.2 38.1L31.6 40.7L31.6 45.8L27.2 48.3L22.8 45.8L22.8 40.7ZM37.8 38.1L42.2 40.7L42.2 45.8L37.8 48.3L33.4 45.8L33.4 40.7ZM48.4 38.1L52.8 40.7L52.8 45.8L48.4 48.3L44.0 45.8L44.0 40.7ZM59.0 38.1L63.4 40.7L63.4 45.8L59.0 48.3L54.6 45.8L54.6 40.7ZM69.6 38.1L74.0 40.7L74.0 45.8L69.6 48.3L65.2 45.8L65.2 40.7ZM80.2 38.1L84.6 40.7L84.6 45.8L80.2 48.3L75.8 45.8L75.8 40.7ZM90.8 38.1L95.2 40.7L95.2 45.8L90.8 48.3L86.4 45.8L86.4 40.7ZM101.4 38.1L105.8 40.7L105.8 45.8L101.4 48.3L97.0 45.8L97.0 40.7ZM11.3 28.8L15.7 31.4L15.7 36.5L11.3 39.0L6.9 36.5L6.9 31.4ZM21.9 28.8L26.3 31.4L26.3 36.5L21.9 39.0L17.5 36.5L17.5 31.4ZM32.5 28.8L36.9 31.4L36.9 36.5L32.5 39.0L28.1 36.5L28.1 31.4ZM43.1 28.8L47.5 31.4L47.5 36.5L43.1 39.0L38.7 36.5L38.7 31.4ZM53.7 28.8L58.1 31.4L58.1 36.5L53.7 39.0L49.3 36.5L49.3 31.4ZM64.3 28.8L68.7 31.4L68.7 36.5L64.3 39.0L59.9 36.5L59.9 31.4ZM74.9 28.8L79.3 31.4L79.3 36.5L74.9 39.0L70.5 36.5L70.5 31.4ZM85.5 28.8L89.9 31.4L89.9 36.5L85.5 39.0L81.1 36.5L81.1 31.4ZM96.1 28.8L100.5 31.4L100.5 36.5L96.1 39.0L91.7 36.5L91.7 31.4ZM106.7 28.8L111.1 31.4L111.1 36.5L106.7 39.0L102.3 36.5L102.3 31.4ZM6.0 19.5L10.4 22.1L10.4 27.1L6.0 29.7L1.6 27.2L1.6 22.1ZM16.6 19.5L21.0 22.1L21.0 27.1L16.6 29.7L12.2 27.2L12.2 22.1ZM27.2 19.5L31.6 22.1L31.6 27.1L27.2 29.7L22.8 27.2L22.8 22.1ZM37.8 19.5L42.2 22.1L42.2 27.1L37.8 29.7L33.4 27.2L33.4 22.1ZM48.4 19.5L52.8 22.1L52.8 27.1L48.4 29.7L44.0 27.2L44.0 22.1ZM59.0 19.5L63.4 22.1L63.4 27.1L59.0 29.7L54.6 27.2L54.6 22.1ZM69.6 19.5L74.0 22.1L74.0 27.1L69.6 29.7L65.2 27.2L65.2 22.1ZM80.2 19.5L84.6 22.1L84.6 27.1L80.2 29.7L75.8 27.2L75.8 22.1ZM90.8 19.5L95.2 22.1L95.2 27.1L90.8 29.7L86.4 27.2L86.4 22.1ZM101.4 19.5L105.8 22.1L105.8 27.1L101.4 29.7L97.0 27.2L97.0 22.1ZM11.3 10.2L15.7 12.8L15.7 17.8L11.3 20.4L6.9 17.9L6.9 12.8ZM21.9 10.2L26.3 12.8L26.3 17.8L21.9 20.4L17.5 17.9L17.5 12.8ZM32.5 10.2L36.9 12.8L36.9 17.8L32.5 20.4L28.1 17.9L28.1 12.8ZM43.1 10.2L47.5 12.8L47.5 17.8L43.1 20.4L38.7 17.9L38.7 12.8ZM53.7 10.2L58.1 12.8L58.1 17.8L53.7 20.4L49.3 17.9L49.3 12.8ZM64.3 10.2L68.7 12.8L68.7 17.8L64.3 20.4L59.9 17.9L59.9 12.8ZM74.9 10.2L79.3 12.8L79.3 17.8L74.9 20.4L70.5 17.9L70.5 12.8ZM85.5 10.2L89.9 12.8L89.9 17.8L85.5 20.4L81.1 17.9L81.1 12.8ZM96.1 10.2L100.5 12.8L100.5 17.8L96.1 20.4L91.7 17.9L91.7 12.8ZM106.7 10.2L111.1 12.8L111.1 17.8L106.7 20.4L102.3 17.9L102.3 12.8ZM6.0 0.9L10.4 3.4L10.4 8.5L6.0 11.1L1.6 8.6L1.6 3.4ZM16.6 0.9L21.0 3.4L21.0 8.5L16.6 11.1L12.2 8.6L12.2 3.4ZM27.2 0.9L31.6 3.4L31.6 8.5L27.2 11.1L22.8 8.6L22.8 3.4ZM37.8 0.9L42.2 3.4L42.2 8.5L37.8 11.1L33.4 8.6L33.4 3.4ZM48.4 0.9L52.8 3.4L52.8 8.5L48.4 11.1L44.0 8.6L44.0 3.4ZM59.0 0.9L63.4 3.4L63.4 8.5L59.0 11.1L54.6 8.6L54.6 3.4ZM69.6 0.9L74.0 3.4L74.0 8.5L69.6 11.1L65.2 8.6L65.2 3.4ZM80.2 0.9L84.6 3.4L84.6 8.5L80.2 11.1L75.8 8.6L75.8 3.4ZM90.8 0.9L95.2 3.4L95.2 8.5L90.8 11.1L86.4 8.6L86.4 3.4ZM101.4 0.9L105.8 3.4L105.8 8.5L101.4 11.1L97.0 8.6L97.0 3.4Z"/><path class="with" d="M11.3 84.6L15.7 87.2L15.7 92.2L11.3 94.8L6.9 92.2L6.9 87.2ZM21.9 84.6L26.3 87.2L26.3 92.2L21.9 94.8L17.5 92.2L17.5 87.2ZM32.5 84.6L36.9 87.2L36.9 92.2L32.5 94.8L28.1 92.2L28.1 87.2ZM43.1 84.6L47.5 87.2L47.5 92.2L43.1 94.8L38.7 92.2L38.7 87.2ZM53.7 84.6L58.1 87.2L58.1 92.2L53.7 94.8L49.3 92.2L49.3 87.2ZM64.3 84.6L68.7 87.2L68.7 92.2L64.3 94.8L59.9 92.2L59.9 87.2ZM74.9 84.6L79.3 87.2L79.3 92.2L74.9 94.8L70.5 92.2L70.5 87.2ZM85.5 84.6L89.9 87.2L89.9 92.2L85.5 94.8L81.1 92.2L81.1 87.2ZM96.1 84.6L100.5 87.2L100.5 92.2L96.1 94.8L91.7 92.2L91.7 87.2ZM106.7 84.6L111.1 87.2L111.1 92.2L106.7 94.8L102.3 92.2L102.3 87.2ZM6.0 75.3L10.4 77.9L10.4 83.0L6.0 85.5L1.6 83.0L1.6 77.9Z"/></svg><p><strong>11%</strong> of people earning under $5,000 a year</p></li>
+            <li><svg viewBox="0 0 113 96" role="img" aria-label="4 of 100 hexagons are dark"><path class="without" d="M53.7 84.6L58.1 87.2L58.1 92.2L53.7 94.8L49.3 92.2L49.3 87.2ZM64.3 84.6L68.7 87.2L68.7 92.2L64.3 94.8L59.9 92.2L59.9 87.2ZM74.9 84.6L79.3 87.2L79.3 92.2L74.9 94.8L70.5 92.2L70.5 87.2ZM85.5 84.6L89.9 87.2L89.9 92.2L85.5 94.8L81.1 92.2L81.1 87.2ZM96.1 84.6L100.5 87.2L100.5 92.2L96.1 94.8L91.7 92.2L91.7 87.2ZM106.7 84.6L111.1 87.2L111.1 92.2L106.7 94.8L102.3 92.2L102.3 87.2ZM6.0 75.3L10.4 77.9L10.4 83.0L6.0 85.5L1.6 83.0L1.6 77.9ZM16.6 75.3L21.0 77.9L21.0 83.0L16.6 85.5L12.2 83.0L12.2 77.9ZM27.2 75.3L31.6 77.9L31.6 83.0L27.2 85.5L22.8 83.0L22.8 77.9ZM37.8 75.3L42.2 77.9L42.2 83.0L37.8 85.5L33.4 83.0L33.4 77.9ZM48.4 75.3L52.8 77.9L52.8 83.0L48.4 85.5L44.0 83.0L44.0 77.9ZM59.0 75.3L63.4 77.9L63.4 83.0L59.0 85.5L54.6 83.0L54.6 77.9ZM69.6 75.3L74.0 77.9L74.0 83.0L69.6 85.5L65.2 83.0L65.2 77.9ZM80.2 75.3L84.6 77.9L84.6 83.0L80.2 85.5L75.8 83.0L75.8 77.9ZM90.8 75.3L95.2 77.9L95.2 83.0L90.8 85.5L86.4 83.0L86.4 77.9ZM101.4 75.3L105.8 77.9L105.8 83.0L101.4 85.5L97.0 83.0L97.0 77.9ZM11.3 66.0L15.7 68.6L15.7 73.7L11.3 76.2L6.9 73.7L6.9 68.6ZM21.9 66.0L26.3 68.6L26.3 73.7L21.9 76.2L17.5 73.7L17.5 68.6ZM32.5 66.0L36.9 68.6L36.9 73.7L32.5 76.2L28.1 73.7L28.1 68.6ZM43.1 66.0L47.5 68.6L47.5 73.7L43.1 76.2L38.7 73.7L38.7 68.6ZM53.7 66.0L58.1 68.6L58.1 73.7L53.7 76.2L49.3 73.7L49.3 68.6ZM64.3 66.0L68.7 68.6L68.7 73.7L64.3 76.2L59.9 73.7L59.9 68.6ZM74.9 66.0L79.3 68.6L79.3 73.7L74.9 76.2L70.5 73.7L70.5 68.6ZM85.5 66.0L89.9 68.6L89.9 73.7L85.5 76.2L81.1 73.7L81.1 68.6ZM96.1 66.0L100.5 68.6L100.5 73.7L96.1 76.2L91.7 73.7L91.7 68.6ZM106.7 66.0L111.1 68.6L111.1 73.7L106.7 76.2L102.3 73.7L102.3 68.6ZM6.0 56.7L10.4 59.3L10.4 64.4L6.0 66.9L1.6 64.4L1.6 59.3ZM16.6 56.7L21.0 59.3L21.0 64.4L16.6 66.9L12.2 64.4L12.2 59.3ZM27.2 56.7L31.6 59.3L31.6 64.4L27.2 66.9L22.8 64.4L22.8 59.3ZM37.8 56.7L42.2 59.3L42.2 64.4L37.8 66.9L33.4 64.4L33.4 59.3ZM48.4 56.7L52.8 59.3L52.8 64.4L48.4 66.9L44.0 64.4L44.0 59.3ZM59.0 56.7L63.4 59.3L63.4 64.4L59.0 66.9L54.6 64.4L54.6 59.3ZM69.6 56.7L74.0 59.3L74.0 64.4L69.6 66.9L65.2 64.4L65.2 59.3ZM80.2 56.7L84.6 59.3L84.6 64.4L80.2 66.9L75.8 64.4L75.8 59.3ZM90.8 56.7L95.2 59.3L95.2 64.4L90.8 66.9L86.4 64.4L86.4 59.3ZM101.4 56.7L105.8 59.3L105.8 64.4L101.4 66.9L97.0 64.4L97.0 59.3ZM11.3 47.4L15.7 50.0L15.7 55.0L11.3 57.6L6.9 55.1L6.9 50.0ZM21.9 47.4L26.3 50.0L26.3 55.0L21.9 57.6L17.5 55.1L17.5 50.0ZM32.5 47.4L36.9 50.0L36.9 55.0L32.5 57.6L28.1 55.1L28.1 50.0ZM43.1 47.4L47.5 50.0L47.5 55.0L43.1 57.6L38.7 55.1L38.7 50.0ZM53.7 47.4L58.1 50.0L58.1 55.0L53.7 57.6L49.3 55.1L49.3 50.0ZM64.3 47.4L68.7 50.0L68.7 55.0L64.3 57.6L59.9 55.1L59.9 50.0ZM74.9 47.4L79.3 50.0L79.3 55.0L74.9 57.6L70.5 55.1L70.5 50.0ZM85.5 47.4L89.9 50.0L89.9 55.0L85.5 57.6L81.1 55.1L81.1 50.0ZM96.1 47.4L100.5 50.0L100.5 55.0L96.1 57.6L91.7 55.1L91.7 50.0ZM106.7 47.4L111.1 50.0L111.1 55.0L106.7 57.6L102.3 55.1L102.3 50.0ZM6.0 38.1L10.4 40.7L10.4 45.8L6.0 48.3L1.6 45.8L1.6 40.7ZM16.6 38.1L21.0 40.7L21.0 45.8L16.6 48.3L12.2 45.8L12.2 40.7ZM27.2 38.1L31.6 40.7L31.6 45.8L27.2 48.3L22.8 45.8L22.8 40.7ZM37.8 38.1L42.2 40.7L42.2 45.8L37.8 48.3L33.4 45.8L33.4 40.7ZM48.4 38.1L52.8 40.7L52.8 45.8L48.4 48.3L44.0 45.8L44.0 40.7ZM59.0 38.1L63.4 40.7L63.4 45.8L59.0 48.3L54.6 45.8L54.6 40.7ZM69.6 38.1L74.0 40.7L74.0 45.8L69.6 48.3L65.2 45.8L65.2 40.7ZM80.2 38.1L84.6 40.7L84.6 45.8L80.2 48.3L75.8 45.8L75.8 40.7ZM90.8 38.1L95.2 40.7L95.2 45.8L90.8 48.3L86.4 45.8L86.4 40.7ZM101.4 38.1L105.8 40.7L105.8 45.8L101.4 48.3L97.0 45.8L97.0 40.7ZM11.3 28.8L15.7 31.4L15.7 36.5L11.3 39.0L6.9 36.5L6.9 31.4ZM21.9 28.8L26.3 31.4L26.3 36.5L21.9 39.0L17.5 36.5L17.5 31.4ZM32.5 28.8L36.9 31.4L36.9 36.5L32.5 39.0L28.1 36.5L28.1 31.4ZM43.1 28.8L47.5 31.4L47.5 36.5L43.1 39.0L38.7 36.5L38.7 31.4ZM53.7 28.8L58.1 31.4L58.1 36.5L53.7 39.0L49.3 36.5L49.3 31.4ZM64.3 28.8L68.7 31.4L68.7 36.5L64.3 39.0L59.9 36.5L59.9 31.4ZM74.9 28.8L79.3 31.4L79.3 36.5L74.9 39.0L70.5 36.5L70.5 31.4ZM85.5 28.8L89.9 31.4L89.9 36.5L85.5 39.0L81.1 36.5L81.1 31.4ZM96.1 28.8L100.5 31.4L100.5 36.5L96.1 39.0L91.7 36.5L91.7 31.4ZM106.7 28.8L111.1 31.4L111.1 36.5L106.7 39.0L102.3 36.5L102.3 31.4ZM6.0 19.5L10.4 22.1L10.4 27.1L6.0 29.7L1.6 27.2L1.6 22.1ZM16.6 19.5L21.0 22.1L21.0 27.1L16.6 29.7L12.2 27.2L12.2 22.1ZM27.2 19.5L31.6 22.1L31.6 27.1L27.2 29.7L22.8 27.2L22.8 22.1ZM37.8 19.5L42.2 22.1L42.2 27.1L37.8 29.7L33.4 27.2L33.4 22.1ZM48.4 19.5L52.8 22.1L52.8 27.1L48.4 29.7L44.0 27.2L44.0 22.1ZM59.0 19.5L63.4 22.1L63.4 27.1L59.0 29.7L54.6 27.2L54.6 22.1ZM69.6 19.5L74.0 22.1L74.0 27.1L69.6 29.7L65.2 27.2L65.2 22.1ZM80.2 19.5L84.6 22.1L84.6 27.1L80.2 29.7L75.8 27.2L75.8 22.1ZM90.8 19.5L95.2 22.1L95.2 27.1L90.8 29.7L86.4 27.2L86.4 22.1ZM101.4 19.5L105.8 22.1L105.8 27.1L101.4 29.7L97.0 27.2L97.0 22.1ZM11.3 10.2L15.7 12.8L15.7 17.8L11.3 20.4L6.9 17.9L6.9 12.8ZM21.9 10.2L26.3 12.8L26.3 17.8L21.9 20.4L17.5 17.9L17.5 12.8ZM32.5 10.2L36.9 12.8L36.9 17.8L32.5 20.4L28.1 17.9L28.1 12.8ZM43.1 10.2L47.5 12.8L47.5 17.8L43.1 20.4L38.7 17.9L38.7 12.8ZM53.7 10.2L58.1 12.8L58.1 17.8L53.7 20.4L49.3 17.9L49.3 12.8ZM64.3 10.2L68.7 12.8L68.7 17.8L64.3 20.4L59.9 17.9L59.9 12.8ZM74.9 10.2L79.3 12.8L79.3 17.8L74.9 20.4L70.5 17.9L70.5 12.8ZM85.5 10.2L89.9 12.8L89.9 17.8L85.5 20.4L81.1 17.9L81.1 12.8ZM96.1 10.2L100.5 12.8L100.5 17.8L96.1 20.4L91.7 17.9L91.7 12.8ZM106.7 10.2L111.1 12.8L111.1 17.8L106.7 20.4L102.3 17.9L102.3 12.8ZM6.0 0.9L10.4 3.4L10.4 8.5L6.0 11.1L1.6 8.6L1.6 3.4ZM16.6 0.9L21.0 3.4L21.0 8.5L16.6 11.1L12.2 8.6L12.2 3.4ZM27.2 0.9L31.6 3.4L31.6 8.5L27.2 11.1L22.8 8.6L22.8 3.4ZM37.8 0.9L42.2 3.4L42.2 8.5L37.8 11.1L33.4 8.6L33.4 3.4ZM48.4 0.9L52.8 3.4L52.8 8.5L48.4 11.1L44.0 8.6L44.0 3.4ZM59.0 0.9L63.4 3.4L63.4 8.5L59.0 11.1L54.6 8.6L54.6 3.4ZM69.6 0.9L74.0 3.4L74.0 8.5L69.6 11.1L65.2 8.6L65.2 3.4ZM80.2 0.9L84.6 3.4L84.6 8.5L80.2 11.1L75.8 8.6L75.8 3.4ZM90.8 0.9L95.2 3.4L95.2 8.5L90.8 11.1L86.4 8.6L86.4 3.4ZM101.4 0.9L105.8 3.4L105.8 8.5L101.4 11.1L97.0 8.6L97.0 3.4Z"/><path class="with" d="M11.3 84.6L15.7 87.2L15.7 92.2L11.3 94.8L6.9 92.2L6.9 87.2ZM21.9 84.6L26.3 87.2L26.3 92.2L21.9 94.8L17.5 92.2L17.5 87.2ZM32.5 84.6L36.9 87.2L36.9 92.2L32.5 94.8L28.1 92.2L28.1 87.2ZM43.1 84.6L47.5 87.2L47.5 92.2L43.1 94.8L38.7 92.2L38.7 87.2Z"/></svg><p><strong>4%</strong> of people earning $75,000 or more</p></li>
+          </ul>
+          <p class="fine"><i></i>With a disability <i class="no"></i>Without<br>Each hexagon here is 1 in 100 people.</p>
+          <div class="read">
+            <div><h4>One hexagon, 50,000 people</h4><p>The visualization is built from a single unit.</p>
+              <div class="pair"><div><svg viewBox="0 0 100 112" aria-hidden="true"><path class="ink" stroke="#e6cfa9" stroke-width="2.5" style="fill:#ff9d0a" d="M50 3L96 29L95 82L50 109L4 83L5 28Z"/><text x="50" y="65">50,000</text></svg><span>With a disability</span></div><div><svg viewBox="0 0 100 112" aria-hidden="true"><path class="ink" stroke="#e6cfa9" stroke-width="2.5" style="fill:#fbcfa0" d="M50 3L96 29L95 82L50 109L4 83L5 28Z"/><text x="50" y="65">50,000</text></svg><span>Without</span></div></div></div>
+            <div><h4>From the whole country to one state</h4><p>It follows <b>Shneiderman’s approach</b> to design.</p>
+              <ol><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.500C14 8.500 15.500 10 15.500 12C15.500 14 14 15.500 12 15.500C10 15.500 8.500 14 8.500 12C8.500 10 10 8.500 12 8.500ZM12 8.500V5M12 15.500V19M9 10L5.800 8.200M15 10L18.200 8.200M9 14L5.800 15.800M15 14L18.200 15.800M12 3A1 1 0 1 0 12.100 3M12 19A1 1 0 1 0 12.100 19M4.800 6.600A1 1 0 1 0 4.900 6.600M19.200 6.600A1 1 0 1 0 19.300 6.600M4.800 15.400A1 1 0 1 0 4.900 15.400M19.200 15.400A1 1 0 1 0 19.300 15.400"/></svg>Overview first</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 10.2C16.600 14.200 13.800 16.600 10.200 16.400C6.400 16.400 3.800 13.600 4 10C4.200 6.200 6.800 3.800 10.400 4C14 4 16.400 6.600 16.300 10.400M14.800 14.800L20.600 20.600M10.200 7.200V13.200M7.200 10.200H13.200"/></svg>Zoom and filter</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C16.500 4 20 7.500 20 12C20 16.500 16.500 20 12 20C7.500 20 4 16.500 4 12C4 7.500 7.500 4 12 4ZM12 4V12H20"/></svg>Details on demand</li></ol></div>
+          </div>
+        </div>
+      </section>
+      <section id="cartogram" class="part" aria-labelledby="h2">
+        <h2 id="h2"><span>02 /</span> Tiled Cartogram</h2>
+        <div class="beside">
+          <div class="live"><p>We start off by providing an overview of prevalence of disability throughout the US through a <b>Tiled Cartogram</b>, in which the states are <b>re-sized according to their population</b>.</p><p>On the side, we can also see trends in prevalence over the years, in both actual numbers and percentages using line charts. When no state is selected, users see trends for the whole country. On selection, the view updates for those specific states.</p><svg class="fig" data-fig="mapper" viewBox="10 -4 146 114" aria-hidden="true"></svg></div>
+          <figure class="framed full"><a href="../img/infoViz/cartogram.gif" target="_blank" rel="noopener"><img src="../img/infoViz/cartogram.gif" width="600" height="380" alt="Animated tiled cartogram of disability prevalence across US states, with trend line charts" loading="lazy"></a></figure>
+        </div>
+      </section>
+      <section id="crosstab" class="part" aria-labelledby="h3">
+        <h2 id="h3"><span>03 /</span> Crosstab View</h2>
+        <div class="beside">
+          <div class="live"><p>Next, we tried to understand the prevalence of different <b>types of disabilities across age groups</b>. We can see that ambulatory disabilities increase dramatically in the older population. Also, <b>cognitive disabilities are the most common amongst children</b>.</p><svg class="fig" data-fig="stacker" viewBox="18 -4 146 114" aria-hidden="true"></svg></div>
+          <figure class="framed full"><a href="../img/infoViz/matrix1.gif" target="_blank" rel="noopener"><img src="../img/infoViz/matrix1.gif" width="600" height="503" alt="Animated crosstab of disability types across age groups" loading="lazy"></a></figure>
+        </div>
+        <div class="beside">
+          <div class="live"><p>At first glance, it does not look like there is a huge difference between the younger and older age groups. However, with the population without disability in the view, it becomes evident that the <b>older age groups have a much higher proportion of disabled people</b>.</p></div>
+          <figure class="framed full"><a href="../img/infoViz/matrix2.gif" target="_blank" rel="noopener"><img src="../img/infoViz/matrix2.gif" width="600" height="505" alt="Crosstab view adding the population without disability" loading="lazy"></a></figure>
+        </div>
+        <div class="beside">
+          <div class="live"><p>Additionally, one can click on a group and align a disability type, in order to make more accurate comparisons using <b>a dancing bar view</b>.</p></div>
+          <figure class="framed full"><a href="../img/infoViz/matrix3.gif" target="_blank" rel="noopener"><img src="../img/infoViz/matrix3.gif" width="600" height="502" alt="Dancing bar view aligning one disability type across age groups" loading="lazy"></a></figure>
+        </div>
+      </section>
+      <section id="bucket" class="part" aria-labelledby="h4">
+        <h2 id="h4"><span>04 /</span> Bucket View</h2><h3 class="next">Earnings</h3>
+        <div class="beside">
+          <div class="live"><p>Our understanding of this landscape would be incomplete without exploring economic characteristics. We look at the earnings of people with disability in the US. At first, it <b>seems that the number of people with disability in each income bracket is fairly similar</b>.</p><svg class="fig" data-fig="pourer" viewBox="18 -4 134 114" aria-hidden="true"></svg></div>
+          <figure class="framed full"><a href="../img/infoViz/earnings1.gif" target="_blank" rel="noopener"><img src="../img/infoViz/earnings1.gif" width="600" height="375" alt="Bucket view of people with disability by income bracket" loading="lazy"></a></figure>
+        </div>
+        <div class="beside">
+          <div class="live"><p>But as we bring everyone into the picture, we see that <b>in the highest income bracket, people with a disability are less than 5%</b>.</p></div>
+          <figure class="framed full"><a href="../img/infoViz/earnings2.gif" target="_blank" rel="noopener"><img src="../img/infoViz/earnings2.gif" width="600" height="375" alt="Bucket view of income brackets including people without disability" loading="lazy"></a></figure>
+        </div>
+        <div class="beside">
+          <div class="live"><p>We can also make state wise comparisons by selecting a state from the dropdown, or clicking a unit.</p></div>
+          <figure class="framed full"><a href="../img/infoViz/earnings3.gif" target="_blank" rel="noopener"><img src="../img/infoViz/earnings3.gif" width="600" height="375" alt="State-wise comparison of income brackets" loading="lazy"></a></figure>
+        </div><h3 class="next">Poverty Levels</h3>
+        <div class="beside">
+          <div class="live"><p>This trend pervades poverty levels too. <b>The numbers for over 150% of the poverty line is so high that it doesn’t even fit the screen.</b></p></div>
+          <figure class="framed full"><a href="../img/infoViz/poverty.gif" target="_blank" rel="noopener"><img src="../img/infoViz/poverty.gif" width="600" height="375" alt="Bucket view of poverty levels" loading="lazy"></a></figure>
+        </div><h3 class="next">Education</h3>
+        <div class="beside">
+          <div class="live"><p>But why this disparity? To understand this, we looked at people’s education levels</p><p>We see that people with disability form <b>about 25% of the people who have graduated high school</b>, <b>20% of those who’ve attended some college</b>, and <b>less than 10% of the people with a bachelor’s degree or higher</b>.</p></div>
+          <figure class="framed full"><a href="../img/infoViz/education.gif" target="_blank" rel="noopener"><img src="../img/infoViz/education.gif" width="600" height="375" alt="Bucket view of education levels" loading="lazy"></a></figure>
+        </div>
+      </section>
+      <section id="radial" class="part" aria-labelledby="h5">
+        <h2 id="h5"><span>05 /</span> Radial Bar Chart</h2><h3 class="next">Industry</h3>
+        <div class="beside">
+          <div class="live"><p>To understand how does this translate to distribution across industries, we use a radial bar chart.</p><svg class="fig" data-fig="spinner" viewBox="18 -8 160 118" aria-hidden="true"></svg></div>
+          <figure class="framed full"><a href="../img/infoViz/industry.png" target="_blank" rel="noopener"><img src="../img/infoViz/industry.png" width="1978" height="1844" alt="Radial bar chart of people with disability by industry" loading="lazy"></a></figure>
+        </div>
+        <div class="beside">
+          <div class="live"><p>In almost all, <b>people with disabilities form 11-16% of the workforce</b>. For agriculture, forestry, fishing and mining industry, they form an even smaller portion. This is understandable because of the physically intensive nature of the work involved.</p><p>However, it’s interesting to see that the <b>Information sector has the lowest number of people with disability - only 5%</b>.</p></div>
+          <figure class="framed full"><a href="../img/infoViz/industry.gif" target="_blank" rel="noopener"><img src="../img/infoViz/industry.gif" width="600" height="375" alt="Animated radial bar chart of industries" loading="lazy"></a></figure>
+        </div><h3 class="next">Class of Worker</h3>
+        <div class="beside">
+          <div class="live"><p>Interestingly, people with disabilities have the <b>lowest representation in the government sector</b>, with only <b>around 2%</b> in state and federal governments while the <b>highest representation is in the private sector - still just 5%</b>.</p></div>
+          <figure class="framed full"><a href="../img/infoViz/cow.png" target="_blank" rel="noopener"><img src="../img/infoViz/cow.png" width="2168" height="1838" alt="Radial bar chart by class of worker" loading="lazy"></a></figure>
+        </div><figure class="framed"><a href="../img/infoViz/class.gif" target="_blank" rel="noopener"><img src="../img/infoViz/class.gif" width="600" height="375" alt="Animated radial bar chart by class of worker" loading="lazy"></a></figure>
+        <div class="closing live">
+          <p>It’s important to understand that we need to think inclusively whenever we build something because the world is full of people with different needs and somebody who doesn’t have a special need today may not be the same in future. Maybe we can move beyond the point of thinking of differently-abled as less than something.</p>
+          <svg class="fig" data-fig="everyone" viewBox="0 -6 424 116" aria-hidden="true"></svg>
+          <p class="aside">Because after all, we are all very differently <b>Abled_D</b>.</p>
+        </div>
+      </section>
+      <footer class="outro">
+        <p>To learn more, please reach out to <a href="mailto:swar.gujrania@gmail.com">swar.gujrania@gmail.com</a></p>
+        <svg class="doodle" viewBox="0 0 66 48" aria-hidden="true"><path class="ink c-cream" stroke-width="2.4" d="M4 14L46 11L49 41L6 44ZM4 14.500L27 30L46 11.500M6 43.500L21 26.500M49 40.500L33 25.500"/><path class="ink c-gold" stroke-width="2.200" d="M52 9L56 2M56 13L63 8M57 18L64 19"/></svg>
+      </footer>
+      <nav class="turn" aria-label="More projects">
+        <a href="drone.html"><i aria-hidden="true">←</i><span><small>Prev</small>DIY drone kit</span></a>
+        <a href="dbhub.html"><span><small>Next</small>Database Hub</span><i aria-hidden="true">→</i></a>
+      </nav>
+    </article>
   </main>
-  <!-- END OF page main content -->
 
-
-
-  <!-- scripts -->
-  <!-- All Javascript plugins goes here -->
-  <script src="../js/vendor/jquery-1.12.4.min.js"></script>
-
-  <!-- All vendor scripts -->
-  <script src="../js/vendor/scrolloverflow.min.js"></script>
-  <script src="../js/vendor/all.js"></script>
-  <script src="../js/particlejs/particles.min.js"></script>
-
-  <!-- Countdown script -->
-  <script src="../js/jquery.downCount.js"></script>
-
-  <!-- Form script -->
-  <script src="../js/form_script.js"></script>
-
-  <!-- Javascript main files -->
-  <script src="../js/main.js"></script>
-  <script src="../js/case-study.js?v=26"></script>
-
-
+  <script src="../js/figures.js?v=1"></script>
+  <script src="../js/project.js?v=21"></script>
+  <script src="../js/infoviz.js?v=1"></script>
 </body>
 
 </html>
