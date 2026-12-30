@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
   <link rel="stylesheet" href="../css/case-four.css?v=1">
-  <link rel="stylesheet" href="../css/repo.css?v=1">
+  <link rel="stylesheet" href="../css/repo.css?v=2">
 </head>
 
 <body data-at="project">
@@ -79,22 +79,27 @@
       <section id="summary" class="part first" aria-labelledby="h1">
         <div>
           <h2 id="h1"><span>01 /</span> Summary</h2>
-          <p class="opening"><b>Research Repository</b> is a set of four plug-ins for Microsoft Sharepoint that help Focus Brands’ teams <b>tag, find, share and organize</b> their research in one place.</p>
+          <p><b>Research Repository</b> is a set of four plug-ins for Microsoft Sharepoint that help Focus Brands’ teams <b>tag, find, share and organize</b> their research in one place.</p>
           <p>Focus Brands franchises and manages food service brands like Moe’s, Auntie Anne’s and Cinnabon. Each brand kept its research <b>in its own tools and platforms</b>, so they partnered with Georgia Tech’s HCI program to bring it together, without the steep learning curve of a new platform.</p>
-          <img class="brand" src="../img/ResearchRepo/s/s1-logo.jpg" width="425" height="197" alt="Focus Brands">
         </div>
-        <div class="live"><svg class="fig" data-fig="heap" viewBox="14 -46 254 156" aria-hidden="true"></svg></div>
+        <div class="live yard">
+          <svg viewBox="14 -122 254 232" role="img" aria-label="Focus Brands">
+            <g class="post-up"><path class="ink" style="color:#a58a6d" stroke-width="4" d="M151 105C150 60 152 0 151 -54M240 105C241 60 239 0 240 -54"/><path class="ink" stroke-width="3.4" d="M125 -117C170 -119 220 -116 265 -118C267 -98 264 -76 266 -54C220 -52 170 -55 126 -53C124 -76 127 -98 125 -117Z" style="color:#ecb873;fill:#2b2521"/></g>
+            <image class="brand" href="../img/ResearchRepo/s/s1-logo.jpg" x="137" y="-112" width="117" height="54.2"/>
+          </svg>
+          <svg class="fig" data-fig="heap" viewBox="14 -122 254 232" aria-hidden="true"></svg>
+        </div>
       </section>
       <div class="part" id="prototype">
         <figure class="walk">
+          <ol class="scenes">
+            <li><button type="button" data-at="0"><b>Tag</b>Add tags, a location and people to a new file</button></li>
+            <li><button type="button" data-at="9.0"><b>Search</b>Filter, preview a file and see who has access</button></li>
+            <li><button type="button" data-at="24.1"><b>Request access</b>Ask the owner, who can accept on the spot</button></li>
+            <li><button type="button" data-at="37.6"><b>Organize</b>Pick which files to move and let it sort them</button></li>
+          </ol>
           <div class="screen"><video muted loop playsinline preload="none" width="1440" height="810" poster="../img/ResearchRepo/prototype.jpg" data-src="../img/ResearchRepo/prototype.mp4" aria-label="A walk through the four plug-ins in the Sharepoint prototype"></video></div>
           <figcaption>
-            <ol class="scenes">
-              <li><button type="button" data-at="0"><b>Tag</b>Add tags, a location and people to a new file</button></li>
-              <li><button type="button" data-at="9.0"><b>Search</b>Filter, preview a file and see who has access</button></li>
-              <li><button type="button" data-at="24.1"><b>Request access</b>Ask the owner, who can accept on the spot</button></li>
-              <li><button type="button" data-at="37.6"><b>Organize</b>Pick which files to move and let it sort them</button></li>
-            </ol>
             <p class="see"><button type="button" class="hold">Pause</button><a href="https://xd.adobe.com/embed/a7a0603b-5aaa-4771-4c7e-e7fd0f4f8a35-d191/" target="_blank" rel="noopener">Try the prototype <i aria-hidden="true">→</i></a></p>
           </figcaption>
         </figure>
@@ -150,7 +155,7 @@
         <p>The current users of the research infrastructure at Focus Brands is a large, mixed population that includes brand managers, marketing directors, customer analytics teams, and many others.</p>
         <div class="beside wide">
           <div><p>Teams at Focus Brands vary in their approach towards research storage through the usage of <b>different tools, folder structures, and naming convention</b>. This variance in approach has made the process of finding relevant research artifacts across the company difficult, as it often requires a lot of intuition in folder navigation, keyword searching, and word-of-mouth investigation.</p></div>
-          <svg class="doodle" viewBox="0 0 300 80" role="img" aria-label="A circle is not a triangle, and a triangle is not a square"><path class="ink c-gold" stroke-width="3" fill="#4a3820" style="fill:#4a3820" d="M36 6C57 5 70 20 69 40C68 60 54 73 35 72C16 71 4 58 5 38C6 19 18 6 38 7"/><path class="ink c-cream" stroke-width="3" d="M86 34L108 33M86 46L108 45M104 24L90 56"/><path class="ink c-red" stroke-width="3" style="fill:#5a2c1f" d="M150 6L184 71L117 72Z"/><path class="ink c-cream" stroke-width="3" d="M194 34L216 33M194 46L216 45M212 24L198 56"/><path class="ink c-cream" stroke-width="3" style="fill:#2b2521" d="M230 8L294 7L295 72L231 71Z"/></svg>
+          <svg class="doodle" viewBox="0 0 300 80" role="img" aria-label="A circle is not a triangle, and a triangle is not a square"><path class="ink c-gold" stroke-width="3" fill="#4a3820" style="fill:#4a3820" d="M36 6C57 5 70 20 69 40C68 60 54 73 35 72C16 71 4 58 5 38C6 19 18 6 38 7"/><path class="ink c-cream" stroke-width="3" d="M86 34L108 33M86 46L108 45M104 24L90 56"/><path class="ink c-red" stroke-width="3" style="fill:#5a2c1f" d="M150 6L184 71L117 72Z"/><path class="ink c-cream" stroke-width="3" d="M194 34L216 33M194 46L216 45M212 24L198 56"/><path class="ink c-cream" stroke-width="3" style="color:#ecb873;fill:#2b2521" d="M230 8L294 7L295 72L231 71Z"/></svg>
         </div>
         <p style="margin-top:2.2rem">For this, there is a need for <b>a centralized repository and a standardized procedure</b> for managing research artifacts</p>
         <div class="fan">

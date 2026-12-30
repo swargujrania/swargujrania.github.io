@@ -1,14 +1,15 @@
 /* Research Repository. Goes after site.css, project.css and case-four.css. */
-.case .opening{font-size:1.3rem;line-height:1.5;color:var(--cream)}
 .case .first{align-items:start}
-.first>.live .fig{width:100%;max-width:20rem;margin:2.2rem auto 0}
-.first .brand{width:11rem}
+/* the pile of files, under a sign with the logo */
+.yard{position:relative;width:100%;max-width:20rem;margin:.6rem auto 0}
+.yard svg{display:block;width:100%;height:auto;overflow:visible}.yard .fig{position:absolute;inset:0}
+.post-up{filter:url(#chalk)}.yard .brand{width:117px;height:54.2px;margin:0}
 
 /* a film of the prototype, and its scenes */
 .walk{margin:1.6rem 0 0}
 .walk .screen{padding:.5rem;border-radius:.8rem;background:#0f0e0c;box-shadow:0 0 0 1.5px #6d5c4e,0 .8rem 1.6rem #0007}
 .walk video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:.45rem;background:#fff;cursor:pointer}
-.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.2rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.2rem;margin:0 0 1.2rem;padding:0;list-style:none}
 .scenes button{position:relative;display:block;width:100%;height:100%;padding:.9rem 0 .5rem;border:0;background:none;color:#b3a18c;font:500 1.06rem/1.4 var(--sans);text-align:left;vertical-align:top;cursor:pointer;transition:color .3s}
 .scenes li{display:grid;align-items:start}.scenes button{height:auto}
 .scenes button::before,.scenes button::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:2px;background:#5b4e43}
@@ -29,8 +30,7 @@
 
 @media(max-width:1023px){.did{grid-template-columns:1fr 1fr}}
 @media(max-width:699px){
-  .case .opening{font-size:1.2rem}
-  .first>.live .fig{max-width:16rem;margin-top:0}
+  .yard{max-width:16rem}
   .scenes{grid-template-columns:1fr 1fr;gap:1rem 1.2rem}
   .mine{padding:1.4rem 1.3rem 1.6rem}
   .did{grid-template-columns:minmax(0,1fr)}
