@@ -73,4 +73,7 @@
     [film, hold].forEach(x => x.addEventListener('click', flick));
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !held || film.src) roll(); }, { threshold: 0.35 }).observe(film);
   });
+
+  // how old the data is, whenever the page is read
+  $$('[data-since]').forEach(el => { el.textContent = new Date().getFullYear() - el.dataset.since; });
 })();
