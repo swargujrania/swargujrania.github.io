@@ -25,12 +25,21 @@
   const load = () => loading ??= fetch(film.dataset.src).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(URL.createObjectURL).catch(() => film.dataset.src)
     .then(src => new Promise(done => { film.addEventListener('loadedmetadata', done, { once: true }); film.src = src; film.load(); }));
   const starts = scenes.map(b => +b.dataset.at);
-  const mark = () => { const n = starts.filter(s => film.currentTime >= s - 0.05).length - 1; scenes.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); };
+  // which scene it is in, and how far
+  const mark = () => {
+    const now = film.currentTime, n = Math.max(0, starts.filter(s => now >= s - 0.05).length - 1);
+    scenes.forEach((b, i) => {
+      if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      const end = starts[i + 1] ?? film.duration;
+      b.style.setProperty('--p', i < n ? 1 : i > n || !end ? 0 : Math.min(1, Math.max(0, (now - starts[i]) / (end - starts[i]))).toFixed(3));
+    });
+  };
   const roll = () => load().then(() => { if (!held && seen) film.play().catch(() => {}); });
   const say = () => { hold.textContent = held ? 'Play' : 'Pause'; };
   const flick = () => { held = !held; say(); if (held) film.pause(); else roll(); };
   film.addEventListener('timeupdate', mark);
   film.addEventListener('seeking', mark);
+  film.addEventListener('loadedmetadata', mark);
   [film, hold].forEach(el => el.addEventListener('click', flick));
   scenes.forEach((b, i) => b.addEventListener('click', () => {
     held = false; say();

@@ -9,13 +9,6 @@
 .walk{margin:1.6rem 0 0}
 .walk .screen{padding:.5rem;border-radius:.8rem;background:#0f0e0c;box-shadow:0 0 0 1.5px #6d5c4e,0 .8rem 1.6rem #0007}
 .walk video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:.45rem;background:#fff;cursor:pointer}
-.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.2rem;margin:0 0 1.2rem;padding:0;list-style:none}
-.scenes button{position:relative;display:block;width:100%;height:100%;padding:.9rem 0 .5rem;border:0;background:none;color:#b3a18c;font:500 1.06rem/1.4 var(--sans);text-align:left;vertical-align:top;cursor:pointer;transition:color .3s}
-.scenes li{display:grid;align-items:start}.scenes button{height:auto}
-.scenes button::before,.scenes button::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:2px;background:#5b4e43}
-.scenes button::after{background:var(--gold);scale:var(--p,0) 1;transform-origin:left}
-.scenes button:hover,.scenes [aria-current]{color:var(--cream)}
-.scenes b{display:block;margin-bottom:.15rem;color:inherit;font:1.22rem/1.3 var(--serif)}.scenes [aria-current] b{color:var(--gold)}
 .case .walk .see{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin:1.1rem 0 0;font-size:1.06rem;font-weight:500}
 .part .walk .see :is(a,button){padding:.3rem 0;border:0;background:none;color:#e58a68;font:inherit;text-decoration:none;cursor:pointer;transition:color .25s}
 .part .walk .see :is(a,button):hover{color:#f6b399}.see i{display:inline-block;font-style:normal;transition:translate .3s var(--ease)}.see a:hover i{translate:.25em 0}
@@ -31,7 +24,6 @@
 @media(max-width:1023px){.did{grid-template-columns:1fr 1fr}}
 @media(max-width:699px){
   .yard{max-width:16rem}
-  .scenes{grid-template-columns:1fr 1fr;gap:1rem 1.2rem}
   .mine{padding:1.4rem 1.3rem 1.6rem}
   .did{grid-template-columns:minmax(0,1fr)}
 }

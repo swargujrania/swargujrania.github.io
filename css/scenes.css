@@ -1,0 +1,13 @@
+/* The tabs of a prototype, the same on every project: a line on top, a title and a few words. Goes after the page's own styles.
+   Either <ol class="scenes"> beside a film, whose line fills up as a scene plays (--p, 0 to 1, from the page's script),
+   or <div class="scenes" role="tablist"> with a prototype in each panel. style="--n:5" says how many go in a row. */
+.scenes{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:1.4rem 1.2rem;align-items:start;margin:0 0 1.2rem;padding:0;list-style:none}
+.scenes button{position:relative;display:block;width:100%;padding:.9rem 0 .5rem;border:0;background:none;color:#b3a18c;font:500 1.06rem/1.4 var(--sans);text-align:left;cursor:pointer;transition:color .3s}
+.scenes button::before,.scenes button::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:2px;background:#5b4e43}
+.scenes button::after{background:var(--gold);scale:var(--p,0) 1;transform-origin:left}
+.scenes [role=tab]::after{transition:scale .35s ease-out}.scenes [aria-selected=true]{--p:1}
+.scenes button:hover,.scenes :is([aria-current],[aria-selected=true]){color:var(--cream)}
+.scenes b{display:block;margin-bottom:.15rem;color:inherit;font:1.22rem/1.3 var(--serif)}.scenes :is([aria-current],[aria-selected=true]) b{color:var(--gold)}
+.scenes .sketch{display:none}
+.scenes[role=tablist]{margin-top:1.8rem}
+@media(max-width:699px){.scenes{grid-template-columns:1fr 1fr;gap:1rem 1.2rem}}
