@@ -26,7 +26,7 @@
   <link rel="preload" href="../fonts/site/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/site.css?v=68">
   <link rel="stylesheet" href="../css/project.css?v=26">
-  <link rel="stylesheet" href="../css/parqr.css?v=19">
+  <link rel="stylesheet" href="../css/parqr.css?v=20">
   <link rel="stylesheet" href="../css/scenes.css?v=1">
   <link rel="stylesheet" href="../css/try.css?v=2">
 </head>
@@ -137,51 +137,57 @@
       </section>
       <section id="research" class="part" aria-labelledby="h3">
         <h2 id="h3"><span>03 /</span> User Research</h2>
-        <p>Every semester, the PARQR team rolled out a survey to a large number of OMS students of Georgia Tech to gather their feedback on the developments on PARQR.</p>
-        <h3 class="next">Qualitative Feedback</h3>
-        <p>The surveys we rolled out always had quantitative as well as qualitative components. We asked certain questions to identify:</p>
-        <ul class="plain"><li>Current pain-points with Piazza</li><li>Current feedback on PARQR</li><li>Potential improvements for PARQR</li></ul>
-        <h4 class="kind">Piazza pain-points</h4>
-        <div class="clusters">
-          <div><p class="pad " style="margin-top:0;font:700 1.5rem/1.05 var(--hand);color:#231a12">Too many posts</p><ul><li>Piazza is overwhelming</li><li>post volume discouraged me from using Piazza</li><li>Too many conversations to follow</li></ul></div>
-          <div class=lean><p class="pad red" style="margin-top:0;font:700 1.5rem/1.05 var(--hand);color:#231a12">Duplicate posts</p><ul><li>Tons of duplicate posts</li><li>Information is scattered</li><li>would be nice if posts are found before user posts them</li></ul></div>
-          <div><p class="pad blue" style="margin-top:0;font:700 1.5rem/1.05 var(--hand);color:#231a12">Hard to search</p><ul><li>you have to learn how to search</li><li>Unable to find right information at the right time</li><li>difficult to find information in threads</li><li>no good way to distinguish valuable content from low-value content</li></ul></div>
+        <div class="says live"><p>Every semester, we surveyed students in Georgia Tech’s online master’s programs. We asked <b>what was hard about Piazza,</b> how PARQR was doing, and what to improve.</p><svg class="fig" data-fig="surveyor" viewBox="10 -10 164 120" aria-hidden="true"></svg></div>
+        <h3 class="next">What was hard about Piazza</h3>
+        <ul class="voices">
+          <li><p class="pad">Too many posts</p><p>Piazza is overwhelming</p><p>Post volume discouraged me from using Piazza</p></li>
+          <li><p class="pad red">Duplicate posts</p><p>Tons of duplicate posts</p><p>Would be nice if posts are found before user posts them</p></li>
+          <li><p class="pad blue">Hard to search</p><p>Difficult to find information in threads</p><p>No good way to distinguish valuable content from low-value content</p></li>
+        </ul>
+        <p class="minor mid">Also mentioned: delayed replies, spam posts, posting just to participate, posting anonymously, and UX.</p>
+        <h3 class="next">How PARQR was doing</h3>
+        <p>Students liked the recommendations, search and dashboard. But <b>the quality of these features had the most room to improve.</b></p>
+        <div class="beside even ranks">
+          <div>
+          <h4 class="kind">What worked</h4>
+          <ol>
+            <li style="--w:18.5">Simple, unobstructive, convenient</li>
+            <li style="--w:13.2">Finds relevant posts easily</li>
+            <li style="--w:11.4">Reduces redundancy</li>
+            <li style="--w:10.1">Makes Piazza better</li>
+            <li class="pick" style="--w:9.2">Good recommendations</li>
+            <li class="pick" style="--w:9.2">Better search</li>
+            <li style="--w:8">Integrates well with Piazza</li>
+            <li style="--w:7.9">Good concept</li>
+            <li style="--w:5.9">Easy to install</li>
+            <li class="pick" style="--w:4.7">Dashboard</li>
+          </ol>
+          </div>
+          <div>
+          <h4 class="kind">What to improve</h4>
+          <ol>
+            <li class="pick" style="--w:32.3">Better recommendations</li>
+            <li class="pick" style="--w:27.3">Search</li>
+            <li style="--w:18.3">UX</li>
+            <li style="--w:13.3">Other browser extensions</li>
+            <li style="--w:7.3">Privacy concerns</li>
+          </ol>
+          <ul class="asked"><li>“Provide reason for recommendation”</li><li>“Show relevance score”</li><li>“Search should extend to follow-ups also”</li><li>“I don’t know how my data is being used for these recommendations”</li></ul>
+          </div>
         </div>
-        <ul class="pads"><li class="pad">Delayed replies</li><li class="pad blue">UX</li><li class="pad red">Posting anony&shy;mously</li><li class="pad">Spam posts</li><li class="pad blue">Post for partici&shy;pation</li></ul>
-        <h4 class="kind" style="margin-top:3rem">Current PARQR Experience - Positive</h4>
-        <ul class="strip">
-          <li class="dark" style="--w:18.5;--c:#7a3520">Simple,<br> unobstructive,<br> convenient</li>
-          <li class="dark" style="--w:13.2;--c:#9c4527">Find relevant posts easily</li>
-          <li class="dark" style="--w:11.4;--c:#b34f2c">Reduces redundancy</li>
-          <li class="" style="--w:10.1;--c:#cf6f42">Makes Piazza better</li>
-          <li class="up-text pick" style="--w:9.2;--c:#eeb064">Good recommendations<br> &amp; suggestions</li>
-          <li class="up-text pick" style="--w:9.2;--c:#eeb064">Better Search</li>
-          <li class="up-text" style="--w:8;--c:#dd8f55">Integrates well<br> with Piazza</li>
-          <li class="up-text" style="--w:7.9;--c:#e6b98c">Good concept</li>
-          <li class="up-text" style="--w:5.9;--c:#edd2ae">Easy to install</li>
-          <li class="up-text pick" style="--w:4.7;--c:#fbf0dc">Dashboard</li>
-        </ul>
-        <p>While students appreciated features like search, recommendations and the dashboard view, the <b>quality of these features presented more scope of improvement.</b> This was further reinforced by their feedback on what could be improved about PARQR.</p>
-        <h4 class="kind">Current PARQR Experience - Improvements</h4>
-        <ul class="strip">
-          <li class="dark pick" style="--w:32.3;--c:#9f3825">Improved recommendations</li>
-          <li class="dark pick" style="--w:27.3;--c:#b84a2a">Search</li>
-          <li class="" style="--w:18.3;--c:#e07b3c">UX</li>
-          <li class="" style="--w:13.3;--c:#eeb064">Other browser extensions</li>
-          <li class="up-text" style="--w:7.3;--c:#f3d9a0">Privacy concerns</li>
-        </ul>
-        <dl class="quotes">
-          <div style="--c:#b84a2a"><dt>Improved recommendations</dt><dd>“Provide reason for recommendation”</dd><dd>“Show relevance score”</dd><dd>“More training / should be more accurate”</dd></div>
-          <div style="--c:#cf5f41"><dt>Search</dt><dd>“direct, without going to new post page”</dd><dd>“Search should extend to follow-ups also”</dd><dd>“Advanced search”</dd></div>
-          <div style="--c:#e07b3c"><dt>UX</dt><dd>“difficult to understand”</dd></div>
-          <div style="--c:#f3d9a0"><dt>Privacy concerns</dt><dd>“I don’t know how my data is being used for these recommendations”</dd></div>
-        </dl>
-        <p class="minor">The wider a block, the more often it came up.</p>
-        <h3 class="next">‘Good’ Recommendation ???</h3>
-        <p>We decided to dive deeper into users’ expectations of what makes a good recommendation. Of the things users recommended, we decided to focus on some (highlighted below) for the current iteration of the project.</p>
-        <p class="wish">What type of information would you like PARQR to recommend to you?</p>
-        <ul class="wishes"><li class="is">Sorted Recommendations</li><li class="is">Instructor or student endorsed answers</li><li>Activity level - no. of follow-up discussions</li><li>Recommendations according to class schedule</li><li class="is">Finding popular posts with many replies</li><li class="is">Questions with recent replies</li><li class="later">Semantic similarity, beyond word search<small>Future work</small></li><li>Information related to class logistics</li><li>Recommendations relevant to my most recent search</li><li>Best Answers</li></ul>
-        <p style="margin-top:2rem">The decision was based on the <b>type of information we had access to</b>, since we were piggybacking on the <b>information available from Piazza</b>.</p>
+        <p class="minor key"><i></i>Recommendations, search and dashboard. The longer a bar, the more often it came up.</p>
+        <h3 class="next">What makes a good recommendation?</h3>
+        <div class="says live"><p>We asked students what PARQR should recommend to them. For this version, we picked the ideas that <b>Piazza’s data could already support.</b></p><svg class="fig" data-fig="picker" viewBox="14 -26 132 136" aria-hidden="true"></svg></div>
+        <div class="ideas">
+          <div>
+            <h4 class="kind">For this version</h4>
+            <ul><li>Sorted recommendations</li><li>Answers endorsed by an instructor or student</li><li>Popular posts with many replies</li><li>Questions with recent replies</li></ul>
+          </div>
+          <div>
+            <h4 class="kind">Also suggested</h4>
+            <ul class="plain"><li>Similar meaning, not only the same words <em>future work</em></li><li>How active a post is, by follow&#8209;ups</li><li>What fits the class schedule</li><li>Class logistics</li><li>Posts related to my latest search</li><li>Best answers</li></ul>
+          </div>
+        </div>
       </section>
       <section id="solution" class="part" aria-labelledby="h4">
         <h2 id="h4"><span>04 /</span> Solution</h2>
@@ -275,7 +281,7 @@
 
   <script src="../js/figures.js?v=1"></script>
   <script src="../js/project.js?v=21"></script>
-  <script src="../js/parqr.js?v=11"></script>
+  <script src="../js/parqr.js?v=12"></script>
   <script src="../js/try.js?v=2"></script>
 </body>
 
