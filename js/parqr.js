@@ -92,4 +92,13 @@
       });
     });
   });
+
+  /* ---------- the live prototypes: the first click on one takes its labelled picture away ---------- */
+  addEventListener('blur', () => setTimeout(() => {
+    const f = document.activeElement;
+    if (f && f.matches('.proto-live iframe')) f.closest('.proto-live').classList.add('used');
+  }));
+  $$('.proto-live').forEach(fig => fig.querySelector('figcaption button').addEventListener('click', () => {
+    const f = fig.querySelector('iframe'); f.src = f.src; fig.classList.remove('used');
+  }));
 })();
