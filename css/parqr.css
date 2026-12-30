@@ -181,22 +181,39 @@
 .says{display:grid;grid-template-columns:minmax(0,1fr) 8.4rem;gap:2.4rem;align-items:center;margin:1.4rem 0 1.5rem}
 /* a live prototype, showing the whole screen. A clean picture with the labels lies over it and lets every click through;
    the first click takes the picture away (.used) */
-.proto-live .pointers{height:auto}
+.wired .pointers{height:auto}
 .proto-live>.held{width:100%;background:#fff;overflow:hidden}
 .proto-live iframe{position:absolute;left:var(--l);top:0;width:var(--w);height:100%;border:0}
 .proto-live .held :is(img,.pin){pointer-events:none}.proto-live .held img{position:relative;display:block}
 .proto-live .held :is(img,.pin),.proto-live .pointers{transition:opacity .4s}.used :is(img,.pin,.pointers){opacity:0}
-.proto-live figcaption{display:flex;gap:1.6rem;align-items:baseline;text-align:left}.proto-live figcaption span{flex:1}
-.proto-live figcaption :is(a,button){padding:0;border:0;background:none;color:#e98a6c;font:inherit;cursor:pointer;text-decoration:none}
-.proto-live figcaption :is(a,button):hover{color:var(--gold)}
+.wired figcaption{display:flex;gap:1.6rem;align-items:baseline;justify-content:flex-end;text-align:left}.wired figcaption span{flex:1}
+.wired figcaption :is(a,button){padding:0;border:0;background:none;color:#e98a6c;font:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.wired figcaption :is(a,button):hover{color:var(--gold)}
+.wired>.zoom{cursor:zoom-in}
 .proto-live:not(.used) figcaption button{display:none}
 .tags{transition:opacity .4s}.tags:has(+.used){opacity:.35}
 .says .fig{width:100%;height:6.2rem}.case .says p{margin:0}
 [role=tabpanel] .framed{margin-top:0}
 .fin{height:0;margin-top:2.8rem;border-top:1.5px solid var(--line)}
 
+/* zoomed in: the same screen and labels over the whole window, in the look of the Research Repository's user flows.
+   The screen is as wide as the window but never taller than it; .near brings it closer, and it scrolls */
+.wired figcaption .zoom,.zoomed .bar :is(a,button){padding:0;border:0;background:none;color:var(--gold);font:600 1.06rem/1.4 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer}
+.wired figcaption .zoom:hover,.zoomed .bar :is(a,button):hover{color:var(--cream)}
+.wired figcaption svg{width:1.3rem;height:1.3rem;margin-right:.45rem;vertical-align:-.3rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.zoomed{box-sizing:border-box;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1b1916;color:var(--cream)}
+.zoomed[open]{display:flex;flex-direction:column}html:has(.zoomed[open]){overflow:hidden}
+.zoomed .bar{display:flex;gap:.3rem 1.8rem;align-items:baseline;padding:1rem 1.8rem;border-bottom:1.5px solid var(--line)}
+.zoomed .bar h2{margin:0;color:var(--cream);font:1.42rem/1.3 var(--serif)}.zoomed .bar p{flex:1;margin:0;color:var(--soft);font:1.06rem/1.4 var(--sans)}
+.zoomed:not(:has(.used)) .again{display:none}
+.zoomed .room{flex:1;min-height:0;padding:1.2rem 1.8rem 1.8rem;overflow:auto;overscroll-behavior:contain}
+.zoomed .room>div{width:max(min(100%,44rem),min(100%,(100dvh - 6rem)*var(--r)));margin:0 auto}
+.zoomed .near>div{width:170%}
+.zoomed .keys.tags{margin-top:0}.zoomed .wired>.held{width:100%}
+
 /* ---------- tablets and phones ---------- */
 @media(max-width:1023px){
+  @media(min-width:700px){.zoomed .keys.across.tags li{font-size:.88rem;max-width:7.2rem}}
   .case .next{scroll-margin-top:7rem}
   .fan{grid-template-columns:10.5rem 4.4rem minmax(0,1fr)}
   .beside{gap:1.8rem}
@@ -225,4 +242,9 @@
   .says{grid-template-columns:minmax(0,1fr) 5.6rem;gap:1.2rem}.says .fig{height:4.8rem}
   [role=tabpanel] .framed.wired{margin-top:1.1rem}
   .framed .pin{width:1.05rem;height:1.05rem;margin:-.525rem 0 0 -.525rem;font-size:.66rem;box-shadow:0 0 0 1px #fff8ea}.keys.across{display:grid;gap:.5rem}
+  .wired figcaption{flex-wrap:wrap;gap:.4rem 1.4rem}.proto-live figcaption span{flex:1 0 100%}
+  .zoomed .bar{flex-wrap:wrap;padding:.9rem 1.2rem}.zoomed .bar h2{flex:1}.zoomed .bar p{order:9;flex:1 0 100%}.zoomed .bar .tab{display:none}
+  .zoomed .room{padding:1.2rem}.zoomed .room>div{width:100%}.zoomed .near>div{width:56rem}
+  .zoomed .keys.tags{position:sticky;left:0;width:calc(100vw - 2.4rem)}
+  .zoomed .near .pin{width:1.5rem;height:1.5rem;margin:-.75rem 0 0 -.75rem;font-size:.85rem}
 }

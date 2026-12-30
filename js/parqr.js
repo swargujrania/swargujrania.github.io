@@ -98,7 +98,45 @@
     const f = document.activeElement;
     if (f && f.matches('.proto-live iframe')) f.closest('.proto-live').classList.add('used');
   }));
-  $$('.proto-live').forEach(fig => fig.querySelector('figcaption button').addEventListener('click', () => {
-    const f = fig.querySelector('iframe'); f.src = f.src; fig.classList.remove('used');
+  const again = fig => { const f = fig.querySelector('iframe'); f.src = f.src; fig.classList.remove('used'); };
+  $$('.proto-live').forEach(fig => fig.querySelector('figcaption button').addEventListener('click', () => again(fig)));
+
+  /* ---------- zooming in: a copy of the screen and its labels fills the window ---------- */
+  const zoomed = document.createElement('dialog');
+  zoomed.className = 'zoomed';
+  zoomed.innerHTML = '<div class="bar"><h2 id="zoomed"></h2><p></p><a class="tab" target="_blank" rel="noopener">Open in a new tab ↗</a><button class="again" type="button">Start over</button><button class="nearer" type="button"></button><button class="shut" type="button">Close</button></div><div class="room" tabindex="-1"><div></div></div>';
+  zoomed.setAttribute('aria-labelledby', 'zoomed');
+  document.body.append(zoomed);
+  const part = c => zoomed.querySelector(c), room = part('.room');
+  const near = on => {
+    // what is in the middle stays there
+    const x = (room.scrollLeft + room.clientWidth / 2) / room.scrollWidth, y = (room.scrollTop + room.clientHeight / 2) / room.scrollHeight;
+    room.classList.toggle('near', on);
+    part('.nearer').textContent = on ? 'Zoom out' : 'Zoom in';
+    room.scrollTo(x * room.scrollWidth - room.clientWidth / 2, y * room.scrollHeight - room.clientHeight / 2);
+  };
+  $$('.wired .zoom').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !zoomed.showModal) return;   // the link itself still opens a new tab
+    e.preventDefault();
+    const fig = a.closest('.wired'), img = fig.querySelector('img'), copy = fig.cloneNode(true), live = fig.matches('.proto-live');
+    copy.classList.remove('used');
+    copy.querySelector('figcaption').remove();
+    copy.querySelector('img').loading = 'eager';
+    if (!live) {   // a picture is no link in here
+      const pic = copy.querySelector('.zoom'), held = document.createElement('div');
+      held.className = 'held'; held.append(...pic.childNodes); pic.replaceWith(held);
+    }
+    part('h2').textContent = fig.dataset.name;
+    part('p').textContent = live ? 'Click on the screen to use the prototype' : '';
+    part('.tab').href = a.href;
+    zoomed.style.setProperty('--r', img.getAttribute('width') / img.getAttribute('height'));
+    room.firstChild.replaceChildren(fig.previousElementSibling.cloneNode(true), copy);
+    zoomed.showModal();
+    near(innerWidth < 700);
+    room.scrollTo(0, 0);
   }));
+  part('.again').addEventListener('click', () => again(part('.proto-live')));
+  part('.nearer').addEventListener('click', () => near(!room.classList.contains('near')));
+  part('.shut').addEventListener('click', () => zoomed.close());
+  zoomed.addEventListener('close', () => room.firstChild.replaceChildren());
 })();
