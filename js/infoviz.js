@@ -28,13 +28,6 @@
   const hex = (x, y, r, c, fill) => closed([c, 2.4, Array.from({ length: 7 }, (_, i) => [x + sin(i * PI / 3) * r, y - cos(i * PI / 3) * r])], fill);
 
   const FIGS = {
-    // where there is a ramp there is a way
-    ramp(t) {
-      const q = (t * 0.13) % 1, up = q < 0.5, u = up ? min(1, q / 0.42) : max(0, 1 - (q - 0.5) / 0.42), X = mix(30, 236, u), on = min(1, max(0, (X - 66) / 116)), y = -48 * on, a = X > 60 && X < 186 ? -Math.atan2(48, 116) : 0;
-      const man = spin(chair(RED, X, X * 0.055, t * 5), a, X, 105);
-      return [closed([CREAM, 3.4, [[96, 105], [96, 93], [122, 93], [122, 81], [148, 81], [148, 69], [174, 69], [174, 57], [284, 57], [284, 105], [96, 105]]], PANEL), line(GOLD, 4.4, [66, 105], [182, 57]), ...move(man, 0, y), ...who(CREAM, 268, 0, 0, [[252, 34], [246 + 5 * sin(t * 6), 12]], [[284, 50], [277, 66]], [259, 277]).map(s => shift([s], 0, -48)[0]), ground(4, 290)];
-    },
-    mapper(t) { const x = 100 + 14 * sin(t * 1.2), l = [[62, 12], [84, 6], [106, 12], [130, 5], [146, 14], [142, 34], [128, 48], [120, 62], [104, 56], [84, 60], [66, 48], [62, 12]]; return [closed([GOLD, 3.2, l], BROWN), ...[[74, 24], [90, 22], [106, 28], [124, 22], [96, 42], [114, 42]].map(([u, v], i) => hex(u, v, 6 + 2 * sin(t * 2 + i), i % 2 ? AMBER : PALE, i % 2 ? AMBER : PALE)), ...who(RED, 34, 0, 2, [[18, 52], [28, 66]], [[52, 48], [x - 36, 40]], [25, 44])]; },
     stacker(t) { const n = (t * 0.5) % 1, C = ['#5fc0ac', '#c7415c', '#b48ad6', '#f0983c']; return [...C.flatMap((c, i) => Array.from({ length: [2, 5, 3, 4][i] }, (_, j) => box(c, 2.4, 78 + i * 20, 93 - j * 14, 14, 11, c + '88'))), ...who(RED, 38, 0, 5, [[54, 50], [68, mix(64, 34, ease(n))]], [[58, 46], [72, mix(62, 32, ease(n))]], [27, 47]), box('#5fc0ac', 2.4, 72, mix(54, 24, ease(n)), 14, 11, '#5fc0ac88')]; },
     pourer(t) { const a = 0.1 * sin(t * 2.5); return [...who(RED, 38, 0, 2, [[56, 40], [74, 30]], [[58, 36], [76, 22]], [28, 48]), ...spin([closed([GOLD, 3.2, [[72, 6], [98, 14], [90, 38], [68, 30], [72, 6]]], BROWN)], a, 82, 22), ...[0, 1, 2, 3].map(i => { const q = (t * 0.9 + i / 4) % 1; return hex(100 + 22 * q, 22 + 50 * q * q + 8 * q, 5 * min(1, 6 * (1 - q)), i % 4 ? PALE : AMBER, i % 4 ? PALE : AMBER); }), ...[[112, 88], [122, 96], [132, 88], [118, 80], [128, 80]].map(([x, y], i) => hex(x, y, 6, i === 1 ? AMBER : PALE, i === 1 ? AMBER : PALE)), line(CREAM, 3.6, [102, 66], [106, 105], [140, 105], [144, 66])]; },
     spinner(t) { const a = t * 0.5; return [...Array.from({ length: 9 }, (_, i) => { const q = a + i * PI * 2 / 9, r = [44, 28, 36, 50, 30, 40, 26, 46, 34][i], d = 0.27, X = 122, Y = 48, P = (z, s) => [X + cos(z) * s, Y + sin(z) * s]; return closed([PALE, 2.4, [P(q - d, 14), P(q - d, r), P(q, r + 1.5), P(q + d, r), P(q + d, 14), P(q - d, 14)]], i % 3 ? '#8a6330' : '#b8792c'); }), ...who(RED, 38, 0, 4, [[52, 54], [66, 46 + 7 * sin(t * 4)]], [[56, 48], [70, 38 + 7 * sin(t * 4)]], [28, 48])]; },
@@ -64,5 +57,20 @@
     const dt = min(200, ms - last) / 1000;
     last = ms;
     for (const c of cast) if (c.seen && (!c.live || c.live.matches(':hover,:focus-within,.open'))) { c.time += dt; show(c); }
+  });
+
+  /* ---------- the films play while they are on screen ---------- */
+  $$('.viz-film').forEach(el => {
+    const film = el.querySelector('video'), hold = el.querySelector('.hold');
+    let held = still.matches, seen = false;
+    const roll = () => {
+      if (!film.src) film.src = film.dataset.src;
+      hold.textContent = held ? 'Play' : 'Pause';
+      if (seen && !held) film.play().catch(() => {}); else film.pause();
+    };
+    const flick = () => { held = !held; seen = true; roll(); };
+    hold.textContent = held ? 'Play' : 'Pause';
+    [film, hold].forEach(x => x.addEventListener('click', flick));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !held || film.src) roll(); }, { threshold: 0.35 }).observe(film);
   });
 })();
